@@ -32,6 +32,7 @@
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
+            this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.panelContent.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panelBrand.SuspendLayout();
@@ -40,6 +41,7 @@
             // panelContent
             // 
             this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.panelContent.Controls.Add(this.checkBox2);
             this.panelContent.Controls.Add(this.panelSidebar);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContent.Location = new System.Drawing.Point(0, 0);
@@ -80,6 +82,16 @@
             this.lblBrand.Text = "Premier Aircconditioning";
             this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // checkBox2
+            // 
+            this.checkBox2.AutoSize = true;
+            this.checkBox2.Location = new System.Drawing.Point(335, 151);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(80, 17);
+            this.checkBox2.TabIndex = 1;
+            this.checkBox2.Text = "checkBox2";
+            this.checkBox2.UseVisualStyleBackColor = true;
+            // 
             // mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -90,6 +102,7 @@
             this.Text = "Premier System";
             this.Controls.SetChildIndex(this.panelContent, 0);
             this.panelContent.ResumeLayout(false);
+            this.panelContent.PerformLayout();
             this.panelSidebar.ResumeLayout(false);
             this.panelBrand.ResumeLayout(false);
             this.panelBrand.PerformLayout();
@@ -104,5 +117,6 @@
         private System.Windows.Forms.Panel panelSidebar;
         private System.Windows.Forms.Panel panelBrand;
         private System.Windows.Forms.Label lblBrand;
+        private System.Windows.Forms.CheckBox checkBox2;
     }
 }
