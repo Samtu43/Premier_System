@@ -29,10 +29,11 @@
         private void InitializeComponent()
         {
             this.panelContent = new System.Windows.Forms.Panel();
+            this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.button1 = new System.Windows.Forms.Button();
             this.panelContent.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panelBrand.SuspendLayout();
@@ -41,6 +42,7 @@
             // panelContent
             // 
             this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.panelContent.Controls.Add(this.button1);
             this.panelContent.Controls.Add(this.checkBox2);
             this.panelContent.Controls.Add(this.panelSidebar);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -48,6 +50,16 @@
             this.panelContent.Name = "panelContent";
             this.panelContent.Size = new System.Drawing.Size(800, 450);
             this.panelContent.TabIndex = 1;
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.AutoSize = true;
+            this.checkBox2.Location = new System.Drawing.Point(335, 151);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(80, 17);
+            this.checkBox2.TabIndex = 1;
+            this.checkBox2.Text = "checkBox2";
+            this.checkBox2.UseVisualStyleBackColor = true;
             // 
             // panelSidebar
             // 
@@ -82,15 +94,14 @@
             this.lblBrand.Text = "Premier Aircconditioning";
             this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // checkBox2
+            // button1
             // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(335, 151);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(80, 17);
-            this.checkBox2.TabIndex = 1;
-            this.checkBox2.Text = "checkBox2";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.button1.Location = new System.Drawing.Point(313, 239);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(366, 117);
+            this.button1.TabIndex = 2;
+            this.button1.Text = "button1";
+            this.button1.UseVisualStyleBackColor = true;
             // 
             // mainform
             // 
@@ -118,5 +129,6 @@
         private System.Windows.Forms.Panel panelBrand;
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.CheckBox checkBox2;
+        private System.Windows.Forms.Button button1;
     }
 }
