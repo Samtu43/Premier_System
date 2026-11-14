@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class mainform
     {
@@ -34,15 +34,18 @@
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panelContent.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panelBrand.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // panelContent
             // 
             this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
             this.panelContent.Controls.Add(this.button1);
+            this.panelContent.Controls.Add(this.dataGridView1);
             this.panelContent.Controls.Add(this.checkBox2);
             this.panelContent.Controls.Add(this.panelSidebar);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -102,6 +105,13 @@
             this.button1.TabIndex = 2;
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(490, 101);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(240, 150);
+            this.dataGridView1.TabIndex = 2;
             // 
             // mainform
             // 
@@ -117,6 +127,7 @@
             this.panelSidebar.ResumeLayout(false);
             this.panelBrand.ResumeLayout(false);
             this.panelBrand.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -130,5 +141,6 @@
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.CheckBox checkBox2;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }
