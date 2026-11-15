@@ -45,3 +45,13 @@ GO
 
 CREATE INDEX ix_users_department      ON users(department_id);
 GO
+
+
+USE PremierDB;
+GO
+
+SELECT 
+    TABLE_SCHEMA, 
+    TABLE_NAME 
+FROM INFORMATION_SCHEMA.TABLES 
+WHERE TABLE_TYPE = 'BASE TABLE';
