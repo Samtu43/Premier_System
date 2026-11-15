@@ -1,6 +1,6 @@
 ﻿namespace Premier_System
 {
-    partial class Form1
+    partial class RequisitionForm
     {
         /// <summary>
         /// Required designer variable.
@@ -552,7 +552,7 @@
             this.label5.TabIndex = 2;
             this.label5.Text = "Request Date";
             // 
-            // Form1
+            // RequisitionForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -566,8 +566,8 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.panel1);
             this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.Name = "Form1";
-            this.Text = "Form1";
+            this.Name = "RequisitionForm";
+            this.Text = "Requisition Form";
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);

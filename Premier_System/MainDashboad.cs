@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace Premier_System
 {
-    public partial class MainDashboard : Form1
+    public partial class MainDashboard : Form
     {
         public MainDashboard()
         {
