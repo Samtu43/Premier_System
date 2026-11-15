@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace Premier_System
 {
-    public partial class mainform : Premier_System.Form1
+    public partial class mainform : Premier_System.RequisitionForm
     {
         public mainform()
         {
