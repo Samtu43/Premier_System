@@ -32,6 +32,11 @@ namespace Premier_System
             this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.panelBrand = new System.Windows.Forms.Panel();
+            this.btnDashboard = new System.Windows.Forms.Button();
+            this.btnRequisition = new System.Windows.Forms.Button();
+            this.btnInventory = new System.Windows.Forms.Button();
+            this.btnPurchasing = new System.Windows.Forms.Button();
+            this.btnDelivery = new System.Windows.Forms.Button();
             this.lblBrand = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -67,12 +72,80 @@ namespace Premier_System
             // panelSidebar
             // 
             this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.panelSidebar.Controls.Add(this.btnDelivery);
+            this.panelSidebar.Controls.Add(this.btnPurchasing);
+            this.panelSidebar.Controls.Add(this.btnInventory);
+            this.panelSidebar.Controls.Add(this.btnRequisition);
+            this.panelSidebar.Controls.Add(this.btnDashboard);
             this.panelSidebar.Controls.Add(this.panelBrand);
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelSidebar.Location = new System.Drawing.Point(0, 0);
             this.panelSidebar.Name = "panelSidebar";
             this.panelSidebar.Size = new System.Drawing.Size(200, 450);
             this.panelSidebar.TabIndex = 0;
+            //
+            // Sidebar navigation buttons
+            //
+            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnDashboard.FlatAppearance.BorderSize = 0;
+            this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDashboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDashboard.ForeColor = System.Drawing.Color.White;
+            this.btnDashboard.Location = new System.Drawing.Point(12, 70);
+            this.btnDashboard.Name = "btnDashboard";
+            this.btnDashboard.Size = new System.Drawing.Size(176, 42);
+            this.btnDashboard.TabIndex = 1;
+            this.btnDashboard.Text = "Dashboard";
+            this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDashboard.UseVisualStyleBackColor = false;
+            this.btnRequisition.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnRequisition.FlatAppearance.BorderSize = 0;
+            this.btnRequisition.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRequisition.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnRequisition.ForeColor = System.Drawing.Color.White;
+            this.btnRequisition.Location = new System.Drawing.Point(12, 118);
+            this.btnRequisition.Name = "btnRequisition";
+            this.btnRequisition.Size = new System.Drawing.Size(176, 42);
+            this.btnRequisition.TabIndex = 2;
+            this.btnRequisition.Text = "Requisition";
+            this.btnRequisition.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRequisition.UseVisualStyleBackColor = false;
+            this.btnInventory.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnInventory.FlatAppearance.BorderSize = 0;
+            this.btnInventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInventory.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnInventory.ForeColor = System.Drawing.Color.White;
+            this.btnInventory.Location = new System.Drawing.Point(12, 166);
+            this.btnInventory.Name = "btnInventory";
+            this.btnInventory.Size = new System.Drawing.Size(176, 42);
+            this.btnInventory.TabIndex = 3;
+            this.btnInventory.Text = "Inventory";
+            this.btnInventory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnInventory.UseVisualStyleBackColor = false;
+            this.btnPurchasing.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnPurchasing.FlatAppearance.BorderSize = 0;
+            this.btnPurchasing.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPurchasing.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnPurchasing.ForeColor = System.Drawing.Color.White;
+            this.btnPurchasing.Location = new System.Drawing.Point(12, 214);
+            this.btnPurchasing.Name = "btnPurchasing";
+            this.btnPurchasing.Size = new System.Drawing.Size(176, 42);
+            this.btnPurchasing.TabIndex = 4;
+            this.btnPurchasing.Text = "Purchasing";
+            this.btnPurchasing.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPurchasing.UseVisualStyleBackColor = false;
+            this.btnDelivery.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnDelivery.FlatAppearance.BorderSize = 0;
+            this.btnDelivery.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelivery.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.btnDelivery.ForeColor = System.Drawing.Color.White;
+            this.btnDelivery.Location = new System.Drawing.Point(12, 262);
+            this.btnDelivery.Name = "btnDelivery";
+            this.btnDelivery.Size = new System.Drawing.Size(176, 42);
+            this.btnDelivery.TabIndex = 5;
+            this.btnDelivery.Text = "Delivery";
+            this.btnDelivery.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDelivery.UseVisualStyleBackColor = false;
             // 
             // panelBrand
             // 
@@ -138,9 +211,15 @@ namespace Premier_System
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel panelSidebar;
         private System.Windows.Forms.Panel panelBrand;
+        private System.Windows.Forms.Button btnDashboard;
+        private System.Windows.Forms.Button btnRequisition;
+        private System.Windows.Forms.Button btnInventory;
+        private System.Windows.Forms.Button btnPurchasing;
+        private System.Windows.Forms.Button btnDelivery;
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.CheckBox checkBox2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.DataGridView dataGridView1;
     }
 }
+
