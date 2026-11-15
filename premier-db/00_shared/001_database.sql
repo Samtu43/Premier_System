@@ -34,3 +34,5 @@ IF DB_ID('PremierDB') IS NULL CREATE DATABASE PremierDB;
 GO
 USE PremierDB;
 GO
+
+SELECT DB_ID('PremierDB');

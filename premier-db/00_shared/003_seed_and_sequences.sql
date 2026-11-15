@@ -20,3 +20,6 @@ CREATE SEQUENCE seq_purchase_order_no   AS INT START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE seq_receiving_memo_no   AS INT START WITH 1 INCREMENT BY 1;
 CREATE SEQUENCE seq_issuance_no         AS INT START WITH 1 INCREMENT BY 1;
 GO
+
+SELECT COUNT(*) AS requisition_status_count FROM requisition_statuses;
+SELECT COUNT(*) AS approval_status_count FROM approval_statuses;
