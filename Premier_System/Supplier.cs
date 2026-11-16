@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace Premier_System
 {
-    public partial class Supplier : Premier_System.Form1
+    public partial class Supplier : Form
     {
         public Supplier()
         {
