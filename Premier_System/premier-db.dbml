@@ -1,0 +1,1114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="PremierDB" EntityNamespace="Premier_System" ContextNamespace="Premier_System" Class="premier_dbDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.approval_statuses" Member="Approval_statuses">
+    <Type Name="Approval_statuses">
+      <Column Name="approval_status_id" Member="Approval_status_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Association Name="fk_reqappr_status" Member="Requisition_approvals" ThisKey="Approval_status_id" OtherKey="Approval_status_id" Type="Requisition_approvals" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.categories" Member="Categories">
+    <Type Name="Categories">
+      <Column Name="category_id" Member="Category_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="category_name" Member="Category_name" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="fk_items_category" Member="Items" ThisKey="Category_id" OtherKey="Category_id" Type="Items" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.deliveries" Member="Deliveries">
+    <Type Name="Deliveries">
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="dr_number" Member="Dr_number" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="rm_number" Member="Rm_number" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="delivery_date" Member="Delivery_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="received_by" Member="Received_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="delivery_status" Member="Delivery_status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="fk_del_po" Member="Purchase_orders" ThisKey="Purchase_order_id" OtherKey="Purchase_order_id" Type="Purchase_orders" IsForeignKey="true" />
+      <Association Name="fk_del_received_by" Member="Users" ThisKey="Received_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_deldet_delivery" Member="Delivery_details" ThisKey="Delivery_id" OtherKey="Delivery_id" Type="Delivery_details" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.delivery_details" Member="Delivery_details">
+    <Type Name="Delivery_details">
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="po_detail_id" Member="Po_detail_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_received" Member="Quantity_received" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_accepted" Member="Quantity_accepted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_damaged" Member="Quantity_damaged" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_short" Member="Quantity_short" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="condition_status" Member="Condition_status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="fk_deldet_delivery" Member="Deliveries" ThisKey="Delivery_id" OtherKey="Delivery_id" Type="Deliveries" IsForeignKey="true" />
+      <Association Name="fk_deldet_podet" Member="Purchase_order_details" ThisKey="Po_detail_id" OtherKey="Po_detail_id" Type="Purchase_order_details" IsForeignKey="true" />
+      <Association Name="fk_mov_deldet" Member="Inventory_movement" ThisKey="Delivery_detail_id" OtherKey="Delivery_detail_id" Type="Inventory_movement" DeleteRule="NO ACTION" />
+      <Association Name="fk_repl_deldet" Member="Delivery_replacements" ThisKey="Delivery_detail_id" OtherKey="Delivery_detail_id" Type="Delivery_replacements" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.delivery_replacements" Member="Delivery_replacements">
+    <Type Name="Delivery_replacements">
+      <Column Name="replacement_id" Member="Replacement_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="request_type" Member="Request_type" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="replacement_quantity" Member="Replacement_quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="fk_repl_deldet" Member="Delivery_details" ThisKey="Delivery_detail_id" OtherKey="Delivery_detail_id" Type="Delivery_details" IsForeignKey="true" />
+      <Association Name="fk_repl_supplier" Member="Suppliers" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Suppliers" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.departments" Member="Departments">
+    <Type Name="Departments">
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="department_code" Member="Department_code" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="department_name" Member="Department_name" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="fk_requisitions_department" Member="Requisitions" ThisKey="Department_id" OtherKey="Department_id" Type="Requisitions" DeleteRule="NO ACTION" />
+      <Association Name="fk_users_department" Member="Users" ThisKey="Department_id" OtherKey="Department_id" Type="Users" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.inventory" Member="Inventory">
+    <Type Name="Inventory">
+      <Column Name="inventory_id" Member="Inventory_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_on_hand" Member="Quantity_on_hand" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="last_updated" Member="Last_updated" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="fk_inventory_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.inventory_issuance_details" Member="Inventory_issuance_details">
+    <Type Name="Inventory_issuance_details">
+      <Column Name="issuance_detail_id" Member="Issuance_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="issuance_id" Member="Issuance_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_issued" Member="Quantity_issued" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="fk_issdet_issuance" Member="Inventory_issuances" ThisKey="Issuance_id" OtherKey="Issuance_id" Type="Inventory_issuances" IsForeignKey="true" />
+      <Association Name="fk_issdet_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_issdet_reqdet" Member="Requisition_details" ThisKey="Requisition_detail_id" OtherKey="Requisition_detail_id" Type="Requisition_details" IsForeignKey="true" />
+      <Association Name="fk_mov_issdet" Member="Inventory_movement" ThisKey="Issuance_detail_id" OtherKey="Issuance_detail_id" Type="Inventory_movement" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.inventory_issuances" Member="Inventory_issuances">
+    <Type Name="Inventory_issuances">
+      <Column Name="issuance_id" Member="Issuance_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="issuance_number" Member="Issuance_number" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="issuance_date" Member="Issuance_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="issued_by" Member="Issued_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="fk_issdet_issuance" Member="Inventory_issuance_details" ThisKey="Issuance_id" OtherKey="Issuance_id" Type="Inventory_issuance_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_issuances_issued_by" Member="Users" ThisKey="Issued_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_issuances_requisition" Member="Requisitions" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisitions" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.inventory_movement" Member="Inventory_movement">
+    <Type Name="Inventory_movement">
+      <Column Name="movement_id" Member="Movement_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issuance_detail_id" Member="Issuance_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="movement_type" Member="Movement_type" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_before" Member="Quantity_before" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_change" Member="Quantity_change" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_after" Member="Quantity_after" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="movement_date" Member="Movement_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="performed_by" Member="Performed_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="fk_mov_deldet" Member="Delivery_details" ThisKey="Delivery_detail_id" OtherKey="Delivery_detail_id" Type="Delivery_details" IsForeignKey="true" />
+      <Association Name="fk_mov_issdet" Member="Inventory_issuance_details" ThisKey="Issuance_detail_id" OtherKey="Issuance_detail_id" Type="Inventory_issuance_details" IsForeignKey="true" />
+      <Association Name="fk_mov_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_mov_performed_by" Member="Users" ThisKey="Performed_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.items" Member="Items">
+    <Type Name="Items">
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="category_id" Member="Category_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="unit_of_measure" Member="Unit_of_measure" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="reorder_point" Member="Reorder_point" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="fk_inventory_item" Member="Inventory" ThisKey="Item_id" OtherKey="Item_id" Type="Inventory" Cardinality="One" DeleteRule="NO ACTION" />
+      <Association Name="fk_issdet_item" Member="Inventory_issuance_details" ThisKey="Item_id" OtherKey="Item_id" Type="Inventory_issuance_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_items_category" Member="Categories" ThisKey="Category_id" OtherKey="Category_id" Type="Categories" IsForeignKey="true" />
+      <Association Name="fk_mov_item" Member="Inventory_movement" ThisKey="Item_id" OtherKey="Item_id" Type="Inventory_movement" DeleteRule="NO ACTION" />
+      <Association Name="fk_podet_item" Member="Purchase_order_details" ThisKey="Item_id" OtherKey="Item_id" Type="Purchase_order_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_prdet_item" Member="Purchase_request_details" ThisKey="Item_id" OtherKey="Item_id" Type="Purchase_request_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_quodet_item" Member="Supplier_quotation_details" ThisKey="Item_id" OtherKey="Item_id" Type="Supplier_quotation_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_reqdet_item" Member="Requisition_details" ThisKey="Item_id" OtherKey="Item_id" Type="Requisition_details" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.purchase_order_details" Member="Purchase_order_details">
+    <Type Name="Purchase_order_details">
+      <Column Name="po_detail_id" Member="Po_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity_ordered" Member="Quantity_ordered" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="unit_price" Member="Unit_price" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" UpdateCheck="Never" Expression="(CONVERT([decimal](12,2),[quantity_ordered]*[unit_price]))" />
+      <Association Name="fk_deldet_podet" Member="Delivery_details" ThisKey="Po_detail_id" OtherKey="Po_detail_id" Type="Delivery_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_podet_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_podet_po" Member="Purchase_orders" ThisKey="Purchase_order_id" OtherKey="Purchase_order_id" Type="Purchase_orders" IsForeignKey="true" />
+      <Association Name="fk_podet_prdet" Member="Purchase_request_details" ThisKey="Pr_detail_id" OtherKey="Pr_detail_id" Type="Purchase_request_details" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.purchase_orders" Member="Purchase_orders">
+    <Type Name="Purchase_orders">
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="po_number" Member="Po_number" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="po_date" Member="Po_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="expected_delivery_date" Member="Expected_delivery_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="fk_del_po" Member="Deliveries" ThisKey="Purchase_order_id" OtherKey="Purchase_order_id" Type="Deliveries" DeleteRule="NO ACTION" />
+      <Association Name="fk_po_approved_by" Member="Users" ThisKey="Approved_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_po_pr" Member="Purchase_requests" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Purchase_requests" IsForeignKey="true" />
+      <Association Name="fk_po_supplier" Member="Suppliers" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Suppliers" IsForeignKey="true" />
+      <Association Name="fk_podet_po" Member="Purchase_order_details" ThisKey="Purchase_order_id" OtherKey="Purchase_order_id" Type="Purchase_order_details" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.purchase_request_details" Member="Purchase_request_details">
+    <Type Name="Purchase_request_details">
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quantity" Member="Quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="estimated_unit_price" Member="Estimated_unit_price" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" UpdateCheck="Never" Expression="(CONVERT([decimal](12,2),[quantity]*[estimated_unit_price]))" />
+      <Association Name="fk_podet_prdet" Member="Purchase_order_details" ThisKey="Pr_detail_id" OtherKey="Pr_detail_id" Type="Purchase_order_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_prdet_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_prdet_pr" Member="Purchase_requests" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Purchase_requests" IsForeignKey="true" />
+      <Association Name="fk_quodet_prdet" Member="Supplier_quotation_details" ThisKey="Pr_detail_id" OtherKey="Pr_detail_id" Type="Supplier_quotation_details" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.purchase_requests" Member="Purchase_requests">
+    <Type Name="Purchase_requests">
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="pr_number" Member="Pr_number" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="requested_by" Member="Requested_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="budget_status" Member="Budget_status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="approval_status" Member="Approval_status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approval_date" Member="Approval_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="review_remarks" Member="Review_remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="fk_po_pr" Member="Purchase_orders" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Purchase_orders" DeleteRule="NO ACTION" />
+      <Association Name="fk_pr_approved_by" Member="Users" ThisKey="Approved_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_pr_requested_by" Member="Requested_byUsers" ThisKey="Requested_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_pr_requisition" Member="Requisitions" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisitions" IsForeignKey="true" />
+      <Association Name="fk_prdet_pr" Member="Purchase_request_details" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Purchase_request_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_quo_pr" Member="Supplier_quotations" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Supplier_quotations" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.requisition_approvals" Member="Requisition_approvals">
+    <Type Name="Requisition_approvals">
+      <Column Name="approval_id" Member="Approval_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="step_no" Member="Step_no" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="approver_id" Member="Approver_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="approval_status_id" Member="Approval_status_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="approval_date" Member="Approval_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="fk_reqappr_approver" Member="Users" ThisKey="Approver_id" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_reqappr_requisition" Member="Requisitions" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisitions" IsForeignKey="true" />
+      <Association Name="fk_reqappr_status" Member="Approval_statuses" ThisKey="Approval_status_id" OtherKey="Approval_status_id" Type="Approval_statuses" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.requisition_details" Member="Requisition_details">
+    <Type Name="Requisition_details">
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="requested_qty" Member="Requested_qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="approved_qty" Member="Approved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="fk_issdet_reqdet" Member="Inventory_issuance_details" ThisKey="Requisition_detail_id" OtherKey="Requisition_detail_id" Type="Inventory_issuance_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_reqdet_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_reqdet_requisition" Member="Requisitions" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisitions" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.requisition_statuses" Member="Requisition_statuses">
+    <Type Name="Requisition_statuses">
+      <Column Name="status_id" Member="Status_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Association Name="fk_requisitions_status" Member="Requisitions" ThisKey="Status_id" OtherKey="Status_id" Type="Requisitions" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.requisitions" Member="Requisitions">
+    <Type Name="Requisitions">
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="requestor_id" Member="Requestor_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="purpose" Member="Purpose" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="status_id" Member="Status_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="created_at" Member="Created_at" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="created_by" Member="Created_by" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="updated_at" Member="Updated_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="updated_by" Member="Updated_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="fk_issuances_requisition" Member="Inventory_issuances" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Inventory_issuances" DeleteRule="NO ACTION" />
+      <Association Name="fk_pr_requisition" Member="Purchase_requests" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Purchase_requests" DeleteRule="NO ACTION" />
+      <Association Name="fk_reqappr_requisition" Member="Requisition_approvals" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisition_approvals" DeleteRule="NO ACTION" />
+      <Association Name="fk_reqdet_requisition" Member="Requisition_details" ThisKey="Requisition_id" OtherKey="Requisition_id" Type="Requisition_details" DeleteRule="NO ACTION" />
+      <Association Name="fk_requisitions_created_by" Member="Users" ThisKey="Created_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_requisitions_department" Member="Departments" ThisKey="Department_id" OtherKey="Department_id" Type="Departments" IsForeignKey="true" />
+      <Association Name="fk_requisitions_requestor" Member="Requestor_" ThisKey="Requestor_id" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+      <Association Name="fk_requisitions_status" Member="Requisition_statuses" ThisKey="Status_id" OtherKey="Status_id" Type="Requisition_statuses" IsForeignKey="true" />
+      <Association Name="fk_requisitions_updated_by" Member="Updated_byUsers" ThisKey="Updated_by" OtherKey="User_id" Type="Users" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.supplier_quotation_details" Member="Supplier_quotation_details">
+    <Type Name="Supplier_quotation_details">
+      <Column Name="quotation_detail_id" Member="Quotation_detail_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="quotation_id" Member="Quotation_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quoted_quantity" Member="Quoted_quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quoted_unit_price" Member="Quoted_unit_price" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" UpdateCheck="Never" Expression="(CONVERT([decimal](12,2),[quoted_quantity]*[quoted_unit_price]))" />
+      <Association Name="fk_quodet_item" Member="Items" ThisKey="Item_id" OtherKey="Item_id" Type="Items" IsForeignKey="true" />
+      <Association Name="fk_quodet_prdet" Member="Purchase_request_details" ThisKey="Pr_detail_id" OtherKey="Pr_detail_id" Type="Purchase_request_details" IsForeignKey="true" />
+      <Association Name="fk_quodet_quotation" Member="Supplier_quotations" ThisKey="Quotation_id" OtherKey="Quotation_id" Type="Supplier_quotations" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.supplier_quotations" Member="Supplier_quotations">
+    <Type Name="Supplier_quotations">
+      <Column Name="quotation_id" Member="Quotation_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="quotation_number" Member="Quotation_number" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="quotation_date" Member="Quotation_date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="valid_until" Member="Valid_until" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Association Name="fk_quo_pr" Member="Purchase_requests" ThisKey="Purchase_request_id" OtherKey="Purchase_request_id" Type="Purchase_requests" IsForeignKey="true" />
+      <Association Name="fk_quo_supplier" Member="Suppliers" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Suppliers" IsForeignKey="true" />
+      <Association Name="fk_quodet_quotation" Member="Supplier_quotation_details" ThisKey="Quotation_id" OtherKey="Quotation_id" Type="Supplier_quotation_details" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.suppliers" Member="Suppliers">
+    <Type Name="Suppliers">
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="supplier_code" Member="Supplier_code" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="supplier_name" Member="Supplier_name" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="contact_person" Member="Contact_person" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="phone" Member="Phone" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="email" Member="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="address" Member="Address" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="fk_po_supplier" Member="Purchase_orders" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Purchase_orders" DeleteRule="NO ACTION" />
+      <Association Name="fk_quo_supplier" Member="Supplier_quotations" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Supplier_quotations" DeleteRule="NO ACTION" />
+      <Association Name="fk_repl_supplier" Member="Delivery_replacements" ThisKey="Supplier_id" OtherKey="Supplier_id" Type="Delivery_replacements" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.users" Member="Users">
+    <Type Name="Users">
+      <Column Name="user_id" Member="User_id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="employee_no" Member="Employee_no" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="username" Member="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="password_hash" Member="Password_hash" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="full_name" Member="Full_name" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="email" Member="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="position_title" Member="Position_title" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="role" Member="Role" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="created_at" Member="Created_at" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="fk_del_received_by" Member="Deliveries" ThisKey="User_id" OtherKey="Received_by" Type="Deliveries" DeleteRule="NO ACTION" />
+      <Association Name="fk_issuances_issued_by" Member="Inventory_issuances" ThisKey="User_id" OtherKey="Issued_by" Type="Inventory_issuances" DeleteRule="NO ACTION" />
+      <Association Name="fk_mov_performed_by" Member="Inventory_movement" ThisKey="User_id" OtherKey="Performed_by" Type="Inventory_movement" DeleteRule="NO ACTION" />
+      <Association Name="fk_po_approved_by" Member="Purchase_orders" ThisKey="User_id" OtherKey="Approved_by" Type="Purchase_orders" DeleteRule="NO ACTION" />
+      <Association Name="fk_pr_approved_by" Member="Purchase_requests" ThisKey="User_id" OtherKey="Approved_by" Type="Purchase_requests" DeleteRule="NO ACTION" />
+      <Association Name="fk_pr_requested_by" Member="User_" ThisKey="User_id" OtherKey="Requested_by" Type="Purchase_requests" DeleteRule="NO ACTION" />
+      <Association Name="fk_reqappr_approver" Member="Requisition_approvals" ThisKey="User_id" OtherKey="Approver_id" Type="Requisition_approvals" DeleteRule="NO ACTION" />
+      <Association Name="fk_requisitions_created_by" Member="Requisitions" ThisKey="User_id" OtherKey="Created_by" Type="Requisitions" DeleteRule="NO ACTION" />
+      <Association Name="fk_requisitions_requestor" Member="Requisitions_requestor" ThisKey="User_id" OtherKey="Requestor_id" Type="Requisitions" DeleteRule="NO ACTION" />
+      <Association Name="fk_requisitions_updated_by" Member="Requisitions_updated_by" ThisKey="User_id" OtherKey="Updated_by" Type="Requisitions" DeleteRule="NO ACTION" />
+      <Association Name="fk_users_department" Member="Departments" ThisKey="Department_id" OtherKey="Department_id" Type="Departments" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.usp_approval_statuses_get" Method="Usp_approval_statuses_get">
+    <Parameter Name="approval_status_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_approval_statuses_getResult">
+      <Column Name="approval_status_id" Member="Approval_status_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_approval_statuses_insert" Method="Usp_approval_statuses_insert">
+    <Parameter Name="status_name" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="Usp_approval_statuses_insertResult">
+      <Column Name="approval_status_id" Member="Approval_status_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_approval_statuses_update" Method="Usp_approval_statuses_update">
+    <Parameter Name="approval_status_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="status_name" Type="System.String" DbType="VarChar(20)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_categories_deactivate" Method="Usp_categories_deactivate">
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_categories_get" Method="Usp_categories_get">
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="active_only" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="Usp_categories_getResult">
+      <Column Name="category_id" Member="Category_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="category_name" Member="Category_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_categories_insert" Method="Usp_categories_insert">
+    <Parameter Name="category_name" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="Usp_categories_insertResult">
+      <Column Name="category_id" Member="Category_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_categories_update" Method="Usp_categories_update">
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="category_name" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="is_active" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_deliveries_get" Method="Usp_deliveries_get">
+    <Parameter Name="delivery_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_deliveries_getResult">
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="dr_number" Member="Dr_number" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="rm_number" Member="Rm_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="delivery_date" Member="Delivery_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="received_by" Member="Received_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="delivery_status" Member="Delivery_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="received_by_name" Member="Received_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_delivery_details_get" Method="Usp_delivery_details_get">
+    <Parameter Name="delivery_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_delivery_details_getResult">
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_detail_id" Member="Po_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_received" Member="Quantity_received" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_accepted" Member="Quantity_accepted" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_damaged" Member="Quantity_damaged" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_short" Member="Quantity_short" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="condition_status" Member="Condition_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quantity_ordered" Member="Quantity_ordered" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_delivery_receive_linq" Method="Usp_delivery_receive_linq">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="dr_number" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="received_by" Type="System.Int32" DbType="Int" />
+    <Parameter Name="lines_xml" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(255)" />
+    <ElementType Name="Usp_delivery_receive_linqResult">
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="rm_number" Member="Rm_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_delivery_replacements_get" Method="Usp_delivery_replacements_get">
+    <Parameter Name="replacement_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="delivery_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="status" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_delivery_replacements_getResult">
+      <Column Name="replacement_id" Member="Replacement_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="request_type" Member="Request_type" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="replacement_quantity" Member="Replacement_quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="supplier_name" Member="Supplier_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_delivery_request_resupply" Method="Usp_delivery_request_resupply">
+    <Parameter Name="delivery_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="request_type" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requested_by" Type="System.Int32" DbType="Int" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(255)" />
+    <ElementType Name="Usp_delivery_request_resupplyResult">
+      <Column Name="replacement_id" Member="Replacement_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_departments_deactivate" Method="Usp_departments_deactivate">
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_departments_get" Method="Usp_departments_get">
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="active_only" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="Usp_departments_getResult">
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="department_code" Member="Department_code" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="department_name" Member="Department_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_departments_insert" Method="Usp_departments_insert">
+    <Parameter Name="department_code" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="department_name" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="Usp_departments_insertResult">
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_departments_update" Method="Usp_departments_update">
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="department_code" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="department_name" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="is_active" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_inventory_adjust" Method="Usp_inventory_adjust">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quantity_change" Type="System.Int32" DbType="Int" />
+    <Parameter Name="performed_by" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_inventory_get" Method="Usp_inventory_get">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_inventory_getResult">
+      <Column Name="inventory_id" Member="Inventory_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quantity_on_hand" Member="Quantity_on_hand" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="available_qty" Member="Available_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reorder_point" Member="Reorder_point" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="last_updated" Member="Last_updated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_inventory_issuance_details_get" Method="Usp_inventory_issuance_details_get">
+    <Parameter Name="issuance_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_inventory_issuance_details_getResult">
+      <Column Name="issuance_detail_id" Member="Issuance_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issuance_id" Member="Issuance_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quantity_issued" Member="Quantity_issued" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_inventory_issuances_get" Method="Usp_inventory_issuances_get">
+    <Parameter Name="issuance_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_inventory_issuances_getResult">
+      <Column Name="issuance_id" Member="Issuance_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issuance_number" Member="Issuance_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="issuance_date" Member="Issuance_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="issued_by" Member="Issued_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issued_by_name" Member="Issued_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_inventory_issue_linq" Method="Usp_inventory_issue_linq">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="issued_by" Type="System.Int32" DbType="Int" />
+    <Parameter Name="lines_xml" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(255)" />
+    <ElementType Name="Usp_inventory_issue_linqResult">
+      <Column Name="issuance_id" Member="Issuance_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issuance_number" Member="Issuance_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_inventory_movement_get" Method="Usp_inventory_movement_get">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="movement_type" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="date_from" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="date_to" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="Usp_inventory_movement_getResult">
+      <Column Name="movement_id" Member="Movement_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="delivery_detail_id" Member="Delivery_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issuance_detail_id" Member="Issuance_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="movement_type" Member="Movement_type" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="quantity_before" Member="Quantity_before" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_change" Member="Quantity_change" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quantity_after" Member="Quantity_after" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="movement_date" Member="Movement_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="performed_by" Member="Performed_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="performed_by_name" Member="Performed_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_inventory_post_movement" Method="Usp_inventory_post_movement">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quantity_change" Type="System.Int32" DbType="Int" />
+    <Parameter Name="movement_type" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="delivery_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="issuance_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="performed_by" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_items_deactivate" Method="Usp_items_deactivate">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_items_get" Method="Usp_items_get">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="active_only" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="below_reorder_only" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="Usp_items_getResult">
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="category_id" Member="Category_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="category_name" Member="Category_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="unit_of_measure" Member="Unit_of_measure" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="reorder_point" Member="Reorder_point" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="quantity_on_hand" Member="Quantity_on_hand" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="available_qty" Member="Available_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_items_insert" Method="Usp_items_insert">
+    <Parameter Name="item_code" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="item_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="unit_of_measure" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="reorder_point" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_items_insertResult">
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_items_update" Method="Usp_items_update">
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="item_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="category_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="unit_of_measure" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="reorder_point" Type="System.Int32" DbType="Int" />
+    <Parameter Name="is_active" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_order_cancel" Method="Usp_purchase_order_cancel">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_order_create" Method="Usp_purchase_order_create">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="expected_delivery_date" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="approved_by" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_purchase_order_createResult">
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_number" Member="Po_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_order_details_get" Method="Usp_purchase_order_details_get">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_purchase_order_details_getResult">
+      <Column Name="po_detail_id" Member="Po_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quantity_ordered" Member="Quantity_ordered" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="unit_price" Member="Unit_price" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="quantity_accepted_to_date" Member="Quantity_accepted_to_date" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_order_recalc_total" Method="Usp_purchase_order_recalc_total">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_order_refresh_status" Method="Usp_purchase_order_refresh_status">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_orders_get" Method="Usp_purchase_orders_get">
+    <Parameter Name="purchase_order_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="status" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_purchase_orders_getResult">
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_number" Member="Po_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_date" Member="Po_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="expected_delivery_date" Member="Expected_delivery_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_name" Member="Supplier_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="approved_by_name" Member="Approved_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_request_details_delete" Method="Usp_purchase_request_details_delete">
+    <Parameter Name="pr_detail_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_request_details_get" Method="Usp_purchase_request_details_get">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_purchase_request_details_getResult">
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quantity" Member="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="estimated_unit_price" Member="Estimated_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_request_details_insert" Method="Usp_purchase_request_details_insert">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="estimated_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <ElementType Name="Usp_purchase_request_details_insertResult">
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_request_details_update" Method="Usp_purchase_request_details_update">
+    <Parameter Name="pr_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="estimated_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_request_prepare" Method="Usp_purchase_request_prepare">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requested_by" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_purchase_request_prepareResult">
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_number" Member="Pr_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_purchase_request_recalc_total" Method="Usp_purchase_request_recalc_total">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_request_review" Method="Usp_purchase_request_review">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="reviewer_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="decision" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="budget_status" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(500)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_purchase_requests_get" Method="Usp_purchase_requests_get">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="approval_status" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_purchase_requests_getResult">
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_number" Member="Pr_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="requested_by" Member="Requested_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="budget_status" Member="Budget_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approval_status" Member="Approval_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approval_date" Member="Approval_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="review_remarks" Member="Review_remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requested_by_name" Member="Requested_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_approvals_get" Method="Usp_requisition_approvals_get">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="approver_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisition_approvals_getResult">
+      <Column Name="approval_id" Member="Approval_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="step_no" Member="Step_no" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="approver_id" Member="Approver_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approver_name" Member="Approver_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="decision" Member="Decision" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="approval_date" Member="Approval_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_cancel" Method="Usp_requisition_cancel">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_check_stock" Method="Usp_requisition_check_stock">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="checked_by" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisition_check_stockResult1">
+      <Column Name="requisition_status" Member="Requisition_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+    <ElementType Name="Usp_requisition_check_stockResult2">
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="requested_qty" Member="Requested_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approved_qty" Member="Approved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issued_qty" Member="Issued_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="shortfall_qty" Member="Shortfall_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_details_delete" Method="Usp_requisition_details_delete">
+    <Parameter Name="requisition_detail_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_details_get" Method="Usp_requisition_details_get">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requisition_detail_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisition_details_getResult">
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="unit_of_measure" Member="Unit_of_measure" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="requested_qty" Member="Requested_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approved_qty" Member="Approved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issued_qty" Member="Issued_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_details_insert" Method="Usp_requisition_details_insert">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requested_qty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(255)" />
+    <ElementType Name="Usp_requisition_details_insertResult">
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_details_update" Method="Usp_requisition_details_update">
+    <Parameter Name="requisition_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requested_qty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(255)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_reset_lines" Method="Usp_requisition_reset_lines">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_resubmit" Method="Usp_requisition_resubmit">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_review_linq" Method="Usp_requisition_review_linq">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="reviewer_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="approval_status_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="approved_qty_xml" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(500)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_statuses_get" Method="Usp_requisition_statuses_get">
+    <Parameter Name="status_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisition_statuses_getResult">
+      <Column Name="status_id" Member="Status_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_statuses_insert" Method="Usp_requisition_statuses_insert">
+    <Parameter Name="status_name" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_requisition_statuses_insertResult">
+      <Column Name="status_id" Member="Status_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisition_statuses_update" Method="Usp_requisition_statuses_update">
+    <Parameter Name="status_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="status_name" Type="System.String" DbType="VarChar(30)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_requisition_track" Method="Usp_requisition_track">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisition_trackResult1">
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requestor_id" Member="Requestor_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requestor_name" Member="Requestor_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="department_name" Member="Department_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="purpose" Member="Purpose" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="created_at" Member="Created_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="created_by" Member="Created_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="updated_at" Member="Updated_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="updated_by" Member="Updated_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+    <ElementType Name="Usp_requisition_trackResult2">
+      <Column Name="requisition_detail_id" Member="Requisition_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="requested_qty" Member="Requested_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approved_qty" Member="Approved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="reserved_qty" Member="Reserved_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="issued_qty" Member="Issued_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="shortfall_qty" Member="Shortfall_qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+    <ElementType Name="Usp_requisition_trackResult3">
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_number" Member="Pr_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="requested_by" Member="Requested_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="budget_status" Member="Budget_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approval_status" Member="Approval_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="approval_date" Member="Approval_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="review_remarks" Member="Review_remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requested_by_name" Member="Requested_by_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+    <ElementType Name="Usp_requisition_trackResult4">
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_number" Member="Po_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="po_date" Member="Po_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="expected_delivery_date" Member="Expected_delivery_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="approved_by" Member="Approved_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+    <ElementType Name="Usp_requisition_trackResult5">
+      <Column Name="delivery_id" Member="Delivery_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="purchase_order_id" Member="Purchase_order_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="dr_number" Member="Dr_number" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="rm_number" Member="Rm_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="delivery_date" Member="Delivery_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="received_by" Member="Received_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="delivery_status" Member="Delivery_status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisitions_get" Method="Usp_requisitions_get">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="requestor_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="status_name" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_requisitions_getResult">
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="requestor_id" Member="Requestor_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requestor_name" Member="Requestor_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="department_name" Member="Department_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="request_date" Member="Request_date" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="purpose" Member="Purpose" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="status_name" Member="Status_name" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="remarks" Member="Remarks" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="created_at" Member="Created_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="created_by" Member="Created_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="updated_at" Member="Updated_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="updated_by" Member="Updated_by" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisitions_insert" Method="Usp_requisitions_insert">
+    <Parameter Name="requestor_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="purpose" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="created_by" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_requisitions_insertResult">
+      <Column Name="requisition_id" Member="Requisition_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="requisition_no" Member="Requisition_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_requisitions_update" Method="Usp_requisitions_update">
+    <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="purpose" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="updated_by" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_supplier_quotation_details_delete" Method="Usp_supplier_quotation_details_delete">
+    <Parameter Name="quotation_detail_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_supplier_quotation_details_get" Method="Usp_supplier_quotation_details_get">
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_supplier_quotation_details_getResult">
+      <Column Name="quotation_detail_id" Member="Quotation_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quotation_id" Member="Quotation_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_detail_id" Member="Pr_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_id" Member="Item_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="item_code" Member="Item_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="item_name" Member="Item_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="quoted_quantity" Member="Quoted_quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quoted_unit_price" Member="Quoted_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="subtotal" Member="Subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_supplier_quotation_details_insert" Method="Usp_supplier_quotation_details_insert">
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pr_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="item_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quoted_quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quoted_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <ElementType Name="Usp_supplier_quotation_details_insertResult">
+      <Column Name="quotation_detail_id" Member="Quotation_detail_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_supplier_quotation_details_update" Method="Usp_supplier_quotation_details_update">
+    <Parameter Name="quotation_detail_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quoted_quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quoted_unit_price" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_supplier_quotation_recalc_total" Method="Usp_supplier_quotation_recalc_total">
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_supplier_quotations_get" Method="Usp_supplier_quotations_get">
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <ElementType Name="Usp_supplier_quotations_getResult">
+      <Column Name="quotation_id" Member="Quotation_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="purchase_request_id" Member="Purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="quotation_number" Member="Quotation_number" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="quotation_date" Member="Quotation_date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="valid_until" Member="Valid_until" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="total_amount" Member="Total_amount" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="status" Member="Status" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="supplier_name" Member="Supplier_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_supplier_quotations_insert" Method="Usp_supplier_quotations_insert">
+    <Parameter Name="purchase_request_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quotation_number" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="quotation_date" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="valid_until" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="Usp_supplier_quotations_insertResult">
+      <Column Name="quotation_id" Member="Quotation_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_supplier_quotations_update" Method="Usp_supplier_quotations_update">
+    <Parameter Name="quotation_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="quotation_number" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="quotation_date" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="valid_until" Type="System.DateTime" DbType="Date" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_suppliers_deactivate" Method="Usp_suppliers_deactivate">
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_suppliers_get" Method="Usp_suppliers_get">
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="active_only" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="Usp_suppliers_getResult">
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="supplier_code" Member="Supplier_code" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="supplier_name" Member="Supplier_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="contact_person" Member="Contact_person" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="phone" Member="Phone" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="email" Member="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="address" Member="Address" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_suppliers_insert" Method="Usp_suppliers_insert">
+    <Parameter Name="supplier_code" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="supplier_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="contact_person" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="phone" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="email" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="address" Type="System.String" DbType="VarChar(255)" />
+    <ElementType Name="Usp_suppliers_insertResult">
+      <Column Name="supplier_id" Member="Supplier_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_suppliers_update" Method="Usp_suppliers_update">
+    <Parameter Name="supplier_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="supplier_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="contact_person" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="phone" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="email" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="address" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="is_active" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_users_deactivate" Method="Usp_users_deactivate">
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+  <Function Name="dbo.usp_users_get" Method="Usp_users_get">
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="role" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="active_only" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="Usp_users_getResult">
+      <Column Name="user_id" Member="User_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="employee_no" Member="Employee_no" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="username" Member="Username" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="full_name" Member="Full_name" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="email" Member="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="department_id" Member="Department_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="department_name" Member="Department_name" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="position_title" Member="Position_title" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="role" Member="Role" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="is_active" Member="Is_active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="created_at" Member="Created_at" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_users_insert" Method="Usp_users_insert">
+    <Parameter Name="employee_no" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="username" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="password_hash" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="full_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="email" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="position_title" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="role" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="Usp_users_insertResult">
+      <Column Name="user_id" Member="User_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_users_update" Method="Usp_users_update">
+    <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="full_name" Type="System.String" DbType="VarChar(150)" />
+    <Parameter Name="email" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="department_id" Type="System.Int32" DbType="Int" />
+    <Parameter Name="position_title" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="role" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="is_active" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="password_hash" Type="System.String" DbType="VarChar(255)" />
+    <Return Type="System.Int32" DbType="Int" />
+  </Function>
+</Database>
