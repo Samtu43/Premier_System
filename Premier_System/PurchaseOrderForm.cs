@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +16,16 @@ namespace Premier_System
         public PurchaseOrderForm()
         {
             InitializeComponent();
+        }
+
+        private void DetailValueChanged(object sender, EventArgs e)
+        {
+            decimal unitPrice;
+            decimal.TryParse(txtUnitPrice.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out unitPrice);
+
+            decimal subtotal = nudQuantityOrdered.Value * unitPrice;
+            txtSubtotal.Text = subtotal.ToString("N2", CultureInfo.CurrentCulture);
+            txtTotalAmount.Text = subtotal.ToString("N2", CultureInfo.CurrentCulture);
         }
     }
 }
