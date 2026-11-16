@@ -76,6 +76,26 @@ AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
 END
 GO
 
+/* LINQ-to-SQL wrapper: accepts approved quantities as XML text because DBML cannot map TVPs. */
+CREATE OR ALTER PROCEDURE usp_requisition_review_linq
+    @requisition_id INT, @reviewer_id INT, @approval_status_id INT,
+    @approved_qty_xml NVARCHAR(MAX), @remarks VARCHAR(500) = NULL
+AS BEGIN SET NOCOUNT ON;
+    DECLARE @payload XML = TRY_CONVERT(XML, @approved_qty_xml);
+    IF @payload IS NULL THROW 50422, 'approved_qty_xml must contain valid XML.', 1;
+
+    DECLARE @approved_qty dbo.t_approved_qty;
+    INSERT @approved_qty (requisition_detail_id, approved_qty)
+    SELECT n.value('(requisition_detail_id/text())[1]', 'INT'),
+           n.value('(approved_qty/text())[1]', 'INT')
+    FROM @payload.nodes('/lines/line') AS x(n);
+
+    EXEC dbo.usp_requisition_review
+        @requisition_id=@requisition_id, @reviewer_id=@reviewer_id,
+        @approval_status_id=@approval_status_id, @remarks=@remarks, @approved_qty=@approved_qty;
+END
+GO
+
 -- "Revise requisition?"  Y: requestor edits the RF (02 procs) then resubmits -> back to review (connector A)
 CREATE OR ALTER PROCEDURE usp_requisition_resubmit @requisition_id INT, @user_id INT
 AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;

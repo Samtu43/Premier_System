@@ -164,3 +164,27 @@ AS BEGIN SET NOCOUNT ON;
     SELECT CAST(SCOPE_IDENTITY() AS INT) AS replacement_id;
 END
 GO
+
+/* LINQ-to-SQL wrapper: accepts line data as XML text because DBML cannot map TVPs. */
+CREATE OR ALTER PROCEDURE usp_delivery_receive_linq
+    @purchase_order_id INT, @dr_number VARCHAR(50), @received_by INT,
+    @lines_xml NVARCHAR(MAX), @remarks VARCHAR(255) = NULL
+AS BEGIN SET NOCOUNT ON;
+    DECLARE @payload XML = TRY_CONVERT(XML, @lines_xml);
+    IF @payload IS NULL THROW 50620, 'lines_xml must contain valid XML.', 1;
+
+    DECLARE @lines dbo.t_receipt_line;
+    INSERT @lines (po_detail_id, quantity_received, quantity_damaged, condition_status, remarks)
+    SELECT n.value('(po_detail_id/text())[1]', 'INT'),
+           n.value('(quantity_received/text())[1]', 'INT'),
+           n.value('(quantity_damaged/text())[1]', 'INT'),
+           NULLIF(n.value('(condition_status/text())[1]', 'VARCHAR(30)'), ''),
+           NULLIF(n.value('(remarks/text())[1]', 'VARCHAR(255)'), '')
+    FROM @payload.nodes('/lines/line') AS x(n);
+
+    EXEC dbo.usp_delivery_receive
+        @purchase_order_id=@purchase_order_id, @dr_number=@dr_number, @received_by=@received_by,
+        @lines=@lines, @remarks=@remarks
+    WITH RESULT SETS ((delivery_id INT, rm_number VARCHAR(30)));
+END
+GO
