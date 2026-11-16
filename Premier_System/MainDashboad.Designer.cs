@@ -36,7 +36,6 @@ namespace Premier_System
             this.btnDashboard = new System.Windows.Forms.Button();
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
             this.panelContent = new System.Windows.Forms.Panel();
             this.pnlContent = new System.Windows.Forms.Panel();
             this.panelSidebar.SuspendLayout();
@@ -162,21 +161,10 @@ namespace Premier_System
             this.lblBrand.Text = "Premier Aircconditioning";
             this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // checkBox2
-            // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(335, 151);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(80, 17);
-            this.checkBox2.TabIndex = 1;
-            this.checkBox2.Text = "checkBox2";
-            this.checkBox2.UseVisualStyleBackColor = true;
-            // 
             // panelContent
             // 
             this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
             this.panelContent.Controls.Add(this.pnlContent);
-            this.panelContent.Controls.Add(this.checkBox2);
             this.panelContent.Controls.Add(this.panelSidebar);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContent.Location = new System.Drawing.Point(0, 0);
@@ -186,28 +174,25 @@ namespace Premier_System
             // 
             // pnlContent
             // 
-            this.pnlContent.Location = new System.Drawing.Point(207, 4);
+            this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlContent.Location = new System.Drawing.Point(200, 0);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(590, 435);
+            this.pnlContent.Size = new System.Drawing.Size(600, 450);
             this.pnlContent.TabIndex = 2;
             this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
             // 
-            // mainform
+            // MainDashboard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.panelContent);
             this.Name = "MainDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Premier System";
-            this.Controls.SetChildIndex(this.panelContent, 0);
             this.panelSidebar.ResumeLayout(false);
             this.panelBrand.ResumeLayout(false);
             this.panelBrand.PerformLayout();
             this.panelContent.ResumeLayout(false);
-            this.panelContent.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -221,7 +206,6 @@ namespace Premier_System
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.Panel panelBrand;
         private System.Windows.Forms.Label lblBrand;
-        private System.Windows.Forms.CheckBox checkBox2;
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel pnlContent;
     }
