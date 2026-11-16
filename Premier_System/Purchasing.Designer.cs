@@ -29,7 +29,22 @@
         private void InitializeComponent()
         {
             this.lblTitle = new System.Windows.Forms.Label();
+            this.lblWorkspace = new System.Windows.Forms.Label();
+            this.btnPurchaseRequest = new System.Windows.Forms.Button();
+            this.btnPurchaseOrders = new System.Windows.Forms.Button();
+            this.btnSupplierQuotations = new System.Windows.Forms.Button();
+            this.btnSupplier = new System.Windows.Forms.Button();
+            this.pnlWorkspace = new System.Windows.Forms.Panel();
+            this.lblSectionTitle = new System.Windows.Forms.Label();
+            this.lblSectionDescription = new System.Windows.Forms.Label();
+            this.btnAddRecord = new System.Windows.Forms.Button();
+            this.dgvRecords = new System.Windows.Forms.DataGridView();
+            this.pnlWorkspace.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecords)).BeginInit();
             this.SuspendLayout();
+            //
+            // lblTitle
+            //
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
@@ -38,11 +53,172 @@
             this.lblTitle.Size = new System.Drawing.Size(158, 29);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Purchasing";
+            //
+            // lblWorkspace
+            //
+            this.lblWorkspace.AutoSize = true;
+            this.lblWorkspace.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
+            this.lblWorkspace.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.lblWorkspace.Location = new System.Drawing.Point(28, 66);
+            this.lblWorkspace.Name = "lblWorkspace";
+            this.lblWorkspace.Size = new System.Drawing.Size(164, 17);
+            this.lblWorkspace.TabIndex = 1;
+            this.lblWorkspace.Text = "PREMIER WORKSPACE";
+            //
+            // btnPurchaseRequest
+            //
+            this.btnPurchaseRequest.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnPurchaseRequest.FlatAppearance.BorderSize = 0;
+            this.btnPurchaseRequest.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPurchaseRequest.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnPurchaseRequest.ForeColor = System.Drawing.Color.White;
+            this.btnPurchaseRequest.Location = new System.Drawing.Point(28, 96);
+            this.btnPurchaseRequest.Name = "btnPurchaseRequest";
+            this.btnPurchaseRequest.Size = new System.Drawing.Size(128, 42);
+            this.btnPurchaseRequest.TabIndex = 2;
+            this.btnPurchaseRequest.Text = "Purchase Request";
+            this.btnPurchaseRequest.UseVisualStyleBackColor = false;
+            this.btnPurchaseRequest.Click += new System.EventHandler(this.btnPurchaseRequest_Click);
+            //
+            // btnPurchaseOrders
+            //
+            this.btnPurchaseOrders.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnPurchaseOrders.FlatAppearance.BorderSize = 0;
+            this.btnPurchaseOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPurchaseOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnPurchaseOrders.ForeColor = System.Drawing.Color.White;
+            this.btnPurchaseOrders.Location = new System.Drawing.Point(164, 96);
+            this.btnPurchaseOrders.Name = "btnPurchaseOrders";
+            this.btnPurchaseOrders.Size = new System.Drawing.Size(118, 42);
+            this.btnPurchaseOrders.TabIndex = 3;
+            this.btnPurchaseOrders.Text = "Purchase Orders";
+            this.btnPurchaseOrders.UseVisualStyleBackColor = false;
+            this.btnPurchaseOrders.Click += new System.EventHandler(this.btnPurchaseOrders_Click);
+            //
+            // btnSupplierQuotations
+            //
+            this.btnSupplierQuotations.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnSupplierQuotations.FlatAppearance.BorderSize = 0;
+            this.btnSupplierQuotations.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSupplierQuotations.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnSupplierQuotations.ForeColor = System.Drawing.Color.White;
+            this.btnSupplierQuotations.Location = new System.Drawing.Point(290, 96);
+            this.btnSupplierQuotations.Name = "btnSupplierQuotations";
+            this.btnSupplierQuotations.Size = new System.Drawing.Size(154, 42);
+            this.btnSupplierQuotations.TabIndex = 4;
+            this.btnSupplierQuotations.Text = "Supplier Quotations";
+            this.btnSupplierQuotations.UseVisualStyleBackColor = false;
+            this.btnSupplierQuotations.Click += new System.EventHandler(this.btnSupplierQuotations_Click);
+            //
+            // btnSupplier
+            //
+            this.btnSupplier.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnSupplier.FlatAppearance.BorderSize = 0;
+            this.btnSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnSupplier.ForeColor = System.Drawing.Color.White;
+            this.btnSupplier.Location = new System.Drawing.Point(452, 96);
+            this.btnSupplier.Name = "btnSupplier";
+            this.btnSupplier.Size = new System.Drawing.Size(96, 42);
+            this.btnSupplier.TabIndex = 5;
+            this.btnSupplier.Text = "Supplier";
+            this.btnSupplier.UseVisualStyleBackColor = false;
+            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
+            //
+            // pnlWorkspace
+            //
+            this.pnlWorkspace.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlWorkspace.BackColor = System.Drawing.Color.White;
+            this.pnlWorkspace.Controls.Add(this.dgvRecords);
+            this.pnlWorkspace.Controls.Add(this.lblSectionDescription);
+            this.pnlWorkspace.Controls.Add(this.lblSectionTitle);
+            this.pnlWorkspace.Location = new System.Drawing.Point(28, 158);
+            this.pnlWorkspace.Name = "pnlWorkspace";
+            this.pnlWorkspace.Size = new System.Drawing.Size(534, 260);
+            this.pnlWorkspace.TabIndex = 6;
+            //
+            // lblSectionTitle
+            //
+            this.lblSectionTitle.AutoSize = true;
+            this.lblSectionTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold);
+            this.lblSectionTitle.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.lblSectionTitle.Location = new System.Drawing.Point(16, 14);
+            this.lblSectionTitle.Name = "lblSectionTitle";
+            this.lblSectionTitle.Size = new System.Drawing.Size(141, 22);
+            this.lblSectionTitle.TabIndex = 0;
+            this.lblSectionTitle.Text = "Purchase Orders";
+            //
+            // btnAddRecord
+            //
+            this.btnAddRecord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnAddRecord.BackColor = System.Drawing.Color.FromArgb(255, 201, 160);
+            this.btnAddRecord.FlatAppearance.BorderSize = 0;
+            this.btnAddRecord.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(224, 159, 111);
+            this.btnAddRecord.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 181, 137);
+            this.btnAddRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
+            this.btnAddRecord.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnAddRecord.Location = new System.Drawing.Point(396, 58);
+            this.btnAddRecord.Name = "btnAddRecord";
+            this.btnAddRecord.Size = new System.Drawing.Size(166, 32);
+            this.btnAddRecord.TabIndex = 3;
+            this.btnAddRecord.Text = "+ Purchase Order";
+            this.btnAddRecord.UseVisualStyleBackColor = false;
+            this.btnAddRecord.Click += new System.EventHandler(this.btnAddRecord_Click);
+            //
+            // lblSectionDescription
+            //
+            this.lblSectionDescription.AutoSize = true;
+            this.lblSectionDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
+            this.lblSectionDescription.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.lblSectionDescription.Location = new System.Drawing.Point(17, 42);
+            this.lblSectionDescription.Name = "lblSectionDescription";
+            this.lblSectionDescription.Size = new System.Drawing.Size(254, 15);
+            this.lblSectionDescription.TabIndex = 1;
+            this.lblSectionDescription.Text = "Review and track purchase orders.";
+            //
+            // dgvRecords
+            //
+            this.dgvRecords.AllowUserToAddRows = false;
+            this.dgvRecords.AllowUserToDeleteRows = false;
+            this.dgvRecords.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvRecords.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvRecords.BackgroundColor = System.Drawing.Color.White;
+            this.dgvRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvRecords.ColumnHeadersHeight = 34;
+            this.dgvRecords.EnableHeadersVisualStyles = false;
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
+            this.dgvRecords.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
+            this.dgvRecords.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(225, 237, 242);
+            this.dgvRecords.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.dgvRecords.Location = new System.Drawing.Point(16, 70);
+            this.dgvRecords.MultiSelect = false;
+            this.dgvRecords.Name = "dgvRecords";
+            this.dgvRecords.ReadOnly = true;
+            this.dgvRecords.RowHeadersVisible = false;
+            this.dgvRecords.RowTemplate.Height = 30;
+            this.dgvRecords.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvRecords.Size = new System.Drawing.Size(502, 174);
+            this.dgvRecords.TabIndex = 2;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
+            this.Controls.Add(this.btnSupplier);
+            this.Controls.Add(this.btnSupplierQuotations);
+            this.Controls.Add(this.btnPurchaseOrders);
+            this.Controls.Add(this.btnPurchaseRequest);
+            this.Controls.Add(this.lblWorkspace);
+            this.Controls.Add(this.btnAddRecord);
             this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.pnlWorkspace);
             this.Name = "PurchasingControl";
-            this.Size = new System.Drawing.Size(800, 450);
+            this.Size = new System.Drawing.Size(590, 435);
+            this.pnlWorkspace.ResumeLayout(false);
+            this.pnlWorkspace.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecords)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -50,5 +226,15 @@
         #endregion
 
         private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblWorkspace;
+        private System.Windows.Forms.Button btnPurchaseRequest;
+        private System.Windows.Forms.Button btnPurchaseOrders;
+        private System.Windows.Forms.Button btnSupplierQuotations;
+        private System.Windows.Forms.Button btnSupplier;
+        private System.Windows.Forms.Panel pnlWorkspace;
+        private System.Windows.Forms.Label lblSectionTitle;
+        private System.Windows.Forms.Label lblSectionDescription;
+        private System.Windows.Forms.Button btnAddRecord;
+        private System.Windows.Forms.DataGridView dgvRecords;
     }
 }

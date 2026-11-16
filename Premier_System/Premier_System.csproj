@@ -54,9 +54,12 @@
     <Compile Include="dashboard.Designer.cs">
       <DependentUpon>dashboard.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="dashboard.resx">
-      <DependentUpon>dashboard.cs</DependentUpon>
-    </EmbeddedResource>
+    <Compile Include="PurchaseOrderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PurchaseOrderForm.Designer.cs">
+      <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="RequisitionForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -81,8 +84,26 @@
     <Compile Include="Purchasing.Designer.cs">
       <DependentUpon>Purchasing.cs</DependentUpon>
     </Compile>
+    <Compile Include="PurchaseRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PurchaseRequestForm.Designer.cs">
+      <DependentUpon>PurchaseRequestForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SupplierForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SupplierForm.Designer.cs">
+      <DependentUpon>SupplierForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SupplierQuotationForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SupplierQuotationForm.Designer.cs">
+      <DependentUpon>SupplierQuotationForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="TestingSam.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -98,6 +119,12 @@
     <EmbeddedResource Include="dashboard.resx">
       <DependentUpon>dashboard.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="PurchaseOrderForm.resx">
+      <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PurchaseRequestForm.resx">
+      <DependentUpon>PurchaseRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RequisitionForm.resx">
       <DependentUpon>RequisitionForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -106,6 +133,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MainDashboad.resx">
       <DependentUpon>MainDashboad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Purchasing.resx">
+      <DependentUpon>Purchasing.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
