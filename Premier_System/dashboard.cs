@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace Premier_System
 {
-    public partial class dashboard : Premier_System.Form1
+    public partial class dashboard : Form
     {
         public dashboard()
         {
