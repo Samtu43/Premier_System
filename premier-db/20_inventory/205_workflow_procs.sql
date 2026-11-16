@@ -145,3 +145,22 @@ AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN CATCH IF @@TRANCOUNT > 0 ROLLBACK; THROW; END CATCH
 END
 GO
+
+/* LINQ-to-SQL wrapper: accepts line data as XML text because DBML cannot map TVPs. */
+CREATE OR ALTER PROCEDURE usp_inventory_issue_linq
+    @requisition_id INT, @issued_by INT, @lines_xml NVARCHAR(MAX), @remarks VARCHAR(255) = NULL
+AS BEGIN SET NOCOUNT ON;
+    DECLARE @payload XML = TRY_CONVERT(XML, @lines_xml);
+    IF @payload IS NULL THROW 50520, 'lines_xml must contain valid XML.', 1;
+
+    DECLARE @lines dbo.t_issue_line;
+    INSERT @lines (requisition_detail_id, quantity_issued)
+    SELECT n.value('(requisition_detail_id/text())[1]', 'INT'),
+           n.value('(quantity_issued/text())[1]', 'INT')
+    FROM @payload.nodes('/lines/line') AS x(n);
+
+    EXEC dbo.usp_inventory_issue
+        @requisition_id=@requisition_id, @issued_by=@issued_by, @lines=@lines, @remarks=@remarks
+    WITH RESULT SETS ((issuance_id INT, issuance_number VARCHAR(30)));
+END
+GO
