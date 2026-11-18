@@ -197,7 +197,8 @@ namespace Premier_System
             // mainform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1280, 820);
+            this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Controls.Add(this.panelContent);
             this.Name = "MainDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

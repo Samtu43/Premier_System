@@ -60,6 +60,13 @@
     <Compile Include="PurchaseOrderForm.Designer.cs">
       <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="QuotationEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QuotationEditor.Designer.cs">
+      <DependentUpon>QuotationEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PurchasingDemoData.cs" />
     <Compile Include="RequisitionForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -148,6 +155,9 @@
     </Compile>
     <EmbeddedResource Include="Supplier.resx">
       <DependentUpon>Supplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SupplierForm.resx">
+      <DependentUpon>SupplierForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

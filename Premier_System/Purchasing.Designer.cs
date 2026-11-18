@@ -130,6 +130,7 @@
             this.pnlWorkspace.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlWorkspace.BackColor = System.Drawing.Color.White;
+            this.pnlWorkspace.Padding = new System.Windows.Forms.Padding(16, 70, 16, 16);
             this.pnlWorkspace.Controls.Add(this.dgvRecords);
             this.pnlWorkspace.Controls.Add(this.lblSectionDescription);
             this.pnlWorkspace.Controls.Add(this.lblSectionTitle);
@@ -182,8 +183,7 @@
             //
             this.dgvRecords.AllowUserToAddRows = false;
             this.dgvRecords.AllowUserToDeleteRows = false;
-            this.dgvRecords.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvRecords.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvRecords.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRecords.BackgroundColor = System.Drawing.Color.White;
             this.dgvRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -200,7 +200,7 @@
             this.dgvRecords.Name = "dgvRecords";
             this.dgvRecords.ReadOnly = true;
             this.dgvRecords.RowHeadersVisible = false;
-            this.dgvRecords.RowTemplate.Height = 30;
+            this.dgvRecords.RowTemplate.Height = 44;
             this.dgvRecords.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRecords.Size = new System.Drawing.Size(502, 174);
             this.dgvRecords.TabIndex = 2;

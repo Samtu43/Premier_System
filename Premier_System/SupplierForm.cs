@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -15,6 +8,35 @@ namespace Premier_System
         public SupplierForm()
         {
             InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            // Basic validation
+            if (string.IsNullOrWhiteSpace(txtSupplierCode.Text))
+            {
+                MessageBox.Show("Supplier Code is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSupplierCode.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtSupplierName.Text))
+            {
+                MessageBox.Show("Supplier Name is required.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSupplierName.Focus();
+                return;
+            }
+
+            // TODO: Add save-to-database logic here
+
+            MessageBox.Show("Supplier saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

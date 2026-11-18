@@ -16,6 +16,11 @@ namespace Premier_System
         {
             InitializeComponent();
         }
+
+        private void RequisitionForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

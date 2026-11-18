@@ -14,27 +14,23 @@ namespace Premier_System
         private System.Windows.Forms.Label lblPoDate;
         private System.Windows.Forms.Label lblExpectedDeliveryDate;
         private System.Windows.Forms.Label lblApprovedBy;
-        private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.Label lblTotalAmount;
         private System.Windows.Forms.TextBox txtPurchaseOrderId;
         private System.Windows.Forms.TextBox txtPurchaseRequestId;
-        private System.Windows.Forms.TextBox txtSupplierId;
+        private System.Windows.Forms.ComboBox cboSupplierQuotation;
         private System.Windows.Forms.TextBox txtPoNumber;
         private System.Windows.Forms.DateTimePicker dtpPoDate;
         private System.Windows.Forms.DateTimePicker dtpExpectedDeliveryDate;
         private System.Windows.Forms.TextBox txtApprovedBy;
-        private System.Windows.Forms.ComboBox cboStatus;
         private System.Windows.Forms.TextBox txtTotalAmount;
         private System.Windows.Forms.Label lblDetails;
         private System.Windows.Forms.Label lblDetailsHint;
         private System.Windows.Forms.Panel pnlDetails;
-        private System.Windows.Forms.Label lblPoDetailId;
         private System.Windows.Forms.Label lblPrDetailId;
         private System.Windows.Forms.Label lblItemId;
         private System.Windows.Forms.Label lblQuantityOrdered;
         private System.Windows.Forms.Label lblUnitPrice;
         private System.Windows.Forms.Label lblSubtotal;
-        private System.Windows.Forms.TextBox txtPoDetailId;
         private System.Windows.Forms.TextBox txtPrDetailId;
         private System.Windows.Forms.TextBox txtItemId;
         private System.Windows.Forms.NumericUpDown nudQuantityOrdered;
@@ -61,27 +57,23 @@ namespace Premier_System
             this.lblPoDate = new System.Windows.Forms.Label();
             this.lblExpectedDeliveryDate = new System.Windows.Forms.Label();
             this.lblApprovedBy = new System.Windows.Forms.Label();
-            this.lblStatus = new System.Windows.Forms.Label();
             this.lblTotalAmount = new System.Windows.Forms.Label();
             this.txtPurchaseOrderId = new System.Windows.Forms.TextBox();
             this.txtPurchaseRequestId = new System.Windows.Forms.TextBox();
-            this.txtSupplierId = new System.Windows.Forms.TextBox();
+            this.cboSupplierQuotation = new System.Windows.Forms.ComboBox();
             this.txtPoNumber = new System.Windows.Forms.TextBox();
             this.dtpPoDate = new System.Windows.Forms.DateTimePicker();
             this.dtpExpectedDeliveryDate = new System.Windows.Forms.DateTimePicker();
             this.txtApprovedBy = new System.Windows.Forms.TextBox();
-            this.cboStatus = new System.Windows.Forms.ComboBox();
             this.txtTotalAmount = new System.Windows.Forms.TextBox();
             this.lblDetails = new System.Windows.Forms.Label();
             this.lblDetailsHint = new System.Windows.Forms.Label();
             this.pnlDetails = new System.Windows.Forms.Panel();
-            this.lblPoDetailId = new System.Windows.Forms.Label();
             this.lblPrDetailId = new System.Windows.Forms.Label();
             this.lblItemId = new System.Windows.Forms.Label();
             this.lblQuantityOrdered = new System.Windows.Forms.Label();
             this.lblUnitPrice = new System.Windows.Forms.Label();
             this.lblSubtotal = new System.Windows.Forms.Label();
-            this.txtPoDetailId = new System.Windows.Forms.TextBox();
             this.txtPrDetailId = new System.Windows.Forms.TextBox();
             this.txtItemId = new System.Windows.Forms.TextBox();
             this.nudQuantityOrdered = new System.Windows.Forms.NumericUpDown();
@@ -113,19 +105,65 @@ namespace Premier_System
             this.pnlSummary.BackColor = System.Drawing.Color.White;
             this.pnlSummary.Location = new System.Drawing.Point(28, 116);
             this.pnlSummary.Size = new System.Drawing.Size(924, 270);
-            AddLabel(this.lblPurchaseOrderId, "Purchase Order ID", 24, 18);
-            AddLabel(this.lblPurchaseRequestId, "Purchase Request ID", 329, 18);
-            AddLabel(this.lblSupplierId, "Supplier ID", 634, 18);
-            AddLabel(this.lblPoNumber, "PO Number", 24, 91);
-            AddLabel(this.lblPoDate, "PO Date", 329, 91);
-            AddLabel(this.lblExpectedDeliveryDate, "Expected Delivery Date", 634, 91);
-            AddLabel(this.lblApprovedBy, "Approved By (User ID)", 24, 164);
-            AddLabel(this.lblStatus, "Status", 329, 164);
-            AddLabel(this.lblTotalAmount, "Total Amount", 634, 164);
-            AddReadOnlyTextBox(this.txtPurchaseOrderId, 24, 44, 270);
-            AddTextBox(this.txtPurchaseRequestId, 329, 44, 270);
-            AddTextBox(this.txtSupplierId, 634, 44, 266);
-            AddReadOnlyTextBox(this.txtPoNumber, 24, 117, 270);
+            this.lblPurchaseOrderId.AutoSize = true;
+            this.lblPurchaseOrderId.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPurchaseOrderId.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPurchaseOrderId.Location = new System.Drawing.Point(24, 18);
+            this.lblPurchaseOrderId.Text = "Purchase Order ID";
+            this.lblPurchaseRequestId.AutoSize = true;
+            this.lblPurchaseRequestId.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPurchaseRequestId.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPurchaseRequestId.Location = new System.Drawing.Point(329, 18);
+            this.lblPurchaseRequestId.Text = "Purchase Request ID";
+            this.lblSupplierId.AutoSize = true;
+            this.lblSupplierId.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSupplierId.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblSupplierId.Location = new System.Drawing.Point(634, 18);
+            this.lblSupplierId.Text = "Supplier Quotation";
+            this.lblPoNumber.AutoSize = true;
+            this.lblPoNumber.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPoNumber.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPoNumber.Location = new System.Drawing.Point(24, 91);
+            this.lblPoNumber.Text = "PO Number";
+            this.lblPoDate.AutoSize = true;
+            this.lblPoDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPoDate.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPoDate.Location = new System.Drawing.Point(329, 91);
+            this.lblPoDate.Text = "PO Date";
+            this.lblExpectedDeliveryDate.AutoSize = true;
+            this.lblExpectedDeliveryDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblExpectedDeliveryDate.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblExpectedDeliveryDate.Location = new System.Drawing.Point(634, 91);
+            this.lblExpectedDeliveryDate.Text = "Expected Delivery Date";
+            this.lblApprovedBy.AutoSize = true;
+            this.lblApprovedBy.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblApprovedBy.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblApprovedBy.Location = new System.Drawing.Point(24, 164);
+            this.lblApprovedBy.Text = "Approved By (User ID)";
+            this.lblTotalAmount.AutoSize = true;
+            this.lblTotalAmount.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblTotalAmount.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblTotalAmount.Location = new System.Drawing.Point(634, 164);
+            this.lblTotalAmount.Text = "Total Amount";
+            this.txtPurchaseOrderId.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPurchaseOrderId.Location = new System.Drawing.Point(24, 44);
+            this.txtPurchaseOrderId.Size = new System.Drawing.Size(270, 27);
+            this.txtPurchaseOrderId.ReadOnly = true;
+            this.txtPurchaseOrderId.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
+            this.txtPurchaseRequestId.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPurchaseRequestId.Location = new System.Drawing.Point(329, 44);
+            this.txtPurchaseRequestId.Size = new System.Drawing.Size(270, 27);
+            this.txtPurchaseRequestId.ReadOnly = true;
+            this.txtPurchaseRequestId.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
+            this.cboSupplierQuotation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboSupplierQuotation.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.cboSupplierQuotation.Location = new System.Drawing.Point(634, 44);
+            this.cboSupplierQuotation.Size = new System.Drawing.Size(266, 27);
+            this.txtPoNumber.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPoNumber.Location = new System.Drawing.Point(24, 117);
+            this.txtPoNumber.Size = new System.Drawing.Size(270, 27);
+            this.txtPoNumber.ReadOnly = true;
+            this.txtPoNumber.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
             this.dtpPoDate.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.dtpPoDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpPoDate.Location = new System.Drawing.Point(329, 117);
@@ -136,22 +174,24 @@ namespace Premier_System
             this.dtpExpectedDeliveryDate.ShowCheckBox = true;
             this.dtpExpectedDeliveryDate.Checked = false;
             this.dtpExpectedDeliveryDate.Size = new System.Drawing.Size(266, 27);
-            AddTextBox(this.txtApprovedBy, 24, 190, 270);
-            this.cboStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboStatus.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cboStatus.Items.AddRange(new object[] { "Open", "Partially Delivered", "Completed", "Cancelled" });
-            this.cboStatus.Location = new System.Drawing.Point(329, 190);
-            this.cboStatus.Size = new System.Drawing.Size(270, 27);
-            this.cboStatus.SelectedIndex = 0;
-            AddReadOnlyTextBox(this.txtTotalAmount, 634, 190, 266);
+            this.txtApprovedBy.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtApprovedBy.Location = new System.Drawing.Point(24, 190);
+            this.txtApprovedBy.Size = new System.Drawing.Size(270, 27);
+            this.txtApprovedBy.ReadOnly = true;
+            this.txtApprovedBy.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
+            this.txtTotalAmount.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtTotalAmount.Location = new System.Drawing.Point(634, 190);
+            this.txtTotalAmount.Size = new System.Drawing.Size(266, 27);
+            this.txtTotalAmount.ReadOnly = true;
+            this.txtTotalAmount.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
             this.txtTotalAmount.Text = "0.00";
             this.pnlSummary.Controls.AddRange(new System.Windows.Forms.Control[] {
                 this.lblPurchaseOrderId, this.lblPurchaseRequestId, this.lblSupplierId,
                 this.lblPoNumber, this.lblPoDate, this.lblExpectedDeliveryDate,
-                this.lblApprovedBy, this.lblStatus, this.lblTotalAmount,
-                this.txtPurchaseOrderId, this.txtPurchaseRequestId, this.txtSupplierId,
+                this.lblApprovedBy, this.lblTotalAmount,
+                this.txtPurchaseOrderId, this.txtPurchaseRequestId, this.cboSupplierQuotation,
                 this.txtPoNumber, this.dtpPoDate, this.dtpExpectedDeliveryDate,
-                this.txtApprovedBy, this.cboStatus, this.txtTotalAmount });
+                this.txtApprovedBy, this.txtTotalAmount });
             // Detail fields
             this.lblDetails.AutoSize = true;
             this.lblDetails.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
@@ -166,29 +206,57 @@ namespace Premier_System
             this.pnlDetails.BackColor = System.Drawing.Color.White;
             this.pnlDetails.Location = new System.Drawing.Point(28, 463);
             this.pnlDetails.Size = new System.Drawing.Size(924, 205);
-            AddLabel(this.lblPoDetailId, "PO Detail ID", 24, 22);
-            AddLabel(this.lblPrDetailId, "PR Detail ID", 329, 22);
-            AddLabel(this.lblItemId, "Item ID", 634, 22);
-            AddLabel(this.lblQuantityOrdered, "Quantity Ordered", 24, 102);
-            AddLabel(this.lblUnitPrice, "Unit Price", 329, 102);
-            AddLabel(this.lblSubtotal, "Subtotal", 634, 102);
-            AddReadOnlyTextBox(this.txtPoDetailId, 24, 48, 270);
-            AddTextBox(this.txtPrDetailId, 329, 48, 270);
-            AddTextBox(this.txtItemId, 634, 48, 266);
+            this.lblPrDetailId.AutoSize = true;
+            this.lblPrDetailId.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblPrDetailId.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPrDetailId.Location = new System.Drawing.Point(24, 22);
+            this.lblPrDetailId.Text = "PR Detail ID";
+            this.lblItemId.AutoSize = true;
+            this.lblItemId.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblItemId.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblItemId.Location = new System.Drawing.Point(329, 22);
+            this.lblItemId.Text = "Item ID";
+            this.lblQuantityOrdered.AutoSize = true;
+            this.lblQuantityOrdered.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblQuantityOrdered.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblQuantityOrdered.Location = new System.Drawing.Point(634, 22);
+            this.lblQuantityOrdered.Text = "Quantity Ordered";
+            this.lblUnitPrice.AutoSize = true;
+            this.lblUnitPrice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblUnitPrice.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblUnitPrice.Location = new System.Drawing.Point(24, 102);
+            this.lblUnitPrice.Text = "Unit Price";
+            this.lblSubtotal.AutoSize = true;
+            this.lblSubtotal.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSubtotal.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblSubtotal.Location = new System.Drawing.Point(329, 102);
+            this.lblSubtotal.Text = "Subtotal";
+            this.txtPrDetailId.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPrDetailId.Location = new System.Drawing.Point(24, 48);
+            this.txtPrDetailId.Size = new System.Drawing.Size(270, 27);
+            this.txtItemId.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtItemId.Location = new System.Drawing.Point(329, 48);
+            this.txtItemId.Size = new System.Drawing.Size(270, 27);
             this.nudQuantityOrdered.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.nudQuantityOrdered.Location = new System.Drawing.Point(24, 128);
+            this.nudQuantityOrdered.Location = new System.Drawing.Point(634, 48);
             this.nudQuantityOrdered.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             this.nudQuantityOrdered.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            this.nudQuantityOrdered.Size = new System.Drawing.Size(270, 27);
+            this.nudQuantityOrdered.Size = new System.Drawing.Size(266, 27);
             this.nudQuantityOrdered.ValueChanged += new System.EventHandler(this.DetailValueChanged);
-            AddTextBox(this.txtUnitPrice, 329, 128, 270);
+            this.txtUnitPrice.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtUnitPrice.Location = new System.Drawing.Point(24, 128);
+            this.txtUnitPrice.Size = new System.Drawing.Size(270, 27);
             this.txtUnitPrice.TextChanged += new System.EventHandler(this.DetailValueChanged);
-            AddReadOnlyTextBox(this.txtSubtotal, 634, 128, 266);
+            this.txtSubtotal.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtSubtotal.Location = new System.Drawing.Point(329, 128);
+            this.txtSubtotal.Size = new System.Drawing.Size(270, 27);
+            this.txtSubtotal.ReadOnly = true;
+            this.txtSubtotal.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
             this.txtSubtotal.Text = "0.00";
             this.pnlDetails.Controls.AddRange(new System.Windows.Forms.Control[] {
-                this.lblPoDetailId, this.lblPrDetailId, this.lblItemId,
+                this.lblPrDetailId, this.lblItemId,
                 this.lblQuantityOrdered, this.lblUnitPrice, this.lblSubtotal,
-                this.txtPoDetailId, this.txtPrDetailId, this.txtItemId,
+                this.txtPrDetailId, this.txtItemId,
                 this.nudQuantityOrdered, this.txtUnitPrice, this.txtSubtotal });
             // Footer
             this.btnClose.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
@@ -231,27 +299,5 @@ namespace Premier_System
             this.PerformLayout();
         }
 
-        private void AddLabel(System.Windows.Forms.Label label, string text, int x, int y)
-        {
-            label.AutoSize = true;
-            label.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            label.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
-            label.Location = new System.Drawing.Point(x, y);
-            label.Text = text;
-        }
-
-        private void AddTextBox(System.Windows.Forms.TextBox textBox, int x, int y, int width)
-        {
-            textBox.Font = new System.Drawing.Font("Segoe UI", 10F);
-            textBox.Location = new System.Drawing.Point(x, y);
-            textBox.Size = new System.Drawing.Size(width, 27);
-        }
-
-        private void AddReadOnlyTextBox(System.Windows.Forms.TextBox textBox, int x, int y, int width)
-        {
-            AddTextBox(textBox, x, y, width);
-            textBox.ReadOnly = true;
-            textBox.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
-        }
     }
 }

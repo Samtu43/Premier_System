@@ -16,6 +16,8 @@ namespace Premier_System
         public PurchaseOrderForm()
         {
             InitializeComponent();
+            cboSupplierQuotation.DataSource = PurchasingDemoData.Quotations.ToList();
+            cboSupplierQuotation.DisplayMember = "DisplayText";
         }
 
         private void DetailValueChanged(object sender, EventArgs e)
