@@ -58,103 +58,10 @@ namespace Premier_System
 
     internal sealed class DashboardOverview : UserControl
     {
-        private readonly Panel lowStockCard;
-        private readonly Panel purchaseOrdersCard;
-
         public DashboardOverview()
         {
             BackColor = Color.FromArgb(251, 244, 238);
             Padding = new Padding(24);
-
-            lowStockCard = CreateCard("Low Stock Items", "Item", "On hand", "Reorder", "Awaiting inventory data");
-            purchaseOrdersCard = CreateCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
-            Controls.Add(lowStockCard);
-            Controls.Add(purchaseOrdersCard);
-            Resize += (sender, e) => LayoutCards();
-            LayoutCards();
-        }
-
-        private Panel CreateCard(string title, string firstColumn, string secondColumn, string thirdColumn, string emptyMessage)
-        {
-            var card = new Panel
-            {
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Padding = new Padding(16)
-            };
-            var heading = new Label
-            {
-                AutoSize = true,
-                Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(43, 83, 125),
-                Location = new Point(16, 14),
-                Text = title
-            };
-            var grid = new DataGridView
-            {
-                AllowUserToAddRows = false,
-                AllowUserToDeleteRows = false,
-                AllowUserToResizeRows = false,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                BackgroundColor = Color.White,
-                BorderStyle = BorderStyle.None,
-                ColumnHeadersHeight = 28,
-                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
-                EnableHeadersVisualStyles = false,
-                Location = new Point(16, 44),
-                ReadOnly = true,
-                RowHeadersVisible = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                Size = new Size(400, 90)
-            };
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(43, 83, 125);
-            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Bold);
-            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
-            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(43, 53, 61);
-            grid.RowTemplate.Height = 28;
-            grid.Columns.Add("Item", firstColumn);
-            grid.Columns.Add("OnHand", secondColumn);
-            grid.Columns.Add("Reorder", thirdColumn);
-            grid.Rows.Add(emptyMessage, "", "");
-
-            card.Controls.Add(heading);
-            card.Controls.Add(grid);
-            return card;
-        }
-
-        private void LayoutCards()
-        {
-            const int gap = 16;
-            var width = Math.Max(0, ClientSize.Width - Padding.Horizontal);
-            var height = Math.Max(0, ClientSize.Height - Padding.Vertical);
-
-            if (width >= 800)
-            {
-                var cardWidth = (width - gap) / 2;
-                lowStockCard.SetBounds(Padding.Left, Padding.Top, cardWidth, height);
-                purchaseOrdersCard.SetBounds(Padding.Left + cardWidth + gap, Padding.Top, cardWidth, height);
-                LayoutGrid(lowStockCard, cardWidth, height);
-                LayoutGrid(purchaseOrdersCard, cardWidth, height);
-            }
-            else
-            {
-                var cardHeight = (height - gap) / 2;
-                lowStockCard.SetBounds(Padding.Left, Padding.Top, width, cardHeight);
-                purchaseOrdersCard.SetBounds(Padding.Left, Padding.Top + cardHeight + gap, width, cardHeight);
-                LayoutGrid(lowStockCard, width, cardHeight);
-                LayoutGrid(purchaseOrdersCard, width, cardHeight);
-            }
-        }
-
-        private static void LayoutGrid(Panel card, int width, int height)
-        {
-            foreach (Control control in card.Controls)
-            {
-                var grid = control as DataGridView;
-                if (grid != null)
-                    grid.SetBounds(16, 44, Math.Max(100, width - 34), Math.Max(40, height - 60));
-            }
         }
     }
 }

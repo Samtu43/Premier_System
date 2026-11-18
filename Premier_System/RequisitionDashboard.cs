@@ -13,10 +13,16 @@ namespace Premier_System
     public partial class RequisitionDashboard : UserControl
     {
         private readonly DataTable requisitions = new DataTable();
+        private readonly Panel lowStockCard;
+        private readonly Panel purchaseOrdersCard;
 
         public RequisitionDashboard()
         {
             InitializeComponent();
+            lowStockCard = CreateSummaryCard("Low Stock Items", "Item", "On hand", "Reorder", "Awaiting inventory data");
+            purchaseOrdersCard = CreateSummaryCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
+            Controls.Add(lowStockCard);
+            Controls.Add(purchaseOrdersCard);
             ConfigureCards();
             Resize += (sender, e) => LayoutCards();
             requisitions.Columns.Add("RequisitionNo");
@@ -54,6 +60,71 @@ namespace Premier_System
             {
                 cards[i].Location = new Point(left + i * (cardWidth + gap), 65);
                 cards[i].Size = new Size(cardWidth, 74);
+            }
+
+            const int panelGap = 12;
+            const int panelTop = 154;
+            const int panelHeight = 136;
+            var panelWidth = Math.Max(100, (ClientSize.Width - left - right - panelGap) / 2);
+            lowStockCard.SetBounds(left, panelTop, panelWidth, panelHeight);
+            purchaseOrdersCard.SetBounds(left + panelWidth + panelGap, panelTop, panelWidth, panelHeight);
+            LayoutSummaryGrid(lowStockCard, panelWidth, panelHeight);
+            LayoutSummaryGrid(purchaseOrdersCard, panelWidth, panelHeight);
+
+            panelTable.SetBounds(left, panelTop + panelHeight + 12,
+                Math.Max(100, ClientSize.Width - left - right),
+                Math.Max(100, ClientSize.Height - (panelTop + panelHeight + 12) - 20));
+        }
+
+        private Panel CreateSummaryCard(string title, string firstColumn, string secondColumn, string thirdColumn, string emptyMessage)
+        {
+            var card = new Panel { BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
+            var heading = new Label
+            {
+                AutoSize = true,
+                Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(43, 83, 125),
+                Location = new Point(12, 10),
+                Text = title
+            };
+            var grid = new DataGridView
+            {
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                AllowUserToResizeRows = false,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                BackgroundColor = Color.White,
+                BorderStyle = BorderStyle.None,
+                ColumnHeadersHeight = 25,
+                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
+                EnableHeadersVisualStyles = false,
+                Location = new Point(12, 36),
+                ReadOnly = true,
+                RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect
+            };
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(43, 83, 125);
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold);
+            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
+            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(43, 53, 61);
+            grid.RowTemplate.Height = 24;
+            grid.Columns.Add("First", firstColumn);
+            grid.Columns.Add("Second", secondColumn);
+            grid.Columns.Add("Third", thirdColumn);
+            grid.Rows.Add(emptyMessage, "", "");
+            card.Controls.Add(heading);
+            card.Controls.Add(grid);
+            return card;
+        }
+
+        private static void LayoutSummaryGrid(Panel card, int width, int height)
+        {
+            foreach (Control control in card.Controls)
+            {
+                var grid = control as DataGridView;
+                if (grid != null)
+                    grid.SetBounds(12, 36, Math.Max(76, width - 26), Math.Max(40, height - 46));
             }
         }
 

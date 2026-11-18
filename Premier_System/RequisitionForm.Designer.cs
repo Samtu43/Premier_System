@@ -30,8 +30,10 @@
         {
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label13 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.label14 = new System.Windows.Forms.Label();
             this.btnPrint = new System.Windows.Forms.Button();
             this.pnlDetails = new System.Windows.Forms.Panel();
@@ -52,34 +54,43 @@
             this.lblItemsRequested = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.dgvItems = new System.Windows.Forms.DataGridView();
+            this.btnRemoveItem = new System.Windows.Forms.Button();
+            this.btnAddItem = new System.Windows.Forms.Button();
             this.cboItem = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.btnAddItem = new System.Windows.Forms.Button();
-            this.btnRemoveItem = new System.Windows.Forms.Button();
-            this.dgvItems = new System.Windows.Forms.DataGridView();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.btnSubmit = new System.Windows.Forms.Button();
             this.btnResubmit = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.pnlDetails.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
             // 
             this.panel2.Controls.Add(this.dataGridView1);
             this.panel2.Controls.Add(this.label13);
-            this.panel2.Location = new System.Drawing.Point(23, 490);
+            this.panel2.Location = new System.Drawing.Point(20, 529);
             this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(488, 98);
+            this.panel2.Size = new System.Drawing.Size(872, 112);
             this.panel2.TabIndex = 22;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(16, 43);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(838, 59);
+            this.dataGridView1.TabIndex = 30;
             // 
             // label13
             // 
@@ -96,11 +107,22 @@
             // 
             this.panel3.Controls.Add(this.dataGridView2);
             this.panel3.Controls.Add(this.label14);
-            this.panel3.Location = new System.Drawing.Point(23, 593);
+            this.panel3.Location = new System.Drawing.Point(20, 645);
             this.panel3.Margin = new System.Windows.Forms.Padding(2);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(488, 98);
+            this.panel3.Size = new System.Drawing.Size(872, 112);
             this.panel3.TabIndex = 23;
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Location = new System.Drawing.Point(16, 43);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.Size = new System.Drawing.Size(838, 59);
+            this.dataGridView2.TabIndex = 31;
             // 
             // label14
             // 
@@ -115,7 +137,7 @@
             // 
             // btnPrint
             // 
-            this.btnPrint.Location = new System.Drawing.Point(264, 709);
+            this.btnPrint.Location = new System.Drawing.Point(465, 831);
             this.btnPrint.Margin = new System.Windows.Forms.Padding(2);
             this.btnPrint.Name = "btnPrint";
             this.btnPrint.Size = new System.Drawing.Size(56, 19);
@@ -136,10 +158,10 @@
             this.pnlDetails.Controls.Add(this.lblRequestDate);
             this.pnlDetails.Controls.Add(this.lblRequisitionNo);
             this.pnlDetails.Controls.Add(this.lblRequestDetails);
-            this.pnlDetails.Location = new System.Drawing.Point(23, 50);
+            this.pnlDetails.Location = new System.Drawing.Point(20, 54);
             this.pnlDetails.Margin = new System.Windows.Forms.Padding(2);
             this.pnlDetails.Name = "pnlDetails";
-            this.pnlDetails.Size = new System.Drawing.Size(488, 243);
+            this.pnlDetails.Size = new System.Drawing.Size(872, 243);
             this.pnlDetails.TabIndex = 20;
             // 
             // txtRequestor
@@ -266,7 +288,7 @@
             // 
             // btnCancelRequisition
             // 
-            this.btnCancelRequisition.Location = new System.Drawing.Point(150, 709);
+            this.btnCancelRequisition.Location = new System.Drawing.Point(261, 831);
             this.btnCancelRequisition.Margin = new System.Windows.Forms.Padding(2);
             this.btnCancelRequisition.Name = "btnCancelRequisition";
             this.btnCancelRequisition.Size = new System.Drawing.Size(110, 19);
@@ -315,11 +337,42 @@
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.lblItemsRequested);
-            this.panel1.Location = new System.Drawing.Point(23, 297);
+            this.panel1.Location = new System.Drawing.Point(20, 309);
             this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(488, 180);
+            this.panel1.Size = new System.Drawing.Size(872, 216);
             this.panel1.TabIndex = 21;
+            // 
+            // dgvItems
+            // 
+            this.dgvItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvItems.Location = new System.Drawing.Point(15, 104);
+            this.dgvItems.Name = "dgvItems";
+            this.dgvItems.Size = new System.Drawing.Size(842, 98);
+            this.dgvItems.TabIndex = 29;
+            // 
+            // btnRemoveItem
+            // 
+            this.btnRemoveItem.Location = new System.Drawing.Point(392, 66);
+            this.btnRemoveItem.Margin = new System.Windows.Forms.Padding(2);
+            this.btnRemoveItem.Name = "btnRemoveItem";
+            this.btnRemoveItem.Size = new System.Drawing.Size(81, 19);
+            this.btnRemoveItem.TabIndex = 28;
+            this.btnRemoveItem.Text = "Remove Item";
+            this.btnRemoveItem.UseVisualStyleBackColor = true;
+            // 
+            // btnAddItem
+            // 
+            this.btnAddItem.Location = new System.Drawing.Point(314, 66);
+            this.btnAddItem.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddItem.Name = "btnAddItem";
+            this.btnAddItem.Size = new System.Drawing.Size(74, 19);
+            this.btnAddItem.TabIndex = 27;
+            this.btnAddItem.Text = "Add Item";
+            this.btnAddItem.UseVisualStyleBackColor = true;
             // 
             // cboItem
             // 
@@ -341,53 +394,9 @@
             this.label5.TabIndex = 2;
             this.label5.Text = "Quantity";
             // 
-            // btnAddItem
-            // 
-            this.btnAddItem.Location = new System.Drawing.Point(314, 66);
-            this.btnAddItem.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddItem.Name = "btnAddItem";
-            this.btnAddItem.Size = new System.Drawing.Size(74, 19);
-            this.btnAddItem.TabIndex = 27;
-            this.btnAddItem.Text = "Add Item";
-            this.btnAddItem.UseVisualStyleBackColor = true;
-            // 
-            // btnRemoveItem
-            // 
-            this.btnRemoveItem.Location = new System.Drawing.Point(392, 66);
-            this.btnRemoveItem.Margin = new System.Windows.Forms.Padding(2);
-            this.btnRemoveItem.Name = "btnRemoveItem";
-            this.btnRemoveItem.Size = new System.Drawing.Size(81, 19);
-            this.btnRemoveItem.TabIndex = 28;
-            this.btnRemoveItem.Text = "Remove Item";
-            this.btnRemoveItem.UseVisualStyleBackColor = true;
-            // 
-            // dgvItems
-            // 
-            this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvItems.Location = new System.Drawing.Point(15, 101);
-            this.dgvItems.Name = "dgvItems";
-            this.dgvItems.Size = new System.Drawing.Size(458, 61);
-            this.dgvItems.TabIndex = 29;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(17, 43);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(458, 39);
-            this.dataGridView1.TabIndex = 30;
-            // 
-            // dataGridView2
-            // 
-            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Location = new System.Drawing.Point(17, 43);
-            this.dataGridView2.Name = "dataGridView2";
-            this.dataGridView2.Size = new System.Drawing.Size(458, 39);
-            this.dataGridView2.TabIndex = 31;
-            // 
             // btnSubmit
             // 
-            this.btnSubmit.Location = new System.Drawing.Point(455, 709);
+            this.btnSubmit.Location = new System.Drawing.Point(808, 831);
             this.btnSubmit.Margin = new System.Windows.Forms.Padding(2);
             this.btnSubmit.Name = "btnSubmit";
             this.btnSubmit.Size = new System.Drawing.Size(56, 19);
@@ -397,7 +406,7 @@
             // 
             // btnResubmit
             // 
-            this.btnResubmit.Location = new System.Drawing.Point(324, 709);
+            this.btnResubmit.Location = new System.Drawing.Point(649, 831);
             this.btnResubmit.Margin = new System.Windows.Forms.Padding(2);
             this.btnResubmit.Name = "btnResubmit";
             this.btnResubmit.Size = new System.Drawing.Size(60, 19);
@@ -407,7 +416,7 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(91, 709);
+            this.btnClose.Location = new System.Drawing.Point(119, 831);
             this.btnClose.Margin = new System.Windows.Forms.Padding(2);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(55, 19);
@@ -417,32 +426,33 @@
             // 
             // RequisitionForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(538, 737);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(920, 900);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnResubmit);
+            this.Controls.Add(this.panel3);
             this.Controls.Add(this.btnSubmit);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel3);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.pnlDetails);
             this.Controls.Add(this.lblFormTitle);
-            this.Controls.Add(this.btnCancelRequisition);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.btnCancelRequisition);
+            this.MinimumSize = new System.Drawing.Size(800, 720);
             this.Name = "RequisitionForm";
             this.Text = "Requisition Form";
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.pnlDetails.ResumeLayout(false);
             this.pnlDetails.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
