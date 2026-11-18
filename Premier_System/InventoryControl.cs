@@ -3,15 +3,69 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using System.Linq;
+using System.Data.SqlClient;
 
 namespace Premier_System
 {
     public partial class InventoryControl : UserControl
     {
+           premier_dbDataContext db = new premier_dbDataContext(
+    Properties.Settings.Default.PremierDBConnectionString);
         public InventoryControl()
         {
             InitializeComponent();
+            this.Load += InventoryControl_Load;
         }
+
+        private void InventoryControl_Load(object sender, EventArgs e)
+        {
+            
+            if (DesignMode ||
+                LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            LoadItems();
+        }
+
+        private void LoadItems()
+        {
+            try
+            {
+                using (var db = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
+                {
+
+                    var items = db.Usp_items_get(null, null, true, false).ToList();
+
+                    dgvItems.AutoGenerateColumns = false;
+
+                    colItem.DataPropertyName = "item_name";
+                    colOnHand.DataPropertyName = "quantity_on_hand";
+                    colReserved.DataPropertyName = "reserved_qty";
+                    colAvailable.DataPropertyName = "available_qty";
+
+                    dgvItems.DataSource = items;
+
+                    lblItemsEmpty.Text = "No active items to display.";
+                    lblItemsEmpty.Visible = items.Count == 0;
+                    lblItemCount.Text = $"{items.Count} items";
+                    lblActiveItemCount.Text = $"Active items: {items.Count}";
+                }
+            }
+            catch (SqlException ex)
+            {
+                lblItemsEmpty.Text = "Unable to load inventory items.";
+                lblItemsEmpty.Visible = true;
+
+                MessageBox.Show(
+                    "Check your SQL Server connection.\n\n" + ex.Message,
+                    "Inventory",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
+
 
         // All controls and their editable properties are in InventoryControl.Designer.cs.
         // Only presentation behavior lives here; no inventory data or business logic.
