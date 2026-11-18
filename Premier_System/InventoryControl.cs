@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -17,99 +13,40 @@ namespace Premier_System
             InitializeComponent();
         }
 
-        private void lblInventoryTitle_Click(object sender, EventArgs e)
+        // All controls and their editable properties are in InventoryControl.Designer.cs.
+        // Only presentation behavior lives here; no inventory data or business logic.
+        private void InventoryControl_Resize(object sender, EventArgs e)
         {
-
+            if (pnlInventoryCanvas == null || DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            int width = Math.Max(660, ClientSize.Width - 48 - (VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0));
+            bool wide = width >= 1100;
+            int half = (width - 16) / 2;
+            int left = wide ? width - 432 : width;
+            int height = Math.Max(430, ClientSize.Height - 334);
+            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? 302 + height : 606 + height);
+            pnlStockAlerts.SetBounds(0, 92, half, 190);
+            pnlRecentActivity.SetBounds(half + 16, 92, half, 190);
+            pnlItemsStock.SetBounds(0, wide ? 302 : 400, left, height);
+            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, 302, wide ? 416 : width, 82);
+            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 400 : 416 + height, wide ? 416 : width, wide ? height - 98 : 190);
         }
 
-        private void btnAdjustStock_Click(object sender, EventArgs e)
+        private void ActionButton_Resize(object sender, EventArgs e)
         {
-
-        }
-
-        private void btnDeactivateItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnEditItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblSelectedItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnAddItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblSectionTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnItemsTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStockCheckTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnIssuanceTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStockLedgerTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOutOfStock_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblLowStock_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblTotalItems_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOutOfStockTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblLowStockTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblTotalItemsTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
+            var button = sender as Button;
+            if (button == null || button.Width < 24 || button.Height < 24) return;
+            const int diameter = 24;
+            using (var path = new GraphicsPath())
+            {
+                path.AddArc(0, 0, diameter, diameter, 180, 90);
+                path.AddArc(button.Width - diameter, 0, diameter, diameter, 270, 90);
+                path.AddArc(button.Width - diameter, button.Height - diameter, diameter, diameter, 0, 90);
+                path.AddArc(0, button.Height - diameter, diameter, diameter, 90, 90);
+                path.CloseFigure();
+                var previous = button.Region;
+                button.Region = new Region(path);
+                if (previous != null) previous.Dispose();
+            }
         }
     }
 }
