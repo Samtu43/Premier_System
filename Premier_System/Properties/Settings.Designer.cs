@@ -33,5 +33,16 @@ namespace Premier_System.Properties {
                 return ((string)(this["PremierDBConnectionString"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=THINKPADX280\\SQLEXPRESS;Initial Catalog=PremierDB;Integrated Security" +
+            "=True;Encrypt=True;TrustServerCertificate=True")]
+        public string PremierDBConnectionString1 {
+            get {
+                return ((string)(this["PremierDBConnectionString1"]));
+            }
+        }
     }
 }

@@ -30,133 +30,67 @@
         {
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.comboBox4 = new System.Windows.Forms.ComboBox();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.label13 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.label14 = new System.Windows.Forms.Label();
             this.btnPrint = new System.Windows.Forms.Button();
-            this.btnDraft = new System.Windows.Forms.Button();
-            this.textBox3 = new System.Windows.Forms.TextBox();
             this.pnlDetails = new System.Windows.Forms.Panel();
-            this.txtRemarks = new System.Windows.Forms.TextBox();
+            this.txtRequestor = new System.Windows.Forms.TextBox();
             this.txtPurpose = new System.Windows.Forms.TextBox();
-            this.lblRemarks = new System.Windows.Forms.Label();
             this.lblPurpose = new System.Windows.Forms.Label();
             this.cboDepartment = new System.Windows.Forms.ComboBox();
             this.lblDepartment = new System.Windows.Forms.Label();
-            this.cboRequestor = new System.Windows.Forms.ComboBox();
-            this.txtRequisitionDate = new System.Windows.Forms.TextBox();
+            this.txtRequestDate = new System.Windows.Forms.TextBox();
             this.txtRequisitionNo = new System.Windows.Forms.TextBox();
             this.lblRequestor = new System.Windows.Forms.Label();
             this.lblRequestDate = new System.Windows.Forms.Label();
             this.lblRequisitionNo = new System.Windows.Forms.Label();
             this.lblRequestDetails = new System.Windows.Forms.Label();
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.lblFormTitle = new System.Windows.Forms.Label();
+            this.btnCancelRequisition = new System.Windows.Forms.Button();
+            this.txtQuantity = new System.Windows.Forms.TextBox();
             this.lblItemsRequested = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.dgvItems = new System.Windows.Forms.DataGridView();
+            this.btnRemoveItem = new System.Windows.Forms.Button();
+            this.btnAddItem = new System.Windows.Forms.Button();
+            this.cboItem = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
+            this.btnSubmit = new System.Windows.Forms.Button();
+            this.btnResubmit = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.pnlDetails.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.comboBox4);
-            this.panel2.Controls.Add(this.textBox7);
-            this.panel2.Controls.Add(this.textBox8);
-            this.panel2.Controls.Add(this.label10);
-            this.panel2.Controls.Add(this.label11);
-            this.panel2.Controls.Add(this.label12);
+            this.panel2.Controls.Add(this.dataGridView1);
             this.panel2.Controls.Add(this.label13);
-            this.panel2.Location = new System.Drawing.Point(175, 606);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel2.Location = new System.Drawing.Point(20, 529);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(488, 98);
+            this.panel2.Size = new System.Drawing.Size(872, 112);
             this.panel2.TabIndex = 22;
             // 
-            // comboBox4
+            // dataGridView1
             // 
-            this.comboBox4.FormattingEnabled = true;
-            this.comboBox4.Location = new System.Drawing.Point(334, 64);
-            this.comboBox4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.comboBox4.Name = "comboBox4";
-            this.comboBox4.Size = new System.Drawing.Size(139, 21);
-            this.comboBox4.TabIndex = 6;
-            // 
-            // textBox7
-            // 
-            this.textBox7.Location = new System.Drawing.Point(171, 66);
-            this.textBox7.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.ReadOnly = true;
-            this.textBox7.Size = new System.Drawing.Size(139, 20);
-            this.textBox7.TabIndex = 5;
-            // 
-            // textBox8
-            // 
-            this.textBox8.Location = new System.Drawing.Point(15, 66);
-            this.textBox8.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.ReadOnly = true;
-            this.textBox8.Size = new System.Drawing.Size(139, 20);
-            this.textBox8.TabIndex = 4;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(332, 49);
-            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(65, 14);
-            this.label10.TabIndex = 3;
-            this.label10.Text = "Requestor";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(171, 49);
-            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(80, 14);
-            this.label11.TabIndex = 2;
-            this.label11.Text = "Request Date";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(13, 49);
-            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(89, 14);
-            this.label12.TabIndex = 1;
-            this.label12.Text = "Requisition No.";
+            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(16, 43);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(838, 59);
+            this.dataGridView1.TabIndex = 30;
             // 
             // label13
             // 
@@ -169,149 +103,26 @@
             this.label13.TabIndex = 0;
             this.label13.Text = "3. Approval History";
             // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(248, 165);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox1.Multiline = true;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(225, 87);
-            this.textBox1.TabIndex = 12;
-            // 
-            // textBox2
-            // 
-            this.textBox2.Location = new System.Drawing.Point(16, 165);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox2.Multiline = true;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(227, 87);
-            this.textBox2.TabIndex = 11;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(246, 150);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(57, 14);
-            this.label1.TabIndex = 10;
-            this.label1.Text = "Remarks";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(14, 150);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(54, 14);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "Purpose";
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(15, 115);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(458, 21);
-            this.comboBox1.TabIndex = 8;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(13, 100);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(72, 14);
-            this.label3.TabIndex = 7;
-            this.label3.Text = "Department";
-            // 
-            // comboBox2
-            // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(334, 64);
-            this.comboBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(139, 21);
-            this.comboBox2.TabIndex = 6;
-            // 
             // panel3
             // 
-            this.panel3.Controls.Add(this.comboBox3);
-            this.panel3.Controls.Add(this.textBox5);
-            this.panel3.Controls.Add(this.textBox6);
-            this.panel3.Controls.Add(this.label7);
-            this.panel3.Controls.Add(this.label8);
-            this.panel3.Controls.Add(this.label9);
+            this.panel3.Controls.Add(this.dataGridView2);
             this.panel3.Controls.Add(this.label14);
-            this.panel3.Location = new System.Drawing.Point(175, 709);
-            this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel3.Location = new System.Drawing.Point(20, 645);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(488, 98);
+            this.panel3.Size = new System.Drawing.Size(872, 112);
             this.panel3.TabIndex = 23;
             // 
-            // comboBox3
+            // dataGridView2
             // 
-            this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(334, 64);
-            this.comboBox3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(139, 21);
-            this.comboBox3.TabIndex = 6;
-            // 
-            // textBox5
-            // 
-            this.textBox5.Location = new System.Drawing.Point(171, 66);
-            this.textBox5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.ReadOnly = true;
-            this.textBox5.Size = new System.Drawing.Size(139, 20);
-            this.textBox5.TabIndex = 5;
-            // 
-            // textBox6
-            // 
-            this.textBox6.Location = new System.Drawing.Point(15, 66);
-            this.textBox6.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.ReadOnly = true;
-            this.textBox6.Size = new System.Drawing.Size(139, 20);
-            this.textBox6.TabIndex = 4;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(332, 49);
-            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(65, 14);
-            this.label7.TabIndex = 3;
-            this.label7.Text = "Requestor";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(171, 49);
-            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(80, 14);
-            this.label8.TabIndex = 2;
-            this.label8.Text = "Request Date";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(13, 49);
-            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(89, 14);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "Requisition No.";
+            this.dataGridView2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Location = new System.Drawing.Point(16, 43);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.Size = new System.Drawing.Size(838, 59);
+            this.dataGridView2.TabIndex = 31;
             // 
             // label14
             // 
@@ -326,82 +137,50 @@
             // 
             // btnPrint
             // 
-            this.btnPrint.Location = new System.Drawing.Point(607, 821);
-            this.btnPrint.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnPrint.Location = new System.Drawing.Point(465, 831);
+            this.btnPrint.Margin = new System.Windows.Forms.Padding(2);
             this.btnPrint.Name = "btnPrint";
             this.btnPrint.Size = new System.Drawing.Size(56, 19);
             this.btnPrint.TabIndex = 24;
             this.btnPrint.Text = "Print RF";
             this.btnPrint.UseVisualStyleBackColor = true;
             // 
-            // btnDraft
-            // 
-            this.btnDraft.Location = new System.Drawing.Point(509, 821);
-            this.btnDraft.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnDraft.Name = "btnDraft";
-            this.btnDraft.Size = new System.Drawing.Size(82, 19);
-            this.btnDraft.TabIndex = 26;
-            this.btnDraft.Text = "Save as draft";
-            this.btnDraft.UseVisualStyleBackColor = true;
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(171, 66);
-            this.textBox3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.ReadOnly = true;
-            this.textBox3.Size = new System.Drawing.Size(139, 20);
-            this.textBox3.TabIndex = 5;
-            // 
             // pnlDetails
             // 
-            this.pnlDetails.Controls.Add(this.txtRemarks);
+            this.pnlDetails.Controls.Add(this.txtRequestor);
             this.pnlDetails.Controls.Add(this.txtPurpose);
-            this.pnlDetails.Controls.Add(this.lblRemarks);
             this.pnlDetails.Controls.Add(this.lblPurpose);
             this.pnlDetails.Controls.Add(this.cboDepartment);
             this.pnlDetails.Controls.Add(this.lblDepartment);
-            this.pnlDetails.Controls.Add(this.cboRequestor);
-            this.pnlDetails.Controls.Add(this.txtRequisitionDate);
+            this.pnlDetails.Controls.Add(this.txtRequestDate);
             this.pnlDetails.Controls.Add(this.txtRequisitionNo);
             this.pnlDetails.Controls.Add(this.lblRequestor);
             this.pnlDetails.Controls.Add(this.lblRequestDate);
             this.pnlDetails.Controls.Add(this.lblRequisitionNo);
             this.pnlDetails.Controls.Add(this.lblRequestDetails);
-            this.pnlDetails.Location = new System.Drawing.Point(175, 52);
-            this.pnlDetails.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlDetails.Location = new System.Drawing.Point(20, 54);
+            this.pnlDetails.Margin = new System.Windows.Forms.Padding(2);
             this.pnlDetails.Name = "pnlDetails";
-            this.pnlDetails.Size = new System.Drawing.Size(488, 268);
+            this.pnlDetails.Size = new System.Drawing.Size(872, 243);
             this.pnlDetails.TabIndex = 20;
             // 
-            // txtRemarks
+            // txtRequestor
             // 
-            this.txtRemarks.Location = new System.Drawing.Point(248, 165);
-            this.txtRemarks.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtRemarks.Multiline = true;
-            this.txtRemarks.Name = "txtRemarks";
-            this.txtRemarks.Size = new System.Drawing.Size(225, 87);
-            this.txtRemarks.TabIndex = 12;
+            this.txtRequestor.Location = new System.Drawing.Point(334, 66);
+            this.txtRequestor.Margin = new System.Windows.Forms.Padding(2);
+            this.txtRequestor.Name = "txtRequestor";
+            this.txtRequestor.ReadOnly = true;
+            this.txtRequestor.Size = new System.Drawing.Size(139, 20);
+            this.txtRequestor.TabIndex = 13;
             // 
             // txtPurpose
             // 
             this.txtPurpose.Location = new System.Drawing.Point(16, 165);
-            this.txtPurpose.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtPurpose.Margin = new System.Windows.Forms.Padding(2);
             this.txtPurpose.Multiline = true;
             this.txtPurpose.Name = "txtPurpose";
-            this.txtPurpose.Size = new System.Drawing.Size(227, 87);
+            this.txtPurpose.Size = new System.Drawing.Size(457, 64);
             this.txtPurpose.TabIndex = 11;
-            // 
-            // lblRemarks
-            // 
-            this.lblRemarks.AutoSize = true;
-            this.lblRemarks.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRemarks.Location = new System.Drawing.Point(246, 150);
-            this.lblRemarks.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblRemarks.Name = "lblRemarks";
-            this.lblRemarks.Size = new System.Drawing.Size(57, 14);
-            this.lblRemarks.TabIndex = 10;
-            this.lblRemarks.Text = "Remarks";
             // 
             // lblPurpose
             // 
@@ -418,7 +197,7 @@
             // 
             this.cboDepartment.FormattingEnabled = true;
             this.cboDepartment.Location = new System.Drawing.Point(15, 115);
-            this.cboDepartment.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboDepartment.Margin = new System.Windows.Forms.Padding(2);
             this.cboDepartment.Name = "cboDepartment";
             this.cboDepartment.Size = new System.Drawing.Size(458, 21);
             this.cboDepartment.TabIndex = 8;
@@ -434,28 +213,19 @@
             this.lblDepartment.TabIndex = 7;
             this.lblDepartment.Text = "Department";
             // 
-            // cboRequestor
+            // txtRequestDate
             // 
-            this.cboRequestor.FormattingEnabled = true;
-            this.cboRequestor.Location = new System.Drawing.Point(334, 64);
-            this.cboRequestor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cboRequestor.Name = "cboRequestor";
-            this.cboRequestor.Size = new System.Drawing.Size(139, 21);
-            this.cboRequestor.TabIndex = 6;
-            // 
-            // txtRequisitionDate
-            // 
-            this.txtRequisitionDate.Location = new System.Drawing.Point(171, 66);
-            this.txtRequisitionDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtRequisitionDate.Name = "txtRequisitionDate";
-            this.txtRequisitionDate.ReadOnly = true;
-            this.txtRequisitionDate.Size = new System.Drawing.Size(139, 20);
-            this.txtRequisitionDate.TabIndex = 5;
+            this.txtRequestDate.Location = new System.Drawing.Point(171, 66);
+            this.txtRequestDate.Margin = new System.Windows.Forms.Padding(2);
+            this.txtRequestDate.Name = "txtRequestDate";
+            this.txtRequestDate.ReadOnly = true;
+            this.txtRequestDate.Size = new System.Drawing.Size(139, 20);
+            this.txtRequestDate.TabIndex = 5;
             // 
             // txtRequisitionNo
             // 
             this.txtRequisitionNo.Location = new System.Drawing.Point(15, 66);
-            this.txtRequisitionNo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtRequisitionNo.Margin = new System.Windows.Forms.Padding(2);
             this.txtRequisitionNo.Name = "txtRequisitionNo";
             this.txtRequisitionNo.ReadOnly = true;
             this.txtRequisitionNo.Size = new System.Drawing.Size(139, 20);
@@ -505,46 +275,35 @@
             this.lblRequestDetails.TabIndex = 0;
             this.lblRequestDetails.Text = "1. Request Details";
             // 
-            // lblTitle
+            // lblFormTitle
             // 
-            this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(136, 18);
-            this.lblTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(140, 19);
-            this.lblTitle.TabIndex = 19;
-            this.lblTitle.Text = "Requisition Form";
+            this.lblFormTitle.AutoSize = true;
+            this.lblFormTitle.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFormTitle.Location = new System.Drawing.Point(19, 20);
+            this.lblFormTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblFormTitle.Name = "lblFormTitle";
+            this.lblFormTitle.Size = new System.Drawing.Size(134, 19);
+            this.lblFormTitle.TabIndex = 19;
+            this.lblFormTitle.Text = "New Requisition";
             // 
-            // label4
+            // btnCancelRequisition
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(332, 49);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(65, 14);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Requestor";
+            this.btnCancelRequisition.Location = new System.Drawing.Point(261, 831);
+            this.btnCancelRequisition.Margin = new System.Windows.Forms.Padding(2);
+            this.btnCancelRequisition.Name = "btnCancelRequisition";
+            this.btnCancelRequisition.Size = new System.Drawing.Size(110, 19);
+            this.btnCancelRequisition.TabIndex = 25;
+            this.btnCancelRequisition.Text = "Cancel Requisition";
+            this.btnCancelRequisition.UseVisualStyleBackColor = true;
             // 
-            // btnCancel
+            // txtQuantity
             // 
-            this.btnCancel.Location = new System.Drawing.Point(439, 821);
-            this.btnCancel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(56, 19);
-            this.btnCancel.TabIndex = 25;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
-            // 
-            // textBox4
-            // 
-            this.textBox4.Location = new System.Drawing.Point(15, 66);
-            this.textBox4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.ReadOnly = true;
-            this.textBox4.Size = new System.Drawing.Size(139, 20);
-            this.textBox4.TabIndex = 4;
+            this.txtQuantity.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtQuantity.Location = new System.Drawing.Point(241, 65);
+            this.txtQuantity.Margin = new System.Windows.Forms.Padding(2);
+            this.txtQuantity.Name = "txtQuantity";
+            this.txtQuantity.Size = new System.Drawing.Size(69, 20);
+            this.txtQuantity.TabIndex = 4;
             // 
             // lblItemsRequested
             // 
@@ -564,66 +323,136 @@
             this.label6.Location = new System.Drawing.Point(13, 49);
             this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(89, 14);
+            this.label6.Size = new System.Drawing.Size(32, 14);
             this.label6.TabIndex = 1;
-            this.label6.Text = "Requisition No.";
+            this.label6.Text = "Item";
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.textBox2);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.comboBox1);
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.comboBox2);
-            this.panel1.Controls.Add(this.textBox3);
-            this.panel1.Controls.Add(this.textBox4);
-            this.panel1.Controls.Add(this.label4);
+            this.panel1.Controls.Add(this.dgvItems);
+            this.panel1.Controls.Add(this.btnRemoveItem);
+            this.panel1.Controls.Add(this.btnAddItem);
+            this.panel1.Controls.Add(this.cboItem);
+            this.panel1.Controls.Add(this.txtQuantity);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.lblItemsRequested);
-            this.panel1.Location = new System.Drawing.Point(175, 325);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Location = new System.Drawing.Point(20, 309);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(488, 276);
+            this.panel1.Size = new System.Drawing.Size(872, 216);
             this.panel1.TabIndex = 21;
+            // 
+            // dgvItems
+            // 
+            this.dgvItems.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvItems.Location = new System.Drawing.Point(15, 104);
+            this.dgvItems.Name = "dgvItems";
+            this.dgvItems.Size = new System.Drawing.Size(842, 98);
+            this.dgvItems.TabIndex = 29;
+            // 
+            // btnRemoveItem
+            // 
+            this.btnRemoveItem.Location = new System.Drawing.Point(392, 66);
+            this.btnRemoveItem.Margin = new System.Windows.Forms.Padding(2);
+            this.btnRemoveItem.Name = "btnRemoveItem";
+            this.btnRemoveItem.Size = new System.Drawing.Size(81, 19);
+            this.btnRemoveItem.TabIndex = 28;
+            this.btnRemoveItem.Text = "Remove Item";
+            this.btnRemoveItem.UseVisualStyleBackColor = true;
+            // 
+            // btnAddItem
+            // 
+            this.btnAddItem.Location = new System.Drawing.Point(314, 66);
+            this.btnAddItem.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddItem.Name = "btnAddItem";
+            this.btnAddItem.Size = new System.Drawing.Size(74, 19);
+            this.btnAddItem.TabIndex = 27;
+            this.btnAddItem.Text = "Add Item";
+            this.btnAddItem.UseVisualStyleBackColor = true;
+            // 
+            // cboItem
+            // 
+            this.cboItem.FormattingEnabled = true;
+            this.cboItem.Location = new System.Drawing.Point(15, 66);
+            this.cboItem.Margin = new System.Windows.Forms.Padding(2);
+            this.cboItem.Name = "cboItem";
+            this.cboItem.Size = new System.Drawing.Size(222, 21);
+            this.cboItem.TabIndex = 13;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Arial", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(171, 49);
+            this.label5.Location = new System.Drawing.Point(238, 49);
             this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(80, 14);
+            this.label5.Size = new System.Drawing.Size(52, 14);
             this.label5.TabIndex = 2;
-            this.label5.Text = "Request Date";
+            this.label5.Text = "Quantity";
+            // 
+            // btnSubmit
+            // 
+            this.btnSubmit.Location = new System.Drawing.Point(808, 831);
+            this.btnSubmit.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSubmit.Name = "btnSubmit";
+            this.btnSubmit.Size = new System.Drawing.Size(56, 19);
+            this.btnSubmit.TabIndex = 26;
+            this.btnSubmit.Text = "Submit";
+            this.btnSubmit.UseVisualStyleBackColor = true;
+            // 
+            // btnResubmit
+            // 
+            this.btnResubmit.Location = new System.Drawing.Point(649, 831);
+            this.btnResubmit.Margin = new System.Windows.Forms.Padding(2);
+            this.btnResubmit.Name = "btnResubmit";
+            this.btnResubmit.Size = new System.Drawing.Size(60, 19);
+            this.btnResubmit.TabIndex = 27;
+            this.btnResubmit.Text = "Resubmit";
+            this.btnResubmit.UseVisualStyleBackColor = true;
+            // 
+            // btnClose
+            // 
+            this.btnClose.Location = new System.Drawing.Point(119, 831);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(2);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(55, 19);
+            this.btnClose.TabIndex = 28;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
             // 
             // RequisitionForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 716);
-            this.Controls.Add(this.panel2);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.ClientSize = new System.Drawing.Size(920, 900);
+            this.Controls.Add(this.btnClose);
+            this.Controls.Add(this.btnResubmit);
             this.Controls.Add(this.panel3);
+            this.Controls.Add(this.btnSubmit);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.btnPrint);
-            this.Controls.Add(this.btnDraft);
             this.Controls.Add(this.pnlDetails);
-            this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.lblFormTitle);
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.btnCancelRequisition);
+            this.MinimumSize = new System.Drawing.Size(800, 720);
             this.Name = "RequisitionForm";
             this.Text = "Requisition Form";
-            this.Load += new System.EventHandler(this.RequisitionForm_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.pnlDetails.ResumeLayout(false);
             this.pnlDetails.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -633,53 +462,38 @@
 
         private System.Windows.Forms.ColorDialog colorDialog1;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.ComboBox comboBox4;
-        private System.Windows.Forms.TextBox textBox7;
-        private System.Windows.Forms.TextBox textBox8;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.ComboBox comboBox3;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Button btnPrint;
-        private System.Windows.Forms.Button btnDraft;
-        private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.Panel pnlDetails;
-        private System.Windows.Forms.TextBox txtRemarks;
         private System.Windows.Forms.TextBox txtPurpose;
-        private System.Windows.Forms.Label lblRemarks;
         private System.Windows.Forms.Label lblPurpose;
         private System.Windows.Forms.ComboBox cboDepartment;
         private System.Windows.Forms.Label lblDepartment;
-        private System.Windows.Forms.ComboBox cboRequestor;
-        private System.Windows.Forms.TextBox txtRequisitionDate;
+        private System.Windows.Forms.TextBox txtRequestDate;
         private System.Windows.Forms.TextBox txtRequisitionNo;
         private System.Windows.Forms.Label lblRequestor;
         private System.Windows.Forms.Label lblRequestDate;
         private System.Windows.Forms.Label lblRequisitionNo;
         private System.Windows.Forms.Label lblRequestDetails;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.Label lblFormTitle;
+        private System.Windows.Forms.Button btnCancelRequisition;
+        private System.Windows.Forms.TextBox txtQuantity;
         private System.Windows.Forms.Label lblItemsRequested;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox txtRequestor;
+        private System.Windows.Forms.ComboBox cboItem;
+        private System.Windows.Forms.Button btnAddItem;
+        private System.Windows.Forms.Button btnRemoveItem;
+        private System.Windows.Forms.DataGridView dgvItems;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.Button btnSubmit;
+        private System.Windows.Forms.Button btnResubmit;
+        private System.Windows.Forms.Button btnClose;
     }
 }
 

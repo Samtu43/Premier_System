@@ -1,115 +1,127 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using System.Linq;
+using System.Data.SqlClient;
 
 namespace Premier_System
 {
     public partial class InventoryControl : UserControl
     {
+           premier_dbDataContext db = new premier_dbDataContext(
+    Properties.Settings.Default.PremierDBConnectionString);
         public InventoryControl()
         {
             InitializeComponent();
+            this.Load += InventoryControl_Load;
         }
 
-        private void lblInventoryTitle_Click(object sender, EventArgs e)
+        private void InventoryControl_Load(object sender, EventArgs e)
         {
+            
+            if (DesignMode ||
+                LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            LoadItems();
+        }
+
+        private void LoadItems()
+        {
+            try
+            {
+                using (var db = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
+                {
+
+                    var items = db.Usp_items_get(null, null, true, false).ToList();
+
+                    dgvItems.AutoGenerateColumns = false;
+
+                    colItem.DataPropertyName = "item_name";
+                    colOnHand.DataPropertyName = "quantity_on_hand";
+                    colReserved.DataPropertyName = "reserved_qty";
+                    colAvailable.DataPropertyName = "available_qty";
+
+                    dgvItems.DataSource = items;
+
+                    lblItemsEmpty.Text = "No active items to display.";
+                    lblItemsEmpty.Visible = items.Count == 0;
+                    lblItemCount.Text = $"{items.Count} items";
+                    lblActiveItemCount.Text = $"Active items: {items.Count}";
+                }
+            }
+            catch (SqlException ex)
+            {
+                lblItemsEmpty.Text = "Unable to load inventory items.";
+                lblItemsEmpty.Visible = true;
+
+                MessageBox.Show(
+                    "Check your SQL Server connection.\n\n" + ex.Message,
+                    "Inventory",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
+
+
+        // All controls and their editable properties are in InventoryControl.Designer.cs.
+        // Only presentation behavior lives here; no inventory data or business logic.
+        private void InventoryControl_Resize(object sender, EventArgs e)
+        {
+            if (pnlInventoryCanvas == null || DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            int width = Math.Max(660, ClientSize.Width - 48 - (VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0));
+            bool wide = width >= 1100;
+            int half = (width - 16) / 2;
+            int left = wide ? width - 432 : width;
+            int height = Math.Max(430, ClientSize.Height - 334);
+            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? 302 + height : 606 + height);
+            pnlStockAlerts.SetBounds(0, 92, half, 190);
+            pnlRecentActivity.SetBounds(half + 16, 92, half, 190);
+            pnlItemsStock.SetBounds(0, wide ? 302 : 400, left, height);
+            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, 302, wide ? 416 : width, 82);
+            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 400 : 416 + height, wide ? 416 : width, wide ? height - 98 : 190);
+        }
+
+        private void dgvItems_CellClick(
+    object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow)
+                return;
+
+            using (var details = new ItemDetailsForm())
+            {
+                details.ShowDialog(this);
+            }
 
         }
 
-        private void btnAdjustStock_Click(object sender, EventArgs e)
+        private void ActionButton_Resize(object sender, EventArgs e)
         {
-
-        }
-
-        private void btnDeactivateItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnEditItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblSelectedItem_Click(object sender, EventArgs e)
-        {
-
+            var button = sender as Button;
+            if (button == null || button.Width < 24 || button.Height < 24) return;
+            const int diameter = 24;
+            using (var path = new GraphicsPath())
+            {
+                path.AddArc(0, 0, diameter, diameter, 180, 90);
+                path.AddArc(button.Width - diameter, 0, diameter, diameter, 270, 90);
+                path.AddArc(button.Width - diameter, button.Height - diameter, diameter, diameter, 0, 90);
+                path.AddArc(0, button.Height - diameter, diameter, diameter, 90, 90);
+                path.CloseFigure();
+                var previous = button.Region;
+                button.Region = new Region(path);
+                if (previous != null) previous.Dispose();
+            }
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblSectionTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnItemsTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStockCheckTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnIssuanceTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnStockLedgerTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOutOfStock_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblLowStock_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblTotalItems_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblOutOfStockTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblLowStockTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblTotalItemsTitle_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
+            using (var form = new AddItemForm())
+            {
+                form.ShowDialog(this);
+            }
         }
     }
 }
