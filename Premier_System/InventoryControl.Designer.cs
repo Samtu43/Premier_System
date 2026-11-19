@@ -11,7 +11,7 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlInventoryCanvas = new System.Windows.Forms.Panel();
             this.lblInventoryTitle = new System.Windows.Forms.Label();
             this.lblInventorySubtitle = new System.Windows.Forms.Label();
@@ -50,6 +50,7 @@
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
             this.lblNeedsAttentionEmpty = new System.Windows.Forms.Label();
             this.lblNeedsAttentionHint = new System.Windows.Forms.Label();
+            this.flpInventoryRequests = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlInventoryCanvas.SuspendLayout();
             this.pnlStockAlerts.SuspendLayout();
             this.pnlRecentActivity.SuspendLayout();
@@ -336,10 +337,10 @@
             this.dgvItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvItems.ColumnHeadersHeight = 38;
             this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -358,6 +359,7 @@
             this.dgvItems.Size = new System.Drawing.Size(880, 281);
             this.dgvItems.TabIndex = 5;
             this.dgvItems.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellClick);
+            this.dgvItems.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellContentClick);
             // 
             // colItem
             // 
@@ -500,6 +502,7 @@
             this.btnReleaseItems.TabIndex = 1;
             this.btnReleaseItems.Text = "Release";
             this.btnReleaseItems.UseVisualStyleBackColor = false;
+            this.btnReleaseItems.Click += new System.EventHandler(this.btnReleaseItems_Click);
             this.btnReleaseItems.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // btnInventoryRecords
@@ -524,6 +527,7 @@
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionTitle);
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionEmpty);
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionHint);
+            this.pnlNeedsAttention.Controls.Add(this.flpInventoryRequests);
             this.pnlNeedsAttention.Location = new System.Drawing.Point(936, 400);
             this.pnlNeedsAttention.Name = "pnlNeedsAttention";
             this.pnlNeedsAttention.Size = new System.Drawing.Size(416, 418);
@@ -565,6 +569,22 @@
             this.lblNeedsAttentionHint.TabIndex = 2;
             this.lblNeedsAttentionHint.Text = "Requests awaiting a stock check or release will appear here.";
             this.lblNeedsAttentionHint.UseMnemonic = false;
+            this.lblNeedsAttentionHint.Click += new System.EventHandler(this.InventoryRequest_Click);
+            // 
+            // flpInventoryRequests
+            // 
+            this.flpInventoryRequests.AccessibleName = "Inventory requests needing attention";
+            this.flpInventoryRequests.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flpInventoryRequests.AutoScroll = true;
+            this.flpInventoryRequests.BackColor = System.Drawing.Color.White;
+            this.flpInventoryRequests.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpInventoryRequests.Location = new System.Drawing.Point(20, 62);
+            this.flpInventoryRequests.Name = "flpInventoryRequests";
+            this.flpInventoryRequests.Size = new System.Drawing.Size(374, 334);
+            this.flpInventoryRequests.TabIndex = 3;
+            this.flpInventoryRequests.WrapContents = false;
             // 
             // InventoryControl
             // 
@@ -625,6 +645,7 @@
         private System.Windows.Forms.Button btnReleaseItems;
         private System.Windows.Forms.Button btnInventoryRecords;
         private System.Windows.Forms.Panel pnlNeedsAttention;
+        private System.Windows.Forms.FlowLayoutPanel flpInventoryRequests;
         private System.Windows.Forms.Label lblNeedsAttentionTitle;
         private System.Windows.Forms.Label lblNeedsAttentionEmpty;
         private System.Windows.Forms.Label lblNeedsAttentionHint;
