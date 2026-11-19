@@ -403,7 +403,7 @@
             this.Controls.Add(this.btnCancelRequisition);
             this.MinimumSize = new System.Drawing.Size(800, 720);
             this.Name = "RequisitionForm";
-            this.Text = "Requisition Form";
+            this.Text = "c";
             this.pnlDetails.ResumeLayout(false);
             this.pnlDetails.PerformLayout();
             this.panel1.ResumeLayout(false);
