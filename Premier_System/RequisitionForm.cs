@@ -105,6 +105,7 @@ namespace Premier_System
             txtPurpose.Text = Convert.ToString(row["purpose"]);
             headerRemarks = row["remarks"] == DBNull.Value ? null : Convert.ToString(row["remarks"]);
             var status = Convert.ToString(row["status_name"]);
+            btnPrint.Visible = status != "Cancelled";
             var isRequestor = Convert.ToInt32(row["requestor_id"]) == repository.CurrentUserId;
             var editable = userRole == "Admin" || isRequestor;
             var canEditReturnedRequisition = isRequestor && status == "For Revision";
@@ -150,7 +151,12 @@ namespace Premier_System
                 if (reviewMode)
                     dgvItems.Rows[index].Cells["Approved"].Value = line["approved_qty"] == DBNull.Value ? line["requested_qty"] : line["approved_qty"];
             }
-            dataGridView1.DataSource = repository.GetApprovals(requisitionId);
+            var approvals = repository.GetApprovals(requisitionId);
+            foreach (DataRow approval in approvals.Rows)
+                if (!String.Equals(Convert.ToString(approval["decision"]), "Revision Requested", StringComparison.OrdinalIgnoreCase))
+                    approval["remarks"] = DBNull.Value;
+            dataGridView1.DataSource = approvals;
+            ConfigureApprovalHistoryGrid();
             btnResubmit.Visible = reviewMode || canResubmit;
             btnResubmit.Enabled = reviewMode || canResubmit;
             if (reviewMode) btnResubmit.Text = "Return for Revision";
@@ -161,6 +167,27 @@ namespace Premier_System
             else btnSubmit.Click += Submit_Click;
             btnCancelRequisition.Click -= Cancel_Click;
             btnCancelRequisition.Click += Cancel_Click;
+        }
+
+        private void ConfigureApprovalHistoryGrid()
+        {
+            var visibleColumns = new[] { "approver_name", "requisition_no", "decision", "approval_date", "remarks" };
+            foreach (DataGridViewColumn column in dataGridView1.Columns)
+                column.Visible = Array.IndexOf(visibleColumns, column.Name) >= 0;
+            for (var i = 0; i < visibleColumns.Length; i++)
+                if (dataGridView1.Columns.Contains(visibleColumns[i]))
+                    dataGridView1.Columns[visibleColumns[i]].DisplayIndex = i;
+
+            if (dataGridView1.Columns.Contains("approver_name"))
+                dataGridView1.Columns["approver_name"].HeaderText = "Approver";
+            if (dataGridView1.Columns.Contains("requisition_no"))
+                dataGridView1.Columns["requisition_no"].HeaderText = "Requisition Number";
+            if (dataGridView1.Columns.Contains("decision"))
+                dataGridView1.Columns["decision"].HeaderText = "Decision";
+            if (dataGridView1.Columns.Contains("approval_date"))
+                dataGridView1.Columns["approval_date"].HeaderText = "Approval Date";
+            if (dataGridView1.Columns.Contains("remarks"))
+                dataGridView1.Columns["remarks"].HeaderText = "Remarks";
         }
 
         private void AddItem_Click(object sender, EventArgs e)
@@ -365,7 +392,13 @@ namespace Premier_System
         {
             if (requisitionId == 0) { Close(); return; }
             if (MessageBox.Show(this, "Cancel this requisition?", "Cancel requisition", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
-            try { repository.Cancel(requisitionId); DialogResult = DialogResult.OK; Close(); }
+            try
+            {
+                repository.Cancel(requisitionId);
+                btnPrint.Visible = false;
+                DialogResult = DialogResult.OK;
+                Close();
+            }
             catch (Exception ex) { MessageBox.Show(this, ex.Message, "Cancel failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
@@ -402,7 +435,8 @@ namespace Premier_System
                 {
                     printLines.Add(String.Format("{0}: {1} ({2})", Convert.ToString(approval["approver_name"]),
                         Convert.ToString(approval["decision"]), Convert.ToString(approval["approval_date"])));
-                    if (approval.Table.Columns.Contains("remarks") && approval["remarks"] != DBNull.Value)
+                    if (String.Equals(Convert.ToString(approval["decision"]), "Revision Requested", StringComparison.OrdinalIgnoreCase) &&
+                        approval.Table.Columns.Contains("remarks") && approval["remarks"] != DBNull.Value)
                         printLines.Add("Remarks: " + Convert.ToString(approval["remarks"]));
                 }
 
@@ -492,6 +526,7 @@ namespace Premier_System
             contentPanel.Controls.Add(pnlDetails);
             contentPanel.Controls.Add(panel1);
             contentPanel.Controls.Add(panel2);
+            panel2.Visible = requisitionId > 0;
 
             formLayout = new TableLayoutPanel
             {

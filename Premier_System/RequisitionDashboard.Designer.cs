@@ -17,10 +17,12 @@ namespace Premier_System
             this.pnlCardPending = new System.Windows.Forms.Panel();
             this.pnlCardRevision = new System.Windows.Forms.Panel();
             this.pnlCardApproved = new System.Windows.Forms.Panel();
+            this.pnlCardCancelled = new System.Windows.Forms.Panel();
             this.lblCardPendingCount = new System.Windows.Forms.Label();
             this.lblCardRevisionCount = new System.Windows.Forms.Label();
             this.lblCardProcurementCount = new System.Windows.Forms.Label();
             this.lblCardApprovedCount = new System.Windows.Forms.Label();
+            this.lblCardCancelledCount = new System.Windows.Forms.Label();
             this.panelTable = new System.Windows.Forms.Panel();
             this.dgvRequisitions = new System.Windows.Forms.DataGridView();
             this.cboStatusFilter = new System.Windows.Forms.ComboBox();
@@ -78,6 +80,13 @@ namespace Premier_System
             this.pnlCardApproved.Size = new System.Drawing.Size(200, 100);
             this.pnlCardApproved.TabIndex = 1;
             // 
+            // pnlCardCancelled
+            // 
+            this.pnlCardCancelled.Location = new System.Drawing.Point(0, 0);
+            this.pnlCardCancelled.Name = "pnlCardCancelled";
+            this.pnlCardCancelled.Size = new System.Drawing.Size(200, 100);
+            this.pnlCardCancelled.TabIndex = 2;
+            // 
             // lblCardPendingCount
             // 
             this.lblCardPendingCount.Location = new System.Drawing.Point(0, 0);
@@ -105,6 +114,13 @@ namespace Premier_System
             this.lblCardApprovedCount.Name = "lblCardApprovedCount";
             this.lblCardApprovedCount.Size = new System.Drawing.Size(100, 23);
             this.lblCardApprovedCount.TabIndex = 0;
+            // 
+            // lblCardCancelledCount
+            // 
+            this.lblCardCancelledCount.Location = new System.Drawing.Point(0, 0);
+            this.lblCardCancelledCount.Name = "lblCardCancelledCount";
+            this.lblCardCancelledCount.Size = new System.Drawing.Size(100, 23);
+            this.lblCardCancelledCount.TabIndex = 0;
             // 
             // panelTable
             // 
@@ -147,7 +163,8 @@ namespace Premier_System
             "All statuses",
             "Pending",
             "For Revision",
-            "Approved"});
+            "Approved",
+            "Cancelled"});
             this.cboStatusFilter.Location = new System.Drawing.Point(18, 43);
             this.cboStatusFilter.Name = "cboStatusFilter";
             this.cboStatusFilter.Size = new System.Drawing.Size(145, 21);
@@ -190,6 +207,7 @@ namespace Premier_System
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
             this.Controls.Add(this.pnlCardApproved);
+            this.Controls.Add(this.pnlCardCancelled);
             this.Controls.Add(this.pnlCardRevision);
             this.Controls.Add(this.panelTable);
             this.Controls.Add(this.pnlCardPending);
@@ -205,9 +223,9 @@ namespace Premier_System
 
         }
 
-        private System.Windows.Forms.Label lblDashboardTitle, lblCardPendingCount, lblCardRevisionCount, lblCardProcurementCount, lblCardApprovedCount, lblListTitle;
+        private System.Windows.Forms.Label lblDashboardTitle, lblCardPendingCount, lblCardRevisionCount, lblCardProcurementCount, lblCardApprovedCount, lblCardCancelledCount, lblListTitle;
         private System.Windows.Forms.Button btnNewRequisition, btnClearFilter;
-        private System.Windows.Forms.Panel pnlCardPending, pnlCardRevision, pnlCardApproved, panelTable;
+        private System.Windows.Forms.Panel pnlCardPending, pnlCardRevision, pnlCardApproved, pnlCardCancelled, panelTable;
         private System.Windows.Forms.DataGridView dgvRequisitions;
         private System.Windows.Forms.ComboBox cboStatusFilter;
         private System.Windows.Forms.TextBox txtSearch;
