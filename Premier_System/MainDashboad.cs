@@ -109,7 +109,6 @@ namespace Premier_System
 
     internal sealed class DashboardOverview : UserControl
     {
-        private readonly Panel lowStockCard;
         private readonly Panel purchaseOrdersCard;
 
         public DashboardOverview()
@@ -117,9 +116,7 @@ namespace Premier_System
             BackColor = Color.FromArgb(251, 244, 238);
             Padding = new Padding(24);
 
-            lowStockCard = CreateCard("Low Stock Items", "Item", "On hand", "Reorder", "Awaiting inventory data");
             purchaseOrdersCard = CreateCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
-            Controls.Add(lowStockCard);
             Controls.Add(purchaseOrdersCard);
             Resize += (sender, e) => LayoutCards();
             LayoutCards();
@@ -176,26 +173,11 @@ namespace Premier_System
 
         private void LayoutCards()
         {
-            const int gap = 16;
             var width = Math.Max(0, ClientSize.Width - Padding.Horizontal);
             var height = Math.Max(0, ClientSize.Height - Padding.Vertical);
 
-            if (width >= 800)
-            {
-                var cardWidth = (width - gap) / 2;
-                lowStockCard.SetBounds(Padding.Left, Padding.Top, cardWidth, height);
-                purchaseOrdersCard.SetBounds(Padding.Left + cardWidth + gap, Padding.Top, cardWidth, height);
-                LayoutGrid(lowStockCard, cardWidth, height);
-                LayoutGrid(purchaseOrdersCard, cardWidth, height);
-            }
-            else
-            {
-                var cardHeight = (height - gap) / 2;
-                lowStockCard.SetBounds(Padding.Left, Padding.Top, width, cardHeight);
-                purchaseOrdersCard.SetBounds(Padding.Left, Padding.Top + cardHeight + gap, width, cardHeight);
-                LayoutGrid(lowStockCard, width, cardHeight);
-                LayoutGrid(purchaseOrdersCard, width, cardHeight);
-            }
+            purchaseOrdersCard.SetBounds(Padding.Left, Padding.Top, width, height);
+            LayoutGrid(purchaseOrdersCard, width, height);
         }
 
         private static void LayoutGrid(Panel card, int width, int height)

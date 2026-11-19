@@ -2,7 +2,6 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Collections.Generic;
-using System.Xml.Linq;
 
 namespace Premier_System
 {
@@ -127,13 +126,21 @@ namespace Premier_System
 
         public void Review(int requisitionId, int approvalStatusId, string remarks, IDictionary<int, int> approvedQuantities)
         {
-            var xml = new XElement("lines");
+            var quantities = new DataTable();
+            quantities.Columns.Add("requisition_detail_id", typeof(int));
+            quantities.Columns.Add("approved_qty", typeof(int));
             if (approvedQuantities != null)
                 foreach (var entry in approvedQuantities)
-                    xml.Add(new XElement("line", new XElement("requisition_detail_id", entry.Key), new XElement("approved_qty", entry.Value)));
-            Execute("usp_requisition_review_linq", P("@requisition_id", SqlDbType.Int, requisitionId),
+                    quantities.Rows.Add(entry.Key, entry.Value);
+
+            var approvedQtyParameter = new SqlParameter("@approved_qty", SqlDbType.Structured)
+            {
+                TypeName = "dbo.t_approved_qty",
+                Value = quantities
+            };
+            Execute("usp_requisition_review", P("@requisition_id", SqlDbType.Int, requisitionId),
                 P("@reviewer_id", SqlDbType.Int, CurrentUserId), P("@approval_status_id", SqlDbType.Int, approvalStatusId),
-                P("@approved_qty_xml", SqlDbType.NVarChar, xml.ToString(), -1), P("@remarks", SqlDbType.VarChar, remarks, 500));
+                P("@remarks", SqlDbType.VarChar, remarks, 500), approvedQtyParameter);
         }
 
         public void AddLine(int requisitionId, int itemId, int quantity)

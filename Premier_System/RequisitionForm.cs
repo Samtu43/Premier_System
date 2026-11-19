@@ -4,6 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Data;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Drawing.Printing;
 
 namespace Premier_System
 {
@@ -20,6 +21,8 @@ namespace Premier_System
         private string headerRemarks;
         private readonly Dictionary<int, string> lineRemarks = new Dictionary<int, string>();
         private bool reviewMode;
+        private List<string> printLines;
+        private int printLineIndex;
 
         public RequisitionForm()
             : this(0)
@@ -40,10 +43,17 @@ namespace Premier_System
             btnAddItem.Click += AddItem_Click;
             btnRemoveItem.Click += RemoveItem_Click;
             btnSubmit.Click += Submit_Click;
+            btnResubmit.Click += ResubmitButton_Click;
             btnCancelRequisition.Click += (s, e) => { if (requisitionId == 0) Close(); };
             btnClose.Click += (s, e) => Close();
+            btnPrint.Click += Print_Click;
             btnResubmit.Enabled = false;
             btnResubmit.Visible = false;
+            btnResubmit.BackColor = Color.FromArgb(43, 83, 125);
+            btnResubmit.ForeColor = Color.White;
+            btnResubmit.FlatStyle = FlatStyle.Flat;
+            btnResubmit.FlatAppearance.BorderSize = 0;
+            btnResubmit.UseVisualStyleBackColor = false;
             btnCancelRequisition.Text = requisitionId == 0 ? "Discard" : "Cancel Requisition";
             txtRequestDate.Text = DateTime.Today.ToShortDateString();
             dgvItems.AllowUserToAddRows = false;
@@ -73,7 +83,6 @@ namespace Premier_System
                 cboItem.DisplayMember = "item_name";
                 cboItem.ValueMember = "item_id";
                 dataGridView1.DataSource = new DataTable();
-                dataGridView2.DataSource = new DataTable();
                 if (requisitionId > 0) LoadRequisition();
             }
             catch (Exception ex)
@@ -96,22 +105,25 @@ namespace Premier_System
             txtPurpose.Text = Convert.ToString(row["purpose"]);
             headerRemarks = row["remarks"] == DBNull.Value ? null : Convert.ToString(row["remarks"]);
             var status = Convert.ToString(row["status_name"]);
-            var editable = userRole == "Admin" || Convert.ToInt32(row["requestor_id"]) == repository.CurrentUserId;
+            var isRequestor = Convert.ToInt32(row["requestor_id"]) == repository.CurrentUserId;
+            var editable = userRole == "Admin" || isRequestor;
+            var canEditReturnedRequisition = isRequestor && status == "For Revision";
             reviewMode = (userRole == "Admin" || userRole == "Department Head" || userRole == "Staff In Charge") && status == "Pending" &&
                 Convert.ToInt32(row["requestor_id"]) != repository.CurrentUserId;
-            btnSubmit.Visible = requisitionId == 0 || reviewMode || (editable && (status == "Pending" || status == "For Revision"));
+            btnSubmit.Visible = reviewMode;
             btnSubmit.Text = reviewMode ? "Approve" : (requisitionId == 0 ? "Submit" : "Save Changes");
-            btnResubmit.Visible = editable && status == "For Revision";
+            var canResubmit = canEditReturnedRequisition;
+            btnResubmit.Visible = canResubmit;
+            if (canResubmit) btnResubmit.Text = "Resubmit";
             if (reviewMode)
             {
                 btnResubmit.Visible = true;
                 btnResubmit.Text = "Return for Revision";
             }
-            btnResubmit.Enabled = btnResubmit.Visible;
             btnCancelRequisition.Visible = editable && status != "Cancelled" && status != "Fulfilled";
             cboDepartment.Enabled = false;
-            txtPurpose.ReadOnly = reviewMode || !(editable && (status == "Pending" || status == "For Revision"));
-            dgvItems.ReadOnly = !reviewMode && !(editable && (status == "Pending" || status == "For Revision"));
+            txtPurpose.ReadOnly = reviewMode || !canEditReturnedRequisition;
+            dgvItems.ReadOnly = !reviewMode && !canEditReturnedRequisition;
             cboItem.Enabled = !reviewMode && txtPurpose.ReadOnly == false;
             txtQuantity.Enabled = cboItem.Enabled;
             btnAddItem.Enabled = cboItem.Enabled;
@@ -125,12 +137,11 @@ namespace Premier_System
             }
             else
             {
-                btnSubmit.Visible = editable && (status == "Pending" || status == "For Revision");
+                btnSubmit.Visible = false;
                 btnSubmit.Enabled = btnSubmit.Visible;
             }
             dgvItems.Rows.Clear();
             var lines = repository.GetDetails(requisitionId);
-            dataGridView2.DataSource = repository.GetIssuances(requisitionId);
             foreach (DataRow line in lines.Rows)
             {
                 var index = dgvItems.Rows.Add(Convert.ToInt32(line["item_id"]), Convert.ToInt32(line["requisition_detail_id"]), Convert.ToString(line["item_name"]), Convert.ToInt32(line["requested_qty"]));
@@ -140,13 +151,14 @@ namespace Premier_System
                     dgvItems.Rows[index].Cells["Approved"].Value = line["approved_qty"] == DBNull.Value ? line["requested_qty"] : line["approved_qty"];
             }
             dataGridView1.DataSource = repository.GetApprovals(requisitionId);
-            dataGridView2.DataSource = new DataTable();
+            btnResubmit.Visible = reviewMode || canResubmit;
+            btnResubmit.Enabled = reviewMode || canResubmit;
+            if (reviewMode) btnResubmit.Text = "Return for Revision";
+            else if (canResubmit) btnResubmit.Text = "Resubmit";
+            btnResubmit.BringToFront();
             btnSubmit.Click -= Submit_Click;
             if (reviewMode) btnSubmit.Click += Review_Click;
             else btnSubmit.Click += Submit_Click;
-            btnResubmit.Click -= Resubmit_Click;
-            if (reviewMode) btnResubmit.Click += ReviewForRevision_Click;
-            else btnResubmit.Click += Resubmit_Click;
             btnCancelRequisition.Click -= Cancel_Click;
             btnCancelRequisition.Click += Cancel_Click;
         }
@@ -256,8 +268,51 @@ namespace Premier_System
 
         private void Resubmit_Click(object sender, EventArgs e)
         {
-            try { repository.Resubmit(requisitionId); DialogResult = DialogResult.OK; Close(); }
+            try
+            {
+                SaveRequisitionEdits();
+                repository.Resubmit(requisitionId);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
             catch (Exception ex) { MessageBox.Show(this, ex.Message, "Resubmit failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        private void SaveRequisitionEdits()
+        {
+            if (String.IsNullOrWhiteSpace(txtPurpose.Text) || dgvItems.Rows.Count == 0)
+                throw new InvalidOperationException("Enter a purpose and keep at least one item before resubmitting.");
+
+            repository.Update(requisitionId, txtPurpose.Text.Trim(), headerRemarks);
+            var originalIds = new HashSet<int>();
+            foreach (DataRow original in repository.GetDetails(requisitionId).Rows)
+                originalIds.Add(Convert.ToInt32(original["requisition_detail_id"]));
+
+            var currentIds = new HashSet<int>();
+            foreach (DataGridViewRow row in dgvItems.Rows)
+            {
+                var detailValue = row.Cells["DetailId"].Value;
+                var quantity = Convert.ToInt32(row.Cells["Quantity"].Value);
+                if (detailValue == null || detailValue == DBNull.Value)
+                    repository.AddLine(requisitionId, Convert.ToInt32(row.Cells["ItemId"].Value), quantity);
+                else
+                {
+                    var lineId = Convert.ToInt32(detailValue);
+                    currentIds.Add(lineId);
+                    string remarks;
+                    lineRemarks.TryGetValue(lineId, out remarks);
+                    repository.UpdateLine(lineId, quantity, remarks);
+                }
+            }
+
+            foreach (var lineId in originalIds)
+                if (!currentIds.Contains(lineId)) repository.DeleteLine(lineId);
+        }
+
+        private void ResubmitButton_Click(object sender, EventArgs e)
+        {
+            if (reviewMode) ReviewForRevision_Click(sender, e);
+            else Resubmit_Click(sender, e);
         }
 
         private void ReviewForRevision_Click(object sender, EventArgs e)
@@ -314,6 +369,78 @@ namespace Premier_System
             catch (Exception ex) { MessageBox.Show(this, ex.Message, "Cancel failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
+        private void Print_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                printLines = new List<string>
+                {
+                    "PREMIER SYSTEM - REQUISITION FORM",
+                    "Requisition No.: " + (String.IsNullOrWhiteSpace(txtRequisitionNo.Text) ? "(not submitted)" : txtRequisitionNo.Text),
+                    "Request Date: " + txtRequestDate.Text,
+                    "Requestor: " + txtRequestor.Text,
+                    "Department: " + cboDepartment.Text,
+                    "Purpose: " + txtPurpose.Text,
+                    "",
+                    "ITEMS",
+                    "Item                                      Requested     Approved"
+                };
+
+                foreach (DataGridViewRow row in dgvItems.Rows)
+                {
+                    if (row.IsNewRow) continue;
+                    var itemName = Convert.ToString(row.Cells["Item"].Value);
+                    if (itemName.Length > 40) itemName = itemName.Substring(0, 37) + "...";
+                    var requested = Convert.ToString(row.Cells["Quantity"].Value);
+                    var approved = dgvItems.Columns.Contains("Approved") ? Convert.ToString(row.Cells["Approved"].Value) : "-";
+                    printLines.Add(String.Format("{0,-42}{1,9}{2,14}", itemName, requested, approved));
+                }
+
+                printLines.Add("");
+                printLines.Add("Approval history");
+                foreach (DataRow approval in repository.GetApprovals(requisitionId).Rows)
+                {
+                    printLines.Add(String.Format("{0}: {1} ({2})", Convert.ToString(approval["approver_name"]),
+                        Convert.ToString(approval["decision"]), Convert.ToString(approval["approval_date"])));
+                    if (approval.Table.Columns.Contains("remarks") && approval["remarks"] != DBNull.Value)
+                        printLines.Add("Remarks: " + Convert.ToString(approval["remarks"]));
+                }
+
+                printLineIndex = 0;
+                using (var document = new PrintDocument())
+                using (var preview = new PrintPreviewDialog { Document = document, Width = 900, Height = 700 })
+                {
+                    document.DocumentName = "Requisition " + txtRequisitionNo.Text;
+                    document.PrintPage += PrintPage;
+                    preview.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not prepare the requisition for printing.\n\n" + ex.Message,
+                    "Print failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void PrintPage(object sender, PrintPageEventArgs e)
+        {
+            using (var font = new Font("Consolas", 10F))
+            using (var headingFont = new Font("Consolas", 12F, FontStyle.Bold))
+            using (var brush = new SolidBrush(Color.Black))
+            {
+                float y = e.MarginBounds.Top;
+                var lineHeight = font.GetHeight(e.Graphics) + 4;
+                while (printLineIndex < printLines.Count && y + lineHeight <= e.MarginBounds.Bottom)
+                {
+                    var line = printLines[printLineIndex++];
+                    var currentFont = printLineIndex == 1 ? headingFont : font;
+                    e.Graphics.DrawString(line, currentFont, brush, e.MarginBounds.Left, y);
+                    y += lineHeight;
+                }
+                e.HasMorePages = printLineIndex < printLines.Count;
+            }
+        }
+
         private void BuildResponsiveLayout()
         {
             // Move the existing controls into layout containers. The controls themselves
@@ -365,7 +492,6 @@ namespace Premier_System
             contentPanel.Controls.Add(pnlDetails);
             contentPanel.Controls.Add(panel1);
             contentPanel.Controls.Add(panel2);
-            contentPanel.Controls.Add(panel3);
 
             formLayout = new TableLayoutPanel
             {
@@ -390,12 +516,10 @@ namespace Premier_System
             pnlDetails.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
             pnlDetails.Padding = new Padding(0);
             panel1.Padding = new Padding(0);
             panel2.Padding = new Padding(0);
-            panel3.Padding = new Padding(0);
 
             // Keep detail fields aligned while the section grows or shrinks horizontally.
             txtRequisitionNo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -406,7 +530,6 @@ namespace Premier_System
 
             dgvItems.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
             dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
-            dataGridView2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
 
             contentPanel.Resize += (sender, e) => LayoutSections();
             DpiChanged += (sender, e) =>
@@ -448,10 +571,6 @@ namespace Premier_System
 
             panel2.SetBounds(left, y, sectionWidth, S(112));
             dataGridView1.SetBounds(S(16), S(43), sectionWidth - S(34), S(59));
-            y += panel2.Height + sectionGap;
-
-            panel3.SetBounds(left, y, sectionWidth, S(112));
-            dataGridView2.SetBounds(S(16), S(43), sectionWidth - S(34), S(59));
         }
 
         private void LayoutDetails(int sectionWidth)
@@ -512,13 +631,13 @@ namespace Premier_System
             lblFormTitle.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
             lblFormTitle.ForeColor = slate;
 
-            foreach (var card in new[] { pnlDetails, panel1, panel2, panel3 })
+            foreach (var card in new[] { pnlDetails, panel1, panel2 })
             {
                 card.BackColor = Color.White;
                 card.BorderStyle = BorderStyle.FixedSingle;
             }
 
-            foreach (var heading in new[] { lblRequestDetails, lblItemsRequested, label13, label14 })
+            foreach (var heading in new[] { lblRequestDetails, lblItemsRequested, label13 })
             {
                 heading.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
                 heading.ForeColor = blue;
@@ -532,7 +651,6 @@ namespace Premier_System
 
             StyleGrid(dgvItems);
             StyleGrid(dataGridView1);
-            StyleGrid(dataGridView2);
 
             StyleButton(btnSubmit, blue, Color.White);
             StyleButton(btnResubmit, blue, Color.White);

@@ -31,7 +31,7 @@ GO
 CREATE INDEX ix_mov_item_date         ON inventory_movement(item_id, movement_date);
 GO
 /* ---------- 6. VIEW, INDEXES, SEED DATA ---------- */
-CREATE VIEW v_item_stsock AS
+CREATE VIEW v_item_stock AS
 SELECT i.item_id, i.quantity_on_hand,
        ISNULL(r.reserved,0)                    AS reserved_qty,
        i.quantity_on_hand - ISNULL(r.reserved,0) AS available_qty
