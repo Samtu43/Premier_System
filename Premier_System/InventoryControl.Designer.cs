@@ -47,6 +47,7 @@
             this.btnReleaseItems = new System.Windows.Forms.Button();
             this.btnInventoryRecords = new System.Windows.Forms.Button();
             this.pnlNeedsAttention = new System.Windows.Forms.Panel();
+            this.flpInventoryRequests = new System.Windows.Forms.FlowLayoutPanel();
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
             this.lblNeedsAttentionEmpty = new System.Windows.Forms.Label();
             this.lblNeedsAttentionHint = new System.Windows.Forms.Label();
@@ -524,11 +525,25 @@
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionTitle);
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionEmpty);
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionHint);
+            this.pnlNeedsAttention.Controls.Add(this.flpInventoryRequests);
             this.pnlNeedsAttention.Location = new System.Drawing.Point(936, 400);
             this.pnlNeedsAttention.Name = "pnlNeedsAttention";
             this.pnlNeedsAttention.Size = new System.Drawing.Size(416, 418);
             this.pnlNeedsAttention.TabIndex = 7;
             // 
+            //
+            // flpInventoryRequests
+            //
+            this.flpInventoryRequests.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.flpInventoryRequests.AutoScroll = true;
+            this.flpInventoryRequests.BackColor = System.Drawing.Color.White;
+            this.flpInventoryRequests.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpInventoryRequests.Location = new System.Drawing.Point(20, 62);
+            this.flpInventoryRequests.Name = "flpInventoryRequests";
+            this.flpInventoryRequests.Size = new System.Drawing.Size(374, 334);
+            this.flpInventoryRequests.TabIndex = 3;
+            this.flpInventoryRequests.WrapContents = false;
+            this.flpInventoryRequests.AccessibleName = "Inventory requests needing attention";
             // lblNeedsAttentionTitle
             // 
             this.lblNeedsAttentionTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
@@ -625,6 +640,7 @@
         private System.Windows.Forms.Button btnReleaseItems;
         private System.Windows.Forms.Button btnInventoryRecords;
         private System.Windows.Forms.Panel pnlNeedsAttention;
+        private System.Windows.Forms.FlowLayoutPanel flpInventoryRequests;
         private System.Windows.Forms.Label lblNeedsAttentionTitle;
         private System.Windows.Forms.Label lblNeedsAttentionEmpty;
         private System.Windows.Forms.Label lblNeedsAttentionHint;
