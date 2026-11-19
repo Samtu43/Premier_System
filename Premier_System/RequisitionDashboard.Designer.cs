@@ -16,20 +16,17 @@ namespace Premier_System
             this.btnNewRequisition = new System.Windows.Forms.Button();
             this.pnlCardPending = new System.Windows.Forms.Panel();
             this.pnlCardRevision = new System.Windows.Forms.Panel();
-            this.pnlCardProcurement = new System.Windows.Forms.Panel();
-            this.pnlCardFulfilled = new System.Windows.Forms.Panel();
+            this.pnlCardApproved = new System.Windows.Forms.Panel();
             this.lblCardPendingCount = new System.Windows.Forms.Label();
             this.lblCardRevisionCount = new System.Windows.Forms.Label();
             this.lblCardProcurementCount = new System.Windows.Forms.Label();
-            this.lblCardFulfilledCount = new System.Windows.Forms.Label();
+            this.lblCardApprovedCount = new System.Windows.Forms.Label();
             this.panelTable = new System.Windows.Forms.Panel();
             this.dgvRequisitions = new System.Windows.Forms.DataGridView();
             this.cboStatusFilter = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblListTitle = new System.Windows.Forms.Label();
             this.btnClearFilter = new System.Windows.Forms.Button();
-            this.pnlCardPending.SuspendLayout();
-            this.pnlCardRevision.SuspendLayout();
             this.panelTable.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequisitions)).BeginInit();
             this.SuspendLayout();
@@ -74,19 +71,12 @@ namespace Premier_System
             this.pnlCardRevision.Size = new System.Drawing.Size(200, 100);
             this.pnlCardRevision.TabIndex = 3;
             // 
-            // pnlCardProcurement
+            // pnlCardApproved
             // 
-            this.pnlCardProcurement.Location = new System.Drawing.Point(131, 48);
-            this.pnlCardProcurement.Name = "pnlCardProcurement";
-            this.pnlCardProcurement.Size = new System.Drawing.Size(200, 100);
-            this.pnlCardProcurement.TabIndex = 2;
-            // 
-            // pnlCardFulfilled
-            // 
-            this.pnlCardFulfilled.Location = new System.Drawing.Point(366, 57);
-            this.pnlCardFulfilled.Name = "pnlCardFulfilled";
-            this.pnlCardFulfilled.Size = new System.Drawing.Size(200, 100);
-            this.pnlCardFulfilled.TabIndex = 1;
+            this.pnlCardApproved.Location = new System.Drawing.Point(366, 57);
+            this.pnlCardApproved.Name = "pnlCardApproved";
+            this.pnlCardApproved.Size = new System.Drawing.Size(200, 100);
+            this.pnlCardApproved.TabIndex = 1;
             // 
             // lblCardPendingCount
             // 
@@ -109,12 +99,12 @@ namespace Premier_System
             this.lblCardProcurementCount.Size = new System.Drawing.Size(100, 23);
             this.lblCardProcurementCount.TabIndex = 0;
             // 
-            // lblCardFulfilledCount
+            // lblCardApprovedCount
             // 
-            this.lblCardFulfilledCount.Location = new System.Drawing.Point(0, 0);
-            this.lblCardFulfilledCount.Name = "lblCardFulfilledCount";
-            this.lblCardFulfilledCount.Size = new System.Drawing.Size(100, 23);
-            this.lblCardFulfilledCount.TabIndex = 0;
+            this.lblCardApprovedCount.Location = new System.Drawing.Point(0, 0);
+            this.lblCardApprovedCount.Name = "lblCardApprovedCount";
+            this.lblCardApprovedCount.Size = new System.Drawing.Size(100, 23);
+            this.lblCardApprovedCount.TabIndex = 0;
             // 
             // panelTable
             // 
@@ -157,8 +147,7 @@ namespace Premier_System
             "All statuses",
             "Pending",
             "For Revision",
-            "For Procurement",
-            "Fulfilled"});
+            "Approved"});
             this.cboStatusFilter.Location = new System.Drawing.Point(18, 43);
             this.cboStatusFilter.Name = "cboStatusFilter";
             this.cboStatusFilter.Size = new System.Drawing.Size(145, 21);
@@ -200,8 +189,7 @@ namespace Premier_System
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
-            this.Controls.Add(this.pnlCardFulfilled);
-            this.Controls.Add(this.pnlCardProcurement);
+            this.Controls.Add(this.pnlCardApproved);
             this.Controls.Add(this.pnlCardRevision);
             this.Controls.Add(this.panelTable);
             this.Controls.Add(this.pnlCardPending);
@@ -209,8 +197,6 @@ namespace Premier_System
             this.Controls.Add(this.lblDashboardTitle);
             this.Name = "RequisitionDashboard";
             this.Size = new System.Drawing.Size(590, 435);
-            this.pnlCardPending.ResumeLayout(false);
-            this.pnlCardRevision.ResumeLayout(false);
             this.panelTable.ResumeLayout(false);
             this.panelTable.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequisitions)).EndInit();
@@ -219,9 +205,9 @@ namespace Premier_System
 
         }
 
-        private System.Windows.Forms.Label lblDashboardTitle, lblCardPendingCount, lblCardRevisionCount, lblCardProcurementCount, lblCardFulfilledCount, lblListTitle;
+        private System.Windows.Forms.Label lblDashboardTitle, lblCardPendingCount, lblCardRevisionCount, lblCardProcurementCount, lblCardApprovedCount, lblListTitle;
         private System.Windows.Forms.Button btnNewRequisition, btnClearFilter;
-        private System.Windows.Forms.Panel pnlCardPending, pnlCardRevision, pnlCardProcurement, pnlCardFulfilled, panelTable;
+        private System.Windows.Forms.Panel pnlCardPending, pnlCardRevision, pnlCardApproved, panelTable;
         private System.Windows.Forms.DataGridView dgvRequisitions;
         private System.Windows.Forms.ComboBox cboStatusFilter;
         private System.Windows.Forms.TextBox txtSearch;

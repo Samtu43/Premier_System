@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -42,13 +42,11 @@ namespace Premier_System
         {
             ConfigureCard(pnlCardPending, lblCardPendingCount, "Pending");
             ConfigureCard(pnlCardRevision, lblCardRevisionCount, "For Revision");
-            ConfigureCard(pnlCardProcurement, lblCardProcurementCount, "For Procurement");
-            ConfigureCard(pnlCardFulfilled, lblCardFulfilledCount, "Fulfilled");
+            ConfigureCard(pnlCardApproved, lblCardApprovedCount, "Approved");
 
             pnlCardPending.Click += FilterCard_Click;
             pnlCardRevision.Click += FilterCard_Click;
-            pnlCardProcurement.Click += FilterCard_Click;
-            pnlCardFulfilled.Click += FilterCard_Click;
+            pnlCardApproved.Click += FilterCard_Click;
             LayoutCards();
         }
 
@@ -57,7 +55,7 @@ namespace Premier_System
             const int left = 20;
             const int gap = 10;
             const int right = 20;
-            var cards = new[] { pnlCardPending, pnlCardRevision, pnlCardProcurement, pnlCardFulfilled };
+            var cards = new[] { pnlCardPending, pnlCardRevision, pnlCardApproved };
             var cardWidth = Math.Max(128, (ClientSize.Width - left - right - gap * (cards.Length - 1)) / cards.Length);
 
             for (var i = 0; i < cards.Length; i++)
@@ -198,7 +196,7 @@ namespace Premier_System
             lblCardPendingCount.Text = requisitions.Select("Status = 'Pending'").Length.ToString();
             lblCardRevisionCount.Text = requisitions.Select("Status = 'For Revision'").Length.ToString();
             lblCardProcurementCount.Text = requisitions.Select("Status = 'For Procurement'").Length.ToString();
-            lblCardFulfilledCount.Text = requisitions.Select("Status = 'Fulfilled'").Length.ToString();
+            lblCardApprovedCount.Text = requisitions.Select("Status = 'Approved'").Length.ToString();
         }
 
         private void LoadRequisitions()

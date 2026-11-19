@@ -823,7 +823,7 @@
     <Parameter Name="user_id" Type="System.Int32" DbType="Int" />
     <Return Type="System.Int32" DbType="Int" />
   </Function>
-  <Function Name="dbo.usp_requisition_review_linq" Method="Usp_requisition_review_linq">
+  <Function Name="dbo.usp_requisition_review_linq" Method="usp_requisition_review_linq">
     <Parameter Name="requisition_id" Type="System.Int32" DbType="Int" />
     <Parameter Name="reviewer_id" Type="System.Int32" DbType="Int" />
     <Parameter Name="approval_status_id" Type="System.Int32" DbType="Int" />

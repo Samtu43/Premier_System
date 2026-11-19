@@ -690,7 +690,7 @@ namespace Premier_System
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_requisition_review_linq")]
 		[return: global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")]
-		public int Usp_requisition_review_linq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> requisition_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> reviewer_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> approval_status_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string approved_qty_xml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(500)")] string remarks)
+		public int usp_requisition_review_linq([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> requisition_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> reviewer_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> approval_status_id, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(MAX)")] string approved_qty_xml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(500)")] string remarks)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requisition_id, reviewer_id, approval_status_id, approved_qty_xml, remarks);
 			return ((int)(result.ReturnValue));
