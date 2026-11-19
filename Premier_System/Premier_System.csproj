@@ -9,6 +9,8 @@
     <RootNamespace>Premier_System</RootNamespace>
     <AssemblyName>Premier_System</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <GenerateResourceMSBuildArchitecture>CurrentArchitecture</GenerateResourceMSBuildArchitecture>
+    <GenerateResourceMSBuildRuntime>CurrentRuntime</GenerateResourceMSBuildRuntime>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
@@ -69,6 +71,14 @@
       <DependentUpon>QuotationEditor.cs</DependentUpon>
     </Compile>
     <Compile Include="PurchasingDemoData.cs" />
+    <Compile Include="RequisitionRepository.cs" />
+    <Compile Include="AuthenticationService.cs" />
+    <Compile Include="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="dashboard.resx">
       <DependentUpon>dashboard.cs</DependentUpon>
     </EmbeddedResource>
@@ -151,6 +161,9 @@
     <Compile Include="TestingSam.Designer.cs">
       <DependentUpon>TestingSam.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="PurchaseRequestForm.resx">
+      <DependentUpon>PurchaseRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RequisitionDashboard.resx">
       <DependentUpon>RequisitionDashboard.cs</DependentUpon>
     </EmbeddedResource>
