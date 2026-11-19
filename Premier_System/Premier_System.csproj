@@ -103,6 +103,9 @@
     <Compile Include="Supplier.Designer.cs">
       <DependentUpon>Supplier.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="PurchaseRequestForm.resx">
+      <DependentUpon>PurchaseRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="RequisitionDashboard.resx">
       <DependentUpon>RequisitionDashboard.cs</DependentUpon>
     </EmbeddedResource>
