@@ -16,7 +16,7 @@ namespace Premier_System
         {
             InitializeComponent();
             this.Load += InventoryControl_Load;
-            LoadInventoryRequests();
+            
 
         }
 
@@ -28,6 +28,7 @@ namespace Premier_System
                 return;
 
             LoadItems();
+            LoadInventoryRequests();
         }
 
         private void LoadItems()
@@ -127,6 +128,8 @@ namespace Premier_System
                     };
 
                     button.FlatAppearance.BorderSize = 0;
+                    button.Cursor = Cursors.Hand;
+                    button.Click += InventoryRequest_Click;
 
                     flpInventoryRequests.Controls.Add(button);
                 }
@@ -180,6 +183,8 @@ namespace Premier_System
 
         }
 
+
+
         private void ActionButton_Resize(object sender, EventArgs e)
         {
             var button = sender as Button;
@@ -198,12 +203,39 @@ namespace Premier_System
             }
         }
 
+        private void InventoryRequest_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReleaseItemsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+
+        /*----------------------------
+        BUTTONS
+         ___________________________*/
+
+        private void btnReleaseItems_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReleaseItemsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
         private void btnAddItem_Click(object sender, EventArgs e)
+
+
         {
             using (var form = new AddItemForm())
             {
                 form.ShowDialog(this);
             }
+        }
+
+        private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

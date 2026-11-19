@@ -94,6 +94,15 @@
     <Compile Include="RequisitionForm.Designer.cs">
       <DependentUpon>RequisitionForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReleaseItemsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReleaseItemsForm.Designer.cs">
+      <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ReleaseItemsForm.resx">
+      <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="AddItemForm.cs">
       <SubType>Form</SubType>
     </Compile>
