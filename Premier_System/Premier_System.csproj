@@ -60,6 +60,7 @@
     <Compile Include="PurchaseOrderForm.Designer.cs">
       <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="PurchaseRequestRepository.cs" />
     <Compile Include="QuotationEditor.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -97,6 +98,12 @@
     <Compile Include="PurchaseRequestForm.Designer.cs">
       <DependentUpon>PurchaseRequestForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="PurchaseRequestReviewDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PurchaseRequestReviewDialog.Designer.cs">
+      <DependentUpon>PurchaseRequestReviewDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SupplierForm.cs">
@@ -116,12 +123,6 @@
     </Compile>
     <Compile Include="TestingSam.Designer.cs">
       <DependentUpon>TestingSam.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Supplier.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Supplier.Designer.cs">
-      <DependentUpon>Supplier.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="dashboard.resx">
       <DependentUpon>dashboard.cs</DependentUpon>
@@ -153,9 +154,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Supplier.resx">
-      <DependentUpon>Supplier.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="SupplierForm.resx">
       <DependentUpon>SupplierForm.cs</DependentUpon>
     </EmbeddedResource>
