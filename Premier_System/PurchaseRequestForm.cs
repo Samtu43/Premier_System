@@ -55,7 +55,7 @@ namespace Premier_System
         }
 
         public PurchaseRequestForm()
-            : this(new[] { "RF-2026-014", "RF-2026-015" }, "RF-2026-014")
+            : this(new string[0], null)
         {
         }
 
@@ -111,34 +111,15 @@ namespace Premier_System
         private void SetRequisitionDetails()
         {
             txtPrNo.Text = "PR-2026-" + (PurchasingDemoData.PurchaseRequests.Count + 1).ToString("000");
-            if (cboApprovedRf.SelectedIndex == 0)
-            {
-                txtRequisitionRef.Text = "REQ-2026-014";
-                txtRequestedBy.Text = "Alex Morgan";
-                txtRequestDate.Text = new DateTime(2026, 11, 17).ToShortDateString();
-            }
-            else if (cboApprovedRf.SelectedIndex == 1)
-            {
-                txtRequisitionRef.Text = "REQ-2026-015";
-                txtRequestedBy.Text = "Jordan Lee";
-                txtRequestDate.Text = new DateTime(2026, 11, 18).ToShortDateString();
-            }
+            txtRequisitionRef.Clear();
+            txtRequestedBy.Clear();
+            txtRequestDate.Clear();
         }
 
         private void LoadSampleItems()
         {
             dgvItems.Rows.Clear();
-            if (cboApprovedRf.SelectedIndex == 0)
-            {
-                dgvItems.Rows.Add("Laptop computer", 2, 6250m, 12500m);
-                dgvItems.Rows.Add("Wireless mouse", 2, 750m, 1500m);
-            }
-            else if (cboApprovedRf.SelectedIndex == 1)
-            {
-                dgvItems.Rows.Add("Office printer", 1, 9800m, 9800m);
-                dgvItems.Rows.Add("Printer paper (ream)", 10, 220m, 2200m);
-                dgvItems.Rows.Add("Toner cartridge", 2, 1450m, 2900m);
-            }
+            UpdateTotalAmount();
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
