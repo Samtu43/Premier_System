@@ -1,41 +1,105 @@
-/*
-   Create one Admin and one regular employee (Requestor).
 
-   Before running:
-   1. Run New-PremierPasswordHash.ps1 twice and paste each generated value below.
-   2. Replace both department codes with department_code values in dbo.departments.
-   3. Change employee numbers/usernames if they already exist.
+/*
+    PREMIER SYSTEM
+    Create one Admin, one Technician, and one Finance Employee.
+
+    BEFORE RUNNING:
+    1. Generate three password hashes using New-PremierPasswordHash.ps1.
+    2. Paste the corresponding hashes below.
+    3. Verify that OPS, TECH, and FIN exist and are active.
+    4. Verify that Admin and Requestor roles exist.
+    5. Check that the usernames and employee numbers are unique.
 */
+
 USE PremierDB;
 GO
 
-DECLARE @AdminDepartmentCode VARCHAR(20) = 'REPLACE_WITH_ADMIN_DEPARTMENT_CODE';
-DECLARE @EmployeeDepartmentCode VARCHAR(20) = 'REPLACE_WITH_EMPLOYEE_DEPARTMENT_CODE';
-DECLARE @AdminPasswordHash VARCHAR(255) = 'PASTE_ADMIN_PBKDF2_HASH_HERE';
-DECLARE @EmployeePasswordHash VARCHAR(255) = 'PASTE_EMPLOYEE_PBKDF2_HASH_HERE';
-DECLARE @AdminDepartmentId INT;
-DECLARE @EmployeeDepartmentId INT;
+SET NOCOUNT ON;
 
-SELECT @AdminDepartmentId = department_id FROM dbo.departments
-WHERE department_code = @AdminDepartmentCode AND is_active = 1;
-SELECT @EmployeeDepartmentId = department_id FROM dbo.departments
-WHERE department_code = @EmployeeDepartmentCode AND is_active = 1;
+-- ==========================================
+-- 1. DEPARTMENT ASSIGNMENTS
+-- ==========================================
+
+DECLARE @AdminDepartmentCode VARCHAR(20) = 'OPS';
+DECLARE @TechDepartmentCode VARCHAR(20) = 'TECH';
+DECLARE @FinanceDepartmentCode VARCHAR(20) = 'FIN';
+
+DECLARE @AdminDepartmentId INT;
+DECLARE @TechDepartmentId INT;
+DECLARE @FinanceDepartmentId INT;
+
+-- ==========================================
+-- 2. PASSWORD HASHES
+-- ==========================================
+
+DECLARE @AdminPasswordHash VARCHAR(255) = 'PBKDF2-SHA256$120000$h/ZZ7by8GzQJNoins/a7Pg==$Wh/k8SWp58S117RxTM2uSd7H1VVFgR38/1xLfKOgNho=';
+
+DECLARE @TechPasswordHash VARCHAR(255) = 'PBKDF2-SHA256$120000$VlUCqrHss3icqdXTVv3WDA==$Je6/mNWKzdFS0kILHJLP6/SCnYmGtgxyssaCqt1ZKUs=';
+
+DECLARE @FinancePasswordHash VARCHAR(255) = 'PBKDF2-SHA256$120000$khq06EFAM5OQPDveEbj1Ow==$AZbOQip2My6/tg1oV5BMaJnmxZW1Hm4iK6AEMmm0odU=';
+
+-- ==========================================
+-- 3. RETRIEVE DEPARTMENT IDs
+-- ==========================================
+
+SELECT @AdminDepartmentId = department_id
+FROM dbo.departments
+WHERE department_code = @AdminDepartmentCode
+AND is_active = 1;
+
+SELECT @TechDepartmentId = department_id
+FROM dbo.departments
+WHERE department_code = @TechDepartmentCode
+AND is_active = 1;
+
+SELECT @FinanceDepartmentId = department_id
+FROM dbo.departments
+WHERE department_code = @FinanceDepartmentCode
+AND is_active = 1;
+
+-- ==========================================
+-- 4. VALIDATIONS
+-- ==========================================
 
 IF @AdminDepartmentId IS NULL
-    THROW 50100, 'Admin department code was not found or is inactive.', 1;
-IF @EmployeeDepartmentId IS NULL
-    THROW 50101, 'Employee department code was not found or is inactive.', 1;
+    THROW 50100, 'Admin department OPS was not found or is inactive.', 1;
+
+IF @TechDepartmentId IS NULL
+    THROW 50101, 'Technical department TECH was not found or is inactive.', 1;
+
+IF @FinanceDepartmentId IS NULL
+    THROW 50102, 'Finance department FIN was not found or is inactive.', 1;
+
 IF @AdminPasswordHash NOT LIKE 'PBKDF2-SHA256$%'
-    THROW 50102, 'Paste a generated PBKDF2-SHA256 hash for the Admin.', 1;
-IF @EmployeePasswordHash NOT LIKE 'PBKDF2-SHA256$%'
-    THROW 50103, 'Paste a generated PBKDF2-SHA256 hash for the employee.', 1;
-IF EXISTS (SELECT 1 FROM dbo.users WHERE username IN ('admin', 'employee1')
-           OR employee_no IN ('EMP-ADMIN-001', 'EMP-0001'))
-    THROW 50104, 'One of the sample usernames or employee numbers already exists. Change the values first.', 1;
+    THROW 50103, 'Invalid Admin password hash.', 1;
+
+IF @TechPasswordHash NOT LIKE 'PBKDF2-SHA256$%'
+    THROW 50104, 'Invalid Technician password hash.', 1;
+
+IF @FinancePasswordHash NOT LIKE 'PBKDF2-SHA256$%'
+    THROW 50105, 'Invalid Finance password hash.', 1;
+
+IF EXISTS (
+    SELECT 1
+    FROM dbo.users
+    WHERE username IN ('admin', 'technician1', 'finance1')
+       OR employee_no IN (
+           'EMP-ADMIN-001',
+           'EMP-TECH-001',
+           'EMP-FIN-001'
+       )
+)
+    THROW 50106, 'A username or employee number already exists. Change the sample values.', 1;
+
+-- ==========================================
+-- 5. CREATE ACCOUNTS
+-- ==========================================
 
 BEGIN TRY
+
     BEGIN TRANSACTION;
 
+    -- ADMIN ACCOUNT
     EXEC dbo.usp_users_insert
         @employee_no = 'EMP-ADMIN-001',
         @username = 'admin',
@@ -46,20 +110,59 @@ BEGIN TRY
         @position_title = 'System Administrator',
         @role = 'Admin';
 
+    -- TECHNICIAN ACCOUNT
     EXEC dbo.usp_users_insert
-        @employee_no = 'EMP-0001',
-        @username = 'employee1',
-        @password_hash = @EmployeePasswordHash,
-        @full_name = 'Premier Employee',
+        @employee_no = 'EMP-TECH-001',
+        @username = 'technician1',
+        @password_hash = @TechPasswordHash,
+        @full_name = 'Technical Employee',
         @email = NULL,
-        @department_id = @EmployeeDepartmentId,
-        @position_title = 'Employee',
+        @department_id = @TechDepartmentId,
+        @position_title = 'Technician',
+        @role = 'Requestor';
+
+    -- FINANCE EMPLOYEE ACCOUNT
+    EXEC dbo.usp_users_insert
+        @employee_no = 'EMP-FIN-001',
+        @username = 'finance1',
+        @password_hash = @FinancePasswordHash,
+        @full_name = 'Finance Employee',
+        @email = NULL,
+        @department_id = @FinanceDepartmentId,
+        @position_title = 'Finance Officer',
         @role = 'Requestor';
 
     COMMIT TRANSACTION;
+
+    PRINT 'Successfully created all three accounts.';
+
 END TRY
+
 BEGIN CATCH
-    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
     THROW;
+
 END CATCH;
+GO
+
+-- ==========================================
+-- 6. VERIFY CREATED ACCOUNTS
+-- ==========================================
+
+SELECT
+    u.employee_no,
+    u.username,
+    u.full_name,
+    d.department_code,
+    d.department_name,
+    u.position_title,
+    u.role
+FROM dbo.users u
+INNER JOIN dbo.departments d
+    ON u.department_id = d.department_id
+WHERE u.username IN ('admin', 'technician1', 'finance1')
+ORDER BY u.employee_no;
 GO

@@ -1,0 +1,173 @@
+namespace Premier_System
+{
+    partial class LoginForm
+    {
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Panel cardPanel;
+        private System.Windows.Forms.Label titleLabel;
+        private System.Windows.Forms.Label subtitleLabel;
+        private System.Windows.Forms.Label usernameLabel;
+        private System.Windows.Forms.TextBox usernameBox;
+        private System.Windows.Forms.Label passwordLabel;
+        private System.Windows.Forms.TextBox passwordBox;
+        private System.Windows.Forms.CheckBox showPasswordCheckBox;
+        private System.Windows.Forms.Label messageLabel;
+        private System.Windows.Forms.Button loginButton;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null)) components.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.cardPanel = new System.Windows.Forms.Panel();
+            this.titleLabel = new System.Windows.Forms.Label();
+            this.subtitleLabel = new System.Windows.Forms.Label();
+            this.usernameLabel = new System.Windows.Forms.Label();
+            this.usernameBox = new System.Windows.Forms.TextBox();
+            this.passwordLabel = new System.Windows.Forms.Label();
+            this.passwordBox = new System.Windows.Forms.TextBox();
+            this.showPasswordCheckBox = new System.Windows.Forms.CheckBox();
+            this.messageLabel = new System.Windows.Forms.Label();
+            this.loginButton = new System.Windows.Forms.Button();
+            this.cardPanel.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // cardPanel
+            // 
+            this.cardPanel.BackColor = System.Drawing.Color.White;
+            this.cardPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.cardPanel.Controls.Add(this.titleLabel);
+            this.cardPanel.Controls.Add(this.subtitleLabel);
+            this.cardPanel.Controls.Add(this.usernameLabel);
+            this.cardPanel.Controls.Add(this.usernameBox);
+            this.cardPanel.Controls.Add(this.passwordLabel);
+            this.cardPanel.Controls.Add(this.passwordBox);
+            this.cardPanel.Controls.Add(this.showPasswordCheckBox);
+            this.cardPanel.Controls.Add(this.messageLabel);
+            this.cardPanel.Controls.Add(this.loginButton);
+            this.cardPanel.Location = new System.Drawing.Point(35, 28);
+            this.cardPanel.Name = "cardPanel";
+            this.cardPanel.Size = new System.Drawing.Size(360, 374);
+            this.cardPanel.TabIndex = 0;
+            // 
+            // titleLabel
+            // 
+            this.titleLabel.AutoSize = true;
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
+            this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.titleLabel.Location = new System.Drawing.Point(28, 25);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.Size = new System.Drawing.Size(222, 38);
+            this.titleLabel.TabIndex = 0;
+            this.titleLabel.Text = "Premier System";
+            // 
+            // subtitleLabel
+            // 
+            this.subtitleLabel.AutoSize = true;
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(90, 100, 108);
+            this.subtitleLabel.Location = new System.Drawing.Point(31, 72);
+            this.subtitleLabel.Name = "subtitleLabel";
+            this.subtitleLabel.Size = new System.Drawing.Size(204, 15);
+            this.subtitleLabel.TabIndex = 1;
+            this.subtitleLabel.Text = "Sign in with your company account";
+            // 
+            // usernameLabel
+            // 
+            this.usernameLabel.AutoSize = true;
+            this.usernameLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.usernameLabel.ForeColor = System.Drawing.Color.FromArgb(83, 93, 100);
+            this.usernameLabel.Location = new System.Drawing.Point(31, 116);
+            this.usernameLabel.Name = "usernameLabel";
+            this.usernameLabel.Size = new System.Drawing.Size(62, 15);
+            this.usernameLabel.TabIndex = 2;
+            this.usernameLabel.Text = "Username";
+            // 
+            // usernameBox
+            // 
+            this.usernameBox.Location = new System.Drawing.Point(31, 140);
+            this.usernameBox.MaxLength = 50;
+            this.usernameBox.Name = "usernameBox";
+            this.usernameBox.Size = new System.Drawing.Size(298, 23);
+            this.usernameBox.TabIndex = 3;
+            // 
+            // passwordLabel
+            // 
+            this.passwordLabel.AutoSize = true;
+            this.passwordLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.passwordLabel.ForeColor = System.Drawing.Color.FromArgb(83, 93, 100);
+            this.passwordLabel.Location = new System.Drawing.Point(31, 190);
+            this.passwordLabel.Name = "passwordLabel";
+            this.passwordLabel.Size = new System.Drawing.Size(57, 15);
+            this.passwordLabel.TabIndex = 4;
+            this.passwordLabel.Text = "Password";
+            // 
+            // passwordBox
+            // 
+            this.passwordBox.Location = new System.Drawing.Point(31, 214);
+            this.passwordBox.MaxLength = 200;
+            this.passwordBox.Name = "passwordBox";
+            this.passwordBox.Size = new System.Drawing.Size(298, 23);
+            this.passwordBox.TabIndex = 5;
+            this.passwordBox.UseSystemPasswordChar = true;
+            this.passwordBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.passwordBox_KeyDown);
+            // 
+            // showPasswordCheckBox
+            // 
+            this.showPasswordCheckBox.AutoSize = true;
+            this.showPasswordCheckBox.ForeColor = System.Drawing.Color.FromArgb(83, 93, 100);
+            this.showPasswordCheckBox.Location = new System.Drawing.Point(31, 253);
+            this.showPasswordCheckBox.Name = "showPasswordCheckBox";
+            this.showPasswordCheckBox.Size = new System.Drawing.Size(104, 19);
+            this.showPasswordCheckBox.TabIndex = 6;
+            this.showPasswordCheckBox.Text = "Show password";
+            this.showPasswordCheckBox.UseVisualStyleBackColor = true;
+            this.showPasswordCheckBox.CheckedChanged += new System.EventHandler(this.showPasswordCheckBox_CheckedChanged);
+            // 
+            // messageLabel
+            // 
+            this.messageLabel.ForeColor = System.Drawing.Color.Firebrick;
+            this.messageLabel.Location = new System.Drawing.Point(31, 282);
+            this.messageLabel.Name = "messageLabel";
+            this.messageLabel.Size = new System.Drawing.Size(298, 35);
+            this.messageLabel.TabIndex = 7;
+            this.messageLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // loginButton
+            // 
+            this.loginButton.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.loginButton.FlatAppearance.BorderSize = 0;
+            this.loginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.loginButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.loginButton.ForeColor = System.Drawing.Color.White;
+            this.loginButton.Location = new System.Drawing.Point(31, 326);
+            this.loginButton.Name = "loginButton";
+            this.loginButton.Size = new System.Drawing.Size(298, 38);
+            this.loginButton.TabIndex = 8;
+            this.loginButton.Text = "Sign in";
+            this.loginButton.UseVisualStyleBackColor = false;
+            this.loginButton.Click += new System.EventHandler(this.loginButton_Click);
+            // 
+            // LoginForm
+            // 
+            this.AcceptButton = this.loginButton;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
+            this.ClientSize = new System.Drawing.Size(430, 430);
+            this.Controls.Add(this.cardPanel);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "LoginForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Sign in | Premier System";
+            this.cardPanel.ResumeLayout(false);
+            this.cardPanel.PerformLayout();
+            this.ResumeLayout(false);
+        }
+    }
+}
