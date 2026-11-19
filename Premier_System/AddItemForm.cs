@@ -8,5 +8,10 @@ namespace Premier_System
         {
             InitializeComponent();
         }
+
+        private void AddItemForm_Load(object sender, System.EventArgs e)
+        {
+
+        }
     }
 }
