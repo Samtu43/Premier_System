@@ -50,8 +50,8 @@ CREATE OR ALTER PROCEDURE usp_requisition_check_stock @requisition_id INT, @chec
 AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
     BEGIN TRY
         BEGIN TRAN;
-            IF NOT EXISTS (SELECT 1 FROM users WHERE user_id=@checked_by AND role IN ('Warehouse','Admin') AND is_active=1)
-                THROW 50440, 'Only Warehouse or Admin users can check stock.', 1;
+            IF NOT EXISTS (SELECT 1 FROM users WHERE user_id=@checked_by AND role IN ('Purchasing','Warehouse','Admin') AND is_active=1)
+                THROW 50440, 'Only Purchasing, Warehouse or Admin users can check stock.', 1;
             IF NOT EXISTS (SELECT 1 FROM requisitions WITH (UPDLOCK)
                            WHERE requisition_id=@requisition_id AND status_id=dbo.fn_req_status_id('Approved'))
                 THROW 50441, 'Requisition must be Approved before the stock check.', 1;

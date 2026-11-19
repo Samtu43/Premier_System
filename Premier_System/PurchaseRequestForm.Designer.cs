@@ -624,7 +624,7 @@ namespace Premier_System
             // 
             this.footerLayout.ColumnCount = 2;
             this.footerLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.footerLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 340F));
+            this.footerLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 480F));
             this.footerLayout.Controls.Add(this.footerSpacer, 0, 0);
             this.footerLayout.Controls.Add(this.footerButtons, 1, 0);
             this.footerLayout.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -647,9 +647,9 @@ namespace Premier_System
             this.footerButtons.Controls.Add(this.btnCancel);
             this.footerButtons.Dock = System.Windows.Forms.DockStyle.Fill;
             this.footerButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.footerButtons.Location = new System.Drawing.Point(709, 3);
+            this.footerButtons.Location = new System.Drawing.Point(569, 3);
             this.footerButtons.Name = "footerButtons";
-            this.footerButtons.Size = new System.Drawing.Size(334, 100);
+            this.footerButtons.Size = new System.Drawing.Size(474, 100);
             this.footerButtons.TabIndex = 1;
             this.footerButtons.WrapContents = false;
             // 

@@ -64,6 +64,7 @@
     <Compile Include="PurchaseOrderForm.Designer.cs">
       <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="PurchaseOrderRepository.cs" />
     <Compile Include="PurchaseRequestRepository.cs" />
     <Compile Include="QuotationEditor.cs">
       <SubType>Form</SubType>
@@ -162,9 +163,11 @@
     <Compile Include="SupplierForm.Designer.cs">
       <DependentUpon>SupplierForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="SupplierRepository.cs" />
     <Compile Include="SupplierQuotationForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="SupplierQuotationRepository.cs" />
     <Compile Include="SupplierQuotationForm.Designer.cs">
       <DependentUpon>SupplierQuotationForm.cs</DependentUpon>
     </Compile>
@@ -174,9 +177,6 @@
     <Compile Include="TestingSam.Designer.cs">
       <DependentUpon>TestingSam.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="dashboard.resx">
-      <DependentUpon>dashboard.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="PurchaseOrderForm.resx">
       <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
     </EmbeddedResource>
