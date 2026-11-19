@@ -287,6 +287,7 @@
             this.btnAddItem.TabIndex = 1;
             this.btnAddItem.Text = "+ Add Item";
             this.btnAddItem.UseVisualStyleBackColor = false;
+            this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
             this.btnAddItem.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // lblSearchItems

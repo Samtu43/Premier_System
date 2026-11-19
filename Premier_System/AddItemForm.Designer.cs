@@ -11,174 +11,251 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            this.SuspendLayout();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.lblTitle.Name = "lblTitle";
+            this.lblSubtitle = new System.Windows.Forms.Label();
+            this.lblItemCode = new System.Windows.Forms.Label();
+            this.txtItemCode = new System.Windows.Forms.TextBox();
+            this.lblItemCodeHint = new System.Windows.Forms.Label();
+            this.lblItemName = new System.Windows.Forms.Label();
+            this.txtItemName = new System.Windows.Forms.TextBox();
+            this.lblCategory = new System.Windows.Forms.Label();
+            this.cboCategory = new System.Windows.Forms.ComboBox();
+            this.lblUnitOfMeasure = new System.Windows.Forms.Label();
+            this.cboUnitOfMeasure = new System.Windows.Forms.ComboBox();
+            this.lblReorderPoint = new System.Windows.Forms.Label();
+            this.numReorderPoint = new System.Windows.Forms.NumericUpDown();
+            this.lblReorderHint = new System.Windows.Forms.Label();
+            this.lblStockNotice = new System.Windows.Forms.Label();
+            this.lblRequiredFields = new System.Windows.Forms.Label();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSaveItem = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.numReorderPoint)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblTitle.Location = new System.Drawing.Point(28, 24);
+            this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(480, 38);
+            this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Add item";
             this.lblTitle.UseMnemonic = false;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblTitle);
-            this.lblSubtitle = new System.Windows.Forms.Label();
-            this.lblSubtitle.Name = "lblSubtitle";
+            // 
+            // lblSubtitle
+            // 
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
             this.lblSubtitle.Location = new System.Drawing.Point(30, 70);
+            this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(480, 26);
+            this.lblSubtitle.TabIndex = 1;
             this.lblSubtitle.Text = "Create an inventory item.";
             this.lblSubtitle.UseMnemonic = false;
-            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.Controls.Add(this.lblSubtitle);
-            this.lblItemCode = new System.Windows.Forms.Label();
-            this.lblItemCode.Name = "lblItemCode";
+            // 
+            // lblItemCode
+            // 
+            this.lblItemCode.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblItemCode.Location = new System.Drawing.Point(30, 123);
+            this.lblItemCode.Name = "lblItemCode";
             this.lblItemCode.Size = new System.Drawing.Size(480, 24);
+            this.lblItemCode.TabIndex = 2;
             this.lblItemCode.Text = "Item code *";
             this.lblItemCode.UseMnemonic = false;
-            this.lblItemCode.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblItemCode);
-            this.txtItemCode = new System.Windows.Forms.TextBox();
-            this.txtItemCode.Name = "txtItemCode";
+            // 
+            // txtItemCode
+            // 
             this.txtItemCode.Location = new System.Drawing.Point(30, 153);
-            this.txtItemCode.Size = new System.Drawing.Size(480, 30);
             this.txtItemCode.MaxLength = 30;
+            this.txtItemCode.Name = "txtItemCode";
+            this.txtItemCode.Size = new System.Drawing.Size(480, 25);
             this.txtItemCode.TabIndex = 0;
-            this.Controls.Add(this.txtItemCode);
-            this.lblItemCodeHint = new System.Windows.Forms.Label();
-            this.lblItemCodeHint.Name = "lblItemCodeHint";
+            // 
+            // lblItemCodeHint
+            // 
+            this.lblItemCodeHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblItemCodeHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
             this.lblItemCodeHint.Location = new System.Drawing.Point(30, 190);
+            this.lblItemCodeHint.Name = "lblItemCodeHint";
             this.lblItemCodeHint.Size = new System.Drawing.Size(480, 24);
+            this.lblItemCodeHint.TabIndex = 3;
             this.lblItemCodeHint.Text = "Unique item identifier, for example EXT-10.";
             this.lblItemCodeHint.UseMnemonic = false;
-            this.lblItemCodeHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.Controls.Add(this.lblItemCodeHint);
-            this.lblItemName = new System.Windows.Forms.Label();
-            this.lblItemName.Name = "lblItemName";
+            // 
+            // lblItemName
+            // 
+            this.lblItemName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblItemName.Location = new System.Drawing.Point(30, 233);
+            this.lblItemName.Name = "lblItemName";
             this.lblItemName.Size = new System.Drawing.Size(480, 24);
+            this.lblItemName.TabIndex = 4;
             this.lblItemName.Text = "Item name *";
             this.lblItemName.UseMnemonic = false;
-            this.lblItemName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblItemName);
-            this.txtItemName = new System.Windows.Forms.TextBox();
-            this.txtItemName.Name = "txtItemName";
+            // 
+            // txtItemName
+            // 
             this.txtItemName.Location = new System.Drawing.Point(30, 263);
-            this.txtItemName.Size = new System.Drawing.Size(480, 30);
             this.txtItemName.MaxLength = 150;
+            this.txtItemName.Name = "txtItemName";
+            this.txtItemName.Size = new System.Drawing.Size(480, 25);
             this.txtItemName.TabIndex = 1;
-            this.Controls.Add(this.txtItemName);
-            this.lblCategory = new System.Windows.Forms.Label();
-            this.lblCategory.Name = "lblCategory";
+            // 
+            // lblCategory
+            // 
+            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblCategory.Location = new System.Drawing.Point(30, 322);
+            this.lblCategory.Name = "lblCategory";
             this.lblCategory.Size = new System.Drawing.Size(232, 24);
+            this.lblCategory.TabIndex = 5;
             this.lblCategory.Text = "Category *";
             this.lblCategory.UseMnemonic = false;
-            this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblCategory);
-            this.cboCategory = new System.Windows.Forms.ComboBox();
-            this.cboCategory.Name = "cboCategory";
-            this.cboCategory.Location = new System.Drawing.Point(30, 352);
-            this.cboCategory.Size = new System.Drawing.Size(232, 30);
+            // 
+            // cboCategory
+            // 
             this.cboCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboCategory.Location = new System.Drawing.Point(30, 352);
+            this.cboCategory.Name = "cboCategory";
+            this.cboCategory.Size = new System.Drawing.Size(232, 25);
             this.cboCategory.TabIndex = 2;
-            this.Controls.Add(this.cboCategory);
-            this.lblUnitOfMeasure = new System.Windows.Forms.Label();
-            this.lblUnitOfMeasure.Name = "lblUnitOfMeasure";
+            // 
+            // lblUnitOfMeasure
+            // 
+            this.lblUnitOfMeasure.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblUnitOfMeasure.Location = new System.Drawing.Point(278, 322);
+            this.lblUnitOfMeasure.Name = "lblUnitOfMeasure";
             this.lblUnitOfMeasure.Size = new System.Drawing.Size(232, 24);
+            this.lblUnitOfMeasure.TabIndex = 6;
             this.lblUnitOfMeasure.Text = "Unit of measure *";
             this.lblUnitOfMeasure.UseMnemonic = false;
-            this.lblUnitOfMeasure.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblUnitOfMeasure);
-            this.cboUnitOfMeasure = new System.Windows.Forms.ComboBox();
-            this.cboUnitOfMeasure.Name = "cboUnitOfMeasure";
+            // 
+            // cboUnitOfMeasure
+            // 
             this.cboUnitOfMeasure.Location = new System.Drawing.Point(278, 352);
-            this.cboUnitOfMeasure.Size = new System.Drawing.Size(232, 30);
-            this.cboUnitOfMeasure.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             this.cboUnitOfMeasure.MaxLength = 20;
+            this.cboUnitOfMeasure.Name = "cboUnitOfMeasure";
+            this.cboUnitOfMeasure.Size = new System.Drawing.Size(232, 25);
             this.cboUnitOfMeasure.TabIndex = 3;
-            this.Controls.Add(this.cboUnitOfMeasure);
-            this.lblReorderPoint = new System.Windows.Forms.Label();
-            this.lblReorderPoint.Name = "lblReorderPoint";
+            // 
+            // lblReorderPoint
+            // 
+            this.lblReorderPoint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblReorderPoint.Location = new System.Drawing.Point(30, 411);
+            this.lblReorderPoint.Name = "lblReorderPoint";
             this.lblReorderPoint.Size = new System.Drawing.Size(480, 24);
+            this.lblReorderPoint.TabIndex = 7;
             this.lblReorderPoint.Text = "Reorder point";
             this.lblReorderPoint.UseMnemonic = false;
-            this.lblReorderPoint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.Controls.Add(this.lblReorderPoint);
-            this.numReorderPoint = new System.Windows.Forms.NumericUpDown();
-            this.numReorderPoint.Name = "numReorderPoint";
+            // 
+            // numReorderPoint
+            // 
             this.numReorderPoint.Location = new System.Drawing.Point(30, 441);
-            this.numReorderPoint.Size = new System.Drawing.Size(232, 30);
-            this.numReorderPoint.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
-            this.numReorderPoint.Maximum = new decimal(new int[] { 2147483647, 0, 0, 0 });
+            this.numReorderPoint.Maximum = new decimal(new int[] {
+            2147483647,
+            0,
+            0,
+            0});
+            this.numReorderPoint.Name = "numReorderPoint";
+            this.numReorderPoint.Size = new System.Drawing.Size(232, 25);
             this.numReorderPoint.TabIndex = 4;
-            this.Controls.Add(this.numReorderPoint);
-            this.lblReorderHint = new System.Windows.Forms.Label();
-            this.lblReorderHint.Name = "lblReorderHint";
+            // 
+            // lblReorderHint
+            // 
+            this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
             this.lblReorderHint.Location = new System.Drawing.Point(30, 479);
+            this.lblReorderHint.Name = "lblReorderHint";
             this.lblReorderHint.Size = new System.Drawing.Size(480, 24);
+            this.lblReorderHint.TabIndex = 8;
             this.lblReorderHint.Text = "Stock threshold used to identify low-stock items.";
             this.lblReorderHint.UseMnemonic = false;
-            this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.Controls.Add(this.lblReorderHint);
-            this.lblStockNotice = new System.Windows.Forms.Label();
-            this.lblStockNotice.Name = "lblStockNotice";
+            // 
+            // lblStockNotice
+            // 
+            this.lblStockNotice.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblStockNotice.Location = new System.Drawing.Point(30, 532);
+            this.lblStockNotice.Name = "lblStockNotice";
             this.lblStockNotice.Size = new System.Drawing.Size(480, 48);
-            this.lblStockNotice.Text = "New items start as active with zero stock.\r\nReceive items separately to increase stock.";
+            this.lblStockNotice.TabIndex = 9;
+            this.lblStockNotice.Text = "New items start as active with zero stock.\r\nReceive items separately to increase " +
+    "stock.";
             this.lblStockNotice.UseMnemonic = false;
-            this.lblStockNotice.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.Controls.Add(this.lblStockNotice);
-            this.lblRequiredFields = new System.Windows.Forms.Label();
-            this.lblRequiredFields.Name = "lblRequiredFields";
+            // 
+            // lblRequiredFields
+            // 
+            this.lblRequiredFields.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
             this.lblRequiredFields.Location = new System.Drawing.Point(30, 605);
+            this.lblRequiredFields.Name = "lblRequiredFields";
             this.lblRequiredFields.Size = new System.Drawing.Size(200, 24);
+            this.lblRequiredFields.TabIndex = 10;
             this.lblRequiredFields.Text = "* Required fields";
             this.lblRequiredFields.UseMnemonic = false;
-            this.lblRequiredFields.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.Controls.Add(this.lblRequiredFields);
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Location = new System.Drawing.Point(254, 651);
-            this.btnCancel.Size = new System.Drawing.Size(120, 42);
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // 
+            // btnCancel
+            // 
             this.btnCancel.BackColor = System.Drawing.Color.White;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.Location = new System.Drawing.Point(254, 651);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(120, 42);
             this.btnCancel.TabIndex = 5;
-            this.Controls.Add(this.btnCancel);
-            this.btnSaveItem = new System.Windows.Forms.Button();
-            this.btnSaveItem.Name = "btnSaveItem";
-            this.btnSaveItem.Location = new System.Drawing.Point(390, 651);
-            this.btnSaveItem.Size = new System.Drawing.Size(120, 42);
-            this.btnSaveItem.Text = "Save Item";
-            this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSaveItem.FlatAppearance.BorderSize = 0;
-            this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnSaveItem.ForeColor = System.Drawing.Color.White;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // btnSaveItem
+            // 
+            this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
             this.btnSaveItem.Enabled = false;
+            this.btnSaveItem.FlatAppearance.BorderSize = 0;
+            this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveItem.ForeColor = System.Drawing.Color.White;
+            this.btnSaveItem.Location = new System.Drawing.Point(390, 651);
+            this.btnSaveItem.Name = "btnSaveItem";
+            this.btnSaveItem.Size = new System.Drawing.Size(120, 42);
             this.btnSaveItem.TabIndex = 6;
-            this.Controls.Add(this.btnSaveItem);
-            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(105, 116, 125);
-            this.lblItemCodeHint.ForeColor = System.Drawing.Color.FromArgb(105, 116, 125);
-            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(105, 116, 125);
-            this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(105, 116, 125);
+            this.btnSaveItem.Text = "Save Item";
+            this.btnSaveItem.UseVisualStyleBackColor = false;
+            // 
+            // AddItemForm
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
-            this.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(540, 720);
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.lblSubtitle);
+            this.Controls.Add(this.lblItemCode);
+            this.Controls.Add(this.txtItemCode);
+            this.Controls.Add(this.lblItemCodeHint);
+            this.Controls.Add(this.lblItemName);
+            this.Controls.Add(this.txtItemName);
+            this.Controls.Add(this.lblCategory);
+            this.Controls.Add(this.cboCategory);
+            this.Controls.Add(this.lblUnitOfMeasure);
+            this.Controls.Add(this.cboUnitOfMeasure);
+            this.Controls.Add(this.lblReorderPoint);
+            this.Controls.Add(this.numReorderPoint);
+            this.Controls.Add(this.lblReorderHint);
+            this.Controls.Add(this.lblStockNotice);
+            this.Controls.Add(this.lblRequiredFields);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.btnSaveItem);
+            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.ShowInTaskbar = false;
-            this.CancelButton = this.btnCancel;
             this.Name = "AddItemForm";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Add Item";
+            this.Load += new System.EventHandler(this.AddItemForm_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.numReorderPoint)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
         #endregion
         private System.Windows.Forms.Label lblTitle;

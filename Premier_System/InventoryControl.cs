@@ -115,5 +115,13 @@ namespace Premier_System
                 if (previous != null) previous.Dispose();
             }
         }
+
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            using (var form = new AddItemForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
     }
 }
