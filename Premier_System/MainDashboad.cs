@@ -43,7 +43,7 @@ namespace Premier_System
 
         private void btnPurchasing_Click(object sender, EventArgs e)
         {
-            ShowEmptyPage();
+            ShowPage(new PurchasingControl());
         }
 
         private void btnDelivery_Click(object sender, EventArgs e)
