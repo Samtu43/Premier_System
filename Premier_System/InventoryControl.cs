@@ -85,6 +85,19 @@ namespace Premier_System
             pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 400 : 416 + height, wide ? 416 : width, wide ? height - 98 : 190);
         }
 
+        private void dgvItems_CellClick(
+    object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow)
+                return;
+
+            using (var details = new ItemDetailsForm())
+            {
+                details.ShowDialog(this);
+            }
+
+        }
+
         private void ActionButton_Resize(object sender, EventArgs e)
         {
             var button = sender as Button;
