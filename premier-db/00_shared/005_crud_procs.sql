@@ -41,6 +41,16 @@ END
 GO
 
 /* ============================== USERS ============================== */
+CREATE OR ALTER PROCEDURE usp_user_authenticate @username VARCHAR(50)
+AS BEGIN SET NOCOUNT ON;
+    -- Password verification is performed by the client using the versioned PBKDF2-SHA256 format.
+    -- Only active accounts are returned; never use usp_users_get for credential verification.
+    SELECT user_id, username, password_hash, full_name, role, department_id
+    FROM users
+    WHERE username=@username AND is_active=1;
+END
+GO
+
 CREATE OR ALTER PROCEDURE usp_users_insert
     @employee_no VARCHAR(30), @username VARCHAR(50), @password_hash VARCHAR(255), @full_name VARCHAR(150),
     @email VARCHAR(100) = NULL, @department_id INT, @position_title VARCHAR(100) = NULL, @role VARCHAR(30)

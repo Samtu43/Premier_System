@@ -15,6 +15,7 @@ namespace Premier_System
         private readonly DataTable requisitions = new DataTable();
         private readonly Panel lowStockCard;
         private readonly Panel purchaseOrdersCard;
+        private readonly RequisitionRepository repository = new RequisitionRepository();
 
         public RequisitionDashboard()
         {
@@ -25,12 +26,15 @@ namespace Premier_System
             Controls.Add(purchaseOrdersCard);
             ConfigureCards();
             Resize += (sender, e) => LayoutCards();
+            requisitions.Columns.Add("RequisitionId", typeof(int));
             requisitions.Columns.Add("RequisitionNo");
             requisitions.Columns.Add("Requestor");
             requisitions.Columns.Add("Department");
             requisitions.Columns.Add("Date");
             requisitions.Columns.Add("Status");
             dgvRequisitions.DataSource = requisitions;
+            dgvRequisitions.Columns["RequisitionId"].Visible = false;
+            LoadRequisitions();
             RefreshRequisitionView();
         }
 
@@ -159,7 +163,7 @@ namespace Premier_System
         private void btnNewRequisition_Click(object sender, EventArgs e)
         {
             using (var form = new RequisitionForm())
-                form.ShowDialog(FindForm());
+                if (form.ShowDialog(FindForm()) == DialogResult.OK) LoadRequisitions();
         }
 
         private void btnClearFilter_Click(object sender, EventArgs e)
@@ -197,11 +201,30 @@ namespace Premier_System
             lblCardFulfilledCount.Text = requisitions.Select("Status = 'Fulfilled'").Length.ToString();
         }
 
+        private void LoadRequisitions()
+        {
+            try
+            {
+                var data = repository.GetRequisitions();
+                requisitions.Rows.Clear();
+                foreach (DataRow row in data.Rows)
+                    requisitions.Rows.Add(row["requisition_id"], row["requisition_no"], row["requestor_name"], row["department_name"],
+                        Convert.ToDateTime(row["request_date"]).ToShortDateString(), row["status_name"]);
+                RefreshRequisitionView();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(FindForm(), "Could not load requisitions. Check the PremierDB connection and database scripts.\n\n" + ex.Message,
+                    "Database connection", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void dgvRequisitions_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            using (var form = new RequisitionForm())
-                form.ShowDialog(FindForm());
+            var id = Convert.ToInt32(dgvRequisitions.Rows[e.RowIndex].Cells["RequisitionId"].Value);
+            using (var form = new RequisitionForm(id))
+                if (form.ShowDialog(FindForm()) == DialogResult.OK) LoadRequisitions();
         }
     }
 }

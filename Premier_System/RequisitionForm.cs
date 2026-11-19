@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Data;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -11,12 +13,305 @@ namespace Premier_System
         private Panel contentPanel;
         private Panel actionsPanel;
         private TableLayoutPanel actionsLayout;
+        private readonly RequisitionRepository repository = new RequisitionRepository();
+        private DataTable items;
+        private readonly int requisitionId;
+        private string userRole;
+        private string headerRemarks;
+        private readonly Dictionary<int, string> lineRemarks = new Dictionary<int, string>();
+        private bool reviewMode;
 
         public RequisitionForm()
+            : this(0)
         {
+        }
+
+        public RequisitionForm(int id)
+        {
+            requisitionId = id;
             InitializeComponent();
             BuildResponsiveLayout();
             ApplyDashboardStyle();
+            InitializeBackend();
+        }
+
+        private void InitializeBackend()
+        {
+            btnAddItem.Click += AddItem_Click;
+            btnRemoveItem.Click += RemoveItem_Click;
+            btnSubmit.Click += Submit_Click;
+            btnCancelRequisition.Click += (s, e) => { if (requisitionId == 0) Close(); };
+            btnClose.Click += (s, e) => Close();
+            btnResubmit.Enabled = false;
+            btnResubmit.Visible = false;
+            btnCancelRequisition.Text = requisitionId == 0 ? "Discard" : "Cancel Requisition";
+            txtRequestDate.Text = DateTime.Today.ToShortDateString();
+            dgvItems.AllowUserToAddRows = false;
+            dgvItems.AllowUserToDeleteRows = false;
+            dgvItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvItems.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvItems.Columns.Add("ItemId", "Item ID");
+            dgvItems.Columns["ItemId"].Visible = false;
+            dgvItems.Columns.Add("DetailId", "Detail ID");
+            dgvItems.Columns["DetailId"].Visible = false;
+            dgvItems.Columns.Add("Item", "Item");
+            dgvItems.Columns.Add("Quantity", "Quantity");
+            try
+            {
+                var users = repository.GetUsers();
+                if (users.Rows.Count == 0) throw new InvalidOperationException("The signed-in account is not active or could not be loaded.");
+                txtRequestor.Text = Convert.ToString(users.Rows[0]["full_name"]);
+                userRole = Convert.ToString(users.Rows[0]["role"]);
+                var userDepartmentId = Convert.ToInt32(users.Rows[0]["department_id"]);
+                var departments = repository.GetDepartments();
+                cboDepartment.DataSource = departments;
+                cboDepartment.DisplayMember = "department_name";
+                cboDepartment.ValueMember = "department_id";
+                cboDepartment.SelectedValue = userDepartmentId;
+                items = repository.GetItems();
+                cboItem.DataSource = items;
+                cboItem.DisplayMember = "item_name";
+                cboItem.ValueMember = "item_id";
+                dataGridView1.DataSource = new DataTable();
+                dataGridView2.DataSource = new DataTable();
+                if (requisitionId > 0) LoadRequisition();
+            }
+            catch (Exception ex)
+            {
+                btnSubmit.Enabled = false;
+                MessageBox.Show(this, "Could not initialize requisition data. Check the PremierDB connection and required database scripts.\n\n" + ex.Message,
+                    "Database connection", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LoadRequisition()
+        {
+            var header = repository.GetRequisition(requisitionId);
+            if (header.Rows.Count == 0) throw new InvalidOperationException("Requisition was not found.");
+            var row = header.Rows[0];
+            txtRequisitionNo.Text = Convert.ToString(row["requisition_no"]);
+            txtRequestDate.Text = Convert.ToDateTime(row["request_date"]).ToString("g");
+            txtRequestor.Text = Convert.ToString(row["requestor_name"]);
+            cboDepartment.Text = Convert.ToString(row["department_name"]);
+            txtPurpose.Text = Convert.ToString(row["purpose"]);
+            headerRemarks = row["remarks"] == DBNull.Value ? null : Convert.ToString(row["remarks"]);
+            var status = Convert.ToString(row["status_name"]);
+            var editable = userRole == "Admin" || Convert.ToInt32(row["requestor_id"]) == repository.CurrentUserId;
+            reviewMode = (userRole == "Admin" || userRole == "Department Head" || userRole == "Staff In Charge") && status == "Pending" &&
+                Convert.ToInt32(row["requestor_id"]) != repository.CurrentUserId;
+            btnSubmit.Visible = requisitionId == 0 || reviewMode || (editable && (status == "Pending" || status == "For Revision"));
+            btnSubmit.Text = reviewMode ? "Approve" : (requisitionId == 0 ? "Submit" : "Save Changes");
+            btnResubmit.Visible = editable && status == "For Revision";
+            if (reviewMode)
+            {
+                btnResubmit.Visible = true;
+                btnResubmit.Text = "Return for Revision";
+            }
+            btnResubmit.Enabled = btnResubmit.Visible;
+            btnCancelRequisition.Visible = editable && status != "Cancelled" && status != "Fulfilled";
+            cboDepartment.Enabled = false;
+            txtPurpose.ReadOnly = reviewMode || !(editable && (status == "Pending" || status == "For Revision"));
+            dgvItems.ReadOnly = !reviewMode && !(editable && (status == "Pending" || status == "For Revision"));
+            cboItem.Enabled = !reviewMode && txtPurpose.ReadOnly == false;
+            txtQuantity.Enabled = cboItem.Enabled;
+            btnAddItem.Enabled = cboItem.Enabled;
+            btnRemoveItem.Enabled = cboItem.Enabled;
+            if (reviewMode)
+            {
+                lblPurpose.Text = "Purpose";
+                dgvItems.Columns.Add("Approved", "Approved quantity");
+                dgvItems.Columns["Item"].ReadOnly = true;
+                dgvItems.Columns["Quantity"].ReadOnly = true;
+            }
+            else
+            {
+                btnSubmit.Visible = editable && (status == "Pending" || status == "For Revision");
+                btnSubmit.Enabled = btnSubmit.Visible;
+            }
+            dgvItems.Rows.Clear();
+            var lines = repository.GetDetails(requisitionId);
+            dataGridView2.DataSource = repository.GetIssuances(requisitionId);
+            foreach (DataRow line in lines.Rows)
+            {
+                var index = dgvItems.Rows.Add(Convert.ToInt32(line["item_id"]), Convert.ToInt32(line["requisition_detail_id"]), Convert.ToString(line["item_name"]), Convert.ToInt32(line["requested_qty"]));
+                var detailId = Convert.ToInt32(line["requisition_detail_id"]);
+                lineRemarks[detailId] = line["remarks"] == DBNull.Value ? null : Convert.ToString(line["remarks"]);
+                if (reviewMode)
+                    dgvItems.Rows[index].Cells["Approved"].Value = line["approved_qty"] == DBNull.Value ? line["requested_qty"] : line["approved_qty"];
+            }
+            dataGridView1.DataSource = repository.GetApprovals(requisitionId);
+            dataGridView2.DataSource = new DataTable();
+            btnSubmit.Click -= Submit_Click;
+            if (reviewMode) btnSubmit.Click += Review_Click;
+            else btnSubmit.Click += Submit_Click;
+            btnResubmit.Click -= Resubmit_Click;
+            if (reviewMode) btnResubmit.Click += ReviewForRevision_Click;
+            else btnResubmit.Click += Resubmit_Click;
+            btnCancelRequisition.Click -= Cancel_Click;
+            btnCancelRequisition.Click += Cancel_Click;
+        }
+
+        private void AddItem_Click(object sender, EventArgs e)
+        {
+            int quantity;
+            if (cboItem.SelectedValue == null || !int.TryParse(txtQuantity.Text, out quantity) || quantity < 1)
+            {
+                MessageBox.Show(this, "Select an item and enter a quantity greater than zero.", "Invalid line", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            var itemId = Convert.ToInt32(cboItem.SelectedValue);
+            foreach (DataGridViewRow row in dgvItems.Rows)
+                if (Convert.ToInt32(row.Cells["ItemId"].Value) == itemId)
+                {
+                    MessageBox.Show(this, "An item can only appear once in a requisition.", "Duplicate item", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+            dgvItems.Rows.Add(itemId, DBNull.Value, cboItem.Text, quantity);
+            txtQuantity.Clear();
+        }
+
+        private void RemoveItem_Click(object sender, EventArgs e)
+        {
+            foreach (DataGridViewRow row in dgvItems.SelectedRows) dgvItems.Rows.Remove(row);
+        }
+
+        private void Submit_Click(object sender, EventArgs e)
+        {
+            if (String.IsNullOrWhiteSpace(txtPurpose.Text) || cboDepartment.SelectedValue == null || dgvItems.Rows.Count == 0)
+            {
+                MessageBox.Show(this, "Enter a purpose, select a department, and add at least one item.", "Incomplete requisition", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            btnSubmit.Enabled = false;
+            try
+            {
+                var lines = new List<KeyValuePair<int, int>>();
+                foreach (DataGridViewRow row in dgvItems.Rows)
+                    lines.Add(new KeyValuePair<int, int>(Convert.ToInt32(row.Cells["ItemId"].Value), Convert.ToInt32(row.Cells["Quantity"].Value)));
+                if (requisitionId == 0)
+                {
+                    var created = repository.CreateWithLines(Convert.ToInt32(cboDepartment.SelectedValue), txtPurpose.Text.Trim(), null, lines);
+                    txtRequisitionNo.Text = Convert.ToString(created.Rows[0]["requisition_no"]);
+                }
+                else
+                {
+                    repository.Update(requisitionId, txtPurpose.Text.Trim(), headerRemarks);
+                    var originalIds = new HashSet<int>();
+                    foreach (DataRow original in repository.GetDetails(requisitionId).Rows)
+                        originalIds.Add(Convert.ToInt32(original["requisition_detail_id"]));
+                    var currentIds = new HashSet<int>();
+                    foreach (DataGridViewRow row in dgvItems.Rows)
+                    {
+                        if (row.Cells["DetailId"].Value == DBNull.Value)
+                            repository.AddLine(requisitionId, Convert.ToInt32(row.Cells["ItemId"].Value), Convert.ToInt32(row.Cells["Quantity"].Value));
+                        else
+                        {
+                            var lineId = Convert.ToInt32(row.Cells["DetailId"].Value);
+                            currentIds.Add(lineId);
+                            repository.UpdateLine(lineId, Convert.ToInt32(row.Cells["Quantity"].Value), lineRemarks[lineId]);
+                        }
+                    }
+                    foreach (var lineId in originalIds)
+                        if (!currentIds.Contains(lineId)) repository.DeleteLine(lineId);
+                }
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not submit the requisition.\n\n" + ex.Message, "Submit failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnSubmit.Enabled = true;
+            }
+        }
+
+        private void Review_Click(object sender, EventArgs e)
+        {
+            btnSubmit.Enabled = false;
+            try
+            {
+                var statuses = repository.GetApprovalStatuses();
+                var approvedStatus = 0;
+                foreach (DataRow status in statuses.Rows)
+                    if (String.Equals(Convert.ToString(status["status_name"]), "Approved", StringComparison.OrdinalIgnoreCase))
+                        approvedStatus = Convert.ToInt32(status["approval_status_id"]);
+                if (approvedStatus == 0) throw new InvalidOperationException("Approved approval status is missing from the database.");
+                var quantities = new Dictionary<int, int>();
+                foreach (DataGridViewRow row in dgvItems.Rows)
+                {
+                    int approved;
+                    if (!Int32.TryParse(Convert.ToString(row.Cells["Approved"].Value), out approved) || approved < 0 || approved > Convert.ToInt32(row.Cells["Quantity"].Value))
+                        throw new InvalidOperationException("Approved quantity must be between zero and requested quantity.");
+                    quantities.Add(Convert.ToInt32(row.Cells["DetailId"].Value), approved);
+                }
+                repository.Review(requisitionId, approvedStatus, null, quantities);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not approve the requisition.\n\n" + ex.Message, "Review failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                btnSubmit.Enabled = true;
+            }
+        }
+
+        private void Resubmit_Click(object sender, EventArgs e)
+        {
+            try { repository.Resubmit(requisitionId); DialogResult = DialogResult.OK; Close(); }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "Resubmit failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        private void ReviewForRevision_Click(object sender, EventArgs e)
+        {
+            var remarks = PromptForRemarks();
+            if (remarks == null)
+            {
+                return;
+            }
+            try
+            {
+                var statuses = repository.GetApprovalStatuses();
+                var revisionStatus = 0;
+                foreach (DataRow status in statuses.Rows)
+                    if (String.Equals(Convert.ToString(status["status_name"]), "Revision Requested", StringComparison.OrdinalIgnoreCase))
+                        revisionStatus = Convert.ToInt32(status["approval_status_id"]);
+                if (revisionStatus == 0) throw new InvalidOperationException("Revision Requested approval status is missing from the database.");
+                repository.Review(requisitionId, revisionStatus, remarks, null);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex) { MessageBox.Show(this, "Could not return the requisition.\n\n" + ex.Message, "Review failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        private string PromptForRemarks()
+        {
+            using (var dialog = new Form { Text = "Revision remarks", StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog, MinimizeBox = false, MaximizeBox = false, ClientSize = new Size(430, 150) })
+            {
+                var input = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical };
+                input.SetBounds(12, 12, 406, 82);
+                var ok = new Button { Text = "Return for Revision", DialogResult = DialogResult.OK };
+                ok.SetBounds(278, 108, 140, 30);
+                var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel };
+                cancel.SetBounds(190, 108, 78, 30);
+                dialog.Controls.AddRange(new Control[] { input, ok, cancel });
+                dialog.AcceptButton = ok;
+                dialog.CancelButton = cancel;
+                if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+                if (String.IsNullOrWhiteSpace(input.Text))
+                {
+                    MessageBox.Show(this, "Remarks are required.", "Remarks required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return null;
+                }
+                return input.Text.Trim();
+            }
+        }
+
+        private void Cancel_Click(object sender, EventArgs e)
+        {
+            if (requisitionId == 0) { Close(); return; }
+            if (MessageBox.Show(this, "Cancel this requisition?", "Cancel requisition", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            try { repository.Cancel(requisitionId); DialogResult = DialogResult.OK; Close(); }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "Cancel failed", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
 
         private void BuildResponsiveLayout()

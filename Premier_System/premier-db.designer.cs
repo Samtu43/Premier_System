@@ -101,6 +101,12 @@ namespace Premier_System
     partial void DeleteUsers(Users instance);
     #endregion
 		
+		public premier_dbDataContext() : 
+				base(global::Premier_System.Properties.Settings.Default.PremierDBConnectionString2, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public premier_dbDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -865,6 +871,13 @@ namespace Premier_System
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), user_id, full_name, email, department_id, position_title, role, is_active, password_hash);
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_user_authenticate")]
+		public ISingleResult<usp_user_authenticateResult> usp_user_authenticate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string username)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), username);
+			return ((ISingleResult<usp_user_authenticateResult>)(result.ReturnValue));
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.approval_statuses")]
@@ -935,7 +948,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_status", Storage="_Requisition_approvals", ThisKey="Approval_status_id", OtherKey="Approval_status_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Approval_statuses_Requisition_approvals", Storage="_Requisition_approvals", ThisKey="Approval_status_id", OtherKey="Approval_status_id")]
 		public EntitySet<Requisition_approvals> Requisition_approvals
 		{
 			get
@@ -1073,7 +1086,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_items_category", Storage="_Items", ThisKey="Category_id", OtherKey="Category_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Categories_Items", Storage="_Items", ThisKey="Category_id", OtherKey="Category_id")]
 		public EntitySet<Items> Items
 		{
 			get
@@ -1141,11 +1154,11 @@ namespace Premier_System
 		
 		private string _Remarks;
 		
+		private EntitySet<Delivery_details> _Delivery_details;
+		
 		private EntityRef<Purchase_orders> _Purchase_orders;
 		
 		private EntityRef<Users> _Users;
-		
-		private EntitySet<Delivery_details> _Delivery_details;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1171,9 +1184,9 @@ namespace Premier_System
 		
 		public Deliveries()
 		{
+			this._Delivery_details = new EntitySet<Delivery_details>(new Action<Delivery_details>(this.attach_Delivery_details), new Action<Delivery_details>(this.detach_Delivery_details));
 			this._Purchase_orders = default(EntityRef<Purchase_orders>);
 			this._Users = default(EntityRef<Users>);
-			this._Delivery_details = new EntitySet<Delivery_details>(new Action<Delivery_details>(this.attach_Delivery_details), new Action<Delivery_details>(this.detach_Delivery_details));
 			OnCreated();
 		}
 		
@@ -1337,7 +1350,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_del_po", Storage="_Purchase_orders", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Deliveries_Delivery_details", Storage="_Delivery_details", ThisKey="Delivery_id", OtherKey="Delivery_id")]
+		public EntitySet<Delivery_details> Delivery_details
+		{
+			get
+			{
+				return this._Delivery_details;
+			}
+			set
+			{
+				this._Delivery_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_orders_Deliveries", Storage="_Purchase_orders", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", IsForeignKey=true)]
 		public Purchase_orders Purchase_orders
 		{
 			get
@@ -1371,7 +1397,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_del_received_by", Storage="_Users", ThisKey="Received_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Deliveries", Storage="_Users", ThisKey="Received_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -1402,19 +1428,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Users");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_deldet_delivery", Storage="_Delivery_details", ThisKey="Delivery_id", OtherKey="Delivery_id", DeleteRule="NO ACTION")]
-		public EntitySet<Delivery_details> Delivery_details
-		{
-			get
-			{
-				return this._Delivery_details;
-			}
-			set
-			{
-				this._Delivery_details.Assign(value);
 			}
 		}
 		
@@ -1475,13 +1488,13 @@ namespace Premier_System
 		
 		private string _Remarks;
 		
-		private EntityRef<Deliveries> _Deliveries;
-		
-		private EntityRef<Purchase_order_details> _Purchase_order_details;
+		private EntitySet<Delivery_replacements> _Delivery_replacements;
 		
 		private EntitySet<Inventory_movement> _Inventory_movement;
 		
-		private EntitySet<Delivery_replacements> _Delivery_replacements;
+		private EntityRef<Deliveries> _Deliveries;
+		
+		private EntityRef<Purchase_order_details> _Purchase_order_details;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1509,10 +1522,10 @@ namespace Premier_System
 		
 		public Delivery_details()
 		{
+			this._Delivery_replacements = new EntitySet<Delivery_replacements>(new Action<Delivery_replacements>(this.attach_Delivery_replacements), new Action<Delivery_replacements>(this.detach_Delivery_replacements));
+			this._Inventory_movement = new EntitySet<Inventory_movement>(new Action<Inventory_movement>(this.attach_Inventory_movement), new Action<Inventory_movement>(this.detach_Inventory_movement));
 			this._Deliveries = default(EntityRef<Deliveries>);
 			this._Purchase_order_details = default(EntityRef<Purchase_order_details>);
-			this._Inventory_movement = new EntitySet<Inventory_movement>(new Action<Inventory_movement>(this.attach_Inventory_movement), new Action<Inventory_movement>(this.detach_Inventory_movement));
-			this._Delivery_replacements = new EntitySet<Delivery_replacements>(new Action<Delivery_replacements>(this.attach_Delivery_replacements), new Action<Delivery_replacements>(this.detach_Delivery_replacements));
 			OnCreated();
 		}
 		
@@ -1696,7 +1709,33 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_deldet_delivery", Storage="_Deliveries", ThisKey="Delivery_id", OtherKey="Delivery_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Delivery_details_Delivery_replacements", Storage="_Delivery_replacements", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id")]
+		public EntitySet<Delivery_replacements> Delivery_replacements
+		{
+			get
+			{
+				return this._Delivery_replacements;
+			}
+			set
+			{
+				this._Delivery_replacements.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Delivery_details_Inventory_movement", Storage="_Inventory_movement", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id")]
+		public EntitySet<Inventory_movement> Inventory_movement
+		{
+			get
+			{
+				return this._Inventory_movement;
+			}
+			set
+			{
+				this._Inventory_movement.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Deliveries_Delivery_details", Storage="_Deliveries", ThisKey="Delivery_id", OtherKey="Delivery_id", IsForeignKey=true)]
 		public Deliveries Deliveries
 		{
 			get
@@ -1730,7 +1769,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_deldet_podet", Storage="_Purchase_order_details", ThisKey="Po_detail_id", OtherKey="Po_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_order_details_Delivery_details", Storage="_Purchase_order_details", ThisKey="Po_detail_id", OtherKey="Po_detail_id", IsForeignKey=true)]
 		public Purchase_order_details Purchase_order_details
 		{
 			get
@@ -1764,32 +1803,6 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_deldet", Storage="_Inventory_movement", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", DeleteRule="NO ACTION")]
-		public EntitySet<Inventory_movement> Inventory_movement
-		{
-			get
-			{
-				return this._Inventory_movement;
-			}
-			set
-			{
-				this._Inventory_movement.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_repl_deldet", Storage="_Delivery_replacements", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", DeleteRule="NO ACTION")]
-		public EntitySet<Delivery_replacements> Delivery_replacements
-		{
-			get
-			{
-				return this._Delivery_replacements;
-			}
-			set
-			{
-				this._Delivery_replacements.Assign(value);
-			}
-		}
-		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1810,18 +1823,6 @@ namespace Premier_System
 			}
 		}
 		
-		private void attach_Inventory_movement(Inventory_movement entity)
-		{
-			this.SendPropertyChanging();
-			entity.Delivery_details = this;
-		}
-		
-		private void detach_Inventory_movement(Inventory_movement entity)
-		{
-			this.SendPropertyChanging();
-			entity.Delivery_details = null;
-		}
-		
 		private void attach_Delivery_replacements(Delivery_replacements entity)
 		{
 			this.SendPropertyChanging();
@@ -1829,6 +1830,18 @@ namespace Premier_System
 		}
 		
 		private void detach_Delivery_replacements(Delivery_replacements entity)
+		{
+			this.SendPropertyChanging();
+			entity.Delivery_details = null;
+		}
+		
+		private void attach_Inventory_movement(Inventory_movement entity)
+		{
+			this.SendPropertyChanging();
+			entity.Delivery_details = this;
+		}
+		
+		private void detach_Inventory_movement(Inventory_movement entity)
 		{
 			this.SendPropertyChanging();
 			entity.Delivery_details = null;
@@ -2050,7 +2063,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_repl_deldet", Storage="_Delivery_details", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Delivery_details_Delivery_replacements", Storage="_Delivery_details", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", IsForeignKey=true)]
 		public Delivery_details Delivery_details
 		{
 			get
@@ -2084,7 +2097,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_repl_supplier", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Delivery_replacements", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
 		public Suppliers Suppliers
 		{
 			get
@@ -2258,7 +2271,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_department", Storage="_Requisitions", ThisKey="Department_id", OtherKey="Department_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Departments_Requisitions", Storage="_Requisitions", ThisKey="Department_id", OtherKey="Department_id")]
 		public EntitySet<Requisitions> Requisitions
 		{
 			get
@@ -2271,7 +2284,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_users_department", Storage="_Users", ThisKey="Department_id", OtherKey="Department_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Departments_Users", Storage="_Users", ThisKey="Department_id", OtherKey="Department_id")]
 		public EntitySet<Users> Users
 		{
 			get
@@ -2445,7 +2458,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_inventory_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -2516,13 +2529,13 @@ namespace Premier_System
 		
 		private int _Quantity_issued;
 		
+		private EntitySet<Inventory_movement> _Inventory_movement;
+		
 		private EntityRef<Inventory_issuances> _Inventory_issuances;
 		
 		private EntityRef<Items> _Items;
 		
 		private EntityRef<Requisition_details> _Requisition_details;
-		
-		private EntitySet<Inventory_movement> _Inventory_movement;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -2542,10 +2555,10 @@ namespace Premier_System
 		
 		public Inventory_issuance_details()
 		{
+			this._Inventory_movement = new EntitySet<Inventory_movement>(new Action<Inventory_movement>(this.attach_Inventory_movement), new Action<Inventory_movement>(this.detach_Inventory_movement));
 			this._Inventory_issuances = default(EntityRef<Inventory_issuances>);
 			this._Items = default(EntityRef<Items>);
 			this._Requisition_details = default(EntityRef<Requisition_details>);
-			this._Inventory_movement = new EntitySet<Inventory_movement>(new Action<Inventory_movement>(this.attach_Inventory_movement), new Action<Inventory_movement>(this.detach_Inventory_movement));
 			OnCreated();
 		}
 		
@@ -2649,7 +2662,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_issuance", Storage="_Inventory_issuances", ThisKey="Issuance_id", OtherKey="Issuance_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Inventory_issuance_details_Inventory_movement", Storage="_Inventory_movement", ThisKey="Issuance_detail_id", OtherKey="Issuance_detail_id")]
+		public EntitySet<Inventory_movement> Inventory_movement
+		{
+			get
+			{
+				return this._Inventory_movement;
+			}
+			set
+			{
+				this._Inventory_movement.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Inventory_issuances_Inventory_issuance_details", Storage="_Inventory_issuances", ThisKey="Issuance_id", OtherKey="Issuance_id", IsForeignKey=true)]
 		public Inventory_issuances Inventory_issuances
 		{
 			get
@@ -2683,7 +2709,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory_issuance_details", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -2717,7 +2743,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_reqdet", Storage="_Requisition_details", ThisKey="Requisition_detail_id", OtherKey="Requisition_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_details_Inventory_issuance_details", Storage="_Requisition_details", ThisKey="Requisition_detail_id", OtherKey="Requisition_detail_id", IsForeignKey=true)]
 		public Requisition_details Requisition_details
 		{
 			get
@@ -2748,19 +2774,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Requisition_details");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_issdet", Storage="_Inventory_movement", ThisKey="Issuance_detail_id", OtherKey="Issuance_detail_id", DeleteRule="NO ACTION")]
-		public EntitySet<Inventory_movement> Inventory_movement
-		{
-			get
-			{
-				return this._Inventory_movement;
-			}
-			set
-			{
-				this._Inventory_movement.Assign(value);
 			}
 		}
 		
@@ -2991,7 +3004,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_issuance", Storage="_Inventory_issuance_details", ThisKey="Issuance_id", OtherKey="Issuance_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Inventory_issuances_Inventory_issuance_details", Storage="_Inventory_issuance_details", ThisKey="Issuance_id", OtherKey="Issuance_id")]
 		public EntitySet<Inventory_issuance_details> Inventory_issuance_details
 		{
 			get
@@ -3004,7 +3017,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issuances_issued_by", Storage="_Users", ThisKey="Issued_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Inventory_issuances", Storage="_Users", ThisKey="Issued_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -3038,7 +3051,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issuances_requisition", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Inventory_issuances", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
 		public Requisitions Requisitions
 		{
 			get
@@ -3374,7 +3387,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_deldet", Storage="_Delivery_details", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Delivery_details_Inventory_movement", Storage="_Delivery_details", ThisKey="Delivery_detail_id", OtherKey="Delivery_detail_id", IsForeignKey=true)]
 		public Delivery_details Delivery_details
 		{
 			get
@@ -3408,7 +3421,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_issdet", Storage="_Inventory_issuance_details", ThisKey="Issuance_detail_id", OtherKey="Issuance_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Inventory_issuance_details_Inventory_movement", Storage="_Inventory_issuance_details", ThisKey="Issuance_detail_id", OtherKey="Issuance_detail_id", IsForeignKey=true)]
 		public Inventory_issuance_details Inventory_issuance_details
 		{
 			get
@@ -3442,7 +3455,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory_movement", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -3476,7 +3489,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_performed_by", Storage="_Users", ThisKey="Performed_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Inventory_movement", Storage="_Users", ThisKey="Performed_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -3555,17 +3568,17 @@ namespace Premier_System
 		
 		private EntitySet<Inventory_issuance_details> _Inventory_issuance_details;
 		
-		private EntityRef<Categories> _Categories;
-		
 		private EntitySet<Inventory_movement> _Inventory_movement;
 		
 		private EntitySet<Purchase_order_details> _Purchase_order_details;
 		
 		private EntitySet<Purchase_request_details> _Purchase_request_details;
 		
+		private EntitySet<Requisition_details> _Requisition_details;
+		
 		private EntitySet<Supplier_quotation_details> _Supplier_quotation_details;
 		
-		private EntitySet<Requisition_details> _Requisition_details;
+		private EntityRef<Categories> _Categories;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -3591,12 +3604,12 @@ namespace Premier_System
 		{
 			this._Inventory = default(EntityRef<Inventory>);
 			this._Inventory_issuance_details = new EntitySet<Inventory_issuance_details>(new Action<Inventory_issuance_details>(this.attach_Inventory_issuance_details), new Action<Inventory_issuance_details>(this.detach_Inventory_issuance_details));
-			this._Categories = default(EntityRef<Categories>);
 			this._Inventory_movement = new EntitySet<Inventory_movement>(new Action<Inventory_movement>(this.attach_Inventory_movement), new Action<Inventory_movement>(this.detach_Inventory_movement));
 			this._Purchase_order_details = new EntitySet<Purchase_order_details>(new Action<Purchase_order_details>(this.attach_Purchase_order_details), new Action<Purchase_order_details>(this.detach_Purchase_order_details));
 			this._Purchase_request_details = new EntitySet<Purchase_request_details>(new Action<Purchase_request_details>(this.attach_Purchase_request_details), new Action<Purchase_request_details>(this.detach_Purchase_request_details));
-			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
 			this._Requisition_details = new EntitySet<Requisition_details>(new Action<Requisition_details>(this.attach_Requisition_details), new Action<Requisition_details>(this.detach_Requisition_details));
+			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
+			this._Categories = default(EntityRef<Categories>);
 			OnCreated();
 		}
 		
@@ -3740,7 +3753,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_inventory_item", Storage="_Inventory", ThisKey="Item_id", OtherKey="Item_id", IsUnique=true, IsForeignKey=false, DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory", Storage="_Inventory", ThisKey="Item_id", OtherKey="Item_id", IsUnique=true, IsForeignKey=false)]
 		public Inventory Inventory
 		{
 			get
@@ -3769,7 +3782,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_item", Storage="_Inventory_issuance_details", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory_issuance_details", Storage="_Inventory_issuance_details", ThisKey="Item_id", OtherKey="Item_id")]
 		public EntitySet<Inventory_issuance_details> Inventory_issuance_details
 		{
 			get
@@ -3782,7 +3795,72 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_items_category", Storage="_Categories", ThisKey="Category_id", OtherKey="Category_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Inventory_movement", Storage="_Inventory_movement", ThisKey="Item_id", OtherKey="Item_id")]
+		public EntitySet<Inventory_movement> Inventory_movement
+		{
+			get
+			{
+				return this._Inventory_movement;
+			}
+			set
+			{
+				this._Inventory_movement.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Purchase_order_details", Storage="_Purchase_order_details", ThisKey="Item_id", OtherKey="Item_id")]
+		public EntitySet<Purchase_order_details> Purchase_order_details
+		{
+			get
+			{
+				return this._Purchase_order_details;
+			}
+			set
+			{
+				this._Purchase_order_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Purchase_request_details", Storage="_Purchase_request_details", ThisKey="Item_id", OtherKey="Item_id")]
+		public EntitySet<Purchase_request_details> Purchase_request_details
+		{
+			get
+			{
+				return this._Purchase_request_details;
+			}
+			set
+			{
+				this._Purchase_request_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Requisition_details", Storage="_Requisition_details", ThisKey="Item_id", OtherKey="Item_id")]
+		public EntitySet<Requisition_details> Requisition_details
+		{
+			get
+			{
+				return this._Requisition_details;
+			}
+			set
+			{
+				this._Requisition_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Supplier_quotation_details", Storage="_Supplier_quotation_details", ThisKey="Item_id", OtherKey="Item_id")]
+		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
+		{
+			get
+			{
+				return this._Supplier_quotation_details;
+			}
+			set
+			{
+				this._Supplier_quotation_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Categories_Items", Storage="_Categories", ThisKey="Category_id", OtherKey="Category_id", IsForeignKey=true)]
 		public Categories Categories
 		{
 			get
@@ -3813,71 +3891,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Categories");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_item", Storage="_Inventory_movement", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
-		public EntitySet<Inventory_movement> Inventory_movement
-		{
-			get
-			{
-				return this._Inventory_movement;
-			}
-			set
-			{
-				this._Inventory_movement.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_item", Storage="_Purchase_order_details", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
-		public EntitySet<Purchase_order_details> Purchase_order_details
-		{
-			get
-			{
-				return this._Purchase_order_details;
-			}
-			set
-			{
-				this._Purchase_order_details.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_prdet_item", Storage="_Purchase_request_details", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
-		public EntitySet<Purchase_request_details> Purchase_request_details
-		{
-			get
-			{
-				return this._Purchase_request_details;
-			}
-			set
-			{
-				this._Purchase_request_details.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_item", Storage="_Supplier_quotation_details", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
-		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
-		{
-			get
-			{
-				return this._Supplier_quotation_details;
-			}
-			set
-			{
-				this._Supplier_quotation_details.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqdet_item", Storage="_Requisition_details", ThisKey="Item_id", OtherKey="Item_id", DeleteRule="NO ACTION")]
-		public EntitySet<Requisition_details> Requisition_details
-		{
-			get
-			{
-				return this._Requisition_details;
-			}
-			set
-			{
-				this._Requisition_details.Assign(value);
 			}
 		}
 		
@@ -3949,18 +3962,6 @@ namespace Premier_System
 			entity.Items = null;
 		}
 		
-		private void attach_Supplier_quotation_details(Supplier_quotation_details entity)
-		{
-			this.SendPropertyChanging();
-			entity.Items = this;
-		}
-		
-		private void detach_Supplier_quotation_details(Supplier_quotation_details entity)
-		{
-			this.SendPropertyChanging();
-			entity.Items = null;
-		}
-		
 		private void attach_Requisition_details(Requisition_details entity)
 		{
 			this.SendPropertyChanging();
@@ -3968,6 +3969,18 @@ namespace Premier_System
 		}
 		
 		private void detach_Requisition_details(Requisition_details entity)
+		{
+			this.SendPropertyChanging();
+			entity.Items = null;
+		}
+		
+		private void attach_Supplier_quotation_details(Supplier_quotation_details entity)
+		{
+			this.SendPropertyChanging();
+			entity.Items = this;
+		}
+		
+		private void detach_Supplier_quotation_details(Supplier_quotation_details entity)
 		{
 			this.SendPropertyChanging();
 			entity.Items = null;
@@ -4171,7 +4184,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_deldet_podet", Storage="_Delivery_details", ThisKey="Po_detail_id", OtherKey="Po_detail_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_order_details_Delivery_details", Storage="_Delivery_details", ThisKey="Po_detail_id", OtherKey="Po_detail_id")]
 		public EntitySet<Delivery_details> Delivery_details
 		{
 			get
@@ -4184,7 +4197,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Purchase_order_details", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -4218,7 +4231,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_po", Storage="_Purchase_orders", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_orders_Purchase_order_details", Storage="_Purchase_orders", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", IsForeignKey=true)]
 		public Purchase_orders Purchase_orders
 		{
 			get
@@ -4252,7 +4265,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_prdet", Storage="_Purchase_request_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_request_details_Purchase_order_details", Storage="_Purchase_request_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", IsForeignKey=true)]
 		public Purchase_request_details Purchase_request_details
 		{
 			get
@@ -4345,13 +4358,13 @@ namespace Premier_System
 		
 		private EntitySet<Deliveries> _Deliveries;
 		
+		private EntitySet<Purchase_order_details> _Purchase_order_details;
+		
 		private EntityRef<Users> _Users;
 		
 		private EntityRef<Purchase_requests> _Purchase_requests;
 		
 		private EntityRef<Suppliers> _Suppliers;
-		
-		private EntitySet<Purchase_order_details> _Purchase_order_details;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -4380,10 +4393,10 @@ namespace Premier_System
 		public Purchase_orders()
 		{
 			this._Deliveries = new EntitySet<Deliveries>(new Action<Deliveries>(this.attach_Deliveries), new Action<Deliveries>(this.detach_Deliveries));
+			this._Purchase_order_details = new EntitySet<Purchase_order_details>(new Action<Purchase_order_details>(this.attach_Purchase_order_details), new Action<Purchase_order_details>(this.detach_Purchase_order_details));
 			this._Users = default(EntityRef<Users>);
 			this._Purchase_requests = default(EntityRef<Purchase_requests>);
 			this._Suppliers = default(EntityRef<Suppliers>);
-			this._Purchase_order_details = new EntitySet<Purchase_order_details>(new Action<Purchase_order_details>(this.attach_Purchase_order_details), new Action<Purchase_order_details>(this.detach_Purchase_order_details));
 			OnCreated();
 		}
 		
@@ -4567,7 +4580,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_del_po", Storage="_Deliveries", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_orders_Deliveries", Storage="_Deliveries", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id")]
 		public EntitySet<Deliveries> Deliveries
 		{
 			get
@@ -4580,7 +4593,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_approved_by", Storage="_Users", ThisKey="Approved_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_orders_Purchase_order_details", Storage="_Purchase_order_details", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id")]
+		public EntitySet<Purchase_order_details> Purchase_order_details
+		{
+			get
+			{
+				return this._Purchase_order_details;
+			}
+			set
+			{
+				this._Purchase_order_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_orders", Storage="_Users", ThisKey="Approved_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -4614,7 +4640,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_pr", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Purchase_orders", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
 		public Purchase_requests Purchase_requests
 		{
 			get
@@ -4648,7 +4674,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_supplier", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Purchase_orders", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
 		public Suppliers Suppliers
 		{
 			get
@@ -4679,19 +4705,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Suppliers");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_po", Storage="_Purchase_order_details", ThisKey="Purchase_order_id", OtherKey="Purchase_order_id", DeleteRule="NO ACTION")]
-		public EntitySet<Purchase_order_details> Purchase_order_details
-		{
-			get
-			{
-				return this._Purchase_order_details;
-			}
-			set
-			{
-				this._Purchase_order_details.Assign(value);
 			}
 		}
 		
@@ -4760,11 +4773,11 @@ namespace Premier_System
 		
 		private EntitySet<Purchase_order_details> _Purchase_order_details;
 		
+		private EntitySet<Supplier_quotation_details> _Supplier_quotation_details;
+		
 		private EntityRef<Items> _Items;
 		
 		private EntityRef<Purchase_requests> _Purchase_requests;
-		
-		private EntitySet<Supplier_quotation_details> _Supplier_quotation_details;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -4787,9 +4800,9 @@ namespace Premier_System
 		public Purchase_request_details()
 		{
 			this._Purchase_order_details = new EntitySet<Purchase_order_details>(new Action<Purchase_order_details>(this.attach_Purchase_order_details), new Action<Purchase_order_details>(this.detach_Purchase_order_details));
+			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
 			this._Items = default(EntityRef<Items>);
 			this._Purchase_requests = default(EntityRef<Purchase_requests>);
-			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
 			OnCreated();
 		}
 		
@@ -4913,7 +4926,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_podet_prdet", Storage="_Purchase_order_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_request_details_Purchase_order_details", Storage="_Purchase_order_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id")]
 		public EntitySet<Purchase_order_details> Purchase_order_details
 		{
 			get
@@ -4926,7 +4939,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_prdet_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_request_details_Supplier_quotation_details", Storage="_Supplier_quotation_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id")]
+		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
+		{
+			get
+			{
+				return this._Supplier_quotation_details;
+			}
+			set
+			{
+				this._Supplier_quotation_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Purchase_request_details", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -4960,7 +4986,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_prdet_pr", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Purchase_request_details", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
 		public Purchase_requests Purchase_requests
 		{
 			get
@@ -4991,19 +5017,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Purchase_requests");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_prdet", Storage="_Supplier_quotation_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", DeleteRule="NO ACTION")]
-		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
-		{
-			get
-			{
-				return this._Supplier_quotation_details;
-			}
-			set
-			{
-				this._Supplier_quotation_details.Assign(value);
 			}
 		}
 		
@@ -5082,15 +5095,15 @@ namespace Premier_System
 		
 		private EntitySet<Purchase_orders> _Purchase_orders;
 		
+		private EntitySet<Purchase_request_details> _Purchase_request_details;
+		
+		private EntitySet<Supplier_quotations> _Supplier_quotations;
+		
 		private EntityRef<Users> _Users;
 		
 		private EntityRef<Users> _Requested_byUsers;
 		
 		private EntityRef<Requisitions> _Requisitions;
-		
-		private EntitySet<Purchase_request_details> _Purchase_request_details;
-		
-		private EntitySet<Supplier_quotations> _Supplier_quotations;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -5123,11 +5136,11 @@ namespace Premier_System
 		public Purchase_requests()
 		{
 			this._Purchase_orders = new EntitySet<Purchase_orders>(new Action<Purchase_orders>(this.attach_Purchase_orders), new Action<Purchase_orders>(this.detach_Purchase_orders));
+			this._Purchase_request_details = new EntitySet<Purchase_request_details>(new Action<Purchase_request_details>(this.attach_Purchase_request_details), new Action<Purchase_request_details>(this.detach_Purchase_request_details));
+			this._Supplier_quotations = new EntitySet<Supplier_quotations>(new Action<Supplier_quotations>(this.attach_Supplier_quotations), new Action<Supplier_quotations>(this.detach_Supplier_quotations));
 			this._Users = default(EntityRef<Users>);
 			this._Requested_byUsers = default(EntityRef<Users>);
 			this._Requisitions = default(EntityRef<Requisitions>);
-			this._Purchase_request_details = new EntitySet<Purchase_request_details>(new Action<Purchase_request_details>(this.attach_Purchase_request_details), new Action<Purchase_request_details>(this.detach_Purchase_request_details));
-			this._Supplier_quotations = new EntitySet<Supplier_quotations>(new Action<Supplier_quotations>(this.attach_Supplier_quotations), new Action<Supplier_quotations>(this.detach_Supplier_quotations));
 			OnCreated();
 		}
 		
@@ -5351,7 +5364,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_pr", Storage="_Purchase_orders", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Purchase_orders", Storage="_Purchase_orders", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id")]
 		public EntitySet<Purchase_orders> Purchase_orders
 		{
 			get
@@ -5364,7 +5377,33 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_approved_by", Storage="_Users", ThisKey="Approved_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Purchase_request_details", Storage="_Purchase_request_details", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id")]
+		public EntitySet<Purchase_request_details> Purchase_request_details
+		{
+			get
+			{
+				return this._Purchase_request_details;
+			}
+			set
+			{
+				this._Purchase_request_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Supplier_quotations", Storage="_Supplier_quotations", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id")]
+		public EntitySet<Supplier_quotations> Supplier_quotations
+		{
+			get
+			{
+				return this._Supplier_quotations;
+			}
+			set
+			{
+				this._Supplier_quotations.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_requests", Storage="_Users", ThisKey="Approved_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -5398,7 +5437,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_requested_by", Storage="_Requested_byUsers", ThisKey="Requested_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_requests1", Storage="_Requested_byUsers", ThisKey="Requested_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Requested_byUsers
 		{
 			get
@@ -5432,7 +5471,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_requisition", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Purchase_requests", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
 		public Requisitions Requisitions
 		{
 			get
@@ -5463,32 +5502,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Requisitions");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_prdet_pr", Storage="_Purchase_request_details", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", DeleteRule="NO ACTION")]
-		public EntitySet<Purchase_request_details> Purchase_request_details
-		{
-			get
-			{
-				return this._Purchase_request_details;
-			}
-			set
-			{
-				this._Purchase_request_details.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quo_pr", Storage="_Supplier_quotations", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", DeleteRule="NO ACTION")]
-		public EntitySet<Supplier_quotations> Supplier_quotations
-		{
-			get
-			{
-				return this._Supplier_quotations;
-			}
-			set
-			{
-				this._Supplier_quotations.Assign(value);
 			}
 		}
 		
@@ -5743,7 +5756,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_approver", Storage="_Users", ThisKey="Approver_id", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisition_approvals", Storage="_Users", ThisKey="Approver_id", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -5777,7 +5790,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_requisition", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Requisition_approvals", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
 		public Requisitions Requisitions
 		{
 			get
@@ -5811,7 +5824,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_status", Storage="_Approval_statuses", ThisKey="Approval_status_id", OtherKey="Approval_status_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Approval_statuses_Requisition_approvals", Storage="_Approval_statuses", ThisKey="Approval_status_id", OtherKey="Approval_status_id", IsForeignKey=true)]
 		public Approval_statuses Approval_statuses
 		{
 			get
@@ -6060,7 +6073,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issdet_reqdet", Storage="_Inventory_issuance_details", ThisKey="Requisition_detail_id", OtherKey="Requisition_detail_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_details_Inventory_issuance_details", Storage="_Inventory_issuance_details", ThisKey="Requisition_detail_id", OtherKey="Requisition_detail_id")]
 		public EntitySet<Inventory_issuance_details> Inventory_issuance_details
 		{
 			get
@@ -6073,7 +6086,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqdet_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Requisition_details", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -6107,7 +6120,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqdet_requisition", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Requisition_details", Storage="_Requisitions", ThisKey="Requisition_id", OtherKey="Requisition_id", IsForeignKey=true)]
 		public Requisitions Requisitions
 		{
 			get
@@ -6242,7 +6255,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_status", Storage="_Requisitions", ThisKey="Status_id", OtherKey="Status_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_statuses_Requisitions", Storage="_Requisitions", ThisKey="Status_id", OtherKey="Status_id")]
 		public EntitySet<Requisitions> Requisitions
 		{
 			get
@@ -6620,7 +6633,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issuances_requisition", Storage="_Inventory_issuances", ThisKey="Requisition_id", OtherKey="Requisition_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Inventory_issuances", Storage="_Inventory_issuances", ThisKey="Requisition_id", OtherKey="Requisition_id")]
 		public EntitySet<Inventory_issuances> Inventory_issuances
 		{
 			get
@@ -6633,7 +6646,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_requisition", Storage="_Purchase_requests", ThisKey="Requisition_id", OtherKey="Requisition_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Purchase_requests", Storage="_Purchase_requests", ThisKey="Requisition_id", OtherKey="Requisition_id")]
 		public EntitySet<Purchase_requests> Purchase_requests
 		{
 			get
@@ -6646,7 +6659,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_requisition", Storage="_Requisition_approvals", ThisKey="Requisition_id", OtherKey="Requisition_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Requisition_approvals", Storage="_Requisition_approvals", ThisKey="Requisition_id", OtherKey="Requisition_id")]
 		public EntitySet<Requisition_approvals> Requisition_approvals
 		{
 			get
@@ -6659,7 +6672,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqdet_requisition", Storage="_Requisition_details", ThisKey="Requisition_id", OtherKey="Requisition_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisitions_Requisition_details", Storage="_Requisition_details", ThisKey="Requisition_id", OtherKey="Requisition_id")]
 		public EntitySet<Requisition_details> Requisition_details
 		{
 			get
@@ -6672,7 +6685,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_created_by", Storage="_Users", ThisKey="Created_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions", Storage="_Users", ThisKey="Created_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Users
 		{
 			get
@@ -6706,7 +6719,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_department", Storage="_Departments", ThisKey="Department_id", OtherKey="Department_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Departments_Requisitions", Storage="_Departments", ThisKey="Department_id", OtherKey="Department_id", IsForeignKey=true)]
 		public Departments Departments
 		{
 			get
@@ -6740,7 +6753,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_requestor", Storage="_Requestor_", ThisKey="Requestor_id", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions1", Storage="_Requestor_", ThisKey="Requestor_id", OtherKey="User_id", IsForeignKey=true)]
 		public Users Requestor_
 		{
 			get
@@ -6774,7 +6787,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_status", Storage="_Requisition_statuses", ThisKey="Status_id", OtherKey="Status_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Requisition_statuses_Requisitions", Storage="_Requisition_statuses", ThisKey="Status_id", OtherKey="Status_id", IsForeignKey=true)]
 		public Requisition_statuses Requisition_statuses
 		{
 			get
@@ -6808,7 +6821,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_updated_by", Storage="_Updated_byUsers", ThisKey="Updated_by", OtherKey="User_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions2", Storage="_Updated_byUsers", ThisKey="Updated_by", OtherKey="User_id", IsForeignKey=true)]
 		public Users Updated_byUsers
 		{
 			get
@@ -7105,7 +7118,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_item", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Items_Supplier_quotation_details", Storage="_Items", ThisKey="Item_id", OtherKey="Item_id", IsForeignKey=true)]
 		public Items Items
 		{
 			get
@@ -7139,7 +7152,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_prdet", Storage="_Purchase_request_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_request_details_Supplier_quotation_details", Storage="_Purchase_request_details", ThisKey="Pr_detail_id", OtherKey="Pr_detail_id", IsForeignKey=true)]
 		public Purchase_request_details Purchase_request_details
 		{
 			get
@@ -7173,7 +7186,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_quotation", Storage="_Supplier_quotations", ThisKey="Quotation_id", OtherKey="Quotation_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_quotations_Supplier_quotation_details", Storage="_Supplier_quotations", ThisKey="Quotation_id", OtherKey="Quotation_id", IsForeignKey=true)]
 		public Supplier_quotations Supplier_quotations
 		{
 			get
@@ -7250,11 +7263,11 @@ namespace Premier_System
 		
 		private string _Status;
 		
+		private EntitySet<Supplier_quotation_details> _Supplier_quotation_details;
+		
 		private EntityRef<Purchase_requests> _Purchase_requests;
 		
 		private EntityRef<Suppliers> _Suppliers;
-		
-		private EntitySet<Supplier_quotation_details> _Supplier_quotation_details;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -7280,9 +7293,9 @@ namespace Premier_System
 		
 		public Supplier_quotations()
 		{
+			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
 			this._Purchase_requests = default(EntityRef<Purchase_requests>);
 			this._Suppliers = default(EntityRef<Suppliers>);
-			this._Supplier_quotation_details = new EntitySet<Supplier_quotation_details>(new Action<Supplier_quotation_details>(this.attach_Supplier_quotation_details), new Action<Supplier_quotation_details>(this.detach_Supplier_quotation_details));
 			OnCreated();
 		}
 		
@@ -7446,7 +7459,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quo_pr", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Supplier_quotations_Supplier_quotation_details", Storage="_Supplier_quotation_details", ThisKey="Quotation_id", OtherKey="Quotation_id")]
+		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
+		{
+			get
+			{
+				return this._Supplier_quotation_details;
+			}
+			set
+			{
+				this._Supplier_quotation_details.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Purchase_requests_Supplier_quotations", Storage="_Purchase_requests", ThisKey="Purchase_request_id", OtherKey="Purchase_request_id", IsForeignKey=true)]
 		public Purchase_requests Purchase_requests
 		{
 			get
@@ -7480,7 +7506,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quo_supplier", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Supplier_quotations", Storage="_Suppliers", ThisKey="Supplier_id", OtherKey="Supplier_id", IsForeignKey=true)]
 		public Suppliers Suppliers
 		{
 			get
@@ -7511,19 +7537,6 @@ namespace Premier_System
 					}
 					this.SendPropertyChanged("Suppliers");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quodet_quotation", Storage="_Supplier_quotation_details", ThisKey="Quotation_id", OtherKey="Quotation_id", DeleteRule="NO ACTION")]
-		public EntitySet<Supplier_quotation_details> Supplier_quotation_details
-		{
-			get
-			{
-				return this._Supplier_quotation_details;
-			}
-			set
-			{
-				this._Supplier_quotation_details.Assign(value);
 			}
 		}
 		
@@ -7582,11 +7595,11 @@ namespace Premier_System
 		
 		private bool _Is_active;
 		
+		private EntitySet<Delivery_replacements> _Delivery_replacements;
+		
 		private EntitySet<Purchase_orders> _Purchase_orders;
 		
 		private EntitySet<Supplier_quotations> _Supplier_quotations;
-		
-		private EntitySet<Delivery_replacements> _Delivery_replacements;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -7612,9 +7625,9 @@ namespace Premier_System
 		
 		public Suppliers()
 		{
+			this._Delivery_replacements = new EntitySet<Delivery_replacements>(new Action<Delivery_replacements>(this.attach_Delivery_replacements), new Action<Delivery_replacements>(this.detach_Delivery_replacements));
 			this._Purchase_orders = new EntitySet<Purchase_orders>(new Action<Purchase_orders>(this.attach_Purchase_orders), new Action<Purchase_orders>(this.detach_Purchase_orders));
 			this._Supplier_quotations = new EntitySet<Supplier_quotations>(new Action<Supplier_quotations>(this.attach_Supplier_quotations), new Action<Supplier_quotations>(this.detach_Supplier_quotations));
-			this._Delivery_replacements = new EntitySet<Delivery_replacements>(new Action<Delivery_replacements>(this.attach_Delivery_replacements), new Action<Delivery_replacements>(this.detach_Delivery_replacements));
 			OnCreated();
 		}
 		
@@ -7778,7 +7791,20 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_supplier", Storage="_Purchase_orders", ThisKey="Supplier_id", OtherKey="Supplier_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Delivery_replacements", Storage="_Delivery_replacements", ThisKey="Supplier_id", OtherKey="Supplier_id")]
+		public EntitySet<Delivery_replacements> Delivery_replacements
+		{
+			get
+			{
+				return this._Delivery_replacements;
+			}
+			set
+			{
+				this._Delivery_replacements.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Purchase_orders", Storage="_Purchase_orders", ThisKey="Supplier_id", OtherKey="Supplier_id")]
 		public EntitySet<Purchase_orders> Purchase_orders
 		{
 			get
@@ -7791,7 +7817,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_quo_supplier", Storage="_Supplier_quotations", ThisKey="Supplier_id", OtherKey="Supplier_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Suppliers_Supplier_quotations", Storage="_Supplier_quotations", ThisKey="Supplier_id", OtherKey="Supplier_id")]
 		public EntitySet<Supplier_quotations> Supplier_quotations
 		{
 			get
@@ -7801,19 +7827,6 @@ namespace Premier_System
 			set
 			{
 				this._Supplier_quotations.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_repl_supplier", Storage="_Delivery_replacements", ThisKey="Supplier_id", OtherKey="Supplier_id", DeleteRule="NO ACTION")]
-		public EntitySet<Delivery_replacements> Delivery_replacements
-		{
-			get
-			{
-				return this._Delivery_replacements;
-			}
-			set
-			{
-				this._Delivery_replacements.Assign(value);
 			}
 		}
 		
@@ -7837,6 +7850,18 @@ namespace Premier_System
 			}
 		}
 		
+		private void attach_Delivery_replacements(Delivery_replacements entity)
+		{
+			this.SendPropertyChanging();
+			entity.Suppliers = this;
+		}
+		
+		private void detach_Delivery_replacements(Delivery_replacements entity)
+		{
+			this.SendPropertyChanging();
+			entity.Suppliers = null;
+		}
+		
 		private void attach_Purchase_orders(Purchase_orders entity)
 		{
 			this.SendPropertyChanging();
@@ -7856,18 +7881,6 @@ namespace Premier_System
 		}
 		
 		private void detach_Supplier_quotations(Supplier_quotations entity)
-		{
-			this.SendPropertyChanging();
-			entity.Suppliers = null;
-		}
-		
-		private void attach_Delivery_replacements(Delivery_replacements entity)
-		{
-			this.SendPropertyChanging();
-			entity.Suppliers = this;
-		}
-		
-		private void detach_Delivery_replacements(Delivery_replacements entity)
 		{
 			this.SendPropertyChanging();
 			entity.Suppliers = null;
@@ -8188,7 +8201,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_del_received_by", Storage="_Deliveries", ThisKey="User_id", OtherKey="Received_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Deliveries", Storage="_Deliveries", ThisKey="User_id", OtherKey="Received_by")]
 		public EntitySet<Deliveries> Deliveries
 		{
 			get
@@ -8201,7 +8214,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_issuances_issued_by", Storage="_Inventory_issuances", ThisKey="User_id", OtherKey="Issued_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Inventory_issuances", Storage="_Inventory_issuances", ThisKey="User_id", OtherKey="Issued_by")]
 		public EntitySet<Inventory_issuances> Inventory_issuances
 		{
 			get
@@ -8214,7 +8227,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_mov_performed_by", Storage="_Inventory_movement", ThisKey="User_id", OtherKey="Performed_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Inventory_movement", Storage="_Inventory_movement", ThisKey="User_id", OtherKey="Performed_by")]
 		public EntitySet<Inventory_movement> Inventory_movement
 		{
 			get
@@ -8227,7 +8240,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_po_approved_by", Storage="_Purchase_orders", ThisKey="User_id", OtherKey="Approved_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_orders", Storage="_Purchase_orders", ThisKey="User_id", OtherKey="Approved_by")]
 		public EntitySet<Purchase_orders> Purchase_orders
 		{
 			get
@@ -8240,7 +8253,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_approved_by", Storage="_Purchase_requests", ThisKey="User_id", OtherKey="Approved_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_requests", Storage="_Purchase_requests", ThisKey="User_id", OtherKey="Approved_by")]
 		public EntitySet<Purchase_requests> Purchase_requests
 		{
 			get
@@ -8253,7 +8266,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_pr_requested_by", Storage="_User_", ThisKey="User_id", OtherKey="Requested_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Purchase_requests1", Storage="_User_", ThisKey="User_id", OtherKey="Requested_by")]
 		public EntitySet<Purchase_requests> User_
 		{
 			get
@@ -8266,7 +8279,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_reqappr_approver", Storage="_Requisition_approvals", ThisKey="User_id", OtherKey="Approver_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisition_approvals", Storage="_Requisition_approvals", ThisKey="User_id", OtherKey="Approver_id")]
 		public EntitySet<Requisition_approvals> Requisition_approvals
 		{
 			get
@@ -8279,7 +8292,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_created_by", Storage="_Requisitions", ThisKey="User_id", OtherKey="Created_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions", Storage="_Requisitions", ThisKey="User_id", OtherKey="Created_by")]
 		public EntitySet<Requisitions> Requisitions
 		{
 			get
@@ -8292,7 +8305,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_requestor", Storage="_Requisitions_requestor", ThisKey="User_id", OtherKey="Requestor_id", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions1", Storage="_Requisitions_requestor", ThisKey="User_id", OtherKey="Requestor_id")]
 		public EntitySet<Requisitions> Requisitions_requestor
 		{
 			get
@@ -8305,7 +8318,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_requisitions_updated_by", Storage="_Requisitions_updated_by", ThisKey="User_id", OtherKey="Updated_by", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Users_Requisitions2", Storage="_Requisitions_updated_by", ThisKey="User_id", OtherKey="Updated_by")]
 		public EntitySet<Requisitions> Requisitions_updated_by
 		{
 			get
@@ -8318,7 +8331,7 @@ namespace Premier_System
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="fk_users_department", Storage="_Departments", ThisKey="Department_id", OtherKey="Department_id", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Departments_Users", Storage="_Departments", ThisKey="Department_id", OtherKey="Department_id", IsForeignKey=true)]
 		public Departments Departments
 		{
 			get
@@ -14048,6 +14061,122 @@ namespace Premier_System
 				if ((this._User_id != value))
 				{
 					this._User_id = value;
+				}
+			}
+		}
+	}
+	
+	public partial class usp_user_authenticateResult
+	{
+		
+		private int _user_id;
+		
+		private string _username;
+		
+		private string _password_hash;
+		
+		private string _full_name;
+		
+		private string _role;
+		
+		private int _department_id;
+		
+		public usp_user_authenticateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_user_id", DbType="Int NOT NULL")]
+		public int user_id
+		{
+			get
+			{
+				return this._user_id;
+			}
+			set
+			{
+				if ((this._user_id != value))
+				{
+					this._user_id = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_username", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string username
+		{
+			get
+			{
+				return this._username;
+			}
+			set
+			{
+				if ((this._username != value))
+				{
+					this._username = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_password_hash", DbType="VarChar(255) NOT NULL", CanBeNull=false)]
+		public string password_hash
+		{
+			get
+			{
+				return this._password_hash;
+			}
+			set
+			{
+				if ((this._password_hash != value))
+				{
+					this._password_hash = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_full_name", DbType="VarChar(150) NOT NULL", CanBeNull=false)]
+		public string full_name
+		{
+			get
+			{
+				return this._full_name;
+			}
+			set
+			{
+				if ((this._full_name != value))
+				{
+					this._full_name = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_role", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string role
+		{
+			get
+			{
+				return this._role;
+			}
+			set
+			{
+				if ((this._role != value))
+				{
+					this._role = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_department_id", DbType="Int NOT NULL")]
+		public int department_id
+		{
+			get
+			{
+				return this._department_id;
+			}
+			set
+			{
+				if ((this._department_id != value))
+				{
+					this._department_id = value;
 				}
 			}
 		}

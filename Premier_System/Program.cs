@@ -16,7 +16,34 @@ namespace Premier_System
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainDashboard());
+            Application.Run(new PremierApplicationContext());
+        }
+    }
+
+    internal sealed class PremierApplicationContext : ApplicationContext
+    {
+        public PremierApplicationContext() { ShowLogin(); }
+
+        private void ShowLogin()
+        {
+            using (var login = new LoginForm())
+            {
+                if (login.ShowDialog() != DialogResult.OK || UserSession.Current == null)
+                {
+                    ExitThread();
+                    return;
+                }
+            }
+
+            var dashboard = new MainDashboard();
+            dashboard.LogoutRequested += (sender, args) => MainForm = null;
+            dashboard.FormClosed += (sender, args) =>
+            {
+                if (UserSession.Current == null) ShowLogin();
+                else ExitThread();
+            };
+            MainForm = dashboard;
+            dashboard.Show();
         }
     }
 }
