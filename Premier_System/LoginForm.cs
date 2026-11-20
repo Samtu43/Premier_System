@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -11,6 +12,26 @@ namespace Premier_System
         public LoginForm()
         {
             InitializeComponent();
+            loginButton.Resize += (sender, e) => SetRoundedRegion(loginButton);
+            SetRoundedRegion(loginButton);
+        }
+
+        private static void SetRoundedRegion(Control control)
+        {
+            if (control.Width < 2 || control.Height < 2) return;
+            const int diameter = 12;
+            using (var path = new GraphicsPath())
+            {
+                var bounds = new Rectangle(0, 0, control.Width, control.Height);
+                path.AddArc(bounds.X, bounds.Y, diameter, diameter, 180, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Y, diameter, diameter, 270, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+                path.AddArc(bounds.X, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+                path.CloseFigure();
+                var oldRegion = control.Region;
+                control.Region = new Region(path);
+                if (oldRegion != null) oldRegion.Dispose();
+            }
         }
 
         private void passwordBox_KeyDown(object sender, KeyEventArgs e)

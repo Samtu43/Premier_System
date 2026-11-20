@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,6 +21,11 @@ namespace Premier_System
         public RequisitionDashboard()
         {
             InitializeComponent();
+            foreach (var button in new[] { btnNewRequisition, btnClearFilter })
+            {
+                button.Resize += (sender, e) => SetRoundedRegion(button);
+                SetRoundedRegion(button);
+            }
             lowStockCard = CreateSummaryCard("Low Stock Items", "Item", "On hand", "Reorder", "Awaiting inventory data");
             purchaseOrdersCard = CreateSummaryCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
             Controls.Add(lowStockCard);
@@ -37,6 +43,24 @@ namespace Premier_System
             cboStatusFilter.SelectedIndex = 0;
             LoadRequisitions();
             RefreshRequisitionView();
+        }
+
+        private static void SetRoundedRegion(Control control)
+        {
+            if (control.Width < 2 || control.Height < 2) return;
+            const int diameter = 12;
+            using (var path = new GraphicsPath())
+            {
+                var bounds = new Rectangle(0, 0, control.Width, control.Height);
+                path.AddArc(bounds.X, bounds.Y, diameter, diameter, 180, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Y, diameter, diameter, 270, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+                path.AddArc(bounds.X, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+                path.CloseFigure();
+                var oldRegion = control.Region;
+                control.Region = new Region(path);
+                if (oldRegion != null) oldRegion.Dispose();
+            }
         }
 
         private void ConfigureCards()
@@ -88,7 +112,7 @@ namespace Premier_System
             {
                 AutoSize = true,
                 Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(43, 83, 125),
+                ForeColor = Color.FromArgb(102, 153, 204),
                 Location = new Point(12, 10),
                 Text = title
             };
@@ -108,7 +132,7 @@ namespace Premier_System
                 RowHeadersVisible = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect
             };
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(43, 83, 125);
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 153, 204);
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold);
             grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);

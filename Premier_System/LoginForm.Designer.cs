@@ -137,7 +137,7 @@ namespace Premier_System
             // 
             // loginButton
             // 
-            this.loginButton.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.loginButton.BackColor = System.Drawing.Color.FromArgb(102, 153, 204);
             this.loginButton.FlatAppearance.BorderSize = 0;
             this.loginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.loginButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);

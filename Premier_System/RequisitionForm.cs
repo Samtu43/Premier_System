@@ -49,7 +49,7 @@ namespace Premier_System
             btnPrint.Click += Print_Click;
             btnResubmit.Enabled = false;
             btnResubmit.Visible = false;
-            btnResubmit.BackColor = Color.FromArgb(43, 83, 125);
+            btnResubmit.BackColor = Color.FromArgb(102, 153, 204);
             btnResubmit.ForeColor = Color.White;
             btnResubmit.FlatStyle = FlatStyle.Flat;
             btnResubmit.FlatAppearance.BorderSize = 0;
@@ -659,7 +659,7 @@ namespace Premier_System
         private void ApplyDashboardStyle()
         {
             var slate = Color.FromArgb(43, 53, 61);
-            var blue = Color.FromArgb(43, 83, 125);
+            var blue = Color.FromArgb(102, 153, 204);
             BackColor = Color.FromArgb(251, 244, 238);
             Font = new Font("Microsoft Sans Serif", 9F);
 
@@ -701,7 +701,7 @@ namespace Premier_System
             grid.BackgroundColor = Color.White;
             grid.BorderStyle = BorderStyle.None;
             grid.EnableHeadersVisualStyles = false;
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(43, 83, 125);
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 153, 204);
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold);
             grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
