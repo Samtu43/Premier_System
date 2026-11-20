@@ -12,8 +12,25 @@ namespace Premier_System
         public LoginForm()
         {
             InitializeComponent();
+            Resize += (sender, e) => LayoutLoginCard();
+            LayoutLoginCard();
             loginButton.Resize += (sender, e) => SetRoundedRegion(loginButton);
             SetRoundedRegion(loginButton);
+        }
+
+        private void LayoutLoginCard()
+        {
+            if (cardPanel == null) return;
+
+            cardPanel.Location = new Point(
+                Math.Max(0, (ClientSize.Width - cardPanel.Width) / 2),
+                Math.Max(0, (ClientSize.Height - cardPanel.Height) / 2));
+
+            var contentWidth = Math.Max(0, cardPanel.ClientSize.Width - 62);
+            usernameBox.Width = contentWidth;
+            passwordBox.Width = contentWidth;
+            messageLabel.Width = contentWidth;
+            loginButton.Width = contentWidth;
         }
 
         private static void SetRoundedRegion(Control control)

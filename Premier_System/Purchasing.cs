@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,11 +21,38 @@ namespace Premier_System
         public PurchasingControl()
         {
             InitializeComponent();
+            foreach (var button in new[]
+            {
+                btnPurchaseRequest, btnPurchaseOrders, btnSupplierQuotations,
+                btnSupplier, btnAddRecord
+            })
+            {
+                button.Resize += (sender, e) => SetRoundedRegion(button);
+                SetRoundedRegion(button);
+            }
             dgvRecords.Resize += dgvRecords_Resize;
             dgvRecords.RowsAdded += dgvRecords_RowsAdded;
             dgvRecords.RowsRemoved += dgvRecords_RowsRemoved;
             dgvRecords.CellDoubleClick += dgvRecords_CellDoubleClick;
             ShowPurchaseRequests();
+        }
+
+        private static void SetRoundedRegion(Control control)
+        {
+            if (control.Width < 2 || control.Height < 2) return;
+            const int diameter = 12;
+            using (var path = new GraphicsPath())
+            {
+                var bounds = new Rectangle(0, 0, control.Width, control.Height);
+                path.AddArc(bounds.X, bounds.Y, diameter, diameter, 180, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Y, diameter, diameter, 270, 90);
+                path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+                path.AddArc(bounds.X, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+                path.CloseFigure();
+                var oldRegion = control.Region;
+                control.Region = new Region(path);
+                if (oldRegion != null) oldRegion.Dispose();
+            }
         }
 
         private void btnPurchaseRequest_Click(object sender, EventArgs e)

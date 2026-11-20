@@ -99,6 +99,9 @@
     <Compile Include="ReleaseItemsForm.Designer.cs">
       <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReleaseItemsForm.resx">
       <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
     </EmbeddedResource>

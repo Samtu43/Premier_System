@@ -15,6 +15,15 @@ namespace Premier_System
         public InventoryControl()
         {
             InitializeComponent();
+            foreach (var button in new[]
+            {
+                btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem,
+                btnPreviousPage, btnNextPage, btnReceiveItems, btnReleaseItems,
+                btnInventoryRecords
+            })
+            {
+                ActionButton_Resize(button, EventArgs.Empty);
+            }
             this.Load += InventoryControl_Load;
             
 
@@ -129,6 +138,8 @@ namespace Premier_System
 
                     button.FlatAppearance.BorderSize = 0;
                     button.Cursor = Cursors.Hand;
+                    button.Resize += ActionButton_Resize;
+                    ActionButton_Resize(button, EventArgs.Empty);
                     button.Click += InventoryRequest_Click;
 
                     flpInventoryRequests.Controls.Add(button);
