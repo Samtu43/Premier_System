@@ -20,6 +20,7 @@
             this.txtItemName = new System.Windows.Forms.TextBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cboCategory = new System.Windows.Forms.ComboBox();
+            this.lnkNewCategory = new System.Windows.Forms.LinkLabel();
             this.lblUnitOfMeasure = new System.Windows.Forms.Label();
             this.cboUnitOfMeasure = new System.Windows.Forms.ComboBox();
             this.lblReorderPoint = new System.Windows.Forms.Label();
@@ -136,6 +137,18 @@
             this.cboUnitOfMeasure.Size = new System.Drawing.Size(232, 25);
             this.cboUnitOfMeasure.TabIndex = 3;
             // 
+            // lnkNewCategory
+            this.lnkNewCategory.AutoSize = true;
+            this.lnkNewCategory.Location = new System.Drawing.Point(30, 383);
+            this.lnkNewCategory.Name = "lnkNewCategory";
+            this.lnkNewCategory.Size = new System.Drawing.Size(112, 20);
+            this.lnkNewCategory.Text = "+ New Category";
+            this.lnkNewCategory.LinkColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.lnkNewCategory.ActiveLinkColor = System.Drawing.Color.FromArgb(0, 112, 192);
+            this.lnkNewCategory.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
+            this.lnkNewCategory.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lnkNewCategory.TabIndex = 12;
+            this.lnkNewCategory.AccessibleName = "Create a new item category";
             // lblReorderPoint
             // 
             this.lblReorderPoint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -233,6 +246,7 @@
             this.Controls.Add(this.txtItemName);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.cboCategory);
+            this.Controls.Add(this.lnkNewCategory);
             this.Controls.Add(this.lblUnitOfMeasure);
             this.Controls.Add(this.cboUnitOfMeasure);
             this.Controls.Add(this.lblReorderPoint);
@@ -267,6 +281,7 @@
         private System.Windows.Forms.TextBox txtItemName;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cboCategory;
+        private System.Windows.Forms.LinkLabel lnkNewCategory;
         private System.Windows.Forms.Label lblUnitOfMeasure;
         private System.Windows.Forms.ComboBox cboUnitOfMeasure;
         private System.Windows.Forms.Label lblReorderPoint;
