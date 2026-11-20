@@ -25,9 +25,11 @@ namespace Premier_System
                 ActionButton_Resize(button, EventArgs.Empty);
             }
             this.Load += InventoryControl_Load;
-            
+
 
         }
+
+
 
         private void InventoryControl_Load(object sender, EventArgs e)
         {
@@ -38,6 +40,7 @@ namespace Premier_System
 
             LoadItems();
             LoadInventoryRequests();
+            LoadStockAlerts();
         }
 
         private void LoadItems()
@@ -52,10 +55,16 @@ namespace Premier_System
 
                     dgvItems.AutoGenerateColumns = false;
 
-                    colItem.DataPropertyName = "item_name";
-                    colOnHand.DataPropertyName = "quantity_on_hand";
-                    colReserved.DataPropertyName = "reserved_qty";
-                    colAvailable.DataPropertyName = "available_qty";
+                    // Map database result properties to the Designer columns.
+                    colItemId.DataPropertyName = "Item_id";
+                    colItemCode.DataPropertyName = "Item_code";
+                    colItem.DataPropertyName = "Item_name";
+                    colCategory.DataPropertyName = "Category_name";
+                    colUnit.DataPropertyName = "Unit_of_measure";
+                    colOnHand.DataPropertyName = "Quantity_on_hand";
+                    colReserved.DataPropertyName = "Reserved_qty";
+                    colAvailable.DataPropertyName = "Available_qty";
+                    colReorderPoint.DataPropertyName = "Reorder_point";
 
                     dgvItems.DataSource = items;
 
@@ -77,6 +86,38 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
+
+
+        // Stock status is a display value; no database column or stock update is needed.
+        private void dgvItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            var column = dgvItems.Columns[e.ColumnIndex];
+            if (column != colStockStatus && column != colAvailable) return;
+            var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;
+            if (item == null) return;
+
+            if (!item.Available_qty.HasValue || !item.Reorder_point.HasValue)
+            {
+                if (column == colStockStatus) { e.Value = "Unknown"; e.FormattingApplied = true; }
+                return;
+            }
+            int available = item.Available_qty.Value;
+            bool empty = available <= 0;
+            bool low = !empty && available <= item.Reorder_point.Value;
+            if (column == colStockStatus)
+            {
+                e.Value = empty ? "Out of stock" : low ? "Low stock" : "In stock";
+                e.FormattingApplied = true;
+            }
+            Color color = empty ? Color.FromArgb(174, 47, 47) : low ? Color.FromArgb(145, 94, 0) : Color.FromArgb(43, 53, 61);
+            e.CellStyle.ForeColor = color;
+            e.CellStyle.SelectionForeColor = color;
+            e.CellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
+        }
+
+
+
         private void LoadInventoryRequests()
         {
             // Dispose old entries before rebuilding the list.
@@ -162,6 +203,48 @@ namespace Premier_System
             }
         }
 
+        private void LoadStockAlerts()
+        {
+            var rows = new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 };
+            var names = new[] { lblStockAlert1Name, lblStockAlert2Name, lblStockAlert3Name };
+            var quantities = new[] { lblStockAlert1Quantity, lblStockAlert2Quantity, lblStockAlert3Quantity };
+            var badges = new[] { lblStockAlert1Badge, lblStockAlert2Badge, lblStockAlert3Badge };
+            var accents = new[] { lblStockAlert1Accent, lblStockAlert2Accent, lblStockAlert3Accent };
+            foreach (var row in rows) row.Visible = false;
+            try
+            {
+                var alerts = db.Usp_items_get(null, null, true, true).ToList()
+                    .OrderBy(item => item.Available_qty ?? int.MaxValue)
+                    .ThenBy(item => item.Item_name).ToList();
+                lblStockAlertsEmpty.Visible = alerts.Count == 0;
+                lblStockAlertsEmpty.Text = "No stock alerts to display";
+                lblStockAlertsHint.Text = alerts.Count == 0
+                    ? "All active items are above their reorder points."
+                    : $"Showing {Math.Min(3, alerts.Count)} of {alerts.Count} items needing attention";
+                for (int i = 0; i < Math.Min(3, alerts.Count); i++)
+                {
+                    var item = alerts[i];
+                    bool empty = item.Available_qty <= 0;
+                    Color color = empty ? Color.FromArgb(163, 44, 44) : Color.FromArgb(142, 92, 0);
+                    names[i].Text = item.Item_name;
+                    quantities[i].Text = $"{item.Available_qty:N0} {item.Unit_of_measure} available";
+                    quantities[i].ForeColor = color;
+                    badges[i].Text = empty ? "Out of stock" : "Low stock";
+                    badges[i].ForeColor = color;
+                    badges[i].BackColor = empty ? Color.FromArgb(252, 235, 233) : Color.FromArgb(255, 244, 215);
+                    accents[i].BackColor = color;
+                    rows[i].Visible = true;
+                }
+                // View All and replenishment selection will be connected separately.
+                btnStockAlertsViewAll.Enabled = true;
+            }
+            catch (SqlException)
+            {
+                lblStockAlertsEmpty.Visible = true;
+                lblStockAlertsEmpty.Text = "Unable to load stock alerts";
+                lblStockAlertsHint.Text = "Check your database connection and reopen Inventory.";
+            }
+        }
 
         // All controls and their editable properties are in InventoryControl.Designer.cs.
         // Only presentation behavior lives here; no inventory data or business logic.
@@ -187,7 +270,10 @@ namespace Premier_System
             if (e.RowIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow)
                 return;
 
-            using (var details = new ItemDetailsForm())
+            var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;
+            if (item == null || !item.Item_id.HasValue) return;
+
+            using (var details = new ItemDetailsForm(item.Item_id.Value))
             {
                 details.ShowDialog(this);
             }
@@ -226,6 +312,14 @@ namespace Premier_System
         /*----------------------------
         BUTTONS
          ___________________________*/
+
+        private void btnStockAlertsViewAll_Click(object sender, EventArgs e)
+        {
+            using (var form = new StockAlertsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
 
         private void btnReleaseItems_Click(object sender, EventArgs e)
         {

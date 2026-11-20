@@ -11,7 +11,7 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlInventoryCanvas = new System.Windows.Forms.Panel();
             this.lblInventoryTitle = new System.Windows.Forms.Label();
             this.lblInventorySubtitle = new System.Windows.Forms.Label();
@@ -21,6 +21,21 @@
             this.lblStockAlertsEmpty = new System.Windows.Forms.Label();
             this.lblStockAlertsHint = new System.Windows.Forms.Label();
             this.btnStockAlertsViewAll = new System.Windows.Forms.Button();
+            this.pnlStockAlert1 = new System.Windows.Forms.Panel();
+            this.lblStockAlert1Accent = new System.Windows.Forms.Label();
+            this.lblStockAlert1Name = new System.Windows.Forms.Label();
+            this.lblStockAlert1Quantity = new System.Windows.Forms.Label();
+            this.lblStockAlert1Badge = new System.Windows.Forms.Label();
+            this.pnlStockAlert2 = new System.Windows.Forms.Panel();
+            this.lblStockAlert2Accent = new System.Windows.Forms.Label();
+            this.lblStockAlert2Name = new System.Windows.Forms.Label();
+            this.lblStockAlert2Quantity = new System.Windows.Forms.Label();
+            this.lblStockAlert2Badge = new System.Windows.Forms.Label();
+            this.pnlStockAlert3 = new System.Windows.Forms.Panel();
+            this.lblStockAlert3Accent = new System.Windows.Forms.Label();
+            this.lblStockAlert3Name = new System.Windows.Forms.Label();
+            this.lblStockAlert3Quantity = new System.Windows.Forms.Label();
+            this.lblStockAlert3Badge = new System.Windows.Forms.Label();
             this.pnlRecentActivity = new System.Windows.Forms.Panel();
             this.lblRecentActivityTitle = new System.Windows.Forms.Label();
             this.lblRecentActivityEmpty = new System.Windows.Forms.Label();
@@ -33,10 +48,16 @@
             this.txtSearchItems = new System.Windows.Forms.TextBox();
             this.cboStockFilter = new System.Windows.Forms.ComboBox();
             this.dgvItems = new System.Windows.Forms.DataGridView();
+            this.colItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colItemCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colOnHand = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colReserved = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAvailable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblItemsEmpty = new System.Windows.Forms.Label();
             this.lblStockExplanation = new System.Windows.Forms.Label();
             this.lblItemCount = new System.Windows.Forms.Label();
@@ -53,6 +74,9 @@
             this.flpInventoryRequests = new System.Windows.Forms.FlowLayoutPanel();
             this.pnlInventoryCanvas.SuspendLayout();
             this.pnlStockAlerts.SuspendLayout();
+            this.pnlStockAlert1.SuspendLayout();
+            this.pnlStockAlert2.SuspendLayout();
+            this.pnlStockAlert3.SuspendLayout();
             this.pnlRecentActivity.SuspendLayout();
             this.pnlItemsStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
@@ -119,6 +143,9 @@
             this.pnlStockAlerts.Controls.Add(this.lblStockAlertsEmpty);
             this.pnlStockAlerts.Controls.Add(this.lblStockAlertsHint);
             this.pnlStockAlerts.Controls.Add(this.btnStockAlertsViewAll);
+            this.pnlStockAlerts.Controls.Add(this.pnlStockAlert1);
+            this.pnlStockAlerts.Controls.Add(this.pnlStockAlert2);
+            this.pnlStockAlerts.Controls.Add(this.pnlStockAlert3);
             this.pnlStockAlerts.Location = new System.Drawing.Point(0, 92);
             this.pnlStockAlerts.Name = "pnlStockAlerts";
             this.pnlStockAlerts.Size = new System.Drawing.Size(668, 190);
@@ -143,10 +170,11 @@
             this.lblStockAlertsEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
             this.lblStockAlertsEmpty.Location = new System.Drawing.Point(20, 70);
             this.lblStockAlertsEmpty.Name = "lblStockAlertsEmpty";
-            this.lblStockAlertsEmpty.Size = new System.Drawing.Size(628, 28);
+            this.lblStockAlertsEmpty.Size = new System.Drawing.Size(626, 68);
             this.lblStockAlertsEmpty.TabIndex = 1;
             this.lblStockAlertsEmpty.Text = "No stock alerts to display";
             this.lblStockAlertsEmpty.UseMnemonic = false;
+            this.lblStockAlertsEmpty.Visible = false;
             // 
             // lblStockAlertsHint
             // 
@@ -154,9 +182,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlertsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblStockAlertsHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
-            this.lblStockAlertsHint.Location = new System.Drawing.Point(20, 104);
+            this.lblStockAlertsHint.Location = new System.Drawing.Point(20, 160);
             this.lblStockAlertsHint.Name = "lblStockAlertsHint";
-            this.lblStockAlertsHint.Size = new System.Drawing.Size(628, 58);
+            this.lblStockAlertsHint.Size = new System.Drawing.Size(626, 24);
             this.lblStockAlertsHint.TabIndex = 2;
             this.lblStockAlertsHint.Text = "Low-stock and out-of-stock items will appear here.";
             this.lblStockAlertsHint.UseMnemonic = false;
@@ -175,7 +203,206 @@
             this.btnStockAlertsViewAll.TabIndex = 3;
             this.btnStockAlertsViewAll.Text = "View all";
             this.btnStockAlertsViewAll.UseVisualStyleBackColor = false;
+            this.btnStockAlertsViewAll.Click += new System.EventHandler(this.btnStockAlertsViewAll_Click);
             this.btnStockAlertsViewAll.Resize += new System.EventHandler(this.ActionButton_Resize);
+            // 
+            // pnlStockAlert1
+            // 
+            this.pnlStockAlert1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlStockAlert1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Accent);
+            this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Name);
+            this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Quantity);
+            this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Badge);
+            this.pnlStockAlert1.Location = new System.Drawing.Point(20, 54);
+            this.pnlStockAlert1.Name = "pnlStockAlert1";
+            this.pnlStockAlert1.Size = new System.Drawing.Size(626, 30);
+            this.pnlStockAlert1.TabIndex = 4;
+            // 
+            // lblStockAlert1Accent
+            // 
+            this.lblStockAlert1Accent.AutoEllipsis = true;
+            this.lblStockAlert1Accent.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert1Accent.Location = new System.Drawing.Point(0, 0);
+            this.lblStockAlert1Accent.Name = "lblStockAlert1Accent";
+            this.lblStockAlert1Accent.Size = new System.Drawing.Size(4, 30);
+            this.lblStockAlert1Accent.TabIndex = 0;
+            this.lblStockAlert1Accent.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert1Accent.UseMnemonic = false;
+            // 
+            // lblStockAlert1Name
+            // 
+            this.lblStockAlert1Name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert1Name.AutoEllipsis = true;
+            this.lblStockAlert1Name.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert1Name.Location = new System.Drawing.Point(14, 0);
+            this.lblStockAlert1Name.Name = "lblStockAlert1Name";
+            this.lblStockAlert1Name.Size = new System.Drawing.Size(340, 30);
+            this.lblStockAlert1Name.TabIndex = 1;
+            this.lblStockAlert1Name.Text = "Item name";
+            this.lblStockAlert1Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert1Name.UseMnemonic = false;
+            // 
+            // lblStockAlert1Quantity
+            // 
+            this.lblStockAlert1Quantity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert1Quantity.AutoEllipsis = true;
+            this.lblStockAlert1Quantity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert1Quantity.Location = new System.Drawing.Point(360, 0);
+            this.lblStockAlert1Quantity.Name = "lblStockAlert1Quantity";
+            this.lblStockAlert1Quantity.Size = new System.Drawing.Size(136, 30);
+            this.lblStockAlert1Quantity.TabIndex = 2;
+            this.lblStockAlert1Quantity.Text = "— available";
+            this.lblStockAlert1Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert1Quantity.UseMnemonic = false;
+            // 
+            // lblStockAlert1Badge
+            // 
+            this.lblStockAlert1Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert1Badge.AutoEllipsis = true;
+            this.lblStockAlert1Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert1Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert1Badge.Location = new System.Drawing.Point(502, 0);
+            this.lblStockAlert1Badge.Name = "lblStockAlert1Badge";
+            this.lblStockAlert1Badge.Size = new System.Drawing.Size(118, 30);
+            this.lblStockAlert1Badge.TabIndex = 3;
+            this.lblStockAlert1Badge.Text = "Stock status";
+            this.lblStockAlert1Badge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblStockAlert1Badge.UseMnemonic = false;
+            // 
+            // pnlStockAlert2
+            // 
+            this.pnlStockAlert2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlStockAlert2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Accent);
+            this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Name);
+            this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Quantity);
+            this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Badge);
+            this.pnlStockAlert2.Location = new System.Drawing.Point(20, 88);
+            this.pnlStockAlert2.Name = "pnlStockAlert2";
+            this.pnlStockAlert2.Size = new System.Drawing.Size(626, 30);
+            this.pnlStockAlert2.TabIndex = 5;
+            // 
+            // lblStockAlert2Accent
+            // 
+            this.lblStockAlert2Accent.AutoEllipsis = true;
+            this.lblStockAlert2Accent.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert2Accent.Location = new System.Drawing.Point(0, 0);
+            this.lblStockAlert2Accent.Name = "lblStockAlert2Accent";
+            this.lblStockAlert2Accent.Size = new System.Drawing.Size(4, 30);
+            this.lblStockAlert2Accent.TabIndex = 0;
+            this.lblStockAlert2Accent.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert2Accent.UseMnemonic = false;
+            // 
+            // lblStockAlert2Name
+            // 
+            this.lblStockAlert2Name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert2Name.AutoEllipsis = true;
+            this.lblStockAlert2Name.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert2Name.Location = new System.Drawing.Point(14, 0);
+            this.lblStockAlert2Name.Name = "lblStockAlert2Name";
+            this.lblStockAlert2Name.Size = new System.Drawing.Size(340, 30);
+            this.lblStockAlert2Name.TabIndex = 1;
+            this.lblStockAlert2Name.Text = "Item name";
+            this.lblStockAlert2Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert2Name.UseMnemonic = false;
+            // 
+            // lblStockAlert2Quantity
+            // 
+            this.lblStockAlert2Quantity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert2Quantity.AutoEllipsis = true;
+            this.lblStockAlert2Quantity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert2Quantity.Location = new System.Drawing.Point(360, 0);
+            this.lblStockAlert2Quantity.Name = "lblStockAlert2Quantity";
+            this.lblStockAlert2Quantity.Size = new System.Drawing.Size(136, 30);
+            this.lblStockAlert2Quantity.TabIndex = 2;
+            this.lblStockAlert2Quantity.Text = "— available";
+            this.lblStockAlert2Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert2Quantity.UseMnemonic = false;
+            // 
+            // lblStockAlert2Badge
+            // 
+            this.lblStockAlert2Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert2Badge.AutoEllipsis = true;
+            this.lblStockAlert2Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert2Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert2Badge.Location = new System.Drawing.Point(502, 0);
+            this.lblStockAlert2Badge.Name = "lblStockAlert2Badge";
+            this.lblStockAlert2Badge.Size = new System.Drawing.Size(118, 30);
+            this.lblStockAlert2Badge.TabIndex = 3;
+            this.lblStockAlert2Badge.Text = "Stock status";
+            this.lblStockAlert2Badge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblStockAlert2Badge.UseMnemonic = false;
+            // 
+            // pnlStockAlert3
+            // 
+            this.pnlStockAlert3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlStockAlert3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Accent);
+            this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Name);
+            this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Quantity);
+            this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Badge);
+            this.pnlStockAlert3.Location = new System.Drawing.Point(20, 122);
+            this.pnlStockAlert3.Name = "pnlStockAlert3";
+            this.pnlStockAlert3.Size = new System.Drawing.Size(626, 30);
+            this.pnlStockAlert3.TabIndex = 6;
+            // 
+            // lblStockAlert3Accent
+            // 
+            this.lblStockAlert3Accent.AutoEllipsis = true;
+            this.lblStockAlert3Accent.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert3Accent.Location = new System.Drawing.Point(0, 0);
+            this.lblStockAlert3Accent.Name = "lblStockAlert3Accent";
+            this.lblStockAlert3Accent.Size = new System.Drawing.Size(4, 30);
+            this.lblStockAlert3Accent.TabIndex = 0;
+            this.lblStockAlert3Accent.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert3Accent.UseMnemonic = false;
+            // 
+            // lblStockAlert3Name
+            // 
+            this.lblStockAlert3Name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert3Name.AutoEllipsis = true;
+            this.lblStockAlert3Name.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert3Name.Location = new System.Drawing.Point(14, 0);
+            this.lblStockAlert3Name.Name = "lblStockAlert3Name";
+            this.lblStockAlert3Name.Size = new System.Drawing.Size(340, 30);
+            this.lblStockAlert3Name.TabIndex = 1;
+            this.lblStockAlert3Name.Text = "Item name";
+            this.lblStockAlert3Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert3Name.UseMnemonic = false;
+            // 
+            // lblStockAlert3Quantity
+            // 
+            this.lblStockAlert3Quantity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert3Quantity.AutoEllipsis = true;
+            this.lblStockAlert3Quantity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert3Quantity.Location = new System.Drawing.Point(360, 0);
+            this.lblStockAlert3Quantity.Name = "lblStockAlert3Quantity";
+            this.lblStockAlert3Quantity.Size = new System.Drawing.Size(136, 30);
+            this.lblStockAlert3Quantity.TabIndex = 2;
+            this.lblStockAlert3Quantity.Text = "— available";
+            this.lblStockAlert3Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblStockAlert3Quantity.UseMnemonic = false;
+            // 
+            // lblStockAlert3Badge
+            // 
+            this.lblStockAlert3Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblStockAlert3Badge.AutoEllipsis = true;
+            this.lblStockAlert3Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert3Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockAlert3Badge.Location = new System.Drawing.Point(502, 0);
+            this.lblStockAlert3Badge.Name = "lblStockAlert3Badge";
+            this.lblStockAlert3Badge.Size = new System.Drawing.Size(118, 30);
+            this.lblStockAlert3Badge.TabIndex = 3;
+            this.lblStockAlert3Badge.Text = "Stock status";
+            this.lblStockAlert3Badge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblStockAlert3Badge.UseMnemonic = false;
             // 
             // pnlRecentActivity
             // 
@@ -337,17 +564,23 @@
             this.dgvItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
-            this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvItems.ColumnHeadersHeight = 38;
             this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colItemId,
+            this.colItemCode,
             this.colItem,
+            this.colCategory,
+            this.colUnit,
             this.colOnHand,
             this.colReserved,
-            this.colAvailable});
+            this.colAvailable,
+            this.colReorderPoint,
+            this.colStockStatus});
             this.dgvItems.Cursor = System.Windows.Forms.Cursors.Hand;
             this.dgvItems.EnableHeadersVisualStyles = false;
             this.dgvItems.Location = new System.Drawing.Point(20, 139);
@@ -359,19 +592,57 @@
             this.dgvItems.Size = new System.Drawing.Size(880, 281);
             this.dgvItems.TabIndex = 5;
             this.dgvItems.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellClick);
-            this.dgvItems.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellContentClick);
+            this.dgvItems.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvItems_CellFormatting);
+            // 
+            // colItemId
+            // 
+            this.colItemId.FillWeight = 55F;
+            this.colItemId.HeaderText = "ID";
+            this.colItemId.MinimumWidth = 55;
+            this.colItemId.Name = "colItemId";
+            this.colItemId.ReadOnly = true;
+            this.colItemId.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colItemCode
+            // 
+            this.colItemCode.FillWeight = 120F;
+            this.colItemCode.HeaderText = "Code";
+            this.colItemCode.MinimumWidth = 120;
+            this.colItemCode.Name = "colItemCode";
+            this.colItemCode.ReadOnly = true;
+            this.colItemCode.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colItem
             // 
             this.colItem.FillWeight = 200F;
             this.colItem.HeaderText = "Item";
+            this.colItem.MinimumWidth = 200;
             this.colItem.Name = "colItem";
             this.colItem.ReadOnly = true;
             this.colItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
+            // colCategory
+            // 
+            this.colCategory.FillWeight = 120F;
+            this.colCategory.HeaderText = "Category";
+            this.colCategory.MinimumWidth = 120;
+            this.colCategory.Name = "colCategory";
+            this.colCategory.ReadOnly = true;
+            this.colCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colUnit
+            // 
+            this.colUnit.FillWeight = 65F;
+            this.colUnit.HeaderText = "Unit";
+            this.colUnit.MinimumWidth = 65;
+            this.colUnit.Name = "colUnit";
+            this.colUnit.ReadOnly = true;
+            this.colUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
             // colOnHand
             // 
             this.colOnHand.HeaderText = "On hand";
+            this.colOnHand.MinimumWidth = 85;
             this.colOnHand.Name = "colOnHand";
             this.colOnHand.ReadOnly = true;
             this.colOnHand.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -379,6 +650,7 @@
             // colReserved
             // 
             this.colReserved.HeaderText = "Reserved";
+            this.colReserved.MinimumWidth = 85;
             this.colReserved.Name = "colReserved";
             this.colReserved.ReadOnly = true;
             this.colReserved.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -386,9 +658,28 @@
             // colAvailable
             // 
             this.colAvailable.HeaderText = "Available";
+            this.colAvailable.MinimumWidth = 85;
             this.colAvailable.Name = "colAvailable";
             this.colAvailable.ReadOnly = true;
             this.colAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colReorderPoint
+            // 
+            this.colReorderPoint.FillWeight = 110F;
+            this.colReorderPoint.HeaderText = "Reorder point";
+            this.colReorderPoint.MinimumWidth = 110;
+            this.colReorderPoint.Name = "colReorderPoint";
+            this.colReorderPoint.ReadOnly = true;
+            this.colReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colStockStatus
+            // 
+            this.colStockStatus.FillWeight = 135F;
+            this.colStockStatus.HeaderText = "Stock status";
+            this.colStockStatus.MinimumWidth = 135;
+            this.colStockStatus.Name = "colStockStatus";
+            this.colStockStatus.ReadOnly = true;
+            this.colStockStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // lblItemsEmpty
             // 
@@ -600,6 +891,9 @@
             this.Resize += new System.EventHandler(this.InventoryControl_Resize);
             this.pnlInventoryCanvas.ResumeLayout(false);
             this.pnlStockAlerts.ResumeLayout(false);
+            this.pnlStockAlert1.ResumeLayout(false);
+            this.pnlStockAlert2.ResumeLayout(false);
+            this.pnlStockAlert3.ResumeLayout(false);
             this.pnlRecentActivity.ResumeLayout(false);
             this.pnlItemsStock.ResumeLayout(false);
             this.pnlItemsStock.PerformLayout();
@@ -614,6 +908,21 @@
         private System.Windows.Forms.Label lblInventoryTitle;
         private System.Windows.Forms.Label lblInventorySubtitle;
         private System.Windows.Forms.Label lblActiveItemCount;
+        private System.Windows.Forms.Panel pnlStockAlert1;
+        private System.Windows.Forms.Label lblStockAlert1Accent;
+        private System.Windows.Forms.Label lblStockAlert1Name;
+        private System.Windows.Forms.Label lblStockAlert1Quantity;
+        private System.Windows.Forms.Label lblStockAlert1Badge;
+        private System.Windows.Forms.Panel pnlStockAlert2;
+        private System.Windows.Forms.Label lblStockAlert2Accent;
+        private System.Windows.Forms.Label lblStockAlert2Name;
+        private System.Windows.Forms.Label lblStockAlert2Quantity;
+        private System.Windows.Forms.Label lblStockAlert2Badge;
+        private System.Windows.Forms.Panel pnlStockAlert3;
+        private System.Windows.Forms.Label lblStockAlert3Accent;
+        private System.Windows.Forms.Label lblStockAlert3Name;
+        private System.Windows.Forms.Label lblStockAlert3Quantity;
+        private System.Windows.Forms.Label lblStockAlert3Badge;
         private System.Windows.Forms.Panel pnlStockAlerts;
         private System.Windows.Forms.Label lblStockAlertsTitle;
         private System.Windows.Forms.Label lblStockAlertsEmpty;
@@ -631,6 +940,12 @@
         private System.Windows.Forms.TextBox txtSearchItems;
         private System.Windows.Forms.ComboBox cboStockFilter;
         private System.Windows.Forms.DataGridView dgvItems;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colItemId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colItemCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colReorderPoint;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn colItem;
         private System.Windows.Forms.DataGridViewTextBoxColumn colOnHand;
         private System.Windows.Forms.DataGridViewTextBoxColumn colReserved;
