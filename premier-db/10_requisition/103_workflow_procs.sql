@@ -39,7 +39,7 @@ AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
                 THROW 50412, 'Only the Department Head / staff in charge (or Admin) can review a requisition.', 1;
             IF @role <> 'Admin' AND @rev_dept <> @req_dept
                 THROW 50413, 'Reviewer must belong to the requesting department.', 1;
-            IF @reviewer_id = @requestor THROW 50414, 'Requestor cannot review their own requisition.', 1;
+            IF @reviewer_id = @requestor AND @role <> 'Admin' THROW 50414, 'Requestor cannot review their own requisition.', 1;
             IF NOT EXISTS (SELECT 1 FROM requisition_details WHERE requisition_id=@requisition_id)
                 THROW 50415, 'Requisition has no line items.', 1;
             IF @decision = 'Revision Requested' AND NULLIF(LTRIM(RTRIM(ISNULL(@remarks,''))),'') IS NULL

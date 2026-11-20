@@ -100,6 +100,38 @@ namespace Premier_System
                             P("@requested_qty", SqlDbType.Int, line.Value), P("@remarks", SqlDbType.VarChar, null, 255) });
                         command.ExecuteNonQuery();
                     }
+
+                    // Admin-created requisitions are approved at creation. Reuse the database
+                    // review workflow so approved quantities and approval history stay consistent.
+                    if (UserSession.Current != null && UserSession.Current.Role == "Admin")
+                    {
+                        int approvedStatusId = 0;
+                        using (var command = new SqlCommand("SELECT approval_status_id FROM dbo.approval_statuses WHERE status_name='Approved'", connection, transaction))
+                            approvedStatusId = Convert.ToInt32(command.ExecuteScalar());
+
+                        var approvedQuantities = new DataTable();
+                        approvedQuantities.Columns.Add("requisition_detail_id", typeof(int));
+                        approvedQuantities.Columns.Add("approved_qty", typeof(int));
+                        using (var command = new SqlCommand("SELECT requisition_detail_id, requested_qty FROM dbo.requisition_details WHERE requisition_id=@id", connection, transaction))
+                        {
+                            command.Parameters.Add(P("@id", SqlDbType.Int, id));
+                            using (var reader = command.ExecuteReader())
+                                while (reader.Read()) approvedQuantities.Rows.Add(reader.GetInt32(0), reader.GetInt32(1));
+                        }
+                        var approvedQtyParameter = new SqlParameter("@approved_qty", SqlDbType.Structured)
+                        {
+                            TypeName = "dbo.t_approved_qty",
+                            Value = approvedQuantities
+                        };
+                        using (var command = new SqlCommand("usp_requisition_review", connection, transaction) { CommandType = CommandType.StoredProcedure })
+                        {
+                            command.Parameters.AddRange(new[] {
+                                P("@requisition_id", SqlDbType.Int, id), P("@reviewer_id", SqlDbType.Int, CurrentUserId),
+                                P("@approval_status_id", SqlDbType.Int, approvedStatusId), P("@remarks", SqlDbType.VarChar, "Automatically approved for Admin-created requisition.", 500),
+                                approvedQtyParameter });
+                            command.ExecuteNonQuery();
+                        }
+                    }
                     transaction.Commit();
                     return result;
                 }
