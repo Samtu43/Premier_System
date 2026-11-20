@@ -44,41 +44,11 @@ namespace Premier_System
 
     internal static class PurchasingDemoData
     {
-        public static readonly List<string> Suppliers = new List<string>
-        {
-            "Northstar Supplies", "Metro Office Traders", "Premier Tech Depot"
-        };
+        public static readonly List<string> Suppliers = new List<string>();
 
-        public static readonly List<DemoPurchaseRequest> PurchaseRequests = new List<DemoPurchaseRequest>
-        {
-            new DemoPurchaseRequest
-            {
-                Number = "PR-2026-001", RequisitionNumber = "RF-2026-015", RequestedBy = "Jordan Lee",
-                RequestDate = new DateTime(2026, 11, 18), TotalAmount = 14900m,
-                BudgetStatus = "Within Budget", ApprovalStatus = "Approved",
-                Lines = new List<DemoQuotationLine>
-                {
-                    new DemoQuotationLine { PrDetailId = 201, ItemName = "Office printer", RequestedQuantity = 1, QuotedQuantity = 1, UnitPrice = 9800m },
-                    new DemoQuotationLine { PrDetailId = 202, ItemName = "Printer paper (ream)", RequestedQuantity = 10, QuotedQuantity = 10, UnitPrice = 220m },
-                    new DemoQuotationLine { PrDetailId = 203, ItemName = "Toner cartridge", RequestedQuantity = 2, QuotedQuantity = 2, UnitPrice = 1450m }
-                }
-            }
-        };
+        public static readonly List<DemoPurchaseRequest> PurchaseRequests = new List<DemoPurchaseRequest>();
 
-        public static readonly List<DemoSupplierQuotation> Quotations = new List<DemoSupplierQuotation>
-        {
-            new DemoSupplierQuotation
-            {
-                Number = "QT-2026-001", PurchaseRequest = PurchaseRequests[0], Supplier = "Northstar Supplies",
-                QuoteDate = new DateTime(2026, 11, 18), ValidUntil = new DateTime(2026, 12, 18), Status = "Received",
-                Lines = new List<DemoQuotationLine>
-                {
-                    new DemoQuotationLine { PrDetailId = 201, ItemName = "Office printer", RequestedQuantity = 1, QuotedQuantity = 1, UnitPrice = 9600m },
-                    new DemoQuotationLine { PrDetailId = 202, ItemName = "Printer paper (ream)", RequestedQuantity = 10, QuotedQuantity = 10, UnitPrice = 215m },
-                    new DemoQuotationLine { PrDetailId = 203, ItemName = "Toner cartridge", RequestedQuantity = 2, QuotedQuantity = 2, UnitPrice = 1400m }
-                }
-            }
-        };
+        public static readonly List<DemoSupplierQuotation> Quotations = new List<DemoSupplierQuotation>();
 
         public static DemoPurchaseRequest FindRequest(string number)
         {

@@ -19,6 +19,7 @@ namespace Premier_System
         private System.Windows.Forms.TextBox txtPhone;
         private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.TextBox txtAddress;
+        private System.Windows.Forms.CheckBox chkIsActive;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button btnCancel;
 
@@ -46,6 +47,7 @@ namespace Premier_System
             this.txtPhone = new System.Windows.Forms.TextBox();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.txtAddress = new System.Windows.Forms.TextBox();
+            this.chkIsActive = new System.Windows.Forms.CheckBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.headerPanel.SuspendLayout();
@@ -100,6 +102,7 @@ namespace Premier_System
             this.grpSupplier.Controls.Add(this.txtPhone);
             this.grpSupplier.Controls.Add(this.txtEmail);
             this.grpSupplier.Controls.Add(this.txtAddress);
+            this.grpSupplier.Controls.Add(this.chkIsActive);
             this.grpSupplier.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.grpSupplier.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
             this.grpSupplier.Location = new System.Drawing.Point(28, 126);
@@ -184,6 +187,20 @@ namespace Premier_System
             this.txtAddress.Size = new System.Drawing.Size(980, 150);
             this.txtAddress.TabIndex = 5;
             //
+            // chkIsActive
+            //
+            this.chkIsActive.AutoSize = true;
+            this.chkIsActive.Checked = true;
+            this.chkIsActive.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkIsActive.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.chkIsActive.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.chkIsActive.Location = new System.Drawing.Point(24, 435);
+            this.chkIsActive.Name = "chkIsActive";
+            this.chkIsActive.Size = new System.Drawing.Size(120, 21);
+            this.chkIsActive.TabIndex = 6;
+            this.chkIsActive.Text = "Active Supplier";
+            this.chkIsActive.UseVisualStyleBackColor = true;
+            //
             // btnSave
             //
             this.btnSave.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
@@ -194,7 +211,7 @@ namespace Premier_System
             this.btnSave.Location = new System.Drawing.Point(842, 660);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(210, 38);
-            this.btnSave.TabIndex = 6;
+            this.btnSave.TabIndex = 7;
             this.btnSave.Text = "Save Supplier";
             this.btnSave.UseVisualStyleBackColor = false;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
@@ -207,7 +224,7 @@ namespace Premier_System
             this.btnCancel.Location = new System.Drawing.Point(722, 660);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(110, 38);
-            this.btnCancel.TabIndex = 7;
+            this.btnCancel.TabIndex = 8;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);

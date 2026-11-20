@@ -8,6 +8,7 @@ namespace Premier_System
     public partial class MainDashboard : Form
     {
         public event EventHandler LogoutRequested;
+        private Button activeNavigationButton;
 
         public MainDashboard()
         {
@@ -15,6 +16,8 @@ namespace Premier_System
             WindowState = FormWindowState.Maximized;
             AddSessionControls();
             ApplyRoleAccess();
+            ConfigureNavigationButtons();
+            ShowPage(new DashboardOverview(), btnDashboard);
         }
 
         private void ApplyRoleAccess()
@@ -64,42 +67,60 @@ namespace Premier_System
             panelSidebar.Controls.Add(logout);
         }
 
-        private void ShowPage(UserControl page)
+        private void ConfigureNavigationButtons()
+        {
+            foreach (var button in new[] { btnDashboard, btnRequisition, btnInventory, btnPurchasing, btnDelivery })
+            {
+                button.Padding = new Padding(14, 0, 8, 0);
+                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(58, 72, 82);
+                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(72, 89, 100);
+                button.BackColor = Color.FromArgb(43, 53, 61);
+                button.ForeColor = Color.White;
+                button.Cursor = Cursors.Hand;
+            }
+        }
+
+        private void ShowPage(UserControl page, Button navigationButton)
         {
             pnlContent.Controls.Clear();
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
             page.BringToFront();
-        }
-
-        private void ShowEmptyPage()
-        {
-            ShowPage(new UserControl());
+            if (activeNavigationButton != null)
+            {
+                activeNavigationButton.BackColor = Color.FromArgb(43, 53, 61);
+                activeNavigationButton.ForeColor = Color.White;
+                activeNavigationButton.FlatAppearance.BorderSize = 0;
+            }
+            activeNavigationButton = navigationButton;
+            activeNavigationButton.BackColor = Color.FromArgb(78, 101, 120);
+            activeNavigationButton.ForeColor = Color.White;
+            activeNavigationButton.FlatAppearance.BorderSize = 0;
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            ShowPage(new DashboardOverview());
+            ShowPage(new DashboardOverview(), btnDashboard);
         }
 
         private void btnRequisition_Click(object sender, EventArgs e)
         {
-            ShowPage(new RequisitionDashboard());
+            ShowPage(new RequisitionDashboard(), btnRequisition);
         }
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
-            ShowPage(new InventoryControl());
+            ShowPage(new InventoryControl(), btnInventory);
         }
 
         private void btnPurchasing_Click(object sender, EventArgs e)
         {
-            ShowPage(new PurchasingControl());
+            ShowPage(new PurchasingControl(), btnPurchasing);
         }
 
         private void btnDelivery_Click(object sender, EventArgs e)
         {
-            ShowEmptyPage();
+            ShowPage(new UserControl(), btnDelivery);
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
@@ -109,85 +130,9 @@ namespace Premier_System
 
     internal sealed class DashboardOverview : UserControl
     {
-        private readonly Panel purchaseOrdersCard;
-
         public DashboardOverview()
         {
             BackColor = Color.FromArgb(251, 244, 238);
-            Padding = new Padding(24);
-
-            purchaseOrdersCard = CreateCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
-            Controls.Add(purchaseOrdersCard);
-            Resize += (sender, e) => LayoutCards();
-            LayoutCards();
-        }
-
-        private Panel CreateCard(string title, string firstColumn, string secondColumn, string thirdColumn, string emptyMessage)
-        {
-            var card = new Panel
-            {
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle,
-                Padding = new Padding(16)
-            };
-            var heading = new Label
-            {
-                AutoSize = true,
-                Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(43, 83, 125),
-                Location = new Point(16, 14),
-                Text = title
-            };
-            var grid = new DataGridView
-            {
-                AllowUserToAddRows = false,
-                AllowUserToDeleteRows = false,
-                AllowUserToResizeRows = false,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                BackgroundColor = Color.White,
-                BorderStyle = BorderStyle.None,
-                ColumnHeadersHeight = 28,
-                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing,
-                EnableHeadersVisualStyles = false,
-                Location = new Point(16, 44),
-                ReadOnly = true,
-                RowHeadersVisible = false,
-                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                Size = new Size(400, 90)
-            };
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(43, 83, 125);
-            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Bold);
-            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
-            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(43, 53, 61);
-            grid.RowTemplate.Height = 28;
-            grid.Columns.Add("Item", firstColumn);
-            grid.Columns.Add("OnHand", secondColumn);
-            grid.Columns.Add("Reorder", thirdColumn);
-            grid.Rows.Add(emptyMessage, "", "");
-
-            card.Controls.Add(heading);
-            card.Controls.Add(grid);
-            return card;
-        }
-
-        private void LayoutCards()
-        {
-            var width = Math.Max(0, ClientSize.Width - Padding.Horizontal);
-            var height = Math.Max(0, ClientSize.Height - Padding.Vertical);
-
-            purchaseOrdersCard.SetBounds(Padding.Left, Padding.Top, width, height);
-            LayoutGrid(purchaseOrdersCard, width, height);
-        }
-
-        private static void LayoutGrid(Panel card, int width, int height)
-        {
-            foreach (Control control in card.Controls)
-            {
-                var grid = control as DataGridView;
-                if (grid != null)
-                    grid.SetBounds(16, 44, Math.Max(100, width - 34), Math.Max(40, height - 60));
-            }
         }
     }
 }

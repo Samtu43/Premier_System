@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -7,25 +8,54 @@ namespace Premier_System
 {
     public partial class SupplierQuotationForm : Form
     {
+        private readonly SupplierQuotationRepository repository = new SupplierQuotationRepository();
+        private TextBox quotationNumberTextBox;
+
         public SupplierQuotationForm()
         {
             InitializeComponent();
+            ConfigureQuotationNumberControl();
             validUntilPicker.Value = DateTime.Today.AddDays(30);
             LoadPurchaseRequests();
             LoadSuppliers();
             LoadRequestItems();
         }
 
+        private void ConfigureQuotationNumberControl()
+        {
+            suppliersLabel.Text = "Suppliers";
+            suppliersCheckedListBox.Size = new System.Drawing.Size(390, 48);
+            var quoteNumberLabel = new Label
+            {
+                AutoSize = true,
+                Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.FromArgb(83, 94, 102),
+                Location = new System.Drawing.Point(440, 105),
+                Text = "Supplier Quotation Number"
+            };
+            quotationNumberTextBox = new TextBox
+            {
+                Font = new System.Drawing.Font("Segoe UI", 10F),
+                Location = new System.Drawing.Point(440, 130),
+                MaxLength = 50,
+                Size = new System.Drawing.Size(450, 27)
+            };
+            detailsGroupBox.Controls.Add(quoteNumberLabel);
+            detailsGroupBox.Controls.Add(quotationNumberTextBox);
+            quoteNumberLabel.BringToFront();
+            quotationNumberTextBox.BringToFront();
+        }
+
         private void LoadPurchaseRequests()
         {
-            purchaseRequestComboBox.DataSource = PurchasingDemoData.PurchaseRequests
-                .Where(request => request.ApprovalStatus == "Approved").ToList();
+            purchaseRequestComboBox.DataSource = repository.GetApprovedPurchaseRequests();
             purchaseRequestComboBox.DisplayMember = "Number";
         }
 
         private void LoadSuppliers()
         {
-            suppliersCheckedListBox.Items.AddRange(PurchasingDemoData.Suppliers.Cast<object>().ToArray());
+            suppliersCheckedListBox.Items.Clear();
+            suppliersCheckedListBox.Items.AddRange(repository.GetActiveSuppliers().Cast<object>().ToArray());
         }
 
         private void PurchaseRequestComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -37,22 +67,42 @@ namespace Premier_System
         {
             if (itemsGrid.Columns.Count == 0) return;
             itemsGrid.Rows.Clear();
-            var request = purchaseRequestComboBox.SelectedItem as DemoPurchaseRequest;
+            var request = purchaseRequestComboBox.SelectedItem as QuotationPurchaseRequest;
             if (request == null) return;
-            foreach (var line in request.Lines)
-                itemsGrid.Rows.Add(line.PrDetailId, line.ItemName, line.RequestedQuantity,
-                    line.RequestedQuantity, line.UnitPrice, line.Subtotal);
+            try
+            {
+                foreach (DataRow line in repository.GetRequestLines(request.Id).Rows)
+                {
+                    var quantity = Convert.ToInt32(line["quantity"]);
+                    var price = Convert.ToDecimal(line["estimated_unit_price"]);
+                    var rowIndex = itemsGrid.Rows.Add(line["pr_detail_id"], line["item_name"], quantity,
+                        quantity, price, (quantity * price).ToString("N2"));
+                    itemsGrid.Rows[rowIndex].Tag = Convert.ToInt32(line["item_id"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not load the purchase request lines.\n\n" + ex.Message,
+                    "Supplier quotation", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void SaveQuotations(object sender, EventArgs e)
         {
             itemsGrid.EndEdit();
-            var request = purchaseRequestComboBox.SelectedItem as DemoPurchaseRequest;
-            var selectedSuppliers = suppliersCheckedListBox.CheckedItems.Cast<string>().ToList();
+            var request = purchaseRequestComboBox.SelectedItem as QuotationPurchaseRequest;
+            var selectedSuppliers = suppliersCheckedListBox.CheckedItems.Cast<QuotationSupplier>().ToList();
             if (request == null || selectedSuppliers.Count == 0)
             {
-                MessageBox.Show(this, "Select a purchase request and at least one supplier.", "Missing details",
+                MessageBox.Show(this, "Select an approved purchase request and at least one supplier.", "Missing details",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (String.IsNullOrWhiteSpace(quotationNumberTextBox.Text))
+            {
+                MessageBox.Show(this, "Enter the quotation number provided by the supplier.", "Missing quotation number",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                quotationNumberTextBox.Focus();
                 return;
             }
             if (validUntilPicker.Value.Date < quoteDatePicker.Value.Date)
@@ -62,39 +112,41 @@ namespace Premier_System
                 return;
             }
 
-            var quoteLines = new List<DemoQuotationLine>();
+            var quoteLines = new List<QuotationLineInput>();
             foreach (DataGridViewRow row in itemsGrid.Rows)
             {
                 int quantity;
                 decimal price;
-                if (!int.TryParse(Convert.ToString(row.Cells["QuotedQuantity"].Value), out quantity) || quantity <= 0 ||
+                if (row.Tag == null || !int.TryParse(Convert.ToString(row.Cells["QuotedQuantity"].Value), out quantity) || quantity <= 0 ||
                     !decimal.TryParse(Convert.ToString(row.Cells["QuotedUnitPrice"].Value), out price) || price < 0)
                 {
-                    MessageBox.Show(this, "Enter a positive quoted quantity and a valid unit price for every item.",
+                    MessageBox.Show(this, "Enter a positive quoted quantity and a non-negative unit price for every item.",
                         "Invalid item values", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                quoteLines.Add(new DemoQuotationLine
+                quoteLines.Add(new QuotationLineInput
                 {
-                    PrDetailId = Convert.ToInt32(row.Cells["PrDetailId"].Value),
-                    ItemName = Convert.ToString(row.Cells["ItemName"].Value),
-                    RequestedQuantity = Convert.ToInt32(row.Cells["RequestedQuantity"].Value),
-                    QuotedQuantity = quantity,
+                    PurchaseRequestDetailId = Convert.ToInt32(row.Cells["PrDetailId"].Value),
+                    ItemId = Convert.ToInt32(row.Tag),
+                    Quantity = quantity,
                     UnitPrice = price
                 });
             }
-            foreach (var supplier in selectedSuppliers)
-                PurchasingDemoData.AddQuotation(request, supplier, quoteDatePicker.Value.Date, validUntilPicker.Value.Date,
-                    quoteLines.Select(line => new DemoQuotationLine
-                    {
-                        PrDetailId = line.PrDetailId,
-                        ItemName = line.ItemName,
-                        RequestedQuantity = line.RequestedQuantity,
-                        QuotedQuantity = line.QuotedQuantity,
-                        UnitPrice = line.UnitPrice
-                    }).ToList());
-            DialogResult = DialogResult.OK;
-            Close();
+
+            try
+            {
+                repository.CreateForSuppliers(request.Id, selectedSuppliers.Select(supplier => supplier.Id),
+                    quotationNumberTextBox.Text.Trim(), quoteDatePicker.Value.Date, validUntilPicker.Value.Date, quoteLines);
+                MessageBox.Show(this, "Supplier quotation(s) saved successfully.", "Success",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not save the supplier quotation(s). Check the supplier quotation number and try again.\n\n" + ex.Message,
+                    "Supplier quotation", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void ItemsGrid_CellEndEdit(object sender, DataGridViewCellEventArgs e)

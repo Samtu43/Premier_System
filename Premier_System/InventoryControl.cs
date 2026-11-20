@@ -16,6 +16,8 @@ namespace Premier_System
         {
             InitializeComponent();
             this.Load += InventoryControl_Load;
+            
+
         }
 
         private void InventoryControl_Load(object sender, EventArgs e)
@@ -26,6 +28,7 @@ namespace Premier_System
                 return;
 
             LoadItems();
+            LoadInventoryRequests();
         }
 
         private void LoadItems()
@@ -65,6 +68,88 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
+        private void LoadInventoryRequests()
+        {
+            // Dispose old entries before rebuilding the list.
+            while (flpInventoryRequests.Controls.Count > 0)
+            {
+                var control = flpInventoryRequests.Controls[0];
+                flpInventoryRequests.Controls.Remove(control);
+                control.Dispose();
+            }
+
+            try
+            {
+                var requests = db.Usp_requisitions_get(
+                        null, null, null, null)
+                    .Where(r =>
+                        r.Status_name == "Approved" ||
+                        r.Status_name == "Reserved" ||
+                        r.Status_name == "Partially Fulfilled")
+                    .ToList();
+
+                lblNeedsAttentionEmpty.Text = "No requests to display";
+                lblNeedsAttentionHint.Text =
+                    "Requests awaiting a stock check or release will appear here.";
+
+                lblNeedsAttentionEmpty.Visible = requests.Count == 0;
+                lblNeedsAttentionHint.Visible = requests.Count == 0;
+
+                foreach (var request in requests)
+                {
+                    string action;
+
+                    if (request.Status_name == "Approved")
+                        action = "Needs stock check";
+                    else if (request.Status_name == "Reserved")
+                        action = "Ready to release";
+                    else
+                        action = "Remaining items to release";
+
+                    var button = new Button
+                    {
+                        Text = $"{request.Requisition_no}\n" +
+                               $"{request.Requestor_name} · " +
+                               $"{request.Department_name}\n" +
+                               action,
+                        Width = Math.Max(
+                            120, flpInventoryRequests.ClientSize.Width - 24),
+                        Height = 110,
+                        Margin = new Padding(0, 0, 0, 12),
+                        Padding = new Padding(12),
+                        FlatStyle = FlatStyle.Flat,
+                        BackColor = Color.FromArgb(251, 244, 238),
+                        ForeColor = Color.FromArgb(43, 53, 61),
+                        TextAlign = ContentAlignment.MiddleLeft,
+                        UseMnemonic = false,
+
+                        // Remember which RF this entry represents.
+                        Tag = request.Requisition_id
+                    };
+
+                    button.FlatAppearance.BorderSize = 0;
+                    button.Cursor = Cursors.Hand;
+                    button.Click += InventoryRequest_Click;
+
+                    flpInventoryRequests.Controls.Add(button);
+                }
+            }
+            catch (SqlException ex)
+            {
+                lblNeedsAttentionEmpty.Text = "Unable to load requests";
+                lblNeedsAttentionHint.Text =
+                    "Check your database connection and reload Inventory.";
+
+                lblNeedsAttentionEmpty.Visible = true;
+                lblNeedsAttentionHint.Visible = true;
+
+                MessageBox.Show(
+                    ex.Message,
+                    "Inventory requests",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
 
 
         // All controls and their editable properties are in InventoryControl.Designer.cs.
@@ -98,6 +183,8 @@ namespace Premier_System
 
         }
 
+
+
         private void ActionButton_Resize(object sender, EventArgs e)
         {
             var button = sender as Button;
@@ -116,12 +203,39 @@ namespace Premier_System
             }
         }
 
+        private void InventoryRequest_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReleaseItemsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+
+        /*----------------------------
+        BUTTONS
+         ___________________________*/
+
+        private void btnReleaseItems_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReleaseItemsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
         private void btnAddItem_Click(object sender, EventArgs e)
+
+
         {
             using (var form = new AddItemForm())
             {
                 form.ShowDialog(this);
             }
+        }
+
+        private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
