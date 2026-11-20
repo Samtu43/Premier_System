@@ -33,6 +33,12 @@
             this.txtSearchItems = new System.Windows.Forms.TextBox();
             this.cboStockFilter = new System.Windows.Forms.ComboBox();
             this.dgvItems = new System.Windows.Forms.DataGridView();
+            this.colItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colItemCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colOnHand = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colReserved = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -344,10 +350,16 @@
             this.dgvItems.ColumnHeadersHeight = 38;
             this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colItemId,
+            this.colItemCode,
             this.colItem,
+            this.colCategory,
+            this.colUnit,
             this.colOnHand,
             this.colReserved,
-            this.colAvailable});
+            this.colAvailable,
+            this.colReorderPoint,
+            this.colStockStatus});
             this.dgvItems.Cursor = System.Windows.Forms.Cursors.Hand;
             this.dgvItems.EnableHeadersVisualStyles = false;
             this.dgvItems.Location = new System.Drawing.Point(20, 139);
@@ -361,6 +373,50 @@
             this.dgvItems.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellClick);
             this.dgvItems.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellContentClick);
             // 
+            this.colItemId.Name = "colItemId";
+            this.colItemId.HeaderText = "ID";
+            this.colItemId.MinimumWidth = 55;
+            this.colItemId.FillWeight = 55F;
+            this.colItemId.ReadOnly = true;
+            this.colItemId.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colItemCode.Name = "colItemCode";
+            this.colItemCode.HeaderText = "Code";
+            this.colItemCode.MinimumWidth = 120;
+            this.colItemCode.FillWeight = 120F;
+            this.colItemCode.ReadOnly = true;
+            this.colItemCode.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colCategory.Name = "colCategory";
+            this.colCategory.HeaderText = "Category";
+            this.colCategory.MinimumWidth = 120;
+            this.colCategory.FillWeight = 120F;
+            this.colCategory.ReadOnly = true;
+            this.colCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colUnit.Name = "colUnit";
+            this.colUnit.HeaderText = "Unit";
+            this.colUnit.MinimumWidth = 65;
+            this.colUnit.FillWeight = 65F;
+            this.colUnit.ReadOnly = true;
+            this.colUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colReorderPoint.Name = "colReorderPoint";
+            this.colReorderPoint.HeaderText = "Reorder point";
+            this.colReorderPoint.MinimumWidth = 110;
+            this.colReorderPoint.FillWeight = 110F;
+            this.colReorderPoint.ReadOnly = true;
+            this.colReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colStockStatus.Name = "colStockStatus";
+            this.colStockStatus.HeaderText = "Stock status";
+            this.colStockStatus.DataPropertyName = "";
+            this.colStockStatus.MinimumWidth = 135;
+            this.colStockStatus.FillWeight = 135F;
+            this.colStockStatus.ReadOnly = true;
+            this.colStockStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colItem.MinimumWidth = 200;
+            this.colOnHand.MinimumWidth = 85;
+            this.colReserved.MinimumWidth = 85;
+            this.colAvailable.MinimumWidth = 85;
+            this.dgvItems.AutoGenerateColumns = false;
+            this.dgvItems.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this.dgvItems.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvItems_CellFormatting);
             // colItem
             // 
             this.colItem.FillWeight = 200F;
@@ -631,6 +687,12 @@
         private System.Windows.Forms.TextBox txtSearchItems;
         private System.Windows.Forms.ComboBox cboStockFilter;
         private System.Windows.Forms.DataGridView dgvItems;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colItemId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colItemCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colReorderPoint;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
         private System.Windows.Forms.DataGridViewTextBoxColumn colItem;
         private System.Windows.Forms.DataGridViewTextBoxColumn colOnHand;
         private System.Windows.Forms.DataGridViewTextBoxColumn colReserved;

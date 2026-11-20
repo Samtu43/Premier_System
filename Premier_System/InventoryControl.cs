@@ -52,10 +52,16 @@ namespace Premier_System
 
                     dgvItems.AutoGenerateColumns = false;
 
-                    colItem.DataPropertyName = "item_name";
-                    colOnHand.DataPropertyName = "quantity_on_hand";
-                    colReserved.DataPropertyName = "reserved_qty";
-                    colAvailable.DataPropertyName = "available_qty";
+                    // Map database result properties to the Designer columns.
+                    colItemId.DataPropertyName = "Item_id";
+                    colItemCode.DataPropertyName = "Item_code";
+                    colItem.DataPropertyName = "Item_name";
+                    colCategory.DataPropertyName = "Category_name";
+                    colUnit.DataPropertyName = "Unit_of_measure";
+                    colOnHand.DataPropertyName = "Quantity_on_hand";
+                    colReserved.DataPropertyName = "Reserved_qty";
+                    colAvailable.DataPropertyName = "Available_qty";
+                    colReorderPoint.DataPropertyName = "Reorder_point";
 
                     dgvItems.DataSource = items;
 
@@ -77,6 +83,34 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
+        // Stock status is a display value; no database column or stock update is needed.
+        private void dgvItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            var column = dgvItems.Columns[e.ColumnIndex];
+            if (column != colStockStatus && column != colAvailable) return;
+            var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;
+            if (item == null) return;
+
+            if (!item.Available_qty.HasValue || !item.Reorder_point.HasValue)
+            {
+                if (column == colStockStatus) { e.Value = "Unknown"; e.FormattingApplied = true; }
+                return;
+            }
+            int available = item.Available_qty.Value;
+            bool empty = available <= 0;
+            bool low = !empty && available <= item.Reorder_point.Value;
+            if (column == colStockStatus)
+            {
+                e.Value = empty ? "Out of stock" : low ? "Low stock" : "In stock";
+                e.FormattingApplied = true;
+            }
+            Color color = empty ? Color.FromArgb(174, 47, 47) : low ? Color.FromArgb(145, 94, 0) : Color.FromArgb(43, 53, 61);
+            e.CellStyle.ForeColor = color;
+            e.CellStyle.SelectionForeColor = color;
+            e.CellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
+        }
+
         private void LoadInventoryRequests()
         {
             // Dispose old entries before rebuilding the list.
@@ -187,7 +221,10 @@ namespace Premier_System
             if (e.RowIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow)
                 return;
 
-            using (var details = new ItemDetailsForm())
+            var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;
+            if (item == null || !item.Item_id.HasValue) return;
+
+            using (var details = new ItemDetailsForm(item.Item_id.Value))
             {
                 details.ShowDialog(this);
             }
