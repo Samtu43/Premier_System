@@ -63,9 +63,23 @@ namespace Premier_System
                 lblFrontendNotice.Text = "Unable to load item details. Check the database connection settings.";
             }
         }
+
+
+
+
+
+        private void btnRequestReplenishment_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReplenishmentRequestForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
         }
+
     }
 }

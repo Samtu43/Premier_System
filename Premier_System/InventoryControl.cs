@@ -236,7 +236,7 @@ namespace Premier_System
                     rows[i].Visible = true;
                 }
                 // View All and replenishment selection will be connected separately.
-                btnStockAlertsViewAll.Enabled = false;
+                btnStockAlertsViewAll.Enabled = true;
             }
             catch (SqlException)
             {
@@ -312,6 +312,14 @@ namespace Premier_System
         /*----------------------------
         BUTTONS
          ___________________________*/
+
+        private void btnStockAlertsViewAll_Click(object sender, EventArgs e)
+        {
+            using (var form = new StockAlertsForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
 
         private void btnReleaseItems_Click(object sender, EventArgs e)
         {

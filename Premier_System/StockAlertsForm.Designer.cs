@@ -1,0 +1,271 @@
+﻿namespace Premier_System
+{
+    partial class StockAlertsForm
+    {
+        private System.ComponentModel.IContainer components = null;
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
+        #region Windows Form Designer generated code
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblSubtitle = new System.Windows.Forms.Label();
+            this.lblSearch = new System.Windows.Forms.Label();
+            this.txtSearchItems = new System.Windows.Forms.TextBox();
+            this.cboAlertStatus = new System.Windows.Forms.ComboBox();
+            this.dgvStockAlerts = new System.Windows.Forms.DataGridView();
+            this.colSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colAlertItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertAvailable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblAlertsEmpty = new System.Windows.Forms.Label();
+            this.lblSelectedCount = new System.Windows.Forms.Label();
+            this.lblSelectionHint = new System.Windows.Forms.Label();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.Location = new System.Drawing.Point(28, 22);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(800, 40);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "Stock alerts";
+            this.lblTitle.UseMnemonic = false;
+            // 
+            // lblSubtitle
+            // 
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSubtitle.Location = new System.Drawing.Point(30, 68);
+            this.lblSubtitle.Name = "lblSubtitle";
+            this.lblSubtitle.Size = new System.Drawing.Size(850, 28);
+            this.lblSubtitle.TabIndex = 1;
+            this.lblSubtitle.Text = "Review low-stock items and select those you want to replenish.";
+            this.lblSubtitle.UseMnemonic = false;
+            // 
+            // lblSearch
+            // 
+            this.lblSearch.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSearch.Location = new System.Drawing.Point(30, 118);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(540, 24);
+            this.lblSearch.TabIndex = 2;
+            this.lblSearch.Text = "Search items";
+            this.lblSearch.UseMnemonic = false;
+            // 
+            // txtSearchItems
+            // 
+            this.txtSearchItems.AccessibleName = "Search stock alerts";
+            this.txtSearchItems.Location = new System.Drawing.Point(28, 148);
+            this.txtSearchItems.Name = "txtSearchItems";
+            this.txtSearchItems.Size = new System.Drawing.Size(590, 25);
+            this.txtSearchItems.TabIndex = 3;
+            // 
+            // cboAlertStatus
+            // 
+            this.cboAlertStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboAlertStatus.Items.AddRange(new object[] {
+            "All alert types",
+            "Out of stock",
+            "Low stock"});
+            this.cboAlertStatus.Location = new System.Drawing.Point(636, 148);
+            this.cboAlertStatus.Name = "cboAlertStatus";
+            this.cboAlertStatus.Size = new System.Drawing.Size(256, 25);
+            this.cboAlertStatus.TabIndex = 4;
+            // 
+            // dgvStockAlerts
+            // 
+            this.dgvStockAlerts.AllowUserToAddRows = false;
+            this.dgvStockAlerts.AllowUserToDeleteRows = false;
+            this.dgvStockAlerts.AllowUserToResizeRows = false;
+            this.dgvStockAlerts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvStockAlerts.BackgroundColor = System.Drawing.Color.White;
+            this.dgvStockAlerts.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            this.dgvStockAlerts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvStockAlerts.ColumnHeadersHeight = 40;
+            this.dgvStockAlerts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colSelect,
+            this.colAlertItem,
+            this.colAlertAvailable,
+            this.colAlertUnit,
+            this.colAlertReorderPoint,
+            this.colAlertStatus});
+            this.dgvStockAlerts.EnableHeadersVisualStyles = false;
+            this.dgvStockAlerts.Location = new System.Drawing.Point(28, 202);
+            this.dgvStockAlerts.Name = "dgvStockAlerts";
+            this.dgvStockAlerts.RowHeadersVisible = false;
+            this.dgvStockAlerts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvStockAlerts.Size = new System.Drawing.Size(864, 245);
+            this.dgvStockAlerts.TabIndex = 5;
+            // 
+            // colSelect
+            // 
+            this.colSelect.FillWeight = 45F;
+            this.colSelect.HeaderText = "Select";
+            this.colSelect.Name = "colSelect";
+            // 
+            // colAlertItem
+            // 
+            this.colAlertItem.FillWeight = 230F;
+            this.colAlertItem.HeaderText = "Item";
+            this.colAlertItem.Name = "colAlertItem";
+            this.colAlertItem.ReadOnly = true;
+            this.colAlertItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertAvailable
+            // 
+            this.colAlertAvailable.FillWeight = 90F;
+            this.colAlertAvailable.HeaderText = "Available";
+            this.colAlertAvailable.Name = "colAlertAvailable";
+            this.colAlertAvailable.ReadOnly = true;
+            this.colAlertAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertUnit
+            // 
+            this.colAlertUnit.FillWeight = 80F;
+            this.colAlertUnit.HeaderText = "Unit";
+            this.colAlertUnit.Name = "colAlertUnit";
+            this.colAlertUnit.ReadOnly = true;
+            this.colAlertUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertReorderPoint
+            // 
+            this.colAlertReorderPoint.FillWeight = 110F;
+            this.colAlertReorderPoint.HeaderText = "Reorder point";
+            this.colAlertReorderPoint.Name = "colAlertReorderPoint";
+            this.colAlertReorderPoint.ReadOnly = true;
+            this.colAlertReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertStatus
+            // 
+            this.colAlertStatus.FillWeight = 145F;
+            this.colAlertStatus.HeaderText = "Stock status";
+            this.colAlertStatus.Name = "colAlertStatus";
+            this.colAlertStatus.ReadOnly = true;
+            this.colAlertStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // lblAlertsEmpty
+            // 
+            this.lblAlertsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblAlertsEmpty.Location = new System.Drawing.Point(48, 300);
+            this.lblAlertsEmpty.Name = "lblAlertsEmpty";
+            this.lblAlertsEmpty.Size = new System.Drawing.Size(824, 60);
+            this.lblAlertsEmpty.TabIndex = 6;
+            this.lblAlertsEmpty.Text = "No stock alerts loaded. Items will appear here when connected.";
+            this.lblAlertsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblAlertsEmpty.UseMnemonic = false;
+            // 
+            // lblSelectedCount
+            // 
+            this.lblSelectedCount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedCount.Location = new System.Drawing.Point(30, 465);
+            this.lblSelectedCount.Name = "lblSelectedCount";
+            this.lblSelectedCount.Size = new System.Drawing.Size(570, 28);
+            this.lblSelectedCount.TabIndex = 7;
+            this.lblSelectedCount.Text = "0 items selected";
+            this.lblSelectedCount.UseMnemonic = false;
+            // 
+            // lblSelectionHint
+            // 
+            this.lblSelectionHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSelectionHint.Location = new System.Drawing.Point(30, 502);
+            this.lblSelectionHint.Name = "lblSelectionHint";
+            this.lblSelectionHint.Size = new System.Drawing.Size(860, 28);
+            this.lblSelectionHint.TabIndex = 8;
+            this.lblSelectionHint.Text = "Select one or more items to request replenishment.";
+            this.lblSelectionHint.UseMnemonic = false;
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnClose.Location = new System.Drawing.Point(514, 560);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(120, 42);
+            this.btnClose.TabIndex = 9;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
+            // 
+            // btnRequestReplenishment
+            // 
+            this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnRequestReplenishment.Enabled = false;
+            this.btnRequestReplenishment.FlatAppearance.BorderSize = 0;
+            this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
+            this.btnRequestReplenishment.Location = new System.Drawing.Point(650, 560);
+            this.btnRequestReplenishment.Name = "btnRequestReplenishment";
+            this.btnRequestReplenishment.Size = new System.Drawing.Size(242, 42);
+            this.btnRequestReplenishment.TabIndex = 10;
+            this.btnRequestReplenishment.Text = "Request Replenishment";
+            this.btnRequestReplenishment.UseVisualStyleBackColor = false;
+            this.btnRequestReplenishment.Click += new System.EventHandler(this.btnRequestReplenishment_Click);
+            // 
+            // StockAlertsForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScroll = true;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.CancelButton = this.btnClose;
+            this.ClientSize = new System.Drawing.Size(920, 630);
+            this.Controls.Add(this.lblTitle);
+            this.Controls.Add(this.lblSubtitle);
+            this.Controls.Add(this.lblSearch);
+            this.Controls.Add(this.txtSearchItems);
+            this.Controls.Add(this.cboAlertStatus);
+            this.Controls.Add(this.dgvStockAlerts);
+            this.Controls.Add(this.lblAlertsEmpty);
+            this.Controls.Add(this.lblSelectedCount);
+            this.Controls.Add(this.lblSelectionHint);
+            this.Controls.Add(this.btnClose);
+            this.Controls.Add(this.btnRequestReplenishment);
+            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "StockAlertsForm";
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = this.lblTitle.Text;
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+        #endregion
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblSubtitle;
+        private System.Windows.Forms.Label lblSearch;
+        private System.Windows.Forms.TextBox txtSearchItems;
+        private System.Windows.Forms.ComboBox cboAlertStatus;
+        private System.Windows.Forms.DataGridView dgvStockAlerts;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn colSelect;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertItem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertAvailable;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
+        private System.Windows.Forms.Label lblAlertsEmpty;
+        private System.Windows.Forms.Label lblSelectedCount;
+        private System.Windows.Forms.Label lblSelectionHint;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnRequestReplenishment;
+    }
+}
