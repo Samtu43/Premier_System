@@ -205,56 +205,44 @@ namespace Premier_System
 
         private void LoadStockAlerts()
         {
+            var rows = new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 };
+            var names = new[] { lblStockAlert1Name, lblStockAlert2Name, lblStockAlert3Name };
+            var quantities = new[] { lblStockAlert1Quantity, lblStockAlert2Quantity, lblStockAlert3Quantity };
+            var badges = new[] { lblStockAlert1Badge, lblStockAlert2Badge, lblStockAlert3Badge };
+            var accents = new[] { lblStockAlert1Accent, lblStockAlert2Accent, lblStockAlert3Accent };
+            foreach (var row in rows) row.Visible = false;
             try
             {
-                // Active items whose available stock is at/below reorder point.
-                var alerts = db.Usp_items_get(null, null, true, true)
-                    .ToList()
+                var alerts = db.Usp_items_get(null, null, true, true).ToList()
                     .OrderBy(item => item.Available_qty ?? int.MaxValue)
-                    .ThenBy(item => item.Item_name)
-                    .ToList();
-
-                lblStockAlertsEmpty.AutoSize = false;
-                lblStockAlertsEmpty.Height = 78;
-
-                lblStockAlertsHint.Top = 150;
-                lblStockAlertsHint.Height = 26;
-
-                if (alerts.Count == 0)
+                    .ThenBy(item => item.Item_name).ToList();
+                lblStockAlertsEmpty.Visible = alerts.Count == 0;
+                lblStockAlertsEmpty.Text = "No stock alerts to display";
+                lblStockAlertsHint.Text = alerts.Count == 0
+                    ? "All active items are above their reorder points."
+                    : $"Showing {Math.Min(3, alerts.Count)} of {alerts.Count} items needing attention";
+                for (int i = 0; i < Math.Min(3, alerts.Count); i++)
                 {
-                    lblStockAlertsEmpty.Text = "No stock alerts to display";
-                    lblStockAlertsHint.Text =
-                        "All active items are above their reorder points.";
-
-                    btnStockAlertsViewAll.Enabled = false;
-                    return;
+                    var item = alerts[i];
+                    bool empty = item.Available_qty <= 0;
+                    Color color = empty ? Color.FromArgb(163, 44, 44) : Color.FromArgb(142, 92, 0);
+                    names[i].Text = item.Item_name;
+                    quantities[i].Text = $"{item.Available_qty:N0} {item.Unit_of_measure} available";
+                    quantities[i].ForeColor = color;
+                    badges[i].Text = empty ? "Out of stock" : "Low stock";
+                    badges[i].ForeColor = color;
+                    badges[i].BackColor = empty ? Color.FromArgb(252, 235, 233) : Color.FromArgb(255, 244, 215);
+                    accents[i].BackColor = color;
+                    rows[i].Visible = true;
                 }
-
-                // Display up to three items, prioritizing the lowest availability.
-                lblStockAlertsEmpty.Text = string.Join(
-                    Environment.NewLine,
-                    alerts.Take(3).Select(item =>
-                    {
-                        string status = item.Available_qty <= 0
-                            ? "Out of stock"
-                            : "Low stock";
-
-                        return $"{item.Item_name} · " +
-                               $"{item.Available_qty:N0} {item.Unit_of_measure} " +
-                               $"available · {status}";
-                    }));
-
-                lblStockAlertsHint.Text =
-                    $"{alerts.Count} item(s) need attention.";
-
-                // Leave disabled until View All is connected.
+                // View All and replenishment selection will be connected separately.
                 btnStockAlertsViewAll.Enabled = false;
             }
             catch (SqlException)
             {
+                lblStockAlertsEmpty.Visible = true;
                 lblStockAlertsEmpty.Text = "Unable to load stock alerts";
-                lblStockAlertsHint.Text =
-                    "Check your database connection and reopen Inventory.";
+                lblStockAlertsHint.Text = "Check your database connection and reopen Inventory.";
             }
         }
 
