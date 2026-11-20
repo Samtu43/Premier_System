@@ -21,6 +21,7 @@
             this.lblStockAlertsEmpty = new System.Windows.Forms.Label();
             this.lblStockAlertsHint = new System.Windows.Forms.Label();
             this.btnStockAlertsViewAll = new System.Windows.Forms.Button();
+            this.btnRequestStockReplenishment = new System.Windows.Forms.Button();
             this.pnlRecentActivity = new System.Windows.Forms.Panel();
             this.lblRecentActivityTitle = new System.Windows.Forms.Label();
             this.lblRecentActivityEmpty = new System.Windows.Forms.Label();
@@ -125,6 +126,7 @@
             this.pnlStockAlerts.Controls.Add(this.lblStockAlertsEmpty);
             this.pnlStockAlerts.Controls.Add(this.lblStockAlertsHint);
             this.pnlStockAlerts.Controls.Add(this.btnStockAlertsViewAll);
+            this.pnlStockAlerts.Controls.Add(this.btnRequestStockReplenishment);
             this.pnlStockAlerts.Location = new System.Drawing.Point(0, 92);
             this.pnlStockAlerts.Name = "pnlStockAlerts";
             this.pnlStockAlerts.Size = new System.Drawing.Size(668, 190);
@@ -149,7 +151,7 @@
             this.lblStockAlertsEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
             this.lblStockAlertsEmpty.Location = new System.Drawing.Point(20, 70);
             this.lblStockAlertsEmpty.Name = "lblStockAlertsEmpty";
-            this.lblStockAlertsEmpty.Size = new System.Drawing.Size(628, 28);
+            this.lblStockAlertsEmpty.Size = new System.Drawing.Size(410, 78);
             this.lblStockAlertsEmpty.TabIndex = 1;
             this.lblStockAlertsEmpty.Text = "No stock alerts to display";
             this.lblStockAlertsEmpty.UseMnemonic = false;
@@ -160,13 +162,27 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlertsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblStockAlertsHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
-            this.lblStockAlertsHint.Location = new System.Drawing.Point(20, 104);
+            this.lblStockAlertsHint.Location = new System.Drawing.Point(20, 150);
             this.lblStockAlertsHint.Name = "lblStockAlertsHint";
-            this.lblStockAlertsHint.Size = new System.Drawing.Size(628, 58);
+            this.lblStockAlertsHint.Size = new System.Drawing.Size(410, 26);
             this.lblStockAlertsHint.TabIndex = 2;
             this.lblStockAlertsHint.Text = "Low-stock and out-of-stock items will appear here.";
             this.lblStockAlertsHint.UseMnemonic = false;
             // 
+            // btnRequestStockReplenishment
+            this.btnRequestStockReplenishment.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnRequestStockReplenishment.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnRequestStockReplenishment.ForeColor = System.Drawing.Color.White;
+            this.btnRequestStockReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRequestStockReplenishment.FlatAppearance.BorderSize = 0;
+            this.btnRequestStockReplenishment.Location = new System.Drawing.Point(448, 87);
+            this.btnRequestStockReplenishment.Name = "btnRequestStockReplenishment";
+            this.btnRequestStockReplenishment.Size = new System.Drawing.Size(198, 40);
+            this.btnRequestStockReplenishment.Text = "Request Replenishment";
+            this.btnRequestStockReplenishment.UseVisualStyleBackColor = false;
+            this.btnRequestStockReplenishment.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRequestStockReplenishment.TabIndex = 4;
+            this.btnRequestStockReplenishment.Resize += new System.EventHandler(this.ActionButton_Resize);
             // btnStockAlertsViewAll
             // 
             this.btnStockAlertsViewAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -675,6 +691,7 @@
         private System.Windows.Forms.Label lblStockAlertsEmpty;
         private System.Windows.Forms.Label lblStockAlertsHint;
         private System.Windows.Forms.Button btnStockAlertsViewAll;
+        private System.Windows.Forms.Button btnRequestStockReplenishment;
         private System.Windows.Forms.Panel pnlRecentActivity;
         private System.Windows.Forms.Label lblRecentActivityTitle;
         private System.Windows.Forms.Label lblRecentActivityEmpty;

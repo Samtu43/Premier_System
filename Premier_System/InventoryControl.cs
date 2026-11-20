@@ -25,9 +25,11 @@ namespace Premier_System
                 ActionButton_Resize(button, EventArgs.Empty);
             }
             this.Load += InventoryControl_Load;
-            
+
 
         }
+
+
 
         private void InventoryControl_Load(object sender, EventArgs e)
         {
@@ -38,6 +40,7 @@ namespace Premier_System
 
             LoadItems();
             LoadInventoryRequests();
+            LoadStockAlerts();
         }
 
         private void LoadItems()
@@ -83,6 +86,8 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
+
+
         // Stock status is a display value; no database column or stock update is needed.
         private void dgvItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
@@ -110,6 +115,8 @@ namespace Premier_System
             e.CellStyle.SelectionForeColor = color;
             e.CellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
         }
+
+
 
         private void LoadInventoryRequests()
         {
@@ -196,6 +203,60 @@ namespace Premier_System
             }
         }
 
+        private void LoadStockAlerts()
+        {
+            try
+            {
+                // Active items whose available stock is at/below reorder point.
+                var alerts = db.Usp_items_get(null, null, true, true)
+                    .ToList()
+                    .OrderBy(item => item.Available_qty ?? int.MaxValue)
+                    .ThenBy(item => item.Item_name)
+                    .ToList();
+
+                lblStockAlertsEmpty.AutoSize = false;
+                lblStockAlertsEmpty.Height = 78;
+
+                lblStockAlertsHint.Top = 150;
+                lblStockAlertsHint.Height = 26;
+
+                if (alerts.Count == 0)
+                {
+                    lblStockAlertsEmpty.Text = "No stock alerts to display";
+                    lblStockAlertsHint.Text =
+                        "All active items are above their reorder points.";
+
+                    btnStockAlertsViewAll.Enabled = false;
+                    return;
+                }
+
+                // Display up to three items, prioritizing the lowest availability.
+                lblStockAlertsEmpty.Text = string.Join(
+                    Environment.NewLine,
+                    alerts.Take(3).Select(item =>
+                    {
+                        string status = item.Available_qty <= 0
+                            ? "Out of stock"
+                            : "Low stock";
+
+                        return $"{item.Item_name} · " +
+                               $"{item.Available_qty:N0} {item.Unit_of_measure} " +
+                               $"available · {status}";
+                    }));
+
+                lblStockAlertsHint.Text =
+                    $"{alerts.Count} item(s) need attention.";
+
+                // Leave disabled until View All is connected.
+                btnStockAlertsViewAll.Enabled = false;
+            }
+            catch (SqlException)
+            {
+                lblStockAlertsEmpty.Text = "Unable to load stock alerts";
+                lblStockAlertsHint.Text =
+                    "Check your database connection and reopen Inventory.";
+            }
+        }
 
         // All controls and their editable properties are in InventoryControl.Designer.cs.
         // Only presentation behavior lives here; no inventory data or business logic.
