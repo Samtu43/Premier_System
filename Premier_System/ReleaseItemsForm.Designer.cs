@@ -22,7 +22,7 @@
             this.lblListTitle.Name = "lblListTitle";
             this.lblListTitle.Location = new System.Drawing.Point(28, 22);
             this.lblListTitle.Size = new System.Drawing.Size(870, 40);
-            this.lblListTitle.Text = "Release items";
+            this.lblListTitle.Text = "Inventory requests";
             this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblListTitle.UseMnemonic = false;
             this.pnlRequestList.Controls.Add(this.lblListTitle);
@@ -30,7 +30,7 @@
             this.lblListSubtitle.Name = "lblListSubtitle";
             this.lblListSubtitle.Location = new System.Drawing.Point(30, 73);
             this.lblListSubtitle.Size = new System.Drawing.Size(870, 28);
-            this.lblListSubtitle.Text = "Select a request to release its reserved items.";
+            this.lblListSubtitle.Text = "Select a request to view its progress or release reserved items.";
             this.lblListSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.lblListSubtitle.UseMnemonic = false;
             this.pnlRequestList.Controls.Add(this.lblListSubtitle);
@@ -53,7 +53,7 @@
             this.cboRequestStatus.Size = new System.Drawing.Size(258, 30);
             this.cboRequestStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.pnlRequestList.Controls.Add(this.cboRequestStatus);
-            this.cboRequestStatus.Items.AddRange(new object[] { "All release-ready requests", "Reserved", "Partially Fulfilled" });
+            this.cboRequestStatus.Items.AddRange(new object[] { "All statuses", "Approved", "Reserved", "Partially Fulfilled", "For Procurement" });
             this.cboRequestStatus.SelectedIndex = 0;
             this.dgvRequests = new System.Windows.Forms.DataGridView();
             this.dgvRequests.Name = "dgvRequests";
@@ -113,7 +113,7 @@
             this.lblRequestsHint.Name = "lblRequestsHint";
             this.lblRequestsHint.Location = new System.Drawing.Point(30, 637);
             this.lblRequestsHint.Size = new System.Drawing.Size(870, 32);
-            this.lblRequestsHint.Text = "Only Reserved and Partially Fulfilled requests are eligible for release.";
+            this.lblRequestsHint.Text = "Ready requests allow release. Waiting requests show progress only.";
             this.lblRequestsHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.lblRequestsHint.UseMnemonic = false;
             this.pnlRequestList.Controls.Add(this.lblRequestsHint);
@@ -335,6 +335,20 @@
             this.btnConfirmRelease.UseVisualStyleBackColor = false;
             this.pnlReleaseDetails.Controls.Add(this.btnConfirmRelease);
             this.pnlRequestList.BringToFront();
+            this.colReleaseApproved = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseApproved.Name = "colReleaseApproved";
+            this.colReleaseApproved.HeaderText = "Approved";
+            this.colReleaseApproved.ReadOnly = true;
+            this.colReleaseApproved.Visible = false;
+            this.colReleaseApproved.DisplayIndex = 2;
+            this.dgvReleaseItems.Columns.Add(this.colReleaseApproved);
+            this.colReleaseShortage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseShortage.Name = "colReleaseShortage";
+            this.colReleaseShortage.HeaderText = "Shortage";
+            this.colReleaseShortage.ReadOnly = true;
+            this.colReleaseShortage.Visible = false;
+            this.dgvReleaseItems.Columns.Add(this.colReleaseShortage);
+            this.dgvRequests.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRequests_CellClick);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
@@ -348,10 +362,12 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Name = "ReleaseItemsForm";
-            this.Text = "Release Items";
+            this.Text = "Inventory Requests";
             this.ResumeLayout(false);
         }
         #endregion
+        private System.Windows.Forms.DataGridViewTextBoxColumn colReleaseApproved;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colReleaseShortage;
         private System.Windows.Forms.Panel pnlRequestList;
         private System.Windows.Forms.Label lblListTitle;
         private System.Windows.Forms.Label lblListSubtitle;

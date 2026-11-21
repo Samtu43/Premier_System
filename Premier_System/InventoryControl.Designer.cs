@@ -66,7 +66,6 @@
             this.btnNextPage = new System.Windows.Forms.Button();
             this.pnlInventoryActions = new System.Windows.Forms.Panel();
             this.btnReceiveItems = new System.Windows.Forms.Button();
-            this.btnReleaseItems = new System.Windows.Forms.Button();
             this.btnInventoryRecords = new System.Windows.Forms.Button();
             this.pnlNeedsAttention = new System.Windows.Forms.Panel();
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
@@ -760,7 +759,6 @@
             this.pnlInventoryActions.BackColor = System.Drawing.Color.White;
             this.pnlInventoryActions.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlInventoryActions.Controls.Add(this.btnReceiveItems);
-            this.pnlInventoryActions.Controls.Add(this.btnReleaseItems);
             this.pnlInventoryActions.Controls.Add(this.btnInventoryRecords);
             this.pnlInventoryActions.Location = new System.Drawing.Point(936, 302);
             this.pnlInventoryActions.Name = "pnlInventoryActions";
@@ -776,7 +774,7 @@
             this.btnReceiveItems.ForeColor = System.Drawing.Color.White;
             this.btnReceiveItems.Location = new System.Drawing.Point(14, 18);
             this.btnReceiveItems.Name = "btnReceiveItems";
-            this.btnReceiveItems.Size = new System.Drawing.Size(100, 38);
+            this.btnReceiveItems.Size = new System.Drawing.Size(160, 38);
             this.btnReceiveItems.TabIndex = 0;
             this.btnReceiveItems.Text = "Receive";
             this.btnReceiveItems.UseVisualStyleBackColor = false;
@@ -784,19 +782,6 @@
             // 
             // btnReleaseItems
             // 
-            this.btnReleaseItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
-            this.btnReleaseItems.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnReleaseItems.FlatAppearance.BorderSize = 0;
-            this.btnReleaseItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReleaseItems.ForeColor = System.Drawing.Color.White;
-            this.btnReleaseItems.Location = new System.Drawing.Point(122, 18);
-            this.btnReleaseItems.Name = "btnReleaseItems";
-            this.btnReleaseItems.Size = new System.Drawing.Size(100, 38);
-            this.btnReleaseItems.TabIndex = 1;
-            this.btnReleaseItems.Text = "Release";
-            this.btnReleaseItems.UseVisualStyleBackColor = false;
-            this.btnReleaseItems.Click += new System.EventHandler(this.btnReleaseItems_Click);
-            this.btnReleaseItems.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // btnInventoryRecords
             // 
@@ -805,7 +790,7 @@
             this.btnInventoryRecords.FlatAppearance.BorderSize = 0;
             this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInventoryRecords.ForeColor = System.Drawing.Color.White;
-            this.btnInventoryRecords.Location = new System.Drawing.Point(230, 18);
+            this.btnInventoryRecords.Location = new System.Drawing.Point(188, 18);
             this.btnInventoryRecords.Name = "btnInventoryRecords";
             this.btnInventoryRecords.Size = new System.Drawing.Size(154, 38);
             this.btnInventoryRecords.TabIndex = 2;
@@ -832,7 +817,7 @@
             this.lblNeedsAttentionTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
             this.lblNeedsAttentionTitle.Location = new System.Drawing.Point(20, 18);
             this.lblNeedsAttentionTitle.Name = "lblNeedsAttentionTitle";
-            this.lblNeedsAttentionTitle.Size = new System.Drawing.Size(300, 30);
+            this.lblNeedsAttentionTitle.Size = new System.Drawing.Size(252, 30);
             this.lblNeedsAttentionTitle.TabIndex = 0;
             this.lblNeedsAttentionTitle.Text = "Inventory Requests";
             this.lblNeedsAttentionTitle.UseMnemonic = false;
@@ -894,6 +879,18 @@
             this.btnManageCategories.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnManageCategories.Resize += new System.EventHandler(this.ActionButton_Resize);
             this.btnManageCategories.Click += new System.EventHandler(this.btnManageCategories_Click);
+            this.btnInventoryRequestsViewAll = new System.Windows.Forms.Button();
+            this.btnInventoryRequestsViewAll.Name = "btnInventoryRequestsViewAll";
+            this.btnInventoryRequestsViewAll.Text = "View all";
+            this.btnInventoryRequestsViewAll.Location = new System.Drawing.Point(308, 15);
+            this.btnInventoryRequestsViewAll.Size = new System.Drawing.Size(86, 34);
+            this.btnInventoryRequestsViewAll.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInventoryRequestsViewAll.FlatAppearance.BorderSize = 0;
+            this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.White;
+            this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.btnInventoryRequestsViewAll.Click += new System.EventHandler(this.btnInventoryRequestsViewAll_Click);
+            this.pnlNeedsAttention.Controls.Add(this.btnInventoryRequestsViewAll);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
@@ -973,8 +970,8 @@
         private System.Windows.Forms.Button btnNextPage;
         private System.Windows.Forms.Panel pnlInventoryActions;
         private System.Windows.Forms.Button btnReceiveItems;
-        private System.Windows.Forms.Button btnReleaseItems;
         private System.Windows.Forms.Button btnInventoryRecords;
+        private System.Windows.Forms.Button btnInventoryRequestsViewAll;
         private System.Windows.Forms.Panel pnlNeedsAttention;
         private System.Windows.Forms.FlowLayoutPanel flpInventoryRequests;
         private System.Windows.Forms.Label lblNeedsAttentionTitle;

@@ -18,7 +18,7 @@ namespace Premier_System
             foreach (var button in new[]
             {
                 btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
-                btnPreviousPage, btnNextPage, btnReceiveItems, btnReleaseItems,
+                btnPreviousPage, btnNextPage, btnReceiveItems,
                 btnInventoryRecords
             })
             {
@@ -177,7 +177,7 @@ namespace Premier_System
                         UseMnemonic = false,
 
                         // Remember which RF this entry represents.
-                        Tag = request.Requisition_id
+                        Tag = request
                     };
 
                     button.FlatAppearance.BorderSize = 0;
@@ -305,19 +305,16 @@ namespace Premier_System
 
         private void InventoryRequest_Click(object sender, EventArgs e)
         {
-            var requestButton = sender as Button;
-            if (requestButton == null || !(requestButton.Tag is int)) return;
-            int requisitionId = (int)requestButton.Tag;
-
+            var button = sender as Button;
+            var request = button == null ? null : button.Tag as Usp_requisitions_getResult;
+            if (request == null || !request.Requisition_id.HasValue) return;
             using (var form = new ReleaseItemsForm())
             {
-                // Selected RF handoff. ReleaseItemsForm will read this ID when
-                // its request-loading implementation is added in the next step.
-                form.Tag = requisitionId;
+                // Reuse metadata already loaded for the dashboard. No new database call.
+                form.ShowRequestSummary(request, false);
                 form.ShowDialog(this);
             }
         }
-
 
         /*----------------------------
         BUTTONS
@@ -350,7 +347,7 @@ namespace Premier_System
             }
         }
 
-        private void btnReleaseItems_Click(object sender, EventArgs e)
+        private void btnInventoryRequestsViewAll_Click(object sender, EventArgs e)
         {
             using (var form = new ReleaseItemsForm())
             {
