@@ -17,8 +17,8 @@ namespace Premier_System
             InitializeComponent();
             foreach (var button in new[]
             {
-                btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem,
-                btnPreviousPage, btnNextPage, btnReceiveItems, btnReleaseItems,
+                btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
+                btnPreviousPage, btnNextPage, btnReceiveItems,
                 btnInventoryRecords
             })
             {
@@ -135,12 +135,13 @@ namespace Premier_System
                     .Where(r =>
                         r.Status_name == "Approved" ||
                         r.Status_name == "Reserved" ||
-                        r.Status_name == "Partially Fulfilled")
+                        r.Status_name == "Partially Fulfilled" ||
+                        r.Status_name == "For Procurement")
                     .ToList();
 
-                lblNeedsAttentionEmpty.Text = "No requests to display";
+                lblNeedsAttentionEmpty.Text = "No active inventory requests";
                 lblNeedsAttentionHint.Text =
-                    "Requests awaiting a stock check or release will appear here.";
+                    "Approved requests, releases, and procurement progress appear here.";
 
                 lblNeedsAttentionEmpty.Visible = requests.Count == 0;
                 lblNeedsAttentionHint.Visible = requests.Count == 0;
@@ -149,19 +150,19 @@ namespace Premier_System
                 {
                     string action;
 
-                    if (request.Status_name == "Approved")
-                        action = "Needs stock check";
-                    else if (request.Status_name == "Reserved")
-                        action = "Ready to release";
+                    if (request.Status_name == "Reserved")
+                        action = "Reserved · Ready to release";
+                    else if (request.Status_name == "Partially Fulfilled")
+                        action = "Partially fulfilled · Remaining items to release";
+                    else if (request.Status_name == "For Procurement")
+                        action = "For Procurement · Waiting for missing stock";
                     else
-                        action = "Remaining items to release";
+                        action = "Approved · Awaiting stock reservation";
 
                     var button = new Button
                     {
-                        Text = $"{request.Requisition_no}\n" +
-                               $"{request.Requestor_name} · " +
-                               $"{request.Department_name}\n" +
-                               action,
+                        Text = string.Empty,
+                        AccessibleName = request.Requisition_no + " · " + request.Requestor_name + " · " + action,
                         Width = Math.Max(
                             120, flpInventoryRequests.ClientSize.Width - 24),
                         Height = 110,
@@ -174,9 +175,35 @@ namespace Premier_System
                         UseMnemonic = false,
 
                         // Remember which RF this entry represents.
-                        Tag = request.Requisition_id
+                        Tag = request
                     };
 
+                    Color statusColor;
+                    if (request.Status_name == "Reserved")
+                        statusColor = Color.FromArgb(36, 118, 70);
+                    else if (request.Status_name == "Partially Fulfilled")
+                        statusColor = Color.FromArgb(40, 94, 163);
+                    else if (request.Status_name == "For Procurement")
+                        statusColor = Color.FromArgb(145, 94, 0);
+                    else
+                        statusColor = Color.FromArgb(116, 74, 159);
+
+                    // Draw only the status line in color; keep the card and identity neutral.
+                    button.Paint += (paintSender, paintArgs) =>
+                    {
+                        var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                            | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix;
+                        int textWidth = Math.Max(1, button.ClientSize.Width - 36);
+                        TextRenderer.DrawText(paintArgs.Graphics, request.Requisition_no, button.Font,
+                            new Rectangle(18, 16, textWidth, 24), button.ForeColor, flags);
+                        TextRenderer.DrawText(paintArgs.Graphics,
+                            request.Requestor_name + " · " + request.Department_name, button.Font,
+                            new Rectangle(18, 41, textWidth, 24), button.ForeColor, flags);
+                        using (var brush = new SolidBrush(statusColor))
+                            paintArgs.Graphics.FillEllipse(brush, 20, 77, 8, 8);
+                        TextRenderer.DrawText(paintArgs.Graphics, action, button.Font,
+                            new Rectangle(35, 68, Math.Max(1, textWidth - 17), 26), statusColor, flags);
+                    };
                     button.FlatAppearance.BorderSize = 0;
                     button.Cursor = Cursors.Hand;
                     button.Resize += ActionButton_Resize;
@@ -302,16 +329,43 @@ namespace Premier_System
 
         private void InventoryRequest_Click(object sender, EventArgs e)
         {
+            var button = sender as Button;
+            var request = button == null ? null : button.Tag as Usp_requisitions_getResult;
+            if (request == null || !request.Requisition_id.HasValue) return;
             using (var form = new ReleaseItemsForm())
+            {
+                // Reuse metadata already loaded for the dashboard. No new database call.
+                form.ShowRequestSummary(request, false);
+                form.ShowDialog(this);
+
+            }
+            LoadItems();
+            LoadInventoryRequests();
+            LoadStockAlerts();
+        }
+
+        /*----------------------------
+        BUTTONS
+         ___________________________*/
+        private void btnManageCategories_Click(object sender, EventArgs e)
+        {
+            using (var form = new ManageCategoriesForm())
             {
                 form.ShowDialog(this);
             }
         }
 
-
-        /*----------------------------
-        BUTTONS
-         ___________________________*/
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            using (var form = new AddItemForm())
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadItems();
+                    LoadStockAlerts();
+                }
+            }
+        }
 
         private void btnStockAlertsViewAll_Click(object sender, EventArgs e)
         {
@@ -321,22 +375,14 @@ namespace Premier_System
             }
         }
 
-        private void btnReleaseItems_Click(object sender, EventArgs e)
+        private void btnInventoryRequestsViewAll_Click(object sender, EventArgs e)
         {
             using (var form = new ReleaseItemsForm())
             {
                 form.ShowDialog(this);
             }
         }
-        private void btnAddItem_Click(object sender, EventArgs e)
-
-
-        {
-            using (var form = new AddItemForm())
-            {
-                form.ShowDialog(this);
-            }
-        }
+        
 
         private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {

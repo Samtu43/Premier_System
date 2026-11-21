@@ -1,0 +1,12 @@
+﻿using System.Windows.Forms;
+
+namespace Premier_System
+{
+    public partial class ManageCategoriesForm : Form
+    {
+        public ManageCategoriesForm()
+        {
+            InitializeComponent();
+        }
+    }
+}
