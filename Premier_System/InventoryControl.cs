@@ -312,6 +312,17 @@ namespace Premier_System
         /*----------------------------
         BUTTONS
          ___________________________*/
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            using (var form = new AddItemForm())
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadItems();
+                    LoadStockAlerts();
+                }
+            }
+        }
 
         private void btnStockAlertsViewAll_Click(object sender, EventArgs e)
         {
@@ -328,15 +339,7 @@ namespace Premier_System
                 form.ShowDialog(this);
             }
         }
-        private void btnAddItem_Click(object sender, EventArgs e)
-
-
-        {
-            using (var form = new AddItemForm())
-            {
-                form.ShowDialog(this);
-            }
-        }
+        
 
         private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
