@@ -1,18 +1,85 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Premier_System
 {
     public partial class ItemDetailsForm : Form
     {
+        private readonly int? selectedItemId;
         public ItemDetailsForm()
         {
             InitializeComponent();
+            Load += ItemDetailsForm_Load;
+        }
+        public ItemDetailsForm(int itemId) : this()
+        {
+            selectedItemId = itemId;
+        }
+        private void ItemDetailsForm_Load(object sender, EventArgs e)
+        {
+            if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime || !selectedItemId.HasValue) return;
+            try
+            {
+                using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
+                {
+                    db.CommandTimeout = 10;
+                    var item = db.Usp_items_get(selectedItemId.Value, null, false, false).SingleOrDefault();
+                    if (item == null)
+                    {
+                        lblFrontendNotice.Text = "Item not found. Close this window and refresh Inventory.";
+                        return;
+                    }
+                    lblItemIdValue.Text = item.Item_id.ToString();
+                    lblItemName.Text = item.Item_name;
+                    lblItemCodeValue.Text = item.Item_code;
+                    lblCategoryValue.Text = item.Category_name;
+                    lblUnitValue.Text = item.Unit_of_measure;
+                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "—";
+                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "—";
+                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "—";
+                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "—";
+                    lblStatusValue.Text = item.Is_active == true ? "Active" : "Inactive";
+                    if (item.Available_qty.HasValue && item.Reorder_point.HasValue)
+                    {
+                        int available = item.Available_qty.Value;
+                        lblStockStatusValue.Text = available <= 0 ? "Out of stock" : available <= item.Reorder_point.Value ? "Low stock" : "In stock";
+                        Color color = available <= 0 ? Color.FromArgb(174, 47, 47) : available <= item.Reorder_point.Value ? Color.FromArgb(145, 94, 0) : Color.FromArgb(43, 53, 61);
+                        lblStockStatusValue.ForeColor = color;
+                        lblAvailableValue.ForeColor = color;
+                    }
+                    lblFrontendNotice.Text = "Item details loaded. Item actions and replenishment are not connected yet.";
+                }
+            }
+            catch (SqlException)
+            {
+                lblFrontendNotice.Text = "Unable to load item details. Check SQL Server and reopen this item.";
+            }
+            catch (InvalidOperationException)
+            {
+                lblFrontendNotice.Text = "Unable to load item details. Check the database connection settings.";
+            }
+        }
+
+
+
+
+
+        private void btnRequestReplenishment_Click(object sender, EventArgs e)
+        {
+            using (var form = new ReplenishmentRequestForm())
+            {
+                form.ShowDialog(this);
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
         }
+
     }
 }

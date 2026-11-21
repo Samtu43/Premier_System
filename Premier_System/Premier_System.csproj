@@ -105,6 +105,24 @@
     <EmbeddedResource Include="ReleaseItemsForm.resx">
       <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="StockAlertsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockAlertsForm.Designer.cs">
+      <DependentUpon>StockAlertsForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="StockAlertsForm.resx">
+      <DependentUpon>StockAlertsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="ReplenishmentRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReplenishmentRequestForm.Designer.cs">
+      <DependentUpon>ReplenishmentRequestForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ReplenishmentRequestForm.resx">
+      <DependentUpon>ReplenishmentRequestForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="AddItemForm.cs">
       <SubType>Form</SubType>
     </Compile>
