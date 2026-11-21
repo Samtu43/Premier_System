@@ -161,10 +161,8 @@ namespace Premier_System
 
                     var button = new Button
                     {
-                        Text = $"{request.Requisition_no}\n" +
-                               $"{request.Requestor_name} · " +
-                               $"{request.Department_name}\n" +
-                               action,
+                        Text = string.Empty,
+                        AccessibleName = request.Requisition_no + " · " + request.Requestor_name + " · " + action,
                         Width = Math.Max(
                             120, flpInventoryRequests.ClientSize.Width - 24),
                         Height = 110,
@@ -180,6 +178,32 @@ namespace Premier_System
                         Tag = request
                     };
 
+                    Color statusColor;
+                    if (request.Status_name == "Reserved")
+                        statusColor = Color.FromArgb(36, 118, 70);
+                    else if (request.Status_name == "Partially Fulfilled")
+                        statusColor = Color.FromArgb(40, 94, 163);
+                    else if (request.Status_name == "For Procurement")
+                        statusColor = Color.FromArgb(145, 94, 0);
+                    else
+                        statusColor = Color.FromArgb(116, 74, 159);
+
+                    // Draw only the status line in color; keep the card and identity neutral.
+                    button.Paint += (paintSender, paintArgs) =>
+                    {
+                        var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter
+                            | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix;
+                        int textWidth = Math.Max(1, button.ClientSize.Width - 36);
+                        TextRenderer.DrawText(paintArgs.Graphics, request.Requisition_no, button.Font,
+                            new Rectangle(18, 16, textWidth, 24), button.ForeColor, flags);
+                        TextRenderer.DrawText(paintArgs.Graphics,
+                            request.Requestor_name + " · " + request.Department_name, button.Font,
+                            new Rectangle(18, 41, textWidth, 24), button.ForeColor, flags);
+                        using (var brush = new SolidBrush(statusColor))
+                            paintArgs.Graphics.FillEllipse(brush, 20, 77, 8, 8);
+                        TextRenderer.DrawText(paintArgs.Graphics, action, button.Font,
+                            new Rectangle(35, 68, Math.Max(1, textWidth - 17), 26), statusColor, flags);
+                    };
                     button.FlatAppearance.BorderSize = 0;
                     button.Cursor = Cursors.Hand;
                     button.Resize += ActionButton_Resize;
