@@ -27,6 +27,7 @@ CREATE OR ALTER PROCEDURE usp_requisition_review
 AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
     DECLARE @decision VARCHAR(20) = (SELECT status_name FROM approval_statuses WHERE approval_status_id=@approval_status_id);
     DECLARE @role VARCHAR(30), @rev_dept INT, @requestor INT, @req_dept INT;
+    DECLARE @inventory_lock INT, @purchase_request_id INT, @purchase_request_no VARCHAR(30);
     SELECT @role = role, @rev_dept = department_id FROM users WHERE user_id=@reviewer_id AND is_active=1;
     BEGIN TRY
         BEGIN TRAN;
@@ -61,8 +62,50 @@ AS BEGIN SET NOCOUNT ON; SET XACT_ABORT ON;
                 FROM requisition_details rd
                 LEFT JOIN @approved_qty t ON t.requisition_detail_id = rd.requisition_detail_id
                 WHERE rd.requisition_id = @requisition_id;
-                UPDATE requisitions SET status_id=dbo.fn_req_status_id('Approved'), updated_at=GETDATE(), updated_by=@reviewer_id
+
+                -- Approval hands the requisition to inventory automatically. Lock stock rows
+                -- before reserving so simultaneous approvals cannot reserve the same stock.
+                SELECT @inventory_lock = COUNT(*)
+                FROM inventory WITH (UPDLOCK, HOLDLOCK)
+                WHERE item_id IN (SELECT item_id FROM requisition_details WHERE requisition_id=@requisition_id);
+
+                UPDATE rd
+                SET reserved_qty = CASE WHEN COALESCE(s.available_qty, 0) <= 0 THEN 0
+                                        WHEN COALESCE(s.available_qty, 0) < rd.approved_qty THEN COALESCE(s.available_qty, 0)
+                                        ELSE rd.approved_qty END
+                FROM requisition_details rd
+                LEFT JOIN v_item_stock s ON s.item_id = rd.item_id
+                WHERE rd.requisition_id = @requisition_id;
+
+                UPDATE requisitions
+                SET status_id = CASE WHEN EXISTS (
+                        SELECT 1 FROM requisition_details
+                        WHERE requisition_id=@requisition_id AND reserved_qty < approved_qty)
+                    THEN dbo.fn_req_status_id('For Procurement')
+                    ELSE dbo.fn_req_status_id('Reserved') END,
+                    updated_at=GETDATE(), updated_by=@reviewer_id
                 WHERE requisition_id=@requisition_id;
+
+                -- Create a pending purchase request for the remaining shortfall in the same
+                -- transaction. Purchasing can then enter prices and perform its normal review.
+                IF EXISTS (SELECT 1 FROM v_requisition_line_progress
+                           WHERE requisition_id=@requisition_id AND shortfall_qty > 0)
+                   AND NOT EXISTS (SELECT 1 FROM purchase_requests
+                                   WHERE requisition_id=@requisition_id
+                                     AND approval_status IN ('Pending','Approved'))
+                BEGIN
+                    DECLARE @purchase_request_sequence INT = NEXT VALUE FOR seq_purchase_request_no;
+                    SET @purchase_request_no = 'PR-' + CAST(YEAR(GETDATE()) AS CHAR(4)) + '-'
+                        + RIGHT('00000' + CAST(@purchase_request_sequence AS VARCHAR(10)), 5);
+                    INSERT purchase_requests(pr_number, requisition_id, requested_by)
+                    VALUES (@purchase_request_no, @requisition_id, @reviewer_id);
+                    SET @purchase_request_id = CAST(SCOPE_IDENTITY() AS INT);
+
+                    INSERT purchase_request_details(purchase_request_id, item_id, quantity, estimated_unit_price)
+                    SELECT @purchase_request_id, item_id, shortfall_qty, 0
+                    FROM v_requisition_line_progress
+                    WHERE requisition_id=@requisition_id AND shortfall_qty > 0;
+                END
             END
             ELSE
             BEGIN

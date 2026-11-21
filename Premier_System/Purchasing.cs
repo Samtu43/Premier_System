@@ -237,7 +237,7 @@ namespace Premier_System
 
         private void ShowPurchaseRequests()
         {
-            ShowSection("Purchase Requests", "Manage requests linked to approved requisitions. Double-click a row to view and edit details.",
+            ShowSection("Purchase Requests", "Approved requisitions with stock shortages arrive here automatically. Double-click a pending request to enter prices and review it.",
                 "+ Purchase Request", "PR #", "RF #", "Requested By", "Request Date", "Total Amount", "Status");
             try
             {

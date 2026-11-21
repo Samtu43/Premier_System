@@ -68,12 +68,12 @@ namespace Premier_System
             ConfigureCard(pnlCardPending, lblCardPendingCount, "Pending");
             ConfigureCard(pnlCardRevision, lblCardRevisionCount, "For Revision");
             ConfigureCard(pnlCardApproved, lblCardApprovedCount, "Approved");
-            ConfigureCard(pnlCardCancelled, lblCardCancelledCount, "Cancelled");
+            ConfigureCard(pnlCardProcurement, lblCardProcurementCount, "For Procurement");
 
             pnlCardPending.Click += FilterCard_Click;
             pnlCardRevision.Click += FilterCard_Click;
             pnlCardApproved.Click += FilterCard_Click;
-            pnlCardCancelled.Click += FilterCard_Click;
+            pnlCardProcurement.Click += FilterCard_Click;
             LayoutCards();
         }
 
@@ -82,7 +82,7 @@ namespace Premier_System
             const int left = 20;
             const int gap = 10;
             const int right = 20;
-            var cards = new[] { pnlCardPending, pnlCardRevision, pnlCardApproved, pnlCardCancelled };
+            var cards = new[] { pnlCardPending, pnlCardRevision, pnlCardApproved, pnlCardProcurement };
             var cardWidth = Math.Max(128, (ClientSize.Width - left - right - gap * (cards.Length - 1)) / cards.Length);
 
             for (var i = 0; i < cards.Length; i++)
@@ -223,7 +223,7 @@ namespace Premier_System
             lblCardPendingCount.Text = requisitions.Select("Status = 'Pending'").Length.ToString();
             lblCardRevisionCount.Text = requisitions.Select("Status = 'For Revision'").Length.ToString();
             lblCardApprovedCount.Text = requisitions.Select("Status = 'Approved'").Length.ToString();
-            lblCardCancelledCount.Text = requisitions.Select("Status = 'Cancelled'").Length.ToString();
+            lblCardProcurementCount.Text = requisitions.Select("Status = 'For Procurement'").Length.ToString();
         }
 
         private void LoadRequisitions()

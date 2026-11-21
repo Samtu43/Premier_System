@@ -142,9 +142,9 @@ namespace Premier_System
             this.loginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.loginButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.loginButton.ForeColor = System.Drawing.Color.White;
-            this.loginButton.Location = new System.Drawing.Point(89, 320);
+            this.loginButton.Location = new System.Drawing.Point(31, 320);
             this.loginButton.Name = "loginButton";
-            this.loginButton.Size = new System.Drawing.Size(161, 38);
+            this.loginButton.Size = new System.Drawing.Size(298, 38);
             this.loginButton.TabIndex = 8;
             this.loginButton.Text = "Sign in";
             this.loginButton.UseVisualStyleBackColor = false;
