@@ -1,4 +1,9 @@
 ﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Xml.Linq;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -7,6 +12,8 @@ namespace Premier_System
     {
         // Database loading, issuance and printing are not implemented here yet.
         public int? SelectedRequisitionId { get; private set; }
+        private DataTable releaseLines;
+        private bool releaseSaved;
 
         public ReleaseItemsForm()
         {
@@ -15,6 +22,254 @@ namespace Premier_System
             pnlReleaseDetails.Visible = false;
             pnlRequestList.Visible = true;
             pnlRequestList.BringToFront();
+        }
+
+
+        //__________________________________________________
+        // LOADS
+        //__________________________________________________
+
+        private void LoadReleaseDetails()
+        {
+            btnConfirmRelease.Enabled = false;
+
+            try
+            {
+                using (var db = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
+                {
+                    var request = db.Usp_requisitions_get(
+                        SelectedRequisitionId, null, null, null)
+                        .SingleOrDefault();
+
+                    if (request == null)
+                    {
+                        lblReleaseStatus.Text = "Request not found.";
+                        return;
+                    }
+
+                    bool ready =
+                        request.Status_name == "Reserved" ||
+                        request.Status_name == "Partially Fulfilled";
+
+                    lblSelectedRequest.Text =
+                        request.Requisition_no + " · " + request.Requestor_name;
+
+                    lblDepartment.Text = "Department: " + request.Department_name;
+                    lblRequestStatus.Text = "Status: " + request.Status_name;
+                    lblPurpose.Text = "Purpose: " + request.Purpose;
+                    lblDetailsTitle.Text = ready ? "Release items" : "Request details";
+
+                    var approval = db.Usp_requisition_approvals_get(
+                            SelectedRequisitionId, null)
+                        .Where(a => a.Decision == "Approved")
+                        .OrderByDescending(a => a.Approval_date)
+                        .ThenByDescending(a => a.Approval_id)
+                        .FirstOrDefault();
+
+                    lblApprovedBy.Text =
+                        "Approved by: " + (approval?.Approver_name ?? "Not recorded");
+
+                    var items = db.Usp_requisition_details_get(
+                        SelectedRequisitionId, null).ToList();
+
+                    releaseLines = new DataTable();
+                    releaseLines.Columns.Add("DetailId", typeof(int));
+                    releaseLines.Columns.Add("Item", typeof(string));
+                    releaseLines.Columns.Add("Unit", typeof(string));
+                    releaseLines.Columns.Add("Approved", typeof(int));
+                    releaseLines.Columns.Add("Reserved", typeof(int));
+                    releaseLines.Columns.Add("Shortage", typeof(int));
+                    releaseLines.Columns.Add("ReleaseNow", typeof(int));
+
+                    foreach (var item in items)
+                    {
+                        if (!item.Requisition_detail_id.HasValue)
+                            continue;
+
+                        int approved = item.Approved_qty ?? 0;
+                        int reserved = item.Reserved_qty ?? 0;
+                        int issued = item.Issued_qty ?? 0;
+
+                        releaseLines.Rows.Add(
+                            item.Requisition_detail_id.Value,
+                            item.Item_name,
+                            item.Unit_of_measure,
+                            approved,
+                            reserved,
+                            Math.Max(0, approved - issued - reserved),
+                            ready ? reserved : 0);
+                    }
+
+                    dgvReleaseItems.AutoGenerateColumns = false;
+
+                    colReleaseItem.DataPropertyName = "Item";
+                    colReleaseUnit.DataPropertyName = "Unit";
+                    colReleaseApproved.DataPropertyName = "Approved";
+                    colReleaseReserved.DataPropertyName = "Reserved";
+                    colReleaseShortage.DataPropertyName = "Shortage";
+                    colReleaseIssueNow.DataPropertyName = "ReleaseNow";
+
+                    dgvReleaseItems.DataSource = releaseLines;
+
+                    dgvReleaseItems.ReadOnly = false;
+
+                    foreach (DataGridViewColumn column in dgvReleaseItems.Columns)
+                        column.ReadOnly = true;
+
+                    var user = UserSession.Current;
+
+                    bool canIssue = ready && user != null &&
+                        (user.Role == "Warehouse" || user.Role == "Admin");
+
+                    colReleaseIssueNow.ReadOnly = !canIssue;
+                    colReleaseIssueNow.Visible = ready;
+                    colReleaseApproved.Visible = !ready;
+                    colReleaseShortage.Visible = !ready;
+
+                    lblRemarks.Visible = ready;
+                    txtReleaseRemarks.Visible = ready;
+                    lblIssuedBy.Visible = ready;
+                    btnConfirmRelease.Visible = ready;
+
+                    lblIssuedBy.Text =
+                        "Issued by: " + (user?.FullName ?? "Not logged in");
+
+                    lblReleaseItemsEmpty.Visible = releaseLines.Rows.Count == 0;
+
+                    bool hasReservation = releaseLines.AsEnumerable()
+                        .Any(row => row.Field<int>("Reserved") > 0);
+
+                    btnConfirmRelease.Enabled = canIssue && hasReservation;
+
+                    lblReleaseStatus.Text = !ready
+                        ? request.Status_name == "For Procurement"
+                            ? "Waiting for missing stock from Purchasing."
+                            : "Awaiting stock reservation."
+                        : !canIssue
+                            ? "Only a logged-in Warehouse or Admin user can release items."
+                            : "Enter quantities to release. Use 0 to skip an item.";
+                }
+            }
+            catch (SqlException ex)
+            {
+                lblReleaseStatus.Text = "Unable to load request details.";
+
+                MessageBox.Show(
+                    ex.Message,
+                    "Load Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
+
+
+        //__________________________________________________
+        // BUTTONS
+        //__________________________________________________
+
+        private void btnConfirmRelease_Click(object sender, EventArgs e)
+        {
+            if (releaseSaved || !SelectedRequisitionId.HasValue ||
+                releaseLines == null)
+                return;
+
+            var user = UserSession.Current;
+
+            if (user == null ||
+                (user.Role != "Warehouse" && user.Role != "Admin"))
+            {
+                MessageBox.Show("Log in as Warehouse or Admin to release items.");
+                return;
+            }
+
+            if (!dgvReleaseItems.EndEdit())
+                return;
+
+            BindingContext[releaseLines].EndCurrentEdit();
+
+            var xml = new XElement("lines");
+
+            foreach (DataRow row in releaseLines.Rows)
+            {
+                int quantity;
+
+                if (!int.TryParse(
+                        Convert.ToString(row["ReleaseNow"]), out quantity) ||
+                    quantity < 0 ||
+                    quantity > row.Field<int>("Reserved"))
+                {
+                    MessageBox.Show(
+                        "Release quantities must be whole numbers from 0 " +
+                        "up to the reserved quantity.");
+                    return;
+                }
+
+                if (quantity == 0)
+                    continue;
+
+                xml.Add(new XElement("line",
+                    new XElement(
+                        "requisition_detail_id", row.Field<int>("DetailId")),
+                    new XElement("quantity_issued", quantity)));
+            }
+
+            if (!xml.HasElements)
+            {
+                MessageBox.Show("Enter a positive quantity for at least one item.");
+                return;
+            }
+
+            if (MessageBox.Show(
+                    "Confirm that these items are being released?",
+                    "Confirm Release",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            btnConfirmRelease.Enabled = false;
+
+            try
+            {
+                using (var db = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
+                {
+                    // This is the operation that changes stock.
+                    var result = db.Usp_inventory_issue_linq(
+                        SelectedRequisitionId,
+                        user.UserId,
+                        xml.ToString(),
+                        txtReleaseRemarks.Text.Trim()
+                    ).Single();
+
+                    releaseSaved = true;
+
+                    lblReleaseResult.Text =
+                        "Release saved · " + result.Issuance_number;
+                }
+
+                dgvReleaseItems.ReadOnly = true;
+                txtReleaseRemarks.ReadOnly = true;
+                btnConfirmRelease.Visible = false;
+                btnBackToRequests.Visible = false;
+                btnCancel.Text = "Close";
+
+                // Printing is not implemented yet.
+                btnPrintIssuanceSlip.Visible = false;
+
+                MessageBox.Show("Items released successfully.");
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Release Failed — Check Records Before Retrying",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                // Reload current reservations before another attempt.
+                LoadReleaseDetails();
+            }
         }
 
         //__________________________________________________
@@ -52,6 +307,7 @@ namespace Premier_System
             pnlRequestList.Visible = false;
             pnlReleaseDetails.Visible = true;
             pnlReleaseDetails.BringToFront();
+            LoadReleaseDetails();
         }
 
         //__________________________________________________
@@ -74,6 +330,17 @@ namespace Premier_System
             pnlRequestList.BringToFront();
         }
 
+        //__________________________________________________
+        // TABLE VALIDATION
+        //__________________________________________________
+
+        private void dgvReleaseItems_DataError(
+            object sender, DataGridViewDataErrorEventArgs e)
+        {
+            e.ThrowException = false;
+            e.Cancel = true;
+            MessageBox.Show("Enter a whole number in Release Now.");
+        }
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();

@@ -337,7 +337,11 @@ namespace Premier_System
                 // Reuse metadata already loaded for the dashboard. No new database call.
                 form.ShowRequestSummary(request, false);
                 form.ShowDialog(this);
+
             }
+            LoadItems();
+            LoadInventoryRequests();
+            LoadStockAlerts();
         }
 
         /*----------------------------

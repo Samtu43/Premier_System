@@ -11,359 +11,530 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlRequestList = new System.Windows.Forms.Panel();
-            this.pnlRequestList.Name = "pnlRequestList";
-            this.pnlRequestList.Location = new System.Drawing.Point(0, 0);
-            this.pnlRequestList.Size = new System.Drawing.Size(940, 780);
-            this.pnlRequestList.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Controls.Add(this.pnlRequestList);
             this.lblListTitle = new System.Windows.Forms.Label();
-            this.lblListTitle.Name = "lblListTitle";
-            this.lblListTitle.Location = new System.Drawing.Point(28, 22);
-            this.lblListTitle.Size = new System.Drawing.Size(870, 40);
-            this.lblListTitle.Text = "Inventory requests";
-            this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblListTitle.UseMnemonic = false;
-            this.pnlRequestList.Controls.Add(this.lblListTitle);
             this.lblListSubtitle = new System.Windows.Forms.Label();
-            this.lblListSubtitle.Name = "lblListSubtitle";
-            this.lblListSubtitle.Location = new System.Drawing.Point(30, 73);
-            this.lblListSubtitle.Size = new System.Drawing.Size(870, 28);
-            this.lblListSubtitle.Text = "Select a request to view its progress or release reserved items.";
-            this.lblListSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblListSubtitle.UseMnemonic = false;
-            this.pnlRequestList.Controls.Add(this.lblListSubtitle);
             this.lblSearchCaption = new System.Windows.Forms.Label();
-            this.lblSearchCaption.Name = "lblSearchCaption";
-            this.lblSearchCaption.Location = new System.Drawing.Point(30, 122);
-            this.lblSearchCaption.Size = new System.Drawing.Size(570, 24);
-            this.lblSearchCaption.Text = "Search RF number or requestor";
-            this.lblSearchCaption.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.lblSearchCaption.UseMnemonic = false;
-            this.pnlRequestList.Controls.Add(this.lblSearchCaption);
             this.txtSearchRequests = new System.Windows.Forms.TextBox();
-            this.txtSearchRequests.Name = "txtSearchRequests";
-            this.txtSearchRequests.Location = new System.Drawing.Point(28, 153);
-            this.txtSearchRequests.Size = new System.Drawing.Size(610, 30);
-            this.pnlRequestList.Controls.Add(this.txtSearchRequests);
             this.cboRequestStatus = new System.Windows.Forms.ComboBox();
-            this.cboRequestStatus.Name = "cboRequestStatus";
-            this.cboRequestStatus.Location = new System.Drawing.Point(654, 153);
-            this.cboRequestStatus.Size = new System.Drawing.Size(258, 30);
-            this.cboRequestStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.pnlRequestList.Controls.Add(this.cboRequestStatus);
-            this.cboRequestStatus.Items.AddRange(new object[] { "All statuses", "Approved", "Reserved", "Partially Fulfilled", "For Procurement" });
-            this.cboRequestStatus.SelectedIndex = 0;
             this.dgvRequests = new System.Windows.Forms.DataGridView();
-            this.dgvRequests.Name = "dgvRequests";
-            this.dgvRequests.Location = new System.Drawing.Point(28, 207);
-            this.dgvRequests.Size = new System.Drawing.Size(884, 410);
+            this.colRequestNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRequestor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colRequestStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblRequestsEmpty = new System.Windows.Forms.Label();
+            this.lblRequestsHint = new System.Windows.Forms.Label();
+            this.btnCloseList = new System.Windows.Forms.Button();
+            this.pnlReleaseDetails = new System.Windows.Forms.Panel();
+            this.btnBackToRequests = new System.Windows.Forms.Button();
+            this.lblDetailsTitle = new System.Windows.Forms.Label();
+            this.lblSelectedRequest = new System.Windows.Forms.Label();
+            this.pnlRequestSummary = new System.Windows.Forms.Panel();
+            this.lblDepartment = new System.Windows.Forms.Label();
+            this.lblRequestStatus = new System.Windows.Forms.Label();
+            this.lblApprovedBy = new System.Windows.Forms.Label();
+            this.lblPurpose = new System.Windows.Forms.Label();
+            this.dgvReleaseItems = new System.Windows.Forms.DataGridView();
+            this.colReleaseItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseReserved = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseIssueNow = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseApproved = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleaseShortage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblReleaseItemsEmpty = new System.Windows.Forms.Label();
+            this.lblReleaseStatus = new System.Windows.Forms.Label();
+            this.lblRemarks = new System.Windows.Forms.Label();
+            this.txtReleaseRemarks = new System.Windows.Forms.TextBox();
+            this.lblIssuedBy = new System.Windows.Forms.Label();
+            this.lblReleaseResult = new System.Windows.Forms.Label();
+            this.btnPrintIssuanceSlip = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnConfirmRelease = new System.Windows.Forms.Button();
+            this.pnlRequestList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRequests)).BeginInit();
+            this.pnlReleaseDetails.SuspendLayout();
+            this.pnlRequestSummary.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReleaseItems)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // pnlRequestList
+            // 
+            this.pnlRequestList.Controls.Add(this.lblListTitle);
+            this.pnlRequestList.Controls.Add(this.lblListSubtitle);
+            this.pnlRequestList.Controls.Add(this.lblSearchCaption);
+            this.pnlRequestList.Controls.Add(this.txtSearchRequests);
+            this.pnlRequestList.Controls.Add(this.cboRequestStatus);
+            this.pnlRequestList.Controls.Add(this.dgvRequests);
+            this.pnlRequestList.Controls.Add(this.lblRequestsEmpty);
+            this.pnlRequestList.Controls.Add(this.lblRequestsHint);
+            this.pnlRequestList.Controls.Add(this.btnCloseList);
+            this.pnlRequestList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlRequestList.Location = new System.Drawing.Point(0, 0);
+            this.pnlRequestList.Name = "pnlRequestList";
+            this.pnlRequestList.Size = new System.Drawing.Size(940, 780);
+            this.pnlRequestList.TabIndex = 0;
+            // 
+            // lblListTitle
+            // 
+            this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
+            this.lblListTitle.Location = new System.Drawing.Point(28, 22);
+            this.lblListTitle.Name = "lblListTitle";
+            this.lblListTitle.Size = new System.Drawing.Size(870, 40);
+            this.lblListTitle.TabIndex = 0;
+            this.lblListTitle.Text = "Inventory requests";
+            this.lblListTitle.UseMnemonic = false;
+            // 
+            // lblListSubtitle
+            // 
+            this.lblListSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblListSubtitle.Location = new System.Drawing.Point(30, 73);
+            this.lblListSubtitle.Name = "lblListSubtitle";
+            this.lblListSubtitle.Size = new System.Drawing.Size(870, 28);
+            this.lblListSubtitle.TabIndex = 1;
+            this.lblListSubtitle.Text = "Select a request to view its progress or release reserved items.";
+            this.lblListSubtitle.UseMnemonic = false;
+            // 
+            // lblSearchCaption
+            // 
+            this.lblSearchCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSearchCaption.Location = new System.Drawing.Point(30, 122);
+            this.lblSearchCaption.Name = "lblSearchCaption";
+            this.lblSearchCaption.Size = new System.Drawing.Size(570, 24);
+            this.lblSearchCaption.TabIndex = 2;
+            this.lblSearchCaption.Text = "Search RF number or requestor";
+            this.lblSearchCaption.UseMnemonic = false;
+            // 
+            // txtSearchRequests
+            // 
+            this.txtSearchRequests.Location = new System.Drawing.Point(28, 153);
+            this.txtSearchRequests.Name = "txtSearchRequests";
+            this.txtSearchRequests.Size = new System.Drawing.Size(610, 25);
+            this.txtSearchRequests.TabIndex = 3;
+            // 
+            // cboRequestStatus
+            // 
+            this.cboRequestStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboRequestStatus.Items.AddRange(new object[] {
+            "All statuses",
+            "Approved",
+            "Reserved",
+            "Partially Fulfilled",
+            "For Procurement"});
+            this.cboRequestStatus.Location = new System.Drawing.Point(654, 153);
+            this.cboRequestStatus.Name = "cboRequestStatus";
+            this.cboRequestStatus.Size = new System.Drawing.Size(258, 25);
+            this.cboRequestStatus.TabIndex = 4;
+            // 
+            // dgvRequests
+            // 
             this.dgvRequests.AllowUserToAddRows = false;
             this.dgvRequests.AllowUserToDeleteRows = false;
-            this.dgvRequests.ReadOnly = true;
-            this.dgvRequests.RowHeadersVisible = false;
-            this.dgvRequests.AutoGenerateColumns = false;
-            this.dgvRequests.MultiSelect = false;
-            this.dgvRequests.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRequests.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRequests.BackgroundColor = System.Drawing.Color.White;
             this.dgvRequests.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvRequests.EnableHeadersVisualStyles = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            this.dgvRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvRequests.ColumnHeadersHeight = 40;
-            this.pnlRequestList.Controls.Add(this.dgvRequests);
-            this.colRequestNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRequestNumber.Name = "colRequestNumber";
-            this.colRequestNumber.HeaderText = "RF number";
+            this.dgvRequests.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colRequestNumber,
+            this.colRequestor,
+            this.colDepartment,
+            this.colRequestStatus});
+            this.dgvRequests.EnableHeadersVisualStyles = false;
+            this.dgvRequests.Location = new System.Drawing.Point(28, 207);
+            this.dgvRequests.MultiSelect = false;
+            this.dgvRequests.Name = "dgvRequests";
+            this.dgvRequests.ReadOnly = true;
+            this.dgvRequests.RowHeadersVisible = false;
+            this.dgvRequests.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvRequests.Size = new System.Drawing.Size(884, 410);
+            this.dgvRequests.TabIndex = 5;
+            this.dgvRequests.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRequests_CellClick);
+            // 
+            // colRequestNumber
+            // 
             this.colRequestNumber.FillWeight = 140F;
+            this.colRequestNumber.HeaderText = "RF number";
+            this.colRequestNumber.Name = "colRequestNumber";
+            this.colRequestNumber.ReadOnly = true;
             this.colRequestNumber.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvRequests.Columns.Add(this.colRequestNumber);
-            this.colRequestor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRequestor.Name = "colRequestor";
-            this.colRequestor.HeaderText = "Requestor";
+            // 
+            // colRequestor
+            // 
             this.colRequestor.FillWeight = 180F;
+            this.colRequestor.HeaderText = "Requestor";
+            this.colRequestor.Name = "colRequestor";
+            this.colRequestor.ReadOnly = true;
             this.colRequestor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvRequests.Columns.Add(this.colRequestor);
-            this.colDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDepartment.Name = "colDepartment";
-            this.colDepartment.HeaderText = "Department";
+            // 
+            // colDepartment
+            // 
             this.colDepartment.FillWeight = 160F;
+            this.colDepartment.HeaderText = "Department";
+            this.colDepartment.Name = "colDepartment";
+            this.colDepartment.ReadOnly = true;
             this.colDepartment.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvRequests.Columns.Add(this.colDepartment);
-            this.colRequestStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRequestStatus.Name = "colRequestStatus";
-            this.colRequestStatus.HeaderText = "Status";
+            // 
+            // colRequestStatus
+            // 
             this.colRequestStatus.FillWeight = 175F;
+            this.colRequestStatus.HeaderText = "Status";
+            this.colRequestStatus.Name = "colRequestStatus";
+            this.colRequestStatus.ReadOnly = true;
             this.colRequestStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvRequests.Columns.Add(this.colRequestStatus);
-            System.Windows.Forms.DataGridViewCellStyle dgvRequestsHeader = new System.Windows.Forms.DataGridViewCellStyle();
-            dgvRequestsHeader.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            dgvRequestsHeader.ForeColor = System.Drawing.Color.White;
-            this.dgvRequests.ColumnHeadersDefaultCellStyle = dgvRequestsHeader;
-            this.lblRequestsEmpty = new System.Windows.Forms.Label();
-            this.lblRequestsEmpty.Name = "lblRequestsEmpty";
+            // 
+            // lblRequestsEmpty
+            // 
+            this.lblRequestsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblRequestsEmpty.Location = new System.Drawing.Point(50, 361);
+            this.lblRequestsEmpty.Name = "lblRequestsEmpty";
             this.lblRequestsEmpty.Size = new System.Drawing.Size(840, 60);
+            this.lblRequestsEmpty.TabIndex = 6;
             this.lblRequestsEmpty.Text = "No requests loaded. Request loading will be connected next.";
-            this.lblRequestsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblRequestsEmpty.UseMnemonic = false;
-            this.pnlRequestList.Controls.Add(this.lblRequestsEmpty);
             this.lblRequestsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblRequestsHint = new System.Windows.Forms.Label();
-            this.lblRequestsHint.Name = "lblRequestsHint";
+            this.lblRequestsEmpty.UseMnemonic = false;
+            // 
+            // lblRequestsHint
+            // 
+            this.lblRequestsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblRequestsHint.Location = new System.Drawing.Point(30, 637);
+            this.lblRequestsHint.Name = "lblRequestsHint";
             this.lblRequestsHint.Size = new System.Drawing.Size(870, 32);
+            this.lblRequestsHint.TabIndex = 7;
             this.lblRequestsHint.Text = "Ready requests allow release. Waiting requests show progress only.";
-            this.lblRequestsHint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.lblRequestsHint.UseMnemonic = false;
-            this.pnlRequestList.Controls.Add(this.lblRequestsHint);
-            this.btnCloseList = new System.Windows.Forms.Button();
-            this.btnCloseList.Name = "btnCloseList";
-            this.btnCloseList.Location = new System.Drawing.Point(782, 704);
-            this.btnCloseList.Size = new System.Drawing.Size(130, 40);
-            this.btnCloseList.Text = "Close";
-            this.btnCloseList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCloseList.FlatAppearance.BorderSize = 0;
+            // 
+            // btnCloseList
+            // 
             this.btnCloseList.BackColor = System.Drawing.Color.White;
-            this.btnCloseList.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.btnCloseList.Enabled = true;
+            this.btnCloseList.FlatAppearance.BorderSize = 0;
+            this.btnCloseList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCloseList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnCloseList.Location = new System.Drawing.Point(782, 704);
+            this.btnCloseList.Name = "btnCloseList";
+            this.btnCloseList.Size = new System.Drawing.Size(130, 40);
+            this.btnCloseList.TabIndex = 8;
+            this.btnCloseList.Text = "Close";
             this.btnCloseList.UseVisualStyleBackColor = false;
-            this.pnlRequestList.Controls.Add(this.btnCloseList);
             this.btnCloseList.Click += new System.EventHandler(this.btnClose_Click);
-            this.pnlReleaseDetails = new System.Windows.Forms.Panel();
-            this.pnlReleaseDetails.Name = "pnlReleaseDetails";
-            this.pnlReleaseDetails.Location = new System.Drawing.Point(0, 0);
-            this.pnlReleaseDetails.Size = new System.Drawing.Size(940, 780);
-            this.pnlReleaseDetails.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Controls.Add(this.pnlReleaseDetails);
-            this.btnBackToRequests = new System.Windows.Forms.Button();
-            this.btnBackToRequests.Name = "btnBackToRequests";
-            this.btnBackToRequests.Location = new System.Drawing.Point(28, 20);
-            this.btnBackToRequests.Size = new System.Drawing.Size(146, 40);
-            this.btnBackToRequests.Text = "\u2190 Requests";
-            this.btnBackToRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBackToRequests.FlatAppearance.BorderSize = 0;
-            this.btnBackToRequests.BackColor = System.Drawing.Color.White;
-            this.btnBackToRequests.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.btnBackToRequests.Enabled = true;
-            this.btnBackToRequests.UseVisualStyleBackColor = false;
+            // 
+            // pnlReleaseDetails
+            // 
             this.pnlReleaseDetails.Controls.Add(this.btnBackToRequests);
-            this.btnBackToRequests.Click += new System.EventHandler(this.btnBackToRequests_Click);
-            this.lblDetailsTitle = new System.Windows.Forms.Label();
-            this.lblDetailsTitle.Name = "lblDetailsTitle";
-            this.lblDetailsTitle.Location = new System.Drawing.Point(196, 23);
-            this.lblDetailsTitle.Size = new System.Drawing.Size(700, 40);
-            this.lblDetailsTitle.Text = "Release items";
-            this.lblDetailsTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblDetailsTitle.UseMnemonic = false;
             this.pnlReleaseDetails.Controls.Add(this.lblDetailsTitle);
-            this.lblSelectedRequest = new System.Windows.Forms.Label();
-            this.lblSelectedRequest.Name = "lblSelectedRequest";
-            this.lblSelectedRequest.Location = new System.Drawing.Point(30, 84);
-            this.lblSelectedRequest.Size = new System.Drawing.Size(870, 34);
-            this.lblSelectedRequest.Text = "RF number \u00b7 Requestor";
-            this.lblSelectedRequest.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
-            this.lblSelectedRequest.UseMnemonic = false;
             this.pnlReleaseDetails.Controls.Add(this.lblSelectedRequest);
-            this.pnlRequestSummary = new System.Windows.Forms.Panel();
-            this.pnlRequestSummary.Name = "pnlRequestSummary";
-            this.pnlRequestSummary.Location = new System.Drawing.Point(28, 133);
-            this.pnlRequestSummary.Size = new System.Drawing.Size(884, 104);
-            this.pnlRequestSummary.BackColor = System.Drawing.Color.White;
             this.pnlReleaseDetails.Controls.Add(this.pnlRequestSummary);
-            this.lblDepartment = new System.Windows.Forms.Label();
-            this.lblDepartment.Name = "lblDepartment";
-            this.lblDepartment.Location = new System.Drawing.Point(16, 14);
-            this.lblDepartment.Size = new System.Drawing.Size(425, 25);
-            this.lblDepartment.Text = "Department: \u2014";
-            this.lblDepartment.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblDepartment.UseMnemonic = false;
+            this.pnlReleaseDetails.Controls.Add(this.dgvReleaseItems);
+            this.pnlReleaseDetails.Controls.Add(this.lblReleaseItemsEmpty);
+            this.pnlReleaseDetails.Controls.Add(this.lblReleaseStatus);
+            this.pnlReleaseDetails.Controls.Add(this.lblRemarks);
+            this.pnlReleaseDetails.Controls.Add(this.txtReleaseRemarks);
+            this.pnlReleaseDetails.Controls.Add(this.lblIssuedBy);
+            this.pnlReleaseDetails.Controls.Add(this.lblReleaseResult);
+            this.pnlReleaseDetails.Controls.Add(this.btnPrintIssuanceSlip);
+            this.pnlReleaseDetails.Controls.Add(this.btnCancel);
+            this.pnlReleaseDetails.Controls.Add(this.btnConfirmRelease);
+            this.pnlReleaseDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlReleaseDetails.Location = new System.Drawing.Point(0, 0);
+            this.pnlReleaseDetails.Name = "pnlReleaseDetails";
+            this.pnlReleaseDetails.Size = new System.Drawing.Size(940, 780);
+            this.pnlReleaseDetails.TabIndex = 1;
+            // 
+            // btnBackToRequests
+            // 
+            this.btnBackToRequests.BackColor = System.Drawing.Color.White;
+            this.btnBackToRequests.FlatAppearance.BorderSize = 0;
+            this.btnBackToRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBackToRequests.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnBackToRequests.Location = new System.Drawing.Point(28, 20);
+            this.btnBackToRequests.Name = "btnBackToRequests";
+            this.btnBackToRequests.Size = new System.Drawing.Size(146, 40);
+            this.btnBackToRequests.TabIndex = 0;
+            this.btnBackToRequests.Text = "← Requests";
+            this.btnBackToRequests.UseVisualStyleBackColor = false;
+            this.btnBackToRequests.Click += new System.EventHandler(this.btnBackToRequests_Click);
+            // 
+            // lblDetailsTitle
+            // 
+            this.lblDetailsTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
+            this.lblDetailsTitle.Location = new System.Drawing.Point(196, 23);
+            this.lblDetailsTitle.Name = "lblDetailsTitle";
+            this.lblDetailsTitle.Size = new System.Drawing.Size(700, 40);
+            this.lblDetailsTitle.TabIndex = 1;
+            this.lblDetailsTitle.Text = "Release items";
+            this.lblDetailsTitle.UseMnemonic = false;
+            // 
+            // lblSelectedRequest
+            // 
+            this.lblSelectedRequest.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedRequest.Location = new System.Drawing.Point(30, 84);
+            this.lblSelectedRequest.Name = "lblSelectedRequest";
+            this.lblSelectedRequest.Size = new System.Drawing.Size(870, 34);
+            this.lblSelectedRequest.TabIndex = 2;
+            this.lblSelectedRequest.Text = "RF number · Requestor";
+            this.lblSelectedRequest.UseMnemonic = false;
+            // 
+            // pnlRequestSummary
+            // 
+            this.pnlRequestSummary.BackColor = System.Drawing.Color.White;
             this.pnlRequestSummary.Controls.Add(this.lblDepartment);
-            this.lblRequestStatus = new System.Windows.Forms.Label();
-            this.lblRequestStatus.Name = "lblRequestStatus";
-            this.lblRequestStatus.Location = new System.Drawing.Point(460, 14);
-            this.lblRequestStatus.Size = new System.Drawing.Size(400, 25);
-            this.lblRequestStatus.Text = "Status: \u2014";
-            this.lblRequestStatus.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblRequestStatus.UseMnemonic = false;
             this.pnlRequestSummary.Controls.Add(this.lblRequestStatus);
-            this.lblApprovedBy = new System.Windows.Forms.Label();
-            this.lblApprovedBy.Name = "lblApprovedBy";
-            this.lblApprovedBy.Location = new System.Drawing.Point(16, 44);
-            this.lblApprovedBy.Size = new System.Drawing.Size(840, 25);
-            this.lblApprovedBy.Text = "Approved by: \u2014";
-            this.lblApprovedBy.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblApprovedBy.UseMnemonic = false;
             this.pnlRequestSummary.Controls.Add(this.lblApprovedBy);
-            this.lblPurpose = new System.Windows.Forms.Label();
-            this.lblPurpose.Name = "lblPurpose";
-            this.lblPurpose.Location = new System.Drawing.Point(16, 74);
-            this.lblPurpose.Size = new System.Drawing.Size(840, 25);
-            this.lblPurpose.Text = "Purpose: \u2014";
-            this.lblPurpose.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.lblPurpose.UseMnemonic = false;
             this.pnlRequestSummary.Controls.Add(this.lblPurpose);
-            this.dgvReleaseItems = new System.Windows.Forms.DataGridView();
-            this.dgvReleaseItems.Name = "dgvReleaseItems";
-            this.dgvReleaseItems.Location = new System.Drawing.Point(28, 259);
-            this.dgvReleaseItems.Size = new System.Drawing.Size(884, 211);
+            this.pnlRequestSummary.Location = new System.Drawing.Point(28, 133);
+            this.pnlRequestSummary.Name = "pnlRequestSummary";
+            this.pnlRequestSummary.Size = new System.Drawing.Size(884, 104);
+            this.pnlRequestSummary.TabIndex = 3;
+            // 
+            // lblDepartment
+            // 
+            this.lblDepartment.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblDepartment.Location = new System.Drawing.Point(16, 14);
+            this.lblDepartment.Name = "lblDepartment";
+            this.lblDepartment.Size = new System.Drawing.Size(425, 25);
+            this.lblDepartment.TabIndex = 0;
+            this.lblDepartment.Text = "Department: —";
+            this.lblDepartment.UseMnemonic = false;
+            // 
+            // lblRequestStatus
+            // 
+            this.lblRequestStatus.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblRequestStatus.Location = new System.Drawing.Point(460, 14);
+            this.lblRequestStatus.Name = "lblRequestStatus";
+            this.lblRequestStatus.Size = new System.Drawing.Size(400, 25);
+            this.lblRequestStatus.TabIndex = 1;
+            this.lblRequestStatus.Text = "Status: —";
+            this.lblRequestStatus.UseMnemonic = false;
+            // 
+            // lblApprovedBy
+            // 
+            this.lblApprovedBy.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblApprovedBy.Location = new System.Drawing.Point(16, 44);
+            this.lblApprovedBy.Name = "lblApprovedBy";
+            this.lblApprovedBy.Size = new System.Drawing.Size(840, 25);
+            this.lblApprovedBy.TabIndex = 2;
+            this.lblApprovedBy.Text = "Approved by: —";
+            this.lblApprovedBy.UseMnemonic = false;
+            // 
+            // lblPurpose
+            // 
+            this.lblPurpose.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPurpose.Location = new System.Drawing.Point(16, 74);
+            this.lblPurpose.Name = "lblPurpose";
+            this.lblPurpose.Size = new System.Drawing.Size(840, 25);
+            this.lblPurpose.TabIndex = 3;
+            this.lblPurpose.Text = "Purpose: —";
+            this.lblPurpose.UseMnemonic = false;
+            // 
+            // dgvReleaseItems
+            // 
             this.dgvReleaseItems.AllowUserToAddRows = false;
             this.dgvReleaseItems.AllowUserToDeleteRows = false;
-            this.dgvReleaseItems.ReadOnly = true;
-            this.dgvReleaseItems.RowHeadersVisible = false;
-            this.dgvReleaseItems.AutoGenerateColumns = false;
-            this.dgvReleaseItems.MultiSelect = false;
-            this.dgvReleaseItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvReleaseItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReleaseItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvReleaseItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvReleaseItems.EnableHeadersVisualStyles = false;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvReleaseItems.ColumnHeadersHeight = 40;
-            this.pnlReleaseDetails.Controls.Add(this.dgvReleaseItems);
-            this.colReleaseItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseItem.Name = "colReleaseItem";
-            this.colReleaseItem.HeaderText = "Item";
+            this.dgvReleaseItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colReleaseItem,
+            this.colReleaseUnit,
+            this.colReleaseReserved,
+            this.colReleaseIssueNow,
+            this.colReleaseApproved,
+            this.colReleaseShortage});
+            this.dgvReleaseItems.EnableHeadersVisualStyles = false;
+            this.dgvReleaseItems.Location = new System.Drawing.Point(28, 259);
+            this.dgvReleaseItems.MultiSelect = false;
+            this.dgvReleaseItems.Name = "dgvReleaseItems";
+            this.dgvReleaseItems.ReadOnly = true;
+            this.dgvReleaseItems.RowHeadersVisible = false;
+            this.dgvReleaseItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvReleaseItems.Size = new System.Drawing.Size(884, 211);
+            this.dgvReleaseItems.TabIndex = 4;
+            this.dgvReleaseItems.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.dgvReleaseItems_DataError);
+            // 
+            // colReleaseItem
+            // 
             this.colReleaseItem.FillWeight = 300F;
+            this.colReleaseItem.HeaderText = "Item";
+            this.colReleaseItem.Name = "colReleaseItem";
+            this.colReleaseItem.ReadOnly = true;
             this.colReleaseItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseItem);
-            this.colReleaseUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseUnit.Name = "colReleaseUnit";
+            // 
+            // colReleaseUnit
+            // 
             this.colReleaseUnit.HeaderText = "Unit";
-            this.colReleaseUnit.FillWeight = 100F;
+            this.colReleaseUnit.Name = "colReleaseUnit";
+            this.colReleaseUnit.ReadOnly = true;
             this.colReleaseUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseUnit);
-            this.colReleaseReserved = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseReserved.Name = "colReleaseReserved";
-            this.colReleaseReserved.HeaderText = "Reserved";
+            // 
+            // colReleaseReserved
+            // 
             this.colReleaseReserved.FillWeight = 130F;
+            this.colReleaseReserved.HeaderText = "Reserved";
+            this.colReleaseReserved.Name = "colReleaseReserved";
+            this.colReleaseReserved.ReadOnly = true;
             this.colReleaseReserved.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseReserved);
-            this.colReleaseIssueNow = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseIssueNow.Name = "colReleaseIssueNow";
-            this.colReleaseIssueNow.HeaderText = "Release now";
+            // 
+            // colReleaseIssueNow
+            // 
             this.colReleaseIssueNow.FillWeight = 150F;
+            this.colReleaseIssueNow.HeaderText = "Release now";
+            this.colReleaseIssueNow.Name = "colReleaseIssueNow";
+            this.colReleaseIssueNow.ReadOnly = true;
             this.colReleaseIssueNow.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseIssueNow);
-            System.Windows.Forms.DataGridViewCellStyle dgvReleaseItemsHeader = new System.Windows.Forms.DataGridViewCellStyle();
-            dgvReleaseItemsHeader.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            dgvReleaseItemsHeader.ForeColor = System.Drawing.Color.White;
-            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle = dgvReleaseItemsHeader;
-            this.lblReleaseItemsEmpty = new System.Windows.Forms.Label();
-            this.lblReleaseItemsEmpty.Name = "lblReleaseItemsEmpty";
-            this.lblReleaseItemsEmpty.Location = new System.Drawing.Point(50, 346);
-            this.lblReleaseItemsEmpty.Size = new System.Drawing.Size(840, 45);
-            this.lblReleaseItemsEmpty.Text = "Request items have not been loaded.";
-            this.lblReleaseItemsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblReleaseItemsEmpty.UseMnemonic = false;
-            this.pnlReleaseDetails.Controls.Add(this.lblReleaseItemsEmpty);
-            this.lblReleaseItemsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblReleaseStatus = new System.Windows.Forms.Label();
-            this.lblReleaseStatus.Name = "lblReleaseStatus";
-            this.lblReleaseStatus.Location = new System.Drawing.Point(30, 488);
-            this.lblReleaseStatus.Size = new System.Drawing.Size(870, 30);
-            this.lblReleaseStatus.Text = "Release availability will be shown after the request is loaded.";
-            this.lblReleaseStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.lblReleaseStatus.UseMnemonic = false;
-            this.pnlReleaseDetails.Controls.Add(this.lblReleaseStatus);
-            this.lblRemarks = new System.Windows.Forms.Label();
-            this.lblRemarks.Name = "lblRemarks";
-            this.lblRemarks.Location = new System.Drawing.Point(30, 531);
-            this.lblRemarks.Size = new System.Drawing.Size(870, 24);
-            this.lblRemarks.Text = "Remarks";
-            this.lblRemarks.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblRemarks.UseMnemonic = false;
-            this.pnlReleaseDetails.Controls.Add(this.lblRemarks);
-            this.txtReleaseRemarks = new System.Windows.Forms.TextBox();
-            this.txtReleaseRemarks.Name = "txtReleaseRemarks";
-            this.txtReleaseRemarks.Location = new System.Drawing.Point(28, 563);
-            this.txtReleaseRemarks.Size = new System.Drawing.Size(884, 62);
-            this.txtReleaseRemarks.Multiline = true;
-            this.txtReleaseRemarks.MaxLength = 255;
-            this.txtReleaseRemarks.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.pnlReleaseDetails.Controls.Add(this.txtReleaseRemarks);
-            this.lblIssuedBy = new System.Windows.Forms.Label();
-            this.lblIssuedBy.Name = "lblIssuedBy";
-            this.lblIssuedBy.Location = new System.Drawing.Point(30, 645);
-            this.lblIssuedBy.Size = new System.Drawing.Size(870, 27);
-            this.lblIssuedBy.Text = "Issued by: \u2014";
-            this.lblIssuedBy.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblIssuedBy.UseMnemonic = false;
-            this.pnlReleaseDetails.Controls.Add(this.lblIssuedBy);
-            this.lblReleaseResult = new System.Windows.Forms.Label();
-            this.lblReleaseResult.Name = "lblReleaseResult";
-            this.lblReleaseResult.Location = new System.Drawing.Point(30, 679);
-            this.lblReleaseResult.Size = new System.Drawing.Size(870, 25);
-            this.lblReleaseResult.Text = "";
-            this.lblReleaseResult.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.lblReleaseResult.UseMnemonic = false;
-            this.pnlReleaseDetails.Controls.Add(this.lblReleaseResult);
-            this.btnPrintIssuanceSlip = new System.Windows.Forms.Button();
-            this.btnPrintIssuanceSlip.Name = "btnPrintIssuanceSlip";
-            this.btnPrintIssuanceSlip.Location = new System.Drawing.Point(28, 718);
-            this.btnPrintIssuanceSlip.Size = new System.Drawing.Size(200, 40);
-            this.btnPrintIssuanceSlip.Text = "Print Issuance Slip";
-            this.btnPrintIssuanceSlip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPrintIssuanceSlip.FlatAppearance.BorderSize = 0;
-            this.btnPrintIssuanceSlip.BackColor = System.Drawing.Color.White;
-            this.btnPrintIssuanceSlip.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.btnPrintIssuanceSlip.Enabled = false;
-            this.btnPrintIssuanceSlip.UseVisualStyleBackColor = false;
-            this.pnlReleaseDetails.Controls.Add(this.btnPrintIssuanceSlip);
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Location = new System.Drawing.Point(570, 718);
-            this.btnCancel.Size = new System.Drawing.Size(130, 40);
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.BackColor = System.Drawing.Color.White;
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.btnCancel.Enabled = true;
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.pnlReleaseDetails.Controls.Add(this.btnCancel);
-            this.btnCancel.Click += new System.EventHandler(this.btnClose_Click);
-            this.btnConfirmRelease = new System.Windows.Forms.Button();
-            this.btnConfirmRelease.Name = "btnConfirmRelease";
-            this.btnConfirmRelease.Location = new System.Drawing.Point(716, 718);
-            this.btnConfirmRelease.Size = new System.Drawing.Size(196, 40);
-            this.btnConfirmRelease.Text = "Confirm Release";
-            this.btnConfirmRelease.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnConfirmRelease.FlatAppearance.BorderSize = 0;
-            this.btnConfirmRelease.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnConfirmRelease.ForeColor = System.Drawing.Color.White;
-            this.btnConfirmRelease.Enabled = false;
-            this.btnConfirmRelease.UseVisualStyleBackColor = false;
-            this.pnlReleaseDetails.Controls.Add(this.btnConfirmRelease);
-            this.pnlRequestList.BringToFront();
-            this.colReleaseApproved = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseApproved.Name = "colReleaseApproved";
+            // 
+            // colReleaseApproved
+            // 
             this.colReleaseApproved.HeaderText = "Approved";
+            this.colReleaseApproved.Name = "colReleaseApproved";
             this.colReleaseApproved.ReadOnly = true;
             this.colReleaseApproved.Visible = false;
-            this.colReleaseApproved.DisplayIndex = 2;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseApproved);
-            this.colReleaseShortage = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReleaseShortage.Name = "colReleaseShortage";
+            // 
+            // colReleaseShortage
+            // 
             this.colReleaseShortage.HeaderText = "Shortage";
+            this.colReleaseShortage.Name = "colReleaseShortage";
             this.colReleaseShortage.ReadOnly = true;
             this.colReleaseShortage.Visible = false;
-            this.dgvReleaseItems.Columns.Add(this.colReleaseShortage);
-            this.dgvRequests.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRequests_CellClick);
+            // 
+            // lblReleaseItemsEmpty
+            // 
+            this.lblReleaseItemsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblReleaseItemsEmpty.Location = new System.Drawing.Point(50, 346);
+            this.lblReleaseItemsEmpty.Name = "lblReleaseItemsEmpty";
+            this.lblReleaseItemsEmpty.Size = new System.Drawing.Size(840, 45);
+            this.lblReleaseItemsEmpty.TabIndex = 5;
+            this.lblReleaseItemsEmpty.Text = "Request items have not been loaded.";
+            this.lblReleaseItemsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblReleaseItemsEmpty.UseMnemonic = false;
+            // 
+            // lblReleaseStatus
+            // 
+            this.lblReleaseStatus.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblReleaseStatus.Location = new System.Drawing.Point(30, 488);
+            this.lblReleaseStatus.Name = "lblReleaseStatus";
+            this.lblReleaseStatus.Size = new System.Drawing.Size(870, 30);
+            this.lblReleaseStatus.TabIndex = 6;
+            this.lblReleaseStatus.Text = "Release availability will be shown after the request is loaded.";
+            this.lblReleaseStatus.UseMnemonic = false;
+            // 
+            // lblRemarks
+            // 
+            this.lblRemarks.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblRemarks.Location = new System.Drawing.Point(30, 531);
+            this.lblRemarks.Name = "lblRemarks";
+            this.lblRemarks.Size = new System.Drawing.Size(870, 24);
+            this.lblRemarks.TabIndex = 7;
+            this.lblRemarks.Text = "Remarks";
+            this.lblRemarks.UseMnemonic = false;
+            // 
+            // txtReleaseRemarks
+            // 
+            this.txtReleaseRemarks.Location = new System.Drawing.Point(28, 563);
+            this.txtReleaseRemarks.MaxLength = 255;
+            this.txtReleaseRemarks.Multiline = true;
+            this.txtReleaseRemarks.Name = "txtReleaseRemarks";
+            this.txtReleaseRemarks.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtReleaseRemarks.Size = new System.Drawing.Size(884, 62);
+            this.txtReleaseRemarks.TabIndex = 8;
+            // 
+            // lblIssuedBy
+            // 
+            this.lblIssuedBy.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblIssuedBy.Location = new System.Drawing.Point(30, 645);
+            this.lblIssuedBy.Name = "lblIssuedBy";
+            this.lblIssuedBy.Size = new System.Drawing.Size(870, 27);
+            this.lblIssuedBy.TabIndex = 9;
+            this.lblIssuedBy.Text = "Issued by: —";
+            this.lblIssuedBy.UseMnemonic = false;
+            // 
+            // lblReleaseResult
+            // 
+            this.lblReleaseResult.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblReleaseResult.Location = new System.Drawing.Point(30, 679);
+            this.lblReleaseResult.Name = "lblReleaseResult";
+            this.lblReleaseResult.Size = new System.Drawing.Size(870, 25);
+            this.lblReleaseResult.TabIndex = 10;
+            this.lblReleaseResult.UseMnemonic = false;
+            // 
+            // btnPrintIssuanceSlip
+            // 
+            this.btnPrintIssuanceSlip.BackColor = System.Drawing.Color.White;
+            this.btnPrintIssuanceSlip.Enabled = false;
+            this.btnPrintIssuanceSlip.FlatAppearance.BorderSize = 0;
+            this.btnPrintIssuanceSlip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrintIssuanceSlip.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnPrintIssuanceSlip.Location = new System.Drawing.Point(28, 718);
+            this.btnPrintIssuanceSlip.Name = "btnPrintIssuanceSlip";
+            this.btnPrintIssuanceSlip.Size = new System.Drawing.Size(200, 40);
+            this.btnPrintIssuanceSlip.TabIndex = 11;
+            this.btnPrintIssuanceSlip.Text = "Print Issuance Slip";
+            this.btnPrintIssuanceSlip.UseVisualStyleBackColor = false;
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.BackColor = System.Drawing.Color.White;
+            this.btnCancel.FlatAppearance.BorderSize = 0;
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnCancel.Location = new System.Drawing.Point(570, 718);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(130, 40);
+            this.btnCancel.TabIndex = 12;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnConfirmRelease
+            // 
+            this.btnConfirmRelease.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnConfirmRelease.Enabled = false;
+            this.btnConfirmRelease.FlatAppearance.BorderSize = 0;
+            this.btnConfirmRelease.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConfirmRelease.ForeColor = System.Drawing.Color.White;
+            this.btnConfirmRelease.Location = new System.Drawing.Point(716, 718);
+            this.btnConfirmRelease.Name = "btnConfirmRelease";
+            this.btnConfirmRelease.Size = new System.Drawing.Size(196, 40);
+            this.btnConfirmRelease.TabIndex = 13;
+            this.btnConfirmRelease.Text = "Confirm Release";
+            this.btnConfirmRelease.UseVisualStyleBackColor = false;
+            this.btnConfirmRelease.Click += new System.EventHandler(this.btnConfirmRelease_Click);
+            // 
+            // ReleaseItemsForm
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
-            this.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ClientSize = new System.Drawing.Size(940, 780);
             this.AutoScroll = true;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.ClientSize = new System.Drawing.Size(940, 780);
+            this.Controls.Add(this.pnlRequestList);
+            this.Controls.Add(this.pnlReleaseDetails);
+            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.Name = "ReleaseItemsForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Name = "ReleaseItemsForm";
             this.Text = "Inventory Requests";
+            this.pnlRequestList.ResumeLayout(false);
+            this.pnlRequestList.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRequests)).EndInit();
+            this.pnlReleaseDetails.ResumeLayout(false);
+            this.pnlReleaseDetails.PerformLayout();
+            this.pnlRequestSummary.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvReleaseItems)).EndInit();
             this.ResumeLayout(false);
+
         }
         #endregion
         private System.Windows.Forms.DataGridViewTextBoxColumn colReleaseApproved;
