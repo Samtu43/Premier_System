@@ -135,12 +135,13 @@ namespace Premier_System
                     .Where(r =>
                         r.Status_name == "Approved" ||
                         r.Status_name == "Reserved" ||
-                        r.Status_name == "Partially Fulfilled")
+                        r.Status_name == "Partially Fulfilled" ||
+                        r.Status_name == "For Procurement")
                     .ToList();
 
-                lblNeedsAttentionEmpty.Text = "No requests to display";
+                lblNeedsAttentionEmpty.Text = "No active inventory requests";
                 lblNeedsAttentionHint.Text =
-                    "Requests awaiting a stock check or release will appear here.";
+                    "Approved requests, releases, and procurement progress appear here.";
 
                 lblNeedsAttentionEmpty.Visible = requests.Count == 0;
                 lblNeedsAttentionHint.Visible = requests.Count == 0;
@@ -149,12 +150,14 @@ namespace Premier_System
                 {
                     string action;
 
-                    if (request.Status_name == "Approved")
-                        action = "Needs stock check";
-                    else if (request.Status_name == "Reserved")
-                        action = "Ready to release";
+                    if (request.Status_name == "Reserved")
+                        action = "Reserved · Ready to release";
+                    else if (request.Status_name == "Partially Fulfilled")
+                        action = "Partially fulfilled · Remaining items to release";
+                    else if (request.Status_name == "For Procurement")
+                        action = "For Procurement · Waiting for missing stock";
                     else
-                        action = "Remaining items to release";
+                        action = "Approved · Awaiting stock reservation";
 
                     var button = new Button
                     {
@@ -302,8 +305,15 @@ namespace Premier_System
 
         private void InventoryRequest_Click(object sender, EventArgs e)
         {
+            var requestButton = sender as Button;
+            if (requestButton == null || !(requestButton.Tag is int)) return;
+            int requisitionId = (int)requestButton.Tag;
+
             using (var form = new ReleaseItemsForm())
             {
+                // Selected RF handoff. ReleaseItemsForm will read this ID when
+                // its request-loading implementation is added in the next step.
+                form.Tag = requisitionId;
                 form.ShowDialog(this);
             }
         }

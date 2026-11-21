@@ -834,7 +834,7 @@
             this.lblNeedsAttentionTitle.Name = "lblNeedsAttentionTitle";
             this.lblNeedsAttentionTitle.Size = new System.Drawing.Size(300, 30);
             this.lblNeedsAttentionTitle.TabIndex = 0;
-            this.lblNeedsAttentionTitle.Text = "Needs attention";
+            this.lblNeedsAttentionTitle.Text = "Inventory Requests";
             this.lblNeedsAttentionTitle.UseMnemonic = false;
             // 
             // lblNeedsAttentionEmpty
@@ -847,7 +847,7 @@
             this.lblNeedsAttentionEmpty.Name = "lblNeedsAttentionEmpty";
             this.lblNeedsAttentionEmpty.Size = new System.Drawing.Size(376, 28);
             this.lblNeedsAttentionEmpty.TabIndex = 1;
-            this.lblNeedsAttentionEmpty.Text = "No requests to display";
+            this.lblNeedsAttentionEmpty.Text = "No active inventory requests";
             this.lblNeedsAttentionEmpty.UseMnemonic = false;
             // 
             // lblNeedsAttentionHint
@@ -860,7 +860,7 @@
             this.lblNeedsAttentionHint.Name = "lblNeedsAttentionHint";
             this.lblNeedsAttentionHint.Size = new System.Drawing.Size(376, 58);
             this.lblNeedsAttentionHint.TabIndex = 2;
-            this.lblNeedsAttentionHint.Text = "Requests awaiting a stock check or release will appear here.";
+            this.lblNeedsAttentionHint.Text = "Approved requests, releases, and procurement progress appear here.";
             this.lblNeedsAttentionHint.UseMnemonic = false;
             this.lblNeedsAttentionHint.Click += new System.EventHandler(this.InventoryRequest_Click);
             // 
