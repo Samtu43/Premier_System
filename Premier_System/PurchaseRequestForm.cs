@@ -12,6 +12,7 @@ namespace Premier_System
         private readonly int purchaseRequestId;
         private ApprovedRequisition selectedRequisition;
         private bool updatingTotals;
+        private TextBox priceEditingTextBox;
         private Button btnDelete;
 
         public string ApprovedRf { get { return selectedRequisition == null ? String.Empty : selectedRequisition.Number; } }
@@ -318,6 +319,62 @@ namespace Premier_System
         private void dgvItems_CellEndEdit(object sender, DataGridViewCellEventArgs e) { UpdateTotalAmount(); }
         private void dgvItems_RowsRemoved(object sender, DataGridViewRowsRemovedEventArgs e) { UpdateTotalAmount(); }
         private void txtTotalAmount_TextChanged(object sender, EventArgs e) { }
+
+        private void dgvItems_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (priceEditingTextBox != null)
+                priceEditingTextBox.TextChanged -= PriceEditingTextBox_TextChanged;
+
+            priceEditingTextBox = null;
+            if (dgvItems.CurrentCell == null || dgvItems.CurrentCell.OwningColumn.Name != "colUnitPrice")
+                return;
+
+            priceEditingTextBox = e.Control as TextBox;
+            if (priceEditingTextBox != null)
+                priceEditingTextBox.TextChanged += PriceEditingTextBox_TextChanged;
+        }
+
+        private void PriceEditingTextBox_TextChanged(object sender, EventArgs e)
+        {
+            var textBox = sender as TextBox;
+            if (textBox == null) return;
+
+            var decimalSeparator = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+            var selectionStart = textBox.SelectionStart;
+            var filtered = new System.Text.StringBuilder();
+            var hasDecimalSeparator = false;
+            for (var i = 0; i < textBox.Text.Length; i++)
+            {
+                var ch = textBox.Text[i];
+                if (Char.IsDigit(ch))
+                {
+                    filtered.Append(ch);
+                    continue;
+                }
+
+                if (!hasDecimalSeparator && decimalSeparator.Length == 1 && ch == decimalSeparator[0])
+                {
+                    filtered.Append(ch);
+                    hasDecimalSeparator = true;
+                }
+            }
+
+            var sanitized = filtered.ToString();
+            if (textBox.Text == sanitized) return;
+
+            var removedBeforeCaret = 0;
+            for (var i = 0; i < Math.Min(selectionStart, textBox.Text.Length); i++)
+            {
+                var ch = textBox.Text[i];
+                if (!Char.IsDigit(ch) && !(decimalSeparator.Length == 1 && ch == decimalSeparator[0]))
+                    removedBeforeCaret++;
+            }
+
+            textBox.TextChanged -= PriceEditingTextBox_TextChanged;
+            textBox.Text = sanitized;
+            textBox.SelectionStart = Math.Max(0, selectionStart - removedBeforeCaret);
+            textBox.TextChanged += PriceEditingTextBox_TextChanged;
+        }
 
         private decimal CalculateTotal()
         {
