@@ -11,51 +11,13 @@ namespace Premier_System
         public AddItemForm()
         {
             InitializeComponent();
-            SetCategoryEditorVisible(false);
             btnSaveItem.Click += btnSaveItem_Click;
         }
 
         //__________________________________________________
         // BUTTONS
         //__________________________________________________
-
-        //__________________________________________________
-        // CATEGORY EDITOR - FRONTEND ONLY
-        //__________________________________________________
-
-        private bool saveItemBeforeCategoryEdit;
-
-        private void lnkNewCategory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            saveItemBeforeCategoryEdit = btnSaveItem.Enabled;
-            btnSaveItem.Enabled = false;
-            SetCategoryEditorVisible(true);
-            txtNewCategoryName.Focus();
-        }
-
-        private void btnCancelNewCategory_Click(object sender, EventArgs e)
-        {
-            txtNewCategoryName.Clear();
-            SetCategoryEditorVisible(false);
-            btnSaveItem.Enabled = saveItemBeforeCategoryEdit;
-            cboCategory.Focus();
-        }
-
-        private void SetCategoryEditorVisible(bool visible)
-        {
-            // Bounds in Designer represent the expanded view.
-            int offset = visible ? 154 : 0;
-            lblReorderPoint.Top = 301 + offset;
-            numReorderPoint.Top = 331 + offset;
-            lblReorderHint.Top = 369 + offset;
-            lblStockNotice.Top = 422 + offset;
-            lblRequiredFields.Top = 495 + offset;
-            btnCancel.Top = 541 + offset;
-            btnSaveItem.Top = 541 + offset;
-            pnlNewCategory.Visible = visible;
-            lnkNewCategory.Visible = !visible;
-            ClientSize = new System.Drawing.Size(540, 610 + offset);
-        }
+       
 
         private void btnSaveItem_Click(object sender, EventArgs e)
         {
@@ -178,7 +140,7 @@ namespace Premier_System
                     if (categories.Count == 0)
                     {
                         MessageBox.Show(
-                            "Create an active category before adding an item.",
+                            "Create an active category in Manage Categories before adding an item.",
                             "No Categories",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);

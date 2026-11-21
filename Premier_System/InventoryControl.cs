@@ -17,7 +17,7 @@ namespace Premier_System
             InitializeComponent();
             foreach (var button in new[]
             {
-                btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem,
+                btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
                 btnPreviousPage, btnNextPage, btnReceiveItems, btnReleaseItems,
                 btnInventoryRecords
             })
@@ -312,6 +312,14 @@ namespace Premier_System
         /*----------------------------
         BUTTONS
          ___________________________*/
+        private void btnManageCategories_Click(object sender, EventArgs e)
+        {
+            using (var form = new ManageCategoriesForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void btnAddItem_Click(object sender, EventArgs e)
         {
             using (var form = new AddItemForm())

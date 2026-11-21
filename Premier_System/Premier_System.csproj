@@ -123,6 +123,15 @@
     <EmbeddedResource Include="ReplenishmentRequestForm.resx">
       <DependentUpon>ReplenishmentRequestForm.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="ManageCategoriesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManageCategoriesForm.Designer.cs">
+      <DependentUpon>ManageCategoriesForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ManageCategoriesForm.resx">
+      <DependentUpon>ManageCategoriesForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="AddItemForm.cs">
       <SubType>Form</SubType>
     </Compile>

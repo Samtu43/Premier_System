@@ -17,7 +17,6 @@
             this.txtItemName = new System.Windows.Forms.TextBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cboCategory = new System.Windows.Forms.ComboBox();
-            this.lnkNewCategory = new System.Windows.Forms.LinkLabel();
             this.lblUnitOfMeasure = new System.Windows.Forms.Label();
             this.cboUnitOfMeasure = new System.Windows.Forms.ComboBox();
             this.lblReorderPoint = new System.Windows.Forms.Label();
@@ -50,12 +49,6 @@
             this.lblSubtitle.TabIndex = 1;
             this.lblSubtitle.Text = "Create an inventory item.";
             this.lblSubtitle.UseMnemonic = false;
-            // 
-            // 
-            // 
-            // 
-            // 
-            // 
             // 
             // lblItemName
             // 
@@ -111,22 +104,10 @@
             this.cboUnitOfMeasure.Size = new System.Drawing.Size(232, 25);
             this.cboUnitOfMeasure.TabIndex = 3;
             // 
-            // lnkNewCategory
-            this.lnkNewCategory.AutoSize = true;
-            this.lnkNewCategory.Location = new System.Drawing.Point(30, 273);
-            this.lnkNewCategory.Name = "lnkNewCategory";
-            this.lnkNewCategory.Size = new System.Drawing.Size(112, 20);
-            this.lnkNewCategory.Text = "+ New Category";
-            this.lnkNewCategory.LinkColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.lnkNewCategory.ActiveLinkColor = System.Drawing.Color.FromArgb(0, 112, 192);
-            this.lnkNewCategory.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
-            this.lnkNewCategory.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lnkNewCategory.TabIndex = 12;
-            this.lnkNewCategory.AccessibleName = "Create a new item category";
             // lblReorderPoint
             // 
             this.lblReorderPoint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblReorderPoint.Location = new System.Drawing.Point(30, 455);
+            this.lblReorderPoint.Location = new System.Drawing.Point(30, 301);
             this.lblReorderPoint.Name = "lblReorderPoint";
             this.lblReorderPoint.Size = new System.Drawing.Size(480, 24);
             this.lblReorderPoint.TabIndex = 7;
@@ -135,7 +116,7 @@
             // 
             // numReorderPoint
             // 
-            this.numReorderPoint.Location = new System.Drawing.Point(30, 485);
+            this.numReorderPoint.Location = new System.Drawing.Point(30, 331);
             this.numReorderPoint.Maximum = new decimal(new int[] {
             2147483647,
             0,
@@ -149,7 +130,7 @@
             // 
             this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
-            this.lblReorderHint.Location = new System.Drawing.Point(30, 523);
+            this.lblReorderHint.Location = new System.Drawing.Point(30, 369);
             this.lblReorderHint.Name = "lblReorderHint";
             this.lblReorderHint.Size = new System.Drawing.Size(480, 24);
             this.lblReorderHint.TabIndex = 8;
@@ -159,7 +140,7 @@
             // lblStockNotice
             // 
             this.lblStockNotice.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblStockNotice.Location = new System.Drawing.Point(30, 576);
+            this.lblStockNotice.Location = new System.Drawing.Point(30, 422);
             this.lblStockNotice.Name = "lblStockNotice";
             this.lblStockNotice.Size = new System.Drawing.Size(480, 48);
             this.lblStockNotice.TabIndex = 9;
@@ -171,7 +152,7 @@
             // 
             this.lblRequiredFields.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
-            this.lblRequiredFields.Location = new System.Drawing.Point(30, 649);
+            this.lblRequiredFields.Location = new System.Drawing.Point(30, 495);
             this.lblRequiredFields.Name = "lblRequiredFields";
             this.lblRequiredFields.Size = new System.Drawing.Size(200, 24);
             this.lblRequiredFields.TabIndex = 10;
@@ -183,7 +164,7 @@
             this.btnCancel.BackColor = System.Drawing.Color.White;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Location = new System.Drawing.Point(254, 695);
+            this.btnCancel.Location = new System.Drawing.Point(254, 541);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(120, 42);
             this.btnCancel.TabIndex = 5;
@@ -197,66 +178,27 @@
             this.btnSaveItem.FlatAppearance.BorderSize = 0;
             this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveItem.ForeColor = System.Drawing.Color.White;
-            this.btnSaveItem.Location = new System.Drawing.Point(390, 695);
+            this.btnSaveItem.Location = new System.Drawing.Point(390, 541);
             this.btnSaveItem.Name = "btnSaveItem";
             this.btnSaveItem.Size = new System.Drawing.Size(120, 42);
             this.btnSaveItem.TabIndex = 6;
             this.btnSaveItem.Text = "Save Item";
             this.btnSaveItem.UseVisualStyleBackColor = false;
+            this.btnSaveItem.Click += new System.EventHandler(this.btnSaveItem_Click);
             // 
             // AddItemForm
             // 
-            this.pnlNewCategory = new System.Windows.Forms.Panel();
-            this.pnlNewCategory.Name = "pnlNewCategory";
-            this.pnlNewCategory.Location = new System.Drawing.Point(30, 301);
-            this.pnlNewCategory.Size = new System.Drawing.Size(480, 138);
-            this.pnlNewCategory.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.pnlNewCategory);
-            this.lblNewCategoryName = new System.Windows.Forms.Label();
-            this.lblNewCategoryName.Name = "lblNewCategoryName";
-            this.lblNewCategoryName.Location = new System.Drawing.Point(14, 10);
-            this.lblNewCategoryName.Size = new System.Drawing.Size(450, 24);
-            this.lblNewCategoryName.Text = "New category name *";
-            this.pnlNewCategory.Controls.Add(this.lblNewCategoryName);
-            this.txtNewCategoryName = new System.Windows.Forms.TextBox();
-            this.txtNewCategoryName.Name = "txtNewCategoryName";
-            this.txtNewCategoryName.Location = new System.Drawing.Point(14, 39);
-            this.txtNewCategoryName.Size = new System.Drawing.Size(450, 25);
-            this.txtNewCategoryName.MaxLength = 100;
-            this.txtNewCategoryName.AccessibleName = "New category name";
-            this.pnlNewCategory.Controls.Add(this.txtNewCategoryName);
-            this.btnCancelNewCategory = new System.Windows.Forms.Button();
-            this.btnCancelNewCategory.Name = "btnCancelNewCategory";
-            this.btnCancelNewCategory.Location = new System.Drawing.Point(190, 81);
-            this.btnCancelNewCategory.Size = new System.Drawing.Size(110, 34);
-            this.btnCancelNewCategory.Text = "Cancel";
-            this.btnCancelNewCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancelNewCategory.BackColor = System.Drawing.Color.White;
-            this.pnlNewCategory.Controls.Add(this.btnCancelNewCategory);
-            this.btnSaveCategory = new System.Windows.Forms.Button();
-            this.btnSaveCategory.Name = "btnSaveCategory";
-            this.btnSaveCategory.Location = new System.Drawing.Point(310, 81);
-            this.btnSaveCategory.Size = new System.Drawing.Size(154, 34);
-            this.btnSaveCategory.Text = "Save Category";
-            this.btnSaveCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSaveCategory.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnSaveCategory.ForeColor = System.Drawing.Color.White;
-            this.btnSaveCategory.Enabled = false;
-            this.pnlNewCategory.Controls.Add(this.btnSaveCategory);
-            this.lnkNewCategory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkNewCategory_LinkClicked);
-            this.btnCancelNewCategory.Click += new System.EventHandler(this.btnCancelNewCategory_Click);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(540, 764);
+            this.ClientSize = new System.Drawing.Size(540, 610);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSubtitle);
             this.Controls.Add(this.lblItemName);
             this.Controls.Add(this.txtItemName);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.cboCategory);
-            this.Controls.Add(this.lnkNewCategory);
             this.Controls.Add(this.lblUnitOfMeasure);
             this.Controls.Add(this.cboUnitOfMeasure);
             this.Controls.Add(this.lblReorderPoint);
@@ -282,18 +224,12 @@
 
         }
         #endregion
-        private System.Windows.Forms.Panel pnlNewCategory;
-        private System.Windows.Forms.Label lblNewCategoryName;
-        private System.Windows.Forms.TextBox txtNewCategoryName;
-        private System.Windows.Forms.Button btnCancelNewCategory;
-        private System.Windows.Forms.Button btnSaveCategory;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblSubtitle;
         private System.Windows.Forms.Label lblItemName;
         private System.Windows.Forms.TextBox txtItemName;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cboCategory;
-        private System.Windows.Forms.LinkLabel lnkNewCategory;
         private System.Windows.Forms.Label lblUnitOfMeasure;
         private System.Windows.Forms.ComboBox cboUnitOfMeasure;
         private System.Windows.Forms.Label lblReorderPoint;

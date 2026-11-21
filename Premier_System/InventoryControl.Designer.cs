@@ -44,6 +44,7 @@
             this.pnlItemsStock = new System.Windows.Forms.Panel();
             this.lblItemsStockTitle = new System.Windows.Forms.Label();
             this.btnAddItem = new System.Windows.Forms.Button();
+            this.btnManageCategories = new System.Windows.Forms.Button();
             this.lblSearchItems = new System.Windows.Forms.Label();
             this.txtSearchItems = new System.Windows.Forms.TextBox();
             this.cboStockFilter = new System.Windows.Forms.ComboBox();
@@ -476,6 +477,7 @@
             this.pnlItemsStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlItemsStock.Controls.Add(this.lblItemsStockTitle);
             this.pnlItemsStock.Controls.Add(this.btnAddItem);
+            this.pnlItemsStock.Controls.Add(this.btnManageCategories);
             this.pnlItemsStock.Controls.Add(this.lblSearchItems);
             this.pnlItemsStock.Controls.Add(this.txtSearchItems);
             this.pnlItemsStock.Controls.Add(this.cboStockFilter);
@@ -879,6 +881,19 @@
             // 
             // InventoryControl
             // 
+            this.btnManageCategories.Name = "btnManageCategories";
+            this.btnManageCategories.Text = "Manage Categories";
+            this.btnManageCategories.Location = new System.Drawing.Point(588, 15);
+            this.btnManageCategories.Size = new System.Drawing.Size(182, 38);
+            this.btnManageCategories.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnManageCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManageCategories.FlatAppearance.BorderSize = 0;
+            this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnManageCategories.ForeColor = System.Drawing.Color.White;
+            this.btnManageCategories.UseVisualStyleBackColor = false;
+            this.btnManageCategories.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnManageCategories.Resize += new System.EventHandler(this.ActionButton_Resize);
+            this.btnManageCategories.Click += new System.EventHandler(this.btnManageCategories_Click);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
@@ -936,6 +951,7 @@
         private System.Windows.Forms.Panel pnlItemsStock;
         private System.Windows.Forms.Label lblItemsStockTitle;
         private System.Windows.Forms.Button btnAddItem;
+        private System.Windows.Forms.Button btnManageCategories;
         private System.Windows.Forms.Label lblSearchItems;
         private System.Windows.Forms.TextBox txtSearchItems;
         private System.Windows.Forms.ComboBox cboStockFilter;
