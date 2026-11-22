@@ -1,0 +1,20 @@
+using System;
+using System.Data;
+using System.Windows.Forms;
+
+namespace Premier_System
+{
+    public partial class ReceivingForm : Form
+    {
+        private readonly DeliveryRepository repository = new DeliveryRepository();
+        public ReceivingForm() { InitializeComponent(); LoadOrders(); }
+        private void LoadOrders()
+        {
+            try { cmbOrder.DataSource=repository.Orders(); cmbOrder.DisplayMember="po_number"; cmbOrder.ValueMember="purchase_order_id"; cmbOrder.SelectedIndexChanged+=OrderChanged; LoadLines(); }
+            catch(Exception ex){ MessageBox.Show(this,"Could not load purchase orders.\n\n"+ex.Message,"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Error); }
+        }
+        private void OrderChanged(object s,EventArgs e){LoadLines();}
+        private void LoadLines(){if(cmbOrder.SelectedValue==null||!(cmbOrder.SelectedValue is int))return;try{var t=repository.OrderLines((int)cmbOrder.SelectedValue);t.Columns.Add("quantity_received",typeof(int));t.Columns.Add("quantity_damaged",typeof(int));t.Columns.Add("condition_status",typeof(string));t.Columns.Add("remarks",typeof(string));foreach(DataRow r in t.Rows){r["quantity_received"]=0;r["quantity_damaged"]=0;r["condition_status"]="Good";r["remarks"]="";}gridLines.DataSource=t;}catch(Exception ex){MessageBox.Show(this,ex.Message,"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
+        private void btnSave_Click(object sender,EventArgs e){try{gridLines.EndEdit();var source=gridLines.DataSource as DataTable;if(source==null||source.Rows.Count==0)throw new InvalidOperationException("Select a purchase order with lines.");var data=new DataTable();data.Columns.Add("po_detail_id",typeof(int));data.Columns.Add("quantity_received",typeof(int));data.Columns.Add("quantity_damaged",typeof(int));data.Columns.Add("condition_status",typeof(string));data.Columns.Add("remarks",typeof(string));foreach(DataRow r in source.Rows){int received=Convert.ToInt32(r["quantity_received"]),damaged=Convert.ToInt32(r["quantity_damaged"]);if(received>0)data.Rows.Add(r["po_detail_id"],received,damaged,r["condition_status"],r["remarks"]);}if(data.Rows.Count==0)throw new InvalidOperationException("Enter a received quantity for at least one line.");var result=repository.Receive(Convert.ToInt32(cmbOrder.SelectedValue),txtDrNumber.Text.Trim(),UserSession.Current.UserId,txtRemarks.Text.Trim(),data);MessageBox.Show(this,"Delivery received. ID: "+result.Rows[0]["delivery_id"]+"; receiving memo: "+result.Rows[0]["rm_number"],"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Information);DialogResult=DialogResult.OK;Close();}catch(Exception ex){MessageBox.Show(this,ex.Message,"Could not receive delivery",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
+    }
+}

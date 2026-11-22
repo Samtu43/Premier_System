@@ -65,6 +65,14 @@
       <DependentUpon>PurchaseOrderForm.cs</DependentUpon>
     </Compile>
     <Compile Include="PurchaseOrderRepository.cs" />
+    <Compile Include="DeliveryRepository.cs" />
+    <Compile Include="DeliveryControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ReceivingForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="ReceivingForm.Designer.cs"><DependentUpon>ReceivingForm.cs</DependentUpon></Compile>
+    <Compile Include="ReplacementForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="ReplacementForm.Designer.cs"><DependentUpon>ReplacementForm.cs</DependentUpon></Compile>
     <Compile Include="PurchaseRequestRepository.cs" />
     <Compile Include="QuotationEditor.cs">
       <SubType>Form</SubType>
