@@ -22,12 +22,16 @@ namespace Premier_System
         public DataTable DeliveryDetailsForReplacement() { using(var c=new SqlConnection(connectionString)) using(var a=new SqlDataAdapter("SELECT dd.delivery_detail_id, CONCAT('Delivery ',dd.delivery_id,' / PO line ',dd.po_detail_id,' / damaged ',dd.quantity_damaged,' / short ',dd.quantity_short) AS label FROM delivery_details dd",c)){var t=new DataTable();a.Fill(t);return t;} }
         public DataTable Receive(int po, string dr, int user, string remarks, DataTable lines)
         {
-            using (var c = new SqlConnection(connectionString)) using (var cmd = new SqlCommand("usp_delivery_receive_linq",c) { CommandType=CommandType.StoredProcedure })
-            using (var a = new SqlDataAdapter(cmd)) {
+            using (var c = new SqlConnection(connectionString)) {
+                c.Open();
+                using (var settings = new SqlCommand("SET QUOTED_IDENTIFIER ON; SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON; SET CONCAT_NULL_YIELDS_NULL ON; SET NUMERIC_ROUNDABORT OFF;", c)) settings.ExecuteNonQuery();
+                using (var cmd = new SqlCommand("usp_delivery_receive_linq",c) { CommandType=CommandType.StoredProcedure })
+                using (var a = new SqlDataAdapter(cmd)) {
                 var xml = new System.Text.StringBuilder("<lines>");
                 foreach(DataRow r in lines.Rows) xml.Append("<line><po_detail_id>").Append(r["po_detail_id"]).Append("</po_detail_id><quantity_received>").Append(r["quantity_received"]).Append("</quantity_received><quantity_damaged>").Append(r["quantity_damaged"]).Append("</quantity_damaged><condition_status>").Append(System.Security.SecurityElement.Escape(Convert.ToString(r["condition_status"]))).Append("</condition_status><remarks>").Append(System.Security.SecurityElement.Escape(Convert.ToString(r["remarks"]))).Append("</remarks></line>");
                 xml.Append("</lines>"); cmd.Parameters.Add(P("@purchase_order_id",SqlDbType.Int,po)); cmd.Parameters.Add(P("@dr_number",SqlDbType.VarChar,dr,50)); cmd.Parameters.Add(P("@received_by",SqlDbType.Int,user)); cmd.Parameters.Add(P("@lines_xml",SqlDbType.NVarChar,xml.ToString())); cmd.Parameters.Add(P("@remarks",SqlDbType.VarChar,remarks,255));
                 var t=new DataTable(); a.Fill(t); return t;
+                }
             }
         }
         public void Request(int detail,int qty,string remarks)

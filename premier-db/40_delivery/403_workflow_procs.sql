@@ -7,6 +7,9 @@
    ===================================================================== */
 USE PremierDB;
 GO
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 
 IF TYPE_ID('dbo.t_receipt_line') IS NULL
     CREATE TYPE dbo.t_receipt_line AS TABLE (
