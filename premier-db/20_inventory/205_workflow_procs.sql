@@ -7,6 +7,9 @@
    ===================================================================== */
 USE PremierDB;
 GO
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
 
 /* ===================== STOCK POSTING (single writer of stock) ===================== */
 CREATE OR ALTER PROCEDURE usp_inventory_post_movement
