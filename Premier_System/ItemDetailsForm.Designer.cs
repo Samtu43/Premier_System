@@ -468,7 +468,7 @@
             // btnRequestReplenishment
             // 
             this.btnRequestReplenishment.BackColor = System.Drawing.Color.White;
-            this.btnRequestReplenishment.Enabled = false;
+            this.btnRequestReplenishment.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRequestReplenishment.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
             this.btnRequestReplenishment.Location = new System.Drawing.Point(28, 702);

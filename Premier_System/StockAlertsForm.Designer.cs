@@ -11,24 +11,25 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblSearch = new System.Windows.Forms.Label();
             this.txtSearchItems = new System.Windows.Forms.TextBox();
             this.cboAlertStatus = new System.Windows.Forms.ComboBox();
             this.dgvStockAlerts = new System.Windows.Forms.DataGridView();
-            this.colSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.colAlertItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAlertAvailable = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblAlertsEmpty = new System.Windows.Forms.Label();
             this.lblSelectedCount = new System.Windows.Forms.Label();
             this.lblSelectionHint = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            this.colSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.colAlertItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertAvailable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).BeginInit();
             this.SuspendLayout();
             // 
@@ -90,13 +91,14 @@
             this.dgvStockAlerts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStockAlerts.BackgroundColor = System.Drawing.Color.White;
             this.dgvStockAlerts.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            this.dgvStockAlerts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            this.dgvStockAlerts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvStockAlerts.ColumnHeadersHeight = 40;
             this.dgvStockAlerts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colSelect,
+            this.colAlertItemId,
             this.colAlertItem,
             this.colAlertAvailable,
             this.colAlertUnit,
@@ -109,52 +111,9 @@
             this.dgvStockAlerts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvStockAlerts.Size = new System.Drawing.Size(864, 245);
             this.dgvStockAlerts.TabIndex = 5;
-            // 
-            // colSelect
-            // 
-            this.colSelect.FillWeight = 45F;
-            this.colSelect.HeaderText = "Select";
-            this.colSelect.Name = "colSelect";
-            // 
-            // colAlertItem
-            // 
-            this.colAlertItem.FillWeight = 230F;
-            this.colAlertItem.HeaderText = "Item";
-            this.colAlertItem.Name = "colAlertItem";
-            this.colAlertItem.ReadOnly = true;
-            this.colAlertItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAlertAvailable
-            // 
-            this.colAlertAvailable.FillWeight = 90F;
-            this.colAlertAvailable.HeaderText = "Available";
-            this.colAlertAvailable.Name = "colAlertAvailable";
-            this.colAlertAvailable.ReadOnly = true;
-            this.colAlertAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAlertUnit
-            // 
-            this.colAlertUnit.FillWeight = 80F;
-            this.colAlertUnit.HeaderText = "Unit";
-            this.colAlertUnit.Name = "colAlertUnit";
-            this.colAlertUnit.ReadOnly = true;
-            this.colAlertUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAlertReorderPoint
-            // 
-            this.colAlertReorderPoint.FillWeight = 110F;
-            this.colAlertReorderPoint.HeaderText = "Reorder point";
-            this.colAlertReorderPoint.Name = "colAlertReorderPoint";
-            this.colAlertReorderPoint.ReadOnly = true;
-            this.colAlertReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAlertStatus
-            // 
-            this.colAlertStatus.FillWeight = 145F;
-            this.colAlertStatus.HeaderText = "Stock status";
-            this.colAlertStatus.Name = "colAlertStatus";
-            this.colAlertStatus.ReadOnly = true;
-            this.colAlertStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.dgvStockAlerts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvStockAlerts_CellContentClick);
+            this.dgvStockAlerts.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvStockAlerts_CellValueChanged);
+            this.dgvStockAlerts.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvStockAlerts_CurrentCellDirtyStateChanged);
             // 
             // lblAlertsEmpty
             // 
@@ -204,7 +163,6 @@
             // btnRequestReplenishment
             // 
             this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
-            this.btnRequestReplenishment.Enabled = false;
             this.btnRequestReplenishment.FlatAppearance.BorderSize = 0;
             this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
@@ -215,6 +173,58 @@
             this.btnRequestReplenishment.Text = "Request Replenishment";
             this.btnRequestReplenishment.UseVisualStyleBackColor = false;
             this.btnRequestReplenishment.Click += new System.EventHandler(this.btnRequestReplenishment_Click);
+            // 
+            // colSelect
+            // 
+            this.colSelect.FillWeight = 45F;
+            this.colSelect.HeaderText = "Select";
+            this.colSelect.Name = "colSelect";
+            // 
+            // colAlertItemId
+            // 
+            this.colAlertItemId.HeaderText = "Item ID";
+            this.colAlertItemId.Name = "colAlertItemId";
+            this.colAlertItemId.Visible = false;
+            // 
+            // colAlertItem
+            // 
+            this.colAlertItem.FillWeight = 230F;
+            this.colAlertItem.HeaderText = "Item";
+            this.colAlertItem.Name = "colAlertItem";
+            this.colAlertItem.ReadOnly = true;
+            this.colAlertItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertAvailable
+            // 
+            this.colAlertAvailable.FillWeight = 90F;
+            this.colAlertAvailable.HeaderText = "Available";
+            this.colAlertAvailable.Name = "colAlertAvailable";
+            this.colAlertAvailable.ReadOnly = true;
+            this.colAlertAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertUnit
+            // 
+            this.colAlertUnit.FillWeight = 80F;
+            this.colAlertUnit.HeaderText = "Unit";
+            this.colAlertUnit.Name = "colAlertUnit";
+            this.colAlertUnit.ReadOnly = true;
+            this.colAlertUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertReorderPoint
+            // 
+            this.colAlertReorderPoint.FillWeight = 110F;
+            this.colAlertReorderPoint.HeaderText = "Reorder point";
+            this.colAlertReorderPoint.Name = "colAlertReorderPoint";
+            this.colAlertReorderPoint.ReadOnly = true;
+            this.colAlertReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAlertStatus
+            // 
+            this.colAlertStatus.FillWeight = 145F;
+            this.colAlertStatus.HeaderText = "Stock status";
+            this.colAlertStatus.Name = "colAlertStatus";
+            this.colAlertStatus.ReadOnly = true;
+            this.colAlertStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // StockAlertsForm
             // 
@@ -244,6 +254,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = this.lblTitle.Text;
+            this.Load += new System.EventHandler(this.StockAlertsForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -256,16 +267,17 @@
         private System.Windows.Forms.TextBox txtSearchItems;
         private System.Windows.Forms.ComboBox cboAlertStatus;
         private System.Windows.Forms.DataGridView dgvStockAlerts;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn colSelect;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertItem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertAvailable;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
         private System.Windows.Forms.Label lblAlertsEmpty;
         private System.Windows.Forms.Label lblSelectedCount;
         private System.Windows.Forms.Label lblSelectionHint;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnRequestReplenishment;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn colSelect;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertItemId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertItem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertAvailable;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
     }
 }

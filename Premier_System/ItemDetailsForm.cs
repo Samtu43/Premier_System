@@ -10,29 +10,46 @@ namespace Premier_System
     public partial class ItemDetailsForm : Form
     {
         private readonly int? selectedItemId;
+        private ReplenishmentItem selectedItem;
+
         public ItemDetailsForm()
         {
             InitializeComponent();
             Load += ItemDetailsForm_Load;
         }
+
         public ItemDetailsForm(int itemId) : this()
         {
             selectedItemId = itemId;
         }
+
         private void ItemDetailsForm_Load(object sender, EventArgs e)
         {
-            if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime || !selectedItemId.HasValue) return;
+            if (DesignMode ||
+                LicenseManager.UsageMode == LicenseUsageMode.Designtime ||
+                !selectedItemId.HasValue)
+            {
+                return;
+            }
+
             try
             {
-                using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
+                using (var db = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
                 {
                     db.CommandTimeout = 10;
-                    var item = db.Usp_items_get(selectedItemId.Value, null, false, false).SingleOrDefault();
+
+                    var item = db.Usp_items_get(
+                        selectedItemId.Value, null, false, false)
+                        .SingleOrDefault();
+
                     if (item == null)
                     {
-                        lblFrontendNotice.Text = "Item not found. Close this window and refresh Inventory.";
+                        lblFrontendNotice.Text =
+                            "Item not found. Close this window and refresh Inventory.";
                         return;
                     }
+
                     lblItemIdValue.Text = item.Item_id.ToString();
                     lblItemName.Text = item.Item_name;
                     lblItemCodeValue.Text = item.Item_code;
@@ -43,34 +60,59 @@ namespace Premier_System
                     lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "—";
                     lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "—";
                     lblStatusValue.Text = item.Is_active == true ? "Active" : "Inactive";
+
                     if (item.Available_qty.HasValue && item.Reorder_point.HasValue)
                     {
                         int available = item.Available_qty.Value;
-                        lblStockStatusValue.Text = available <= 0 ? "Out of stock" : available <= item.Reorder_point.Value ? "Low stock" : "In stock";
-                        Color color = available <= 0 ? Color.FromArgb(174, 47, 47) : available <= item.Reorder_point.Value ? Color.FromArgb(145, 94, 0) : Color.FromArgb(43, 53, 61);
+
+                        lblStockStatusValue.Text =
+                            available <= 0 ? "Out of stock" :
+                            available <= item.Reorder_point.Value ? "Low stock" :
+                            "In stock";
+
+                        Color color =
+                            available <= 0 ? Color.FromArgb(174, 47, 47) :
+                            available <= item.Reorder_point.Value ? Color.FromArgb(145, 94, 0) :
+                            Color.FromArgb(43, 53, 61);
+
                         lblStockStatusValue.ForeColor = color;
                         lblAvailableValue.ForeColor = color;
                     }
-                    lblFrontendNotice.Text = "Item details loaded. Item actions and replenishment are not connected yet.";
+
+                    // Keep the loaded item data for the replenishment form.
+                    selectedItem = new ReplenishmentItem
+                    {
+                        ItemId = item.Item_id.Value,
+                        ItemName = item.Item_name,
+                        Available = item.Available_qty ?? 0,
+                        Unit = item.Unit_of_measure
+                    };
+
+                    lblFrontendNotice.Text =
+                        "Item details loaded. Replenishment opens for this item.";
                 }
             }
             catch (SqlException)
             {
-                lblFrontendNotice.Text = "Unable to load item details. Check SQL Server and reopen this item.";
+                lblFrontendNotice.Text =
+                    "Unable to load item details. Check SQL Server and reopen this item.";
             }
             catch (InvalidOperationException)
             {
-                lblFrontendNotice.Text = "Unable to load item details. Check the database connection settings.";
+                lblFrontendNotice.Text =
+                    "Unable to load item details. Check the database connection settings.";
             }
         }
 
-
-
-
-
         private void btnRequestReplenishment_Click(object sender, EventArgs e)
         {
-            using (var form = new ReplenishmentRequestForm())
+            if (selectedItem == null)
+            {
+                MessageBox.Show(this, "Item details have not loaded.");
+                return;
+            }
+
+            using (var form = new ReplenishmentRequestForm(selectedItem))
             {
                 form.ShowDialog(this);
             }
@@ -80,6 +122,5 @@ namespace Premier_System
         {
             Close();
         }
-
     }
 }
