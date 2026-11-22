@@ -157,7 +157,7 @@ namespace Premier_System
 
         private void btnDelivery_Click(object sender, EventArgs e)
         {
-            ShowPage(new UserControl(), btnDelivery);
+            ShowPage(new DeliveryControl(), btnDelivery);
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
