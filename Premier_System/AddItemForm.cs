@@ -11,7 +11,7 @@ namespace Premier_System
         public AddItemForm()
         {
             InitializeComponent();
-            btnSaveItem.Click += btnSaveItem_Click;
+           
         }
 
         //__________________________________________________

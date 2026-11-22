@@ -162,6 +162,7 @@
             // btnCancel
             // 
             this.btnCancel.BackColor = System.Drawing.Color.White;
+            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Location = new System.Drawing.Point(254, 541);
@@ -174,6 +175,7 @@
             // btnSaveItem
             // 
             this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnSaveItem.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSaveItem.Enabled = false;
             this.btnSaveItem.FlatAppearance.BorderSize = 0;
             this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

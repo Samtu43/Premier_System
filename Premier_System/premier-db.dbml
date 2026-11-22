@@ -1122,4 +1122,13 @@
       <Column Name="department_id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="dbo.usp_inventory_replenishment_submit" Method="usp_inventory_replenishment_submit">
+    <Parameter Name="requested_by" Type="System.Int32" DbType="Int" />
+    <Parameter Name="lines_xml" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="remarks" Type="System.String" DbType="VarChar(500)" />
+    <ElementType Name="usp_inventory_replenishment_submitResult">
+      <Column Name="purchase_request_id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="pr_number" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

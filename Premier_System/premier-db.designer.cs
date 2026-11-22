@@ -878,6 +878,13 @@ namespace Premier_System
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), username);
 			return ((ISingleResult<usp_user_authenticateResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.usp_inventory_replenishment_submit")]
+		public ISingleResult<usp_inventory_replenishment_submitResult> usp_inventory_replenishment_submit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> requested_by, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement lines_xml, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(500)")] string remarks)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), requested_by, lines_xml, remarks);
+			return ((ISingleResult<usp_inventory_replenishment_submitResult>)(result.ReturnValue));
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.approval_statuses")]
@@ -14177,6 +14184,50 @@ namespace Premier_System
 				if ((this._department_id != value))
 				{
 					this._department_id = value;
+				}
+			}
+		}
+	}
+	
+	public partial class usp_inventory_replenishment_submitResult
+	{
+		
+		private System.Nullable<int> _purchase_request_id;
+		
+		private string _pr_number;
+		
+		public usp_inventory_replenishment_submitResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_purchase_request_id", DbType="Int")]
+		public System.Nullable<int> purchase_request_id
+		{
+			get
+			{
+				return this._purchase_request_id;
+			}
+			set
+			{
+				if ((this._purchase_request_id != value))
+				{
+					this._purchase_request_id = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pr_number", DbType="VarChar(30)")]
+		public string pr_number
+		{
+			get
+			{
+				return this._pr_number;
+			}
+			set
+			{
+				if ((this._pr_number != value))
+				{
+					this._pr_number = value;
 				}
 			}
 		}
