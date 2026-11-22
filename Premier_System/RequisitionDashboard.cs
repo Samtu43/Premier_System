@@ -17,6 +17,7 @@ namespace Premier_System
         private readonly Panel lowStockCard;
         private readonly Panel purchaseOrdersCard;
         private readonly RequisitionRepository repository = new RequisitionRepository();
+        private readonly PurchaseOrderRepository purchaseOrderRepository = new PurchaseOrderRepository();
 
         public RequisitionDashboard()
         {
@@ -26,8 +27,8 @@ namespace Premier_System
                 button.Resize += (sender, e) => SetRoundedRegion(button);
                 SetRoundedRegion(button);
             }
-            lowStockCard = CreateSummaryCard("Low Stock Items", "Item", "On hand", "Reorder", "Awaiting inventory data");
-            purchaseOrdersCard = CreateSummaryCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "Awaiting purchasing data");
+            lowStockCard = CreateSummaryCard("Low Stock Items", "Item", "Available", "Reorder", "No low stock items");
+            purchaseOrdersCard = CreateSummaryCard("Open Purchase Orders", "PO No.", "Supplier", "Status", "No open purchase orders");
             Controls.Add(lowStockCard);
             Controls.Add(purchaseOrdersCard);
             ConfigureCards();
@@ -42,6 +43,8 @@ namespace Premier_System
             dgvRequisitions.Columns["RequisitionId"].Visible = false;
             cboStatusFilter.SelectedIndex = 0;
             LoadRequisitions();
+            LoadInventorySummary();
+            LoadPurchaseOrderSummary();
             RefreshRequisitionView();
         }
 
@@ -241,6 +244,51 @@ namespace Premier_System
             {
                 MessageBox.Show(FindForm(), "Could not load requisitions. Check the PremierDB connection and database scripts.\n\n" + ex.Message,
                     "Database connection", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LoadInventorySummary()
+        {
+            var grid = lowStockCard.Controls.OfType<DataGridView>().First();
+            try
+            {
+                var items = repository.GetItems();
+                grid.Rows.Clear();
+                foreach (DataRow item in items.Rows)
+                {
+                    if (item["available_qty"] == DBNull.Value || item["reorder_point"] == DBNull.Value ||
+                        Convert.ToDecimal(item["available_qty"]) > Convert.ToDecimal(item["reorder_point"])) continue;
+                    grid.Rows.Add(item["item_name"], item["available_qty"], item["reorder_point"]);
+                }
+                if (grid.Rows.Count == 0) grid.Rows.Add("No low stock items", "", "");
+            }
+            catch (Exception ex)
+            {
+                grid.Rows.Clear();
+                grid.Rows.Add("Inventory unavailable", "", "");
+                grid.Rows[0].Cells[0].ToolTipText = ex.Message;
+            }
+        }
+
+        private void LoadPurchaseOrderSummary()
+        {
+            var grid = purchaseOrdersCard.Controls.OfType<DataGridView>().First();
+            try
+            {
+                var orders = purchaseOrderRepository.GetPurchaseOrders();
+                var openOrders = orders.AsEnumerable()
+                    .Where(order => String.Equals(Convert.ToString(order["status"]), "Open", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                grid.Rows.Clear();
+                foreach (var order in openOrders)
+                    grid.Rows.Add(order["po_number"], order["supplier_name"], order["status"]);
+                if (grid.Rows.Count == 0) grid.Rows.Add("No open purchase orders", "", "");
+            }
+            catch (Exception ex)
+            {
+                grid.Rows.Clear();
+                grid.Rows.Add("Purchasing unavailable", "", "");
+                grid.Rows[0].Cells[0].ToolTipText = ex.Message;
             }
         }
 

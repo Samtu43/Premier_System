@@ -179,10 +179,12 @@ namespace Premier_System
             // lblListTitle
             // 
             this.lblListTitle.AutoSize = true;
-            this.lblListTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold);
+            this.lblListTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblListTitle.Font = new System.Drawing.Font("Arial", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblListTitle.ForeColor = System.Drawing.SystemColors.Highlight;
             this.lblListTitle.Location = new System.Drawing.Point(14, 12);
             this.lblListTitle.Name = "lblListTitle";
-            this.lblListTitle.Size = new System.Drawing.Size(124, 18);
+            this.lblListTitle.Size = new System.Drawing.Size(119, 18);
             this.lblListTitle.TabIndex = 3;
             this.lblListTitle.Text = "Requisition List";
             // 
