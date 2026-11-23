@@ -11,6 +11,7 @@ namespace Premier_System
         public QuotationEditor(DemoSupplierQuotation quotation)
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             this.quotation = quotation;
             PopulateQuotation();
         }

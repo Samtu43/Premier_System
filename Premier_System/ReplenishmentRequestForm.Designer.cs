@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class ReplenishmentRequestForm
     {
@@ -74,8 +74,8 @@
             this.colRequestQuantity.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.dgvReplenishmentItems.Columns.Add(this.colRequestQuantity);
             System.Windows.Forms.DataGridViewCellStyle dgvReplenishmentItemsHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
-            dgvReplenishmentItemsHeaderStyle.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            dgvReplenishmentItemsHeaderStyle.ForeColor = System.Drawing.Color.White;
+            dgvReplenishmentItemsHeaderStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+            dgvReplenishmentItemsHeaderStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvReplenishmentItems.ColumnHeadersDefaultCellStyle = dgvReplenishmentItemsHeaderStyle;
             this.lblRequestItemsEmpty = new System.Windows.Forms.Label();
             this.lblRequestItemsEmpty.Name = "lblRequestItemsEmpty";
@@ -139,8 +139,8 @@
             this.btnBack.Text = "Back";
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.FlatAppearance.BorderSize = 0;
-            this.btnBack.BackColor = System.Drawing.Color.White;
-            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            this.btnBack.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnBack.Enabled = true;
             this.btnBack.UseVisualStyleBackColor = false;
             this.Controls.Add(this.btnBack);
@@ -151,7 +151,7 @@
             this.btnSubmitToPurchasing.Text = "Submit to Purchasing";
             this.btnSubmitToPurchasing.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSubmitToPurchasing.FlatAppearance.BorderSize = 0;
-            this.btnSubmitToPurchasing.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnSubmitToPurchasing.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnSubmitToPurchasing.ForeColor = System.Drawing.Color.White;
             this.btnSubmitToPurchasing.Enabled = false;
             this.btnSubmitToPurchasing.UseVisualStyleBackColor = false;
@@ -161,8 +161,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
-            this.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ClientSize = new System.Drawing.Size(920, 770);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -172,6 +172,35 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Name = "ReplenishmentRequestForm";
             this.Text = this.lblTitle.Text;
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnBack.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnBack.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnBack.UseVisualStyleBackColor = false;
+this.btnBack.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnBack.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnBack.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSubmitToPurchasing.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSubmitToPurchasing.ForeColor = System.Drawing.Color.White;
+this.btnSubmitToPurchasing.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSubmitToPurchasing.UseVisualStyleBackColor = false;
+this.btnSubmitToPurchasing.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSubmitToPurchasing.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSubmitToPurchasing.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.cboReplenishmentReason.BackColor = System.Drawing.Color.White;
+this.cboReplenishmentReason.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtReplenishmentRemarks.BackColor = System.Drawing.Color.White;
+this.txtReplenishmentRemarks.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReplenishmentItems.EnableHeadersVisualStyles = false;
+this.dgvReplenishmentItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvReplenishmentItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReplenishmentItems.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvReplenishmentItems.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReplenishmentItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvReplenishmentItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReplenishmentItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvReplenishmentItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

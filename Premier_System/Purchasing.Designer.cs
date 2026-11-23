@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class PurchasingControl
     {
@@ -47,7 +47,7 @@
             //
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblTitle.Location = new System.Drawing.Point(28, 24);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(158, 29);
@@ -58,7 +58,7 @@
             //
             this.lblWorkspace.AutoSize = true;
             this.lblWorkspace.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.lblWorkspace.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.lblWorkspace.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblWorkspace.Location = new System.Drawing.Point(28, 66);
             this.lblWorkspace.Name = "lblWorkspace";
             this.lblWorkspace.Size = new System.Drawing.Size(164, 17);
@@ -67,11 +67,11 @@
             //
             // btnPurchaseRequest
             //
-            this.btnPurchaseRequest.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnPurchaseRequest.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnPurchaseRequest.FlatAppearance.BorderSize = 0;
             this.btnPurchaseRequest.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPurchaseRequest.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnPurchaseRequest.ForeColor = System.Drawing.Color.White;
+            this.btnPurchaseRequest.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnPurchaseRequest.Location = new System.Drawing.Point(28, 96);
             this.btnPurchaseRequest.Name = "btnPurchaseRequest";
             this.btnPurchaseRequest.Size = new System.Drawing.Size(128, 42);
@@ -82,11 +82,11 @@
             //
             // btnPurchaseOrders
             //
-            this.btnPurchaseOrders.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnPurchaseOrders.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnPurchaseOrders.FlatAppearance.BorderSize = 0;
             this.btnPurchaseOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPurchaseOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnPurchaseOrders.ForeColor = System.Drawing.Color.White;
+            this.btnPurchaseOrders.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnPurchaseOrders.Location = new System.Drawing.Point(164, 96);
             this.btnPurchaseOrders.Name = "btnPurchaseOrders";
             this.btnPurchaseOrders.Size = new System.Drawing.Size(118, 42);
@@ -97,11 +97,11 @@
             //
             // btnSupplierQuotations
             //
-            this.btnSupplierQuotations.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnSupplierQuotations.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnSupplierQuotations.FlatAppearance.BorderSize = 0;
             this.btnSupplierQuotations.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSupplierQuotations.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnSupplierQuotations.ForeColor = System.Drawing.Color.White;
+            this.btnSupplierQuotations.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnSupplierQuotations.Location = new System.Drawing.Point(290, 96);
             this.btnSupplierQuotations.Name = "btnSupplierQuotations";
             this.btnSupplierQuotations.Size = new System.Drawing.Size(154, 42);
@@ -112,11 +112,11 @@
             //
             // btnSupplier
             //
-            this.btnSupplier.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+            this.btnSupplier.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnSupplier.FlatAppearance.BorderSize = 0;
             this.btnSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnSupplier.ForeColor = System.Drawing.Color.White;
+            this.btnSupplier.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnSupplier.Location = new System.Drawing.Point(452, 96);
             this.btnSupplier.Name = "btnSupplier";
             this.btnSupplier.Size = new System.Drawing.Size(96, 42);
@@ -143,7 +143,7 @@
             //
             this.lblSectionTitle.AutoSize = true;
             this.lblSectionTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold);
-            this.lblSectionTitle.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.lblSectionTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSectionTitle.Location = new System.Drawing.Point(16, 14);
             this.lblSectionTitle.Name = "lblSectionTitle";
             this.lblSectionTitle.Size = new System.Drawing.Size(141, 22);
@@ -153,13 +153,13 @@
             // btnAddRecord
             //
             this.btnAddRecord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddRecord.BackColor = System.Drawing.Color.FromArgb(255, 201, 160);
+            this.btnAddRecord.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnAddRecord.FlatAppearance.BorderSize = 0;
-            this.btnAddRecord.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(224, 159, 111);
-            this.btnAddRecord.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 181, 137);
+            this.btnAddRecord.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+            this.btnAddRecord.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnAddRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
-            this.btnAddRecord.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnAddRecord.ForeColor = System.Drawing.Color.White;
             this.btnAddRecord.Location = new System.Drawing.Point(396, 58);
             this.btnAddRecord.Name = "btnAddRecord";
             this.btnAddRecord.Size = new System.Drawing.Size(166, 32);
@@ -172,7 +172,7 @@
             //
             this.lblSectionDescription.AutoSize = true;
             this.lblSectionDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
-            this.lblSectionDescription.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.lblSectionDescription.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSectionDescription.Location = new System.Drawing.Point(17, 42);
             this.lblSectionDescription.Name = "lblSectionDescription";
             this.lblSectionDescription.Size = new System.Drawing.Size(254, 15);
@@ -189,12 +189,12 @@
             this.dgvRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvRecords.ColumnHeadersHeight = 34;
             this.dgvRecords.EnableHeadersVisualStyles = false;
-            this.dgvRecords.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.dgvRecords.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvRecords.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Bold);
             this.dgvRecords.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
-            this.dgvRecords.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(225, 237, 242);
-            this.dgvRecords.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.dgvRecords.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            this.dgvRecords.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvRecords.Location = new System.Drawing.Point(16, 70);
             this.dgvRecords.MultiSelect = false;
             this.dgvRecords.Name = "dgvRecords";
@@ -205,7 +205,7 @@
             this.dgvRecords.Size = new System.Drawing.Size(502, 174);
             this.dgvRecords.TabIndex = 2;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.Controls.Add(this.btnSupplier);
             this.Controls.Add(this.btnSupplierQuotations);
             this.Controls.Add(this.btnPurchaseOrders);
@@ -219,6 +219,52 @@
             this.pnlWorkspace.ResumeLayout(false);
             this.pnlWorkspace.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecords)).EndInit();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPurchaseRequest.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnPurchaseRequest.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPurchaseRequest.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnPurchaseRequest.UseVisualStyleBackColor = false;
+this.btnPurchaseRequest.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPurchaseRequest.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPurchaseRequest.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPurchaseOrders.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnPurchaseOrders.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPurchaseOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnPurchaseOrders.UseVisualStyleBackColor = false;
+this.btnPurchaseOrders.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPurchaseOrders.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPurchaseOrders.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplierQuotations.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnSupplierQuotations.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnSupplierQuotations.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSupplierQuotations.UseVisualStyleBackColor = false;
+this.btnSupplierQuotations.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplierQuotations.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplierQuotations.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplier.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnSupplier.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSupplier.UseVisualStyleBackColor = false;
+this.btnSupplier.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplier.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSupplier.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddRecord.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddRecord.ForeColor = System.Drawing.Color.White;
+this.btnAddRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAddRecord.UseVisualStyleBackColor = false;
+this.btnAddRecord.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddRecord.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddRecord.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.dgvRecords.EnableHeadersVisualStyles = false;
+this.dgvRecords.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvRecords.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRecords.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvRecords.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRecords.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvRecords.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRecords.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvRecords.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

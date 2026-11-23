@@ -38,14 +38,16 @@ namespace Premier_System
             this.lblBrand = new System.Windows.Forms.Label();
             this.panelContent = new System.Windows.Forms.Panel();
             this.pnlContent = new System.Windows.Forms.Panel();
+            this.dashboardOverview = new Premier_System.DashboardOverview();
             this.panelSidebar.SuspendLayout();
             this.panelBrand.SuspendLayout();
             this.panelContent.SuspendLayout();
+            this.pnlContent.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // panelSidebar
-            // 
-            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            //
+            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(246)))), ((int)(((byte)(252)))));
             this.panelSidebar.Controls.Add(this.btnDelivery);
             this.panelSidebar.Controls.Add(this.btnPurchasing);
             this.panelSidebar.Controls.Add(this.btnInventory);
@@ -57,15 +59,18 @@ namespace Premier_System
             this.panelSidebar.Name = "panelSidebar";
             this.panelSidebar.Size = new System.Drawing.Size(200, 820);
             this.panelSidebar.TabIndex = 0;
-            // 
+            //
             // btnDelivery
-            // 
-            this.btnDelivery.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            //
+            this.btnDelivery.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(236)))), ((int)(((byte)(249)))));
+            this.btnDelivery.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnDelivery.FlatAppearance.BorderSize = 0;
+            this.btnDelivery.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
+            this.btnDelivery.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnDelivery.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDelivery.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDelivery.ForeColor = System.Drawing.Color.White;
-            this.btnDelivery.Location = new System.Drawing.Point(12, 262);
+            this.btnDelivery.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnDelivery.Location = new System.Drawing.Point(12, 334);
             this.btnDelivery.Name = "btnDelivery";
             this.btnDelivery.Size = new System.Drawing.Size(176, 42);
             this.btnDelivery.TabIndex = 5;
@@ -73,15 +78,18 @@ namespace Premier_System
             this.btnDelivery.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDelivery.UseVisualStyleBackColor = false;
             this.btnDelivery.Click += new System.EventHandler(this.btnDelivery_Click);
-            // 
+            //
             // btnPurchasing
-            // 
-            this.btnPurchasing.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            //
+            this.btnPurchasing.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(236)))), ((int)(((byte)(249)))));
+            this.btnPurchasing.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnPurchasing.FlatAppearance.BorderSize = 0;
+            this.btnPurchasing.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
+            this.btnPurchasing.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnPurchasing.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPurchasing.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPurchasing.ForeColor = System.Drawing.Color.White;
-            this.btnPurchasing.Location = new System.Drawing.Point(12, 214);
+            this.btnPurchasing.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnPurchasing.Location = new System.Drawing.Point(12, 286);
             this.btnPurchasing.Name = "btnPurchasing";
             this.btnPurchasing.Size = new System.Drawing.Size(176, 42);
             this.btnPurchasing.TabIndex = 4;
@@ -89,15 +97,18 @@ namespace Premier_System
             this.btnPurchasing.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPurchasing.UseVisualStyleBackColor = false;
             this.btnPurchasing.Click += new System.EventHandler(this.btnPurchasing_Click);
-            // 
+            //
             // btnInventory
-            // 
-            this.btnInventory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            //
+            this.btnInventory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(236)))), ((int)(((byte)(249)))));
+            this.btnInventory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnInventory.FlatAppearance.BorderSize = 0;
+            this.btnInventory.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
+            this.btnInventory.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnInventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInventory.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInventory.ForeColor = System.Drawing.Color.White;
-            this.btnInventory.Location = new System.Drawing.Point(12, 166);
+            this.btnInventory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnInventory.Location = new System.Drawing.Point(12, 238);
             this.btnInventory.Name = "btnInventory";
             this.btnInventory.Size = new System.Drawing.Size(176, 42);
             this.btnInventory.TabIndex = 3;
@@ -105,15 +116,18 @@ namespace Premier_System
             this.btnInventory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInventory.UseVisualStyleBackColor = false;
             this.btnInventory.Click += new System.EventHandler(this.btnInventory_Click);
-            // 
+            //
             // btnRequisition
-            // 
-            this.btnRequisition.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            //
+            this.btnRequisition.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(236)))), ((int)(((byte)(249)))));
+            this.btnRequisition.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnRequisition.FlatAppearance.BorderSize = 0;
+            this.btnRequisition.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
+            this.btnRequisition.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnRequisition.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRequisition.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRequisition.ForeColor = System.Drawing.Color.White;
-            this.btnRequisition.Location = new System.Drawing.Point(12, 118);
+            this.btnRequisition.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnRequisition.Location = new System.Drawing.Point(12, 190);
             this.btnRequisition.Name = "btnRequisition";
             this.btnRequisition.Size = new System.Drawing.Size(176, 42);
             this.btnRequisition.TabIndex = 2;
@@ -121,15 +135,18 @@ namespace Premier_System
             this.btnRequisition.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnRequisition.UseVisualStyleBackColor = false;
             this.btnRequisition.Click += new System.EventHandler(this.btnRequisition_Click);
-            // 
+            //
             // btnDashboard
-            // 
-            this.btnDashboard.BackColor = System.Drawing.Color.Transparent;
+            //
+            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(236)))), ((int)(((byte)(249)))));
+            this.btnDashboard.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnDashboard.FlatAppearance.BorderSize = 0;
+            this.btnDashboard.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
+            this.btnDashboard.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDashboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
-            this.btnDashboard.ForeColor = System.Drawing.Color.White;
-            this.btnDashboard.Location = new System.Drawing.Point(12, 70);
+            this.btnDashboard.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.btnDashboard.Location = new System.Drawing.Point(12, 142);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.Size = new System.Drawing.Size(176, 42);
             this.btnDashboard.TabIndex = 1;
@@ -137,33 +154,33 @@ namespace Premier_System
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.UseVisualStyleBackColor = false;
             this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
-            // 
+            //
             // panelBrand
-            // 
+            //
             this.panelBrand.Controls.Add(this.lblBrand);
             this.panelBrand.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelBrand.Location = new System.Drawing.Point(0, 0);
             this.panelBrand.Name = "panelBrand";
-            this.panelBrand.Size = new System.Drawing.Size(200, 50);
+            this.panelBrand.Size = new System.Drawing.Size(200, 132);
             this.panelBrand.TabIndex = 0;
-            // 
+            //
             // lblBrand
-            // 
-            this.lblBrand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            //
+            this.lblBrand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)));
             this.lblBrand.AutoSize = true;
             this.lblBrand.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(201)))), ((int)(((byte)(160)))));
-            this.lblBrand.Location = new System.Drawing.Point(10, 15);
+            this.lblBrand.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.lblBrand.Location = new System.Drawing.Point(8, 98);
             this.lblBrand.Name = "lblBrand";
             this.lblBrand.Size = new System.Drawing.Size(185, 17);
             this.lblBrand.TabIndex = 0;
             this.lblBrand.Text = "Premier Aircconditioning";
             this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
+            //
             // panelContent
-            // 
-            this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            //
+            this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.panelContent.Controls.Add(this.pnlContent);
             this.panelContent.Controls.Add(this.panelSidebar);
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -171,22 +188,37 @@ namespace Premier_System
             this.panelContent.Name = "panelContent";
             this.panelContent.Size = new System.Drawing.Size(1280, 820);
             this.panelContent.TabIndex = 1;
-            // 
+            //
             // pnlContent
-            // 
-            this.pnlContent.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.pnlContent.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlContent.Controls.Add(this.dashboardOverview);
             this.pnlContent.Location = new System.Drawing.Point(207, 4);
             this.pnlContent.Name = "pnlContent";
             this.pnlContent.Size = new System.Drawing.Size(1080, 820);
             this.pnlContent.TabIndex = 2;
             this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
-            // 
+            //
+            // dashboardOverview
+            //
+            this.dashboardOverview.AutoScroll = true;
+            this.dashboardOverview.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.dashboardOverview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dashboardOverview.Location = new System.Drawing.Point(0, 0);
+            this.dashboardOverview.Name = "dashboardOverview";
+            this.dashboardOverview.Padding = new System.Windows.Forms.Padding(28);
+            this.dashboardOverview.Size = new System.Drawing.Size(1080, 820);
+            this.dashboardOverview.TabIndex = 0;
+
+            //
             // MainDashboard
-            // 
+            //
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.ClientSize = new System.Drawing.Size(1280, 820);
             this.Controls.Add(this.panelContent);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.MinimumSize = new System.Drawing.Size(1100, 700);
             this.Name = "MainDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -195,6 +227,7 @@ namespace Premier_System
             this.panelBrand.ResumeLayout(false);
             this.panelBrand.PerformLayout();
             this.panelContent.ResumeLayout(false);
+            this.pnlContent.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -211,6 +244,7 @@ namespace Premier_System
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel pnlContent;
+        private Premier_System.DashboardOverview dashboardOverview;
     }
 }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
@@ -11,6 +11,7 @@ namespace Premier_System
         public AddItemForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
            
         }
 

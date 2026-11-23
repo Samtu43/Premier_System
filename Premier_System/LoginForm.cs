@@ -12,6 +12,8 @@ namespace Premier_System
         public LoginForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
+            subtitleLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
             Resize += (sender, e) => LayoutLoginCard();
             LayoutLoginCard();
             loginButton.Resize += (sender, e) => SetRoundedRegion(loginButton);
@@ -78,8 +80,8 @@ namespace Premier_System
                 return;
             }
             loginButton.Enabled = false;
-            messageLabel.ForeColor = Color.FromArgb(83, 93, 100);
-            messageLabel.Text = "Checking your account…";
+            messageLabel.ForeColor = PremierTheme.Ink;
+            messageLabel.Text = "Checking your account...";
             UseWaitCursor = true;
             try
             {
@@ -87,7 +89,7 @@ namespace Premier_System
                 if (user == null)
                 {
                     passwordBox.Clear();
-                    messageLabel.ForeColor = Color.Firebrick;
+                    messageLabel.ForeColor = PremierTheme.DarkAccent;
                     messageLabel.Text = "Username or password is incorrect, or the account is inactive.";
                     passwordBox.Focus();
                     return;
@@ -98,7 +100,7 @@ namespace Premier_System
             }
             catch (Exception ex)
             {
-                messageLabel.ForeColor = Color.Firebrick;
+                messageLabel.ForeColor = PremierTheme.DarkAccent;
                 messageLabel.Text = "Could not connect to the Premier database.";
                 MessageBox.Show(this, ex.Message, "Sign in failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

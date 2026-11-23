@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -17,6 +17,7 @@ namespace Premier_System
         {
             this.supplierId = supplierId;
             InitializeComponent();
+            PremierTheme.Apply(this);
             if (this.supplierId > 0)
             {
                 LoadSupplier();
@@ -42,7 +43,7 @@ namespace Premier_System
 
                 txtSupplierCode.Text = row["supplier_code"]?.ToString() ?? "";
                 txtSupplierCode.ReadOnly = true;
-                txtSupplierCode.BackColor = System.Drawing.Color.FromArgb(245, 247, 248);
+                txtSupplierCode.BackColor = PremierTheme.Canvas;
 
                 txtSupplierName.Text = row["supplier_name"]?.ToString() ?? "";
                 txtContactPerson.Text = row["contact_person"] == DBNull.Value ? "" : row["contact_person"].ToString();

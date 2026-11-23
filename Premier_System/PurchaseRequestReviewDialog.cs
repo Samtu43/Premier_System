@@ -12,6 +12,7 @@ namespace Premier_System
             string totalAmount, string budget, string approval)
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             txtForRf.Text = forRf;
             txtRequestedBy.Text = preparedBy;
             txtRequestDate.Text = requestDate;

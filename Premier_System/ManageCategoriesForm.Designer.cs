@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class ManageCategoriesForm
     {
@@ -73,8 +73,8 @@
             this.colCategoryStatus.FillWeight = 100F;
             this.dgvCategories.Columns.Add(this.colCategoryStatus);
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
-            headerStyle.BackColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            headerStyle.ForeColor = System.Drawing.Color.White;
+            headerStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+            headerStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvCategories.ColumnHeadersDefaultCellStyle = headerStyle;
             this.lblCategoriesEmpty = new System.Windows.Forms.Label();
             this.lblCategoriesEmpty.Name = "lblCategoriesEmpty";
@@ -117,7 +117,7 @@
             this.btnAddCategory.Size = new System.Drawing.Size(156, 38);
             this.btnAddCategory.Text = "Add Category";
             this.btnAddCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddCategory.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnAddCategory.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnAddCategory.ForeColor = System.Drawing.Color.White;
             this.btnAddCategory.Enabled = false;
             this.Controls.Add(this.btnAddCategory);
@@ -127,7 +127,7 @@
             this.btnSaveChanges.Size = new System.Drawing.Size(156, 38);
             this.btnSaveChanges.Text = "Save Changes";
             this.btnSaveChanges.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSaveChanges.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnSaveChanges.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnSaveChanges.ForeColor = System.Drawing.Color.White;
             this.btnSaveChanges.Enabled = false;
             this.Controls.Add(this.btnSaveChanges);
@@ -137,8 +137,8 @@
             this.btnDeactivateCategory.Size = new System.Drawing.Size(174, 38);
             this.btnDeactivateCategory.Text = "Deactivate";
             this.btnDeactivateCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDeactivateCategory.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnDeactivateCategory.ForeColor = System.Drawing.Color.White;
+            this.btnDeactivateCategory.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            this.btnDeactivateCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnDeactivateCategory.Enabled = false;
             this.Controls.Add(this.btnDeactivateCategory);
             this.btnClose = new System.Windows.Forms.Button();
@@ -147,8 +147,8 @@
             this.btnClose.Size = new System.Drawing.Size(156, 38);
             this.btnClose.Text = "Close";
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnClose.ForeColor = System.Drawing.Color.White;
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnClose.Enabled = true;
             this.Controls.Add(this.btnClose);
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
@@ -161,8 +161,8 @@
             this.Controls.Add(this.lblFrontendNotice);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(251, 244, 238);
-            this.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.ClientSize = new System.Drawing.Size(760, 660);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -173,6 +173,51 @@
             this.CancelButton = this.btnClose;
             this.Name = "ManageCategoriesForm";
             this.Text = "Manage Categories";
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnAddCategory.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddCategory.ForeColor = System.Drawing.Color.White;
+this.btnAddCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAddCategory.UseVisualStyleBackColor = false;
+this.btnAddCategory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddCategory.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddCategory.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSaveChanges.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSaveChanges.ForeColor = System.Drawing.Color.White;
+this.btnSaveChanges.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSaveChanges.UseVisualStyleBackColor = false;
+this.btnSaveChanges.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSaveChanges.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSaveChanges.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnDeactivateCategory.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnDeactivateCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnDeactivateCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnDeactivateCategory.UseVisualStyleBackColor = false;
+this.btnDeactivateCategory.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnDeactivateCategory.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnDeactivateCategory.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnClose.UseVisualStyleBackColor = false;
+this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.txtSearchCategories.BackColor = System.Drawing.Color.White;
+this.txtSearchCategories.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboCategoryStatus.BackColor = System.Drawing.Color.White;
+this.cboCategoryStatus.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtCategoryName.BackColor = System.Drawing.Color.White;
+this.txtCategoryName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvCategories.EnableHeadersVisualStyles = false;
+this.dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvCategories.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvCategories.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvCategories.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvCategories.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvCategories.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

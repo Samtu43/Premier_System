@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,6 +21,7 @@ namespace Premier_System
         public PurchasingControl()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             foreach (var button in new[]
             {
                 btnPurchaseRequest, btnPurchaseOrders, btnSupplierQuotations,
@@ -331,6 +332,7 @@ namespace Premier_System
                 dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
                 dialog.MaximizeBox = false;
                 dialog.MinimizeBox = false;
+                PremierTheme.ApplyPalette(dialog);
                 dialog.ShowDialog(this.FindForm());
             }
         }
@@ -347,11 +349,17 @@ namespace Premier_System
 
             foreach (Button button in buttons)
             {
-                button.BackColor = System.Drawing.Color.FromArgb(58, 72, 82);
+                button.BackColor = PremierTheme.HoverAccent;
+                button.ForeColor = PremierTheme.Ink;
+                button.FlatAppearance.MouseOverBackColor = PremierTheme.SteelAccent;
+                button.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
                 button.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Regular);
             }
 
-            activeButton.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            activeButton.BackColor = PremierTheme.ActiveAccent;
+            activeButton.ForeColor = PremierTheme.Ink;
+            activeButton.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
+            activeButton.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
             activeButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F, System.Drawing.FontStyle.Bold);
         }
     }

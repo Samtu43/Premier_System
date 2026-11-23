@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class InventoryControl
     {
@@ -86,7 +86,7 @@
             // 
             // pnlInventoryCanvas
             // 
-            this.pnlInventoryCanvas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.pnlInventoryCanvas.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.pnlInventoryCanvas.Controls.Add(this.lblInventoryTitle);
             this.pnlInventoryCanvas.Controls.Add(this.lblInventorySubtitle);
             this.pnlInventoryCanvas.Controls.Add(this.lblActiveItemCount);
@@ -103,7 +103,7 @@
             // lblInventoryTitle
             // 
             this.lblInventoryTitle.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
-            this.lblInventoryTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblInventoryTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblInventoryTitle.Location = new System.Drawing.Point(0, 0);
             this.lblInventoryTitle.Name = "lblInventoryTitle";
             this.lblInventoryTitle.Size = new System.Drawing.Size(500, 38);
@@ -114,7 +114,7 @@
             // lblInventorySubtitle
             // 
             this.lblInventorySubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblInventorySubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblInventorySubtitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblInventorySubtitle.Location = new System.Drawing.Point(0, 45);
             this.lblInventorySubtitle.Name = "lblInventorySubtitle";
             this.lblInventorySubtitle.Size = new System.Drawing.Size(600, 28);
@@ -126,7 +126,7 @@
             // 
             this.lblActiveItemCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblActiveItemCount.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblActiveItemCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblActiveItemCount.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblActiveItemCount.Location = new System.Drawing.Point(1182, 10);
             this.lblActiveItemCount.Name = "lblActiveItemCount";
             this.lblActiveItemCount.Size = new System.Drawing.Size(170, 28);
@@ -154,7 +154,7 @@
             // lblStockAlertsTitle
             // 
             this.lblStockAlertsTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblStockAlertsTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lblStockAlertsTitle.ForeColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lblStockAlertsTitle.Location = new System.Drawing.Point(20, 18);
             this.lblStockAlertsTitle.Name = "lblStockAlertsTitle";
             this.lblStockAlertsTitle.Size = new System.Drawing.Size(230, 30);
@@ -167,7 +167,7 @@
             this.lblStockAlertsEmpty.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlertsEmpty.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblStockAlertsEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblStockAlertsEmpty.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblStockAlertsEmpty.Location = new System.Drawing.Point(20, 70);
             this.lblStockAlertsEmpty.Name = "lblStockAlertsEmpty";
             this.lblStockAlertsEmpty.Size = new System.Drawing.Size(626, 68);
@@ -181,7 +181,7 @@
             this.lblStockAlertsHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlertsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblStockAlertsHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblStockAlertsHint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblStockAlertsHint.Location = new System.Drawing.Point(20, 160);
             this.lblStockAlertsHint.Name = "lblStockAlertsHint";
             this.lblStockAlertsHint.Size = new System.Drawing.Size(626, 24);
@@ -192,11 +192,11 @@
             // btnStockAlertsViewAll
             // 
             this.btnStockAlertsViewAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnStockAlertsViewAll.BackColor = System.Drawing.Color.White;
+            this.btnStockAlertsViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnStockAlertsViewAll.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnStockAlertsViewAll.FlatAppearance.BorderSize = 0;
             this.btnStockAlertsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStockAlertsViewAll.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnStockAlertsViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnStockAlertsViewAll.Location = new System.Drawing.Point(566, 15);
             this.btnStockAlertsViewAll.Name = "btnStockAlertsViewAll";
             this.btnStockAlertsViewAll.Size = new System.Drawing.Size(82, 38);
@@ -210,7 +210,7 @@
             // 
             this.pnlStockAlert1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlStockAlert1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert1.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Accent);
             this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Name);
             this.pnlStockAlert1.Controls.Add(this.lblStockAlert1Quantity);
@@ -262,7 +262,7 @@
             // 
             this.lblStockAlert1Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlert1Badge.AutoEllipsis = true;
-            this.lblStockAlert1Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert1Badge.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.lblStockAlert1Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblStockAlert1Badge.Location = new System.Drawing.Point(502, 0);
             this.lblStockAlert1Badge.Name = "lblStockAlert1Badge";
@@ -276,7 +276,7 @@
             // 
             this.pnlStockAlert2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlStockAlert2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert2.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Accent);
             this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Name);
             this.pnlStockAlert2.Controls.Add(this.lblStockAlert2Quantity);
@@ -328,7 +328,7 @@
             // 
             this.lblStockAlert2Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlert2Badge.AutoEllipsis = true;
-            this.lblStockAlert2Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert2Badge.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.lblStockAlert2Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblStockAlert2Badge.Location = new System.Drawing.Point(502, 0);
             this.lblStockAlert2Badge.Name = "lblStockAlert2Badge";
@@ -342,7 +342,7 @@
             // 
             this.pnlStockAlert3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.pnlStockAlert3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(249)))), ((int)(((byte)(250)))));
+            this.pnlStockAlert3.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Accent);
             this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Name);
             this.pnlStockAlert3.Controls.Add(this.lblStockAlert3Quantity);
@@ -394,7 +394,7 @@
             // 
             this.lblStockAlert3Badge.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStockAlert3Badge.AutoEllipsis = true;
-            this.lblStockAlert3Badge.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(235)))), ((int)(((byte)(233)))));
+            this.lblStockAlert3Badge.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             this.lblStockAlert3Badge.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblStockAlert3Badge.Location = new System.Drawing.Point(502, 0);
             this.lblStockAlert3Badge.Name = "lblStockAlert3Badge";
@@ -420,7 +420,7 @@
             // lblRecentActivityTitle
             // 
             this.lblRecentActivityTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblRecentActivityTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lblRecentActivityTitle.ForeColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lblRecentActivityTitle.Location = new System.Drawing.Point(20, 18);
             this.lblRecentActivityTitle.Name = "lblRecentActivityTitle";
             this.lblRecentActivityTitle.Size = new System.Drawing.Size(230, 30);
@@ -433,7 +433,7 @@
             this.lblRecentActivityEmpty.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblRecentActivityEmpty.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblRecentActivityEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblRecentActivityEmpty.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRecentActivityEmpty.Location = new System.Drawing.Point(20, 70);
             this.lblRecentActivityEmpty.Name = "lblRecentActivityEmpty";
             this.lblRecentActivityEmpty.Size = new System.Drawing.Size(628, 28);
@@ -446,7 +446,7 @@
             this.lblRecentActivityHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblRecentActivityHint.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblRecentActivityHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblRecentActivityHint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRecentActivityHint.Location = new System.Drawing.Point(20, 104);
             this.lblRecentActivityHint.Name = "lblRecentActivityHint";
             this.lblRecentActivityHint.Size = new System.Drawing.Size(628, 58);
@@ -457,11 +457,11 @@
             // btnRecentActivityViewAll
             // 
             this.btnRecentActivityViewAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRecentActivityViewAll.BackColor = System.Drawing.Color.White;
+            this.btnRecentActivityViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnRecentActivityViewAll.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRecentActivityViewAll.FlatAppearance.BorderSize = 0;
             this.btnRecentActivityViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRecentActivityViewAll.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnRecentActivityViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnRecentActivityViewAll.Location = new System.Drawing.Point(566, 15);
             this.btnRecentActivityViewAll.Name = "btnRecentActivityViewAll";
             this.btnRecentActivityViewAll.Size = new System.Drawing.Size(82, 38);
@@ -494,7 +494,7 @@
             // lblItemsStockTitle
             // 
             this.lblItemsStockTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblItemsStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lblItemsStockTitle.ForeColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lblItemsStockTitle.Location = new System.Drawing.Point(20, 18);
             this.lblItemsStockTitle.Name = "lblItemsStockTitle";
             this.lblItemsStockTitle.Size = new System.Drawing.Size(230, 30);
@@ -505,7 +505,7 @@
             // btnAddItem
             // 
             this.btnAddItem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnAddItem.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAddItem.FlatAppearance.BorderSize = 0;
             this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -522,7 +522,7 @@
             // lblSearchItems
             // 
             this.lblSearchItems.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblSearchItems.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblSearchItems.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSearchItems.Location = new System.Drawing.Point(20, 65);
             this.lblSearchItems.Name = "lblSearchItems";
             this.lblSearchItems.Size = new System.Drawing.Size(180, 22);
@@ -565,9 +565,9 @@
             this.dgvItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvItems.ColumnHeadersHeight = 38;
             this.dgvItems.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
@@ -687,7 +687,7 @@
             this.lblItemsEmpty.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblItemsEmpty.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblItemsEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblItemsEmpty.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblItemsEmpty.Location = new System.Drawing.Point(25, 204);
             this.lblItemsEmpty.Name = "lblItemsEmpty";
             this.lblItemsEmpty.Size = new System.Drawing.Size(870, 75);
@@ -700,7 +700,7 @@
             // 
             this.lblStockExplanation.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblStockExplanation.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblStockExplanation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblStockExplanation.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblStockExplanation.Location = new System.Drawing.Point(20, 434);
             this.lblStockExplanation.Name = "lblStockExplanation";
             this.lblStockExplanation.Size = new System.Drawing.Size(360, 24);
@@ -712,7 +712,7 @@
             // 
             this.lblItemCount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblItemCount.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblItemCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblItemCount.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblItemCount.Location = new System.Drawing.Point(20, 472);
             this.lblItemCount.Name = "lblItemCount";
             this.lblItemCount.Size = new System.Drawing.Size(130, 28);
@@ -723,12 +723,12 @@
             // btnPreviousPage
             // 
             this.btnPreviousPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPreviousPage.BackColor = System.Drawing.Color.White;
+            this.btnPreviousPage.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnPreviousPage.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPreviousPage.Enabled = false;
             this.btnPreviousPage.FlatAppearance.BorderSize = 0;
             this.btnPreviousPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPreviousPage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnPreviousPage.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnPreviousPage.Location = new System.Drawing.Point(730, 468);
             this.btnPreviousPage.Name = "btnPreviousPage";
             this.btnPreviousPage.Size = new System.Drawing.Size(90, 38);
@@ -740,12 +740,12 @@
             // btnNextPage
             // 
             this.btnNextPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNextPage.BackColor = System.Drawing.Color.White;
+            this.btnNextPage.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnNextPage.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNextPage.Enabled = false;
             this.btnNextPage.FlatAppearance.BorderSize = 0;
             this.btnNextPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNextPage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnNextPage.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnNextPage.Location = new System.Drawing.Point(830, 468);
             this.btnNextPage.Name = "btnNextPage";
             this.btnNextPage.Size = new System.Drawing.Size(70, 38);
@@ -767,7 +767,7 @@
             // 
             // btnReceiveItems
             // 
-            this.btnReceiveItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnReceiveItems.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnReceiveItems.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnReceiveItems.FlatAppearance.BorderSize = 0;
             this.btnReceiveItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -785,11 +785,11 @@
             // 
             // btnInventoryRecords
             // 
-            this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnInventoryRecords.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInventoryRecords.FlatAppearance.BorderSize = 0;
             this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInventoryRecords.ForeColor = System.Drawing.Color.White;
+            this.btnInventoryRecords.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnInventoryRecords.Location = new System.Drawing.Point(188, 18);
             this.btnInventoryRecords.Name = "btnInventoryRecords";
             this.btnInventoryRecords.Size = new System.Drawing.Size(154, 38);
@@ -814,7 +814,7 @@
             // lblNeedsAttentionTitle
             // 
             this.lblNeedsAttentionTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblNeedsAttentionTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lblNeedsAttentionTitle.ForeColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lblNeedsAttentionTitle.Location = new System.Drawing.Point(20, 18);
             this.lblNeedsAttentionTitle.Name = "lblNeedsAttentionTitle";
             this.lblNeedsAttentionTitle.Size = new System.Drawing.Size(252, 30);
@@ -827,7 +827,7 @@
             this.lblNeedsAttentionEmpty.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNeedsAttentionEmpty.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.lblNeedsAttentionEmpty.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblNeedsAttentionEmpty.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblNeedsAttentionEmpty.Location = new System.Drawing.Point(20, 70);
             this.lblNeedsAttentionEmpty.Name = "lblNeedsAttentionEmpty";
             this.lblNeedsAttentionEmpty.Size = new System.Drawing.Size(376, 28);
@@ -840,7 +840,7 @@
             this.lblNeedsAttentionHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNeedsAttentionHint.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblNeedsAttentionHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblNeedsAttentionHint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblNeedsAttentionHint.Location = new System.Drawing.Point(20, 104);
             this.lblNeedsAttentionHint.Name = "lblNeedsAttentionHint";
             this.lblNeedsAttentionHint.Size = new System.Drawing.Size(376, 58);
@@ -873,7 +873,7 @@
             this.btnManageCategories.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnManageCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageCategories.FlatAppearance.BorderSize = 0;
-            this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnManageCategories.ForeColor = System.Drawing.Color.White;
             this.btnManageCategories.UseVisualStyleBackColor = false;
             this.btnManageCategories.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -887,17 +887,17 @@
             this.btnInventoryRequestsViewAll.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInventoryRequestsViewAll.FlatAppearance.BorderSize = 0;
-            this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.White;
-            this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
+            this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnInventoryRequestsViewAll.Click += new System.EventHandler(this.btnInventoryRequestsViewAll_Click);
             this.pnlNeedsAttention.Controls.Add(this.btnInventoryRequestsViewAll);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.Controls.Add(this.pnlInventoryCanvas);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.Name = "InventoryControl";
             this.Size = new System.Drawing.Size(1400, 864);
             this.Resize += new System.EventHandler(this.InventoryControl_Resize);
@@ -912,6 +912,84 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).EndInit();
             this.pnlInventoryActions.ResumeLayout(false);
             this.pnlNeedsAttention.ResumeLayout(false);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnStockAlertsViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnStockAlertsViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnStockAlertsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnStockAlertsViewAll.UseVisualStyleBackColor = false;
+this.btnStockAlertsViewAll.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnStockAlertsViewAll.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnStockAlertsViewAll.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRecentActivityViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnRecentActivityViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnRecentActivityViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnRecentActivityViewAll.UseVisualStyleBackColor = false;
+this.btnRecentActivityViewAll.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRecentActivityViewAll.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRecentActivityViewAll.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.ForeColor = System.Drawing.Color.White;
+this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAddItem.UseVisualStyleBackColor = false;
+this.btnAddItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnManageCategories.ForeColor = System.Drawing.Color.White;
+this.btnManageCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnManageCategories.UseVisualStyleBackColor = false;
+this.btnManageCategories.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnManageCategories.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnManageCategories.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnPreviousPage.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnPreviousPage.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPreviousPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnPreviousPage.UseVisualStyleBackColor = false;
+this.btnPreviousPage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPreviousPage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPreviousPage.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnNextPage.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnNextPage.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnNextPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnNextPage.UseVisualStyleBackColor = false;
+this.btnNextPage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnNextPage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnNextPage.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnReceiveItems.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnReceiveItems.ForeColor = System.Drawing.Color.White;
+this.btnReceiveItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnReceiveItems.UseVisualStyleBackColor = false;
+this.btnReceiveItems.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnReceiveItems.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnReceiveItems.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnInventoryRecords.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnInventoryRecords.UseVisualStyleBackColor = false;
+this.btnInventoryRecords.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnInventoryRecords.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnInventoryRecords.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnInventoryRequestsViewAll.UseVisualStyleBackColor = false;
+this.btnInventoryRequestsViewAll.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnInventoryRequestsViewAll.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnInventoryRequestsViewAll.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.txtSearchItems.BackColor = System.Drawing.Color.White;
+this.txtSearchItems.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboStockFilter.BackColor = System.Drawing.Color.White;
+this.cboStockFilter.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.EnableHeadersVisualStyles = false;
+this.dgvItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvItems.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
 
         }

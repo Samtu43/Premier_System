@@ -61,7 +61,7 @@ namespace Premier_System
             // Form
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(246, 248, 249);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.ClientSize = new System.Drawing.Size(980, 720);
             this.MinimumSize = new System.Drawing.Size(900, 650);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -70,18 +70,18 @@ namespace Premier_System
             // Header labels
             this.titleLabel.AutoSize = true;
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
-            this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.titleLabel.Location = new System.Drawing.Point(28, 20);
             this.titleLabel.Text = "Add Supplier Quotation";
             this.subtitleLabel.AutoSize = true;
             this.subtitleLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.subtitleLabel.Location = new System.Drawing.Point(31, 64);
             this.subtitleLabel.Text = "Choose an approved purchase request, suppliers, and quotation dates.";
             // Details group
             this.detailsGroupBox.BackColor = System.Drawing.Color.White;
             this.detailsGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.detailsGroupBox.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.detailsGroupBox.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.detailsGroupBox.Location = new System.Drawing.Point(28, 105);
             this.detailsGroupBox.Size = new System.Drawing.Size(924, 190);
             this.detailsGroupBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -89,22 +89,22 @@ namespace Premier_System
             // Detail labels
             this.purchaseRequestLabel.AutoSize = true;
             this.purchaseRequestLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.purchaseRequestLabel.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.purchaseRequestLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.purchaseRequestLabel.Location = new System.Drawing.Point(20, 35);
             this.purchaseRequestLabel.Text = "Approved Purchase Request";
             this.quoteDateLabel.AutoSize = true;
             this.quoteDateLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.quoteDateLabel.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.quoteDateLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.quoteDateLabel.Location = new System.Drawing.Point(440, 35);
             this.quoteDateLabel.Text = "Quotation Issue Date";
             this.validUntilLabel.AutoSize = true;
             this.validUntilLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.validUntilLabel.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.validUntilLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.validUntilLabel.Location = new System.Drawing.Point(670, 35);
             this.validUntilLabel.Text = "Valid Until";
             this.suppliersLabel.AutoSize = true;
             this.suppliersLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.suppliersLabel.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.suppliersLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.suppliersLabel.Location = new System.Drawing.Point(20, 105);
             this.suppliersLabel.Text = "Suppliers (select one or more)";
             // Purchase request
@@ -132,7 +132,7 @@ namespace Premier_System
             // Items grid
             this.itemsLabel.AutoSize = true;
             this.itemsLabel.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.itemsLabel.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.itemsLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.itemsLabel.Location = new System.Drawing.Point(28, 312);
             this.itemsLabel.Text = "Items from the selected purchase request";
             this.itemsGrid.AllowUserToAddRows = false;
@@ -142,8 +142,8 @@ namespace Premier_System
             this.itemsGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.itemsGrid.ColumnHeadersHeight = 36;
             this.itemsGrid.EnableHeadersVisualStyles = false;
-            this.itemsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.itemsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.itemsGrid.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.itemsGrid.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.itemsGrid.RowHeadersVisible = false;
@@ -180,7 +180,7 @@ namespace Premier_System
             this.cancelButton.Size = new System.Drawing.Size(110, 38);
             this.cancelButton.Text = "Cancel";
             this.createButton.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-            this.createButton.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.createButton.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.createButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.createButton.ForeColor = System.Drawing.Color.White;
             this.createButton.Location = new System.Drawing.Point(832, 660);
@@ -200,6 +200,37 @@ namespace Premier_System
             this.detailsGroupBox.ResumeLayout(false);
             this.detailsGroupBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.itemsGrid)).EndInit();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cancelButton.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.cancelButton.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cancelButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.cancelButton.UseVisualStyleBackColor = false;
+this.cancelButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.cancelButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.cancelButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.createButton.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.createButton.ForeColor = System.Drawing.Color.White;
+this.createButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.createButton.UseVisualStyleBackColor = false;
+this.createButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.createButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.createButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.purchaseRequestComboBox.BackColor = System.Drawing.Color.White;
+this.purchaseRequestComboBox.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.quoteDatePicker.BackColor = System.Drawing.Color.White;
+this.quoteDatePicker.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.validUntilPicker.BackColor = System.Drawing.Color.White;
+this.validUntilPicker.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.itemsGrid.EnableHeadersVisualStyles = false;
+this.itemsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.itemsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.itemsGrid.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.itemsGrid.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.itemsGrid.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.itemsGrid.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.itemsGrid.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.itemsGrid.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

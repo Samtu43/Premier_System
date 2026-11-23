@@ -23,6 +23,7 @@ namespace Premier_System
         {
             this.purchaseOrderId = purchaseOrderId;
             InitializeComponent();
+            PremierTheme.Apply(this);
             if (this.purchaseOrderId > 0)
             {
                 ConfigureViewEditMode();
@@ -115,6 +116,7 @@ namespace Premier_System
             dgvRequestLines.Columns.Add("UnitPrice", "Unit Price");
             dgvRequestLines.Columns.Add("Subtotal", "Subtotal");
             dgvRequestLines.Columns.Add("Accepted", "Accepted Qty");
+            PremierTheme.ApplyPalette(dgvRequestLines);
             pnlDetails.Controls.Add(dgvRequestLines);
             dgvRequestLines.BringToFront();
 
@@ -141,7 +143,7 @@ namespace Premier_System
             {
                 var btnSaveChanges = new Button
                 {
-                    BackColor = Color.FromArgb(43, 83, 125),
+                    BackColor = PremierTheme.DarkAccent,
                     FlatStyle = FlatStyle.Flat,
                     Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                     ForeColor = Color.White,
@@ -173,7 +175,7 @@ namespace Premier_System
 
                 var btnCancelOrder = new Button
                 {
-                    BackColor = Color.FromArgb(230, 126, 34),
+                    BackColor = PremierTheme.Accent,
                     FlatStyle = FlatStyle.Flat,
                     Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                     ForeColor = Color.White,
@@ -208,7 +210,7 @@ namespace Premier_System
             {
                 var btnDelete = new Button
                 {
-                    BackColor = Color.FromArgb(192, 57, 43),
+                    BackColor = PremierTheme.HoverAccent,
                     FlatStyle = FlatStyle.Flat,
                     Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                     ForeColor = Color.White,
@@ -255,6 +257,8 @@ namespace Premier_System
             cboPurchaseRequest = new ComboBox
             {
                 DropDownStyle = ComboBoxStyle.DropDownList,
+                BackColor = PremierTheme.Surface,
+                ForeColor = PremierTheme.Ink,
                 Font = new Font("Segoe UI", 10F),
                 Location = txtPurchaseRequestId.Location,
                 Size = txtPurchaseRequestId.Size,
@@ -283,12 +287,13 @@ namespace Premier_System
             dgvRequestLines.Columns.Add("Quantity", "Quantity");
             dgvRequestLines.Columns.Add("UnitPrice", "Unit Price");
             dgvRequestLines.Columns.Add("Subtotal", "Subtotal");
+            PremierTheme.ApplyPalette(dgvRequestLines);
             pnlDetails.Controls.Add(dgvRequestLines);
             dgvRequestLines.BringToFront();
 
             btnCreateOrder = new Button
             {
-                BackColor = Color.FromArgb(43, 83, 125),
+                BackColor = PremierTheme.DarkAccent,
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.White,

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -14,6 +14,7 @@ namespace Premier_System
         public StockAlertsForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
 
             Load += StockAlertsForm_Load;
             dgvStockAlerts.CurrentCellDirtyStateChanged +=

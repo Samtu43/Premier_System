@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -15,6 +15,7 @@ namespace Premier_System
         public InventoryControl()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             foreach (var button in new[]
             {
                 btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
@@ -110,10 +111,10 @@ namespace Premier_System
                 e.Value = empty ? "Out of stock" : low ? "Low stock" : "In stock";
                 e.FormattingApplied = true;
             }
-            Color color = empty ? Color.FromArgb(174, 47, 47) : low ? Color.FromArgb(145, 94, 0) : Color.FromArgb(43, 53, 61);
+            Color color = empty ? PremierTheme.DarkAccent : low ? PremierTheme.Accent : PremierTheme.Ink;
             e.CellStyle.ForeColor = color;
             e.CellStyle.SelectionForeColor = color;
-            e.CellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
+            e.CellStyle.SelectionBackColor = PremierTheme.SelectionTint;
         }
 
 
@@ -151,26 +152,26 @@ namespace Premier_System
                     string action;
 
                     if (request.Status_name == "Reserved")
-                        action = "Reserved · Ready to release";
+                        action = "Reserved Ã‚Â· Ready to release";
                     else if (request.Status_name == "Partially Fulfilled")
-                        action = "Partially fulfilled · Remaining items to release";
+                        action = "Partially fulfilled Ã‚Â· Remaining items to release";
                     else if (request.Status_name == "For Procurement")
-                        action = "For Procurement · Waiting for missing stock";
+                        action = "For Procurement Ã‚Â· Waiting for missing stock";
                     else
-                        action = "Approved · Awaiting stock reservation";
+                        action = "Approved Ã‚Â· Awaiting stock reservation";
 
                     var button = new Button
                     {
                         Text = string.Empty,
-                        AccessibleName = request.Requisition_no + " · " + request.Requestor_name + " · " + action,
+                        AccessibleName = request.Requisition_no + " Ã‚Â· " + request.Requestor_name + " Ã‚Â· " + action,
                         Width = Math.Max(
                             120, flpInventoryRequests.ClientSize.Width - 24),
                         Height = 110,
                         Margin = new Padding(0, 0, 0, 12),
                         Padding = new Padding(12),
                         FlatStyle = FlatStyle.Flat,
-                        BackColor = Color.FromArgb(251, 244, 238),
-                        ForeColor = Color.FromArgb(43, 53, 61),
+                        BackColor = PremierTheme.Canvas,
+                        ForeColor = PremierTheme.Ink,
                         TextAlign = ContentAlignment.MiddleLeft,
                         UseMnemonic = false,
 
@@ -180,13 +181,13 @@ namespace Premier_System
 
                     Color statusColor;
                     if (request.Status_name == "Reserved")
-                        statusColor = Color.FromArgb(36, 118, 70);
+                        statusColor = PremierTheme.DarkAccent;
                     else if (request.Status_name == "Partially Fulfilled")
-                        statusColor = Color.FromArgb(40, 94, 163);
+                        statusColor = PremierTheme.Accent;
                     else if (request.Status_name == "For Procurement")
-                        statusColor = Color.FromArgb(145, 94, 0);
+                        statusColor = PremierTheme.DarkAccent;
                     else
-                        statusColor = Color.FromArgb(116, 74, 159);
+                        statusColor = PremierTheme.Accent;
 
                     // Draw only the status line in color; keep the card and identity neutral.
                     button.Paint += (paintSender, paintArgs) =>
@@ -197,7 +198,7 @@ namespace Premier_System
                         TextRenderer.DrawText(paintArgs.Graphics, request.Requisition_no, button.Font,
                             new Rectangle(18, 16, textWidth, 24), button.ForeColor, flags);
                         TextRenderer.DrawText(paintArgs.Graphics,
-                            request.Requestor_name + " · " + request.Department_name, button.Font,
+                            request.Requestor_name + " Ã‚Â· " + request.Department_name, button.Font,
                             new Rectangle(18, 41, textWidth, 24), button.ForeColor, flags);
                         using (var brush = new SolidBrush(statusColor))
                             paintArgs.Graphics.FillEllipse(brush, 20, 77, 8, 8);
@@ -252,13 +253,13 @@ namespace Premier_System
                 {
                     var item = alerts[i];
                     bool empty = item.Available_qty <= 0;
-                    Color color = empty ? Color.FromArgb(163, 44, 44) : Color.FromArgb(142, 92, 0);
+                    Color color = empty ? PremierTheme.DarkAccent : PremierTheme.Accent;
                     names[i].Text = item.Item_name;
                     quantities[i].Text = $"{item.Available_qty:N0} {item.Unit_of_measure} available";
                     quantities[i].ForeColor = color;
                     badges[i].Text = empty ? "Out of stock" : "Low stock";
                     badges[i].ForeColor = color;
-                    badges[i].BackColor = empty ? Color.FromArgb(252, 235, 233) : Color.FromArgb(255, 244, 215);
+                    badges[i].BackColor = empty ? PremierTheme.SkyTint : PremierTheme.SelectionTint;
                     accents[i].BackColor = color;
                     rows[i].Visible = true;
                 }
