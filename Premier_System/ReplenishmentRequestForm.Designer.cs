@@ -132,7 +132,7 @@ namespace Premier_System
             this.lblRequestNotice.UseMnemonic = false;
             this.lblRequestNotice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblRequestNotice);
-            this.btnBack = new System.Windows.Forms.Button();
+            this.btnBack = new Premier_System.PremierButton();
             this.btnBack.Name = "btnBack";
             this.btnBack.Location = new System.Drawing.Point(514, 699);
             this.btnBack.Size = new System.Drawing.Size(120, 42);
@@ -144,7 +144,7 @@ namespace Premier_System
             this.btnBack.Enabled = true;
             this.btnBack.UseVisualStyleBackColor = false;
             this.Controls.Add(this.btnBack);
-            this.btnSubmitToPurchasing = new System.Windows.Forms.Button();
+            this.btnSubmitToPurchasing = new Premier_System.PremierButton();
             this.btnSubmitToPurchasing.Name = "btnSubmitToPurchasing";
             this.btnSubmitToPurchasing.Location = new System.Drawing.Point(650, 699);
             this.btnSubmitToPurchasing.Size = new System.Drawing.Size(242, 42);

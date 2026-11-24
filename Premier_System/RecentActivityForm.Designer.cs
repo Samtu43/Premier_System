@@ -19,7 +19,7 @@ namespace Premier_System
             this.txtSearchActivity = new System.Windows.Forms.TextBox();
             this.lblTypeCaption = new System.Windows.Forms.Label();
             this.cboActivityType = new System.Windows.Forms.ComboBox();
-            this.btnClearFilters = new System.Windows.Forms.Button();
+            this.btnClearFilters = new Premier_System.PremierButton();
             this.lblRangeCaption = new System.Windows.Forms.Label();
             this.cboDateRange = new System.Windows.Forms.ComboBox();
             this.lblFromCaption = new System.Windows.Forms.Label();
@@ -31,7 +31,7 @@ namespace Premier_System
             this.lblActivityEmpty = new System.Windows.Forms.Label();
             this.lblLegend = new System.Windows.Forms.Label();
             this.lblActivityCount = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
             this.colActivityDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colActivityType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colActivityItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
