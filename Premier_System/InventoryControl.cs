@@ -36,6 +36,16 @@ namespace Premier_System
             btnPreviousPage.Click += (sender, e) => { if (itemPage > 0) { itemPage--; ApplyItemFilters(); } };
             btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
             flpInventoryRequests.SizeChanged += Requests_SizeChanged;
+            btnReceiveItems.Click += (sender, e) =>
+            {
+                using (var form = new ReceivingForm())
+                    if (form.ShowDialog(this) == DialogResult.OK)
+                    {
+                        LoadItems(); LoadStockAlerts(); LoadInventoryRequests(); LoadRecentActivity();
+                    }
+            };
+            btnInventoryRecords.Click += btnRecentActivityViewAll_Click;
+
             this.Load += InventoryControl_Load;
             InventoryControl_Resize(this, EventArgs.Empty);
 
@@ -394,14 +404,29 @@ namespace Premier_System
             bool wide = width >= 1100;
             int half = (width - 16) / 2;
             int left = wide ? width - 372 : width;
-            int height = Math.Max(480, ClientSize.Height - 380);
-            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? 346 + height : 656 + height);
-            pnlStockAlerts.SetBounds(0, 82, half, 244);
-            pnlRecentActivity.SetBounds(half + 16, 82, half, 244);
-            pnlItemsStock.SetBounds(0, wide ? 346 : 438, left, height);
-            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, 346, wide ? 356 : width, 76);
-            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 438 : 454 + height,
+            int workTop = wide ? 318 : 410;
+            int height = Math.Max(460, ClientSize.Height - workTop - 38);
+            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? workTop + height : workTop + height + 218);
+            pnlStockAlerts.SetBounds(0, 82, half, 216);
+            pnlRecentActivity.SetBounds(half + 16, 82, half, 216);
+            pnlItemsStock.SetBounds(0, workTop, left, height);
+            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, wide ? workTop : 318, wide ? 356 : width, 76);
+            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? workTop + 92 : workTop + height + 16,
                 wide ? 356 : width, wide ? height - 92 : 202);
+            lblStockAlertsHint.Top = 190;
+            bool inlineFilters = left >= 1080;
+            var filters = new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut };
+            for (int i = 0; i < filters.Length; i++)
+                filters[i].SetBounds((inlineFilters ? 184 : 20) + i * 86, inlineFilters ? 14 : 62, 80, 48);
+            int searchTop = inlineFilters ? 78 : 128;
+            lblSearchItems.SetBounds(20, searchTop, 250, 20);
+            txtSearchItems.SetBounds(20, searchTop + 23, left - 40, 26);
+            dgvItems.SetBounds(20, searchTop + 65, left - 40, height - searchTop - 160);
+            foreach (var row in new[] { pnlActivity1, pnlActivity2, pnlActivity3 })
+                row.Top = 54 + Array.IndexOf(new[] { pnlActivity1, pnlActivity2, pnlActivity3 }, row) * 44;
+            foreach (var row in new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 })
+                row.Top = 54 + Array.IndexOf(new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 }, row) * 42;
+
 
         }
 

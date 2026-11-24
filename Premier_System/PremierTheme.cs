@@ -167,7 +167,7 @@ namespace Premier_System
             grid.BorderStyle = BorderStyle.None;
             grid.GridColor = Color.FromArgb(230, 234, 240);
             grid.EnableHeadersVisualStyles = false;
-            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             grid.ColumnHeadersDefaultCellStyle.BackColor = GridHeader;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
