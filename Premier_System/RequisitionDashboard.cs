@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +20,7 @@ namespace Premier_System
         public RequisitionDashboard()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(dgvRequisitions);
             // Preserve the compact card captions configured in the Designer.
             PremierTheme.ApplyPalette(this);
             foreach (var button in new[] { btnNewRequisition, btnClearFilter })

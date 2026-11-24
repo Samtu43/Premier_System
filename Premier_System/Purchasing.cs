@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,6 +21,7 @@ namespace Premier_System
         public PurchasingControl()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(dgvRecords);
             PremierTheme.Apply(this);
             foreach (var button in new[]
             {
