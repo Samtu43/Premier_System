@@ -57,8 +57,8 @@ namespace Premier_System
             this.quotedQuantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.quotedUnitPriceColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.subtotalColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cancelButton = new System.Windows.Forms.Button();
-            this.createButton = new System.Windows.Forms.Button();
+            this.cancelButton = new Premier_System.PremierButton();
+            this.createButton = new Premier_System.PremierButton();
             this.detailsGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.itemsGrid)).BeginInit();
             this.SuspendLayout();
