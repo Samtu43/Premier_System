@@ -31,7 +31,7 @@ namespace Premier_System
 
         //------------------------
         // LOAD
-        //-------------------------
+        //
 
         private void InventoryControl_Load(object sender, EventArgs e)
         {
@@ -43,6 +43,7 @@ namespace Premier_System
             LoadItems();
             LoadInventoryRequests();
             LoadStockAlerts();
+            LoadRecentActivity();
         }
 
         private void LoadItems()
@@ -88,7 +89,6 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
-
 
 
         // Stock status is a display value; no database column or stock update is needed.
