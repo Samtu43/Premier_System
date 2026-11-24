@@ -12,10 +12,10 @@ namespace Premier_System
         {
             this.title = new System.Windows.Forms.Label();
             this.sub = new System.Windows.Forms.Label();
-            this.receiving = new System.Windows.Forms.Button();
-            this.replacements = new System.Windows.Forms.Button();
+            this.receiving = new Premier_System.PremierButton();
+            this.replacements = new Premier_System.PremierButton();
             this.section = new System.Windows.Forms.Label();
-            this.add = new System.Windows.Forms.Button();
+            this.add = new Premier_System.PremierButton();
             this.grid = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
