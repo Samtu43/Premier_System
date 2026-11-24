@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ReplenishmentRequestForm
     {
@@ -11,7 +11,12 @@ namespace Premier_System
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            this.pnlQuantityEditor = new System.Windows.Forms.Panel();
+this.lblQuantityItem = new System.Windows.Forms.Label();
+this.lblQuantityCaption = new System.Windows.Forms.Label();
+this.numItemQuantity = new System.Windows.Forms.NumericUpDown();
+this.btnSetQuantity = new Premier_System.PremierButton();
+this.SuspendLayout();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Location = new System.Drawing.Point(28, 22);
@@ -221,7 +226,29 @@ this.dgvReplenishmentItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 2
 
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             this.lblRequestNotice.Text = "Review quantities before submitting to Purchasing.";
-            this.ResumeLayout(false);
+            this.dgvReplenishmentItems.ReadOnly = true;
+this.dgvReplenishmentItems.MultiSelect = false;
+this.dgvReplenishmentItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+this.pnlQuantityEditor.Name = "pnlQuantityEditor";
+this.pnlQuantityEditor.SetBounds(28, 294, 864, 70);
+this.pnlQuantityEditor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityItem.SetBounds(0, 0, 820, 22);
+this.lblQuantityItem.Text = "Select an item to set its quantity.";
+this.lblQuantityItem.AutoEllipsis = true;
+this.lblQuantityItem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityCaption.SetBounds(0, 30, 130, 24);
+this.lblQuantityCaption.Text = "Request quantity";
+this.numItemQuantity.SetBounds(140, 29, 130, 26);
+this.numItemQuantity.Maximum = 2147483647M;
+this.btnSetQuantity.SetBounds(290, 26, 150, 34);
+this.btnSetQuantity.Text = "Set Quantity";
+this.btnSetQuantity.Enabled = false;
+this.btnSetQuantity.Click += new System.EventHandler(this.SetItemQuantity_Click);
+this.dgvReplenishmentItems.SelectionChanged += new System.EventHandler(this.QuantitySelectionChanged);
+this.pnlQuantityEditor.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblQuantityItem, this.lblQuantityCaption, this.numItemQuantity, this.btnSetQuantity });
+this.Controls.Add(this.pnlQuantityEditor);
+this.dgvReplenishmentItems.Height = 165;
+this.ResumeLayout(false);
             this.PerformLayout();
         }
         #endregion
@@ -241,5 +268,9 @@ this.dgvReplenishmentItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 2
         private System.Windows.Forms.Label lblRequestNotice;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnSubmitToPurchasing;
+private System.Windows.Forms.Panel pnlQuantityEditor;
+private System.Windows.Forms.Label lblQuantityItem, lblQuantityCaption;
+private System.Windows.Forms.NumericUpDown numItemQuantity;
+private System.Windows.Forms.Button btnSetQuantity;
     }
 }

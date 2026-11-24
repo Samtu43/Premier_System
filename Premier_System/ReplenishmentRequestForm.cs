@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -70,6 +70,12 @@ namespace Premier_System
 
         private void btnSubmitToPurchasing_Click(object sender, EventArgs e)
         {
+            if (QuantityEditorHasPendingChanges())
+            {
+                MessageBox.Show(this, "Click Set Quantity or Set Quantities to apply the entered values before continuing.");
+                return;
+            }
+
             dgvReplenishmentItems.EndEdit();
 
             if (UserSession.Current == null)
@@ -192,6 +198,37 @@ namespace Premier_System
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
+        }
+
+        private void QuantitySelectionChanged(object sender, EventArgs e)
+        {
+            if (numItemQuantity == null) return;
+            var row = dgvReplenishmentItems.CurrentRow;
+            bool usable = row != null && !row.IsNewRow;
+            btnSetQuantity.Enabled = usable;
+            numItemQuantity.Enabled = usable;
+            if (!usable) { lblQuantityItem.Text = "Select an item to set its quantity."; return; }
+            lblQuantityItem.Text = "Selected item: " + Convert.ToString(row.Cells["colRequestItem"].Value);
+            numItemQuantity.Maximum = int.MaxValue;
+            numItemQuantity.Value = Math.Max(0, Math.Min(numItemQuantity.Maximum, Convert.ToDecimal(row.Cells["colRequestQuantity"].Value ?? 0)));
+        }
+
+        private void SetItemQuantity_Click(object sender, EventArgs e)
+        {
+            var row = dgvReplenishmentItems.CurrentRow;
+            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return;
+            if (!ValidateChildren()) return;
+            if (numItemQuantity.Value < 1) { MessageBox.Show(this, "Request quantity must be greater than zero."); return; }
+            row.Cells["colRequestQuantity"].Value = (int)numItemQuantity.Value;
+            dgvReplenishmentItems.EndEdit();
+            if (dgvReplenishmentItems.DataSource != null) BindingContext[dgvReplenishmentItems.DataSource].EndCurrentEdit();
+        }
+
+        private bool QuantityEditorHasPendingChanges()
+        {
+            var row = dgvReplenishmentItems.CurrentRow;
+            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return false;
+            return numItemQuantity.Value != Convert.ToDecimal(row.Cells["colRequestQuantity"].Value ?? 0);
         }
     }
 }
