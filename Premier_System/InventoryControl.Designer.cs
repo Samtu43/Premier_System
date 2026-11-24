@@ -1232,6 +1232,24 @@ this.lblActivity3Item.SetBounds(0, 0, 370, 23);
 this.lblActivity3Summary.SetBounds(0, 24, 370, 22);
 this.lblActivity3Title.SetBounds(382, 10, 112, 24);
 this.lblActivity3Date.SetBounds(506, 11, 122, 22);
+this.lblActivity1Item.SetBounds(0, 10, 210, 26);
+this.lblActivity1Item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblActivity1Summary.SetBounds(218, 10, 160, 26);
+this.lblActivity1Title.SetBounds(394, 10, 100, 26);
+this.lblActivity1Date.SetBounds(506, 10, 122, 26);
+this.lblActivity1Date.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+this.lblActivity2Item.SetBounds(0, 10, 210, 26);
+this.lblActivity2Item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblActivity2Summary.SetBounds(218, 10, 160, 26);
+this.lblActivity2Title.SetBounds(394, 10, 100, 26);
+this.lblActivity2Date.SetBounds(506, 10, 122, 26);
+this.lblActivity2Date.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+this.lblActivity3Item.SetBounds(0, 10, 210, 26);
+this.lblActivity3Item.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblActivity3Summary.SetBounds(218, 10, 160, 26);
+this.lblActivity3Title.SetBounds(394, 10, 100, 26);
+this.lblActivity3Date.SetBounds(506, 10, 122, 26);
+this.lblActivity3Date.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 this.ResumeLayout(false);
 
         }

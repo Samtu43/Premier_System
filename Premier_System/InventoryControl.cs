@@ -511,14 +511,17 @@ namespace Premier_System
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
                     int dateLeft = activities[i].Width - px(122);
-                    int badgeLeft = dateLeft - px(124);
-                    int infoWidth = Math.Max(px(72), badgeLeft - px(12));
-                    details[i].SetBounds(0, 0, infoWidth, px(23));
+                    int badgeLeft = dateLeft - px(112);
+                    int infoWidth = Math.Max(px(80), badgeLeft - px(16));
+                    int itemWidth = (int)(infoWidth * 0.56);
+                    details[i].SetBounds(0, px(10), itemWidth, px(26));
+                    details[i].TextAlign = ContentAlignment.MiddleLeft;
                     var summary = new[] { lblActivity1Summary, lblActivity2Summary, lblActivity3Summary }[i];
-                    summary.SetBounds(0, px(24), infoWidth, px(22));
-                    titles[i].SetBounds(badgeLeft, px(10), px(112), px(24));
+                    summary.SetBounds(itemWidth + px(8), px(10), Math.Max(px(40), infoWidth - itemWidth - px(8)), px(26));
+                    titles[i].SetBounds(badgeLeft, px(10), px(100), px(26));
                     PremierTheme.Round(titles[i], px(6));
-                    dates[i].SetBounds(dateLeft, px(11), px(122), px(22));
+                    dates[i].SetBounds(dateLeft, px(10), px(122), px(26));
+                    dates[i].TextAlign = ContentAlignment.MiddleRight;
 
 
                 }
