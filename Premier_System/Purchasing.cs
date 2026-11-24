@@ -240,6 +240,7 @@ namespace Premier_System
         {
             ShowSection("Purchase Requests", "Approved requisitions with stock shortages arrive here automatically. Double-click a pending request to enter prices and review it.",
                 "+ Purchase Request", "PR #", "RF #", "Requested By", "Request Date", "Total Amount", "Status");
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             try
             {
                 foreach (System.Data.DataRow request in purchaseRequestRepository.GetPurchaseRequests().Rows)

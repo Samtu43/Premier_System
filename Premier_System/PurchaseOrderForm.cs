@@ -24,6 +24,13 @@ namespace Premier_System
             this.purchaseOrderId = purchaseOrderId;
             InitializeComponent();
             PremierTheme.Apply(this);
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime)
+            {
+                ConfigureDatabaseControls();
+                PremierTheme.ApplyPalette(this);
+                return;
+            }
+
             if (this.purchaseOrderId > 0)
             {
                 ConfigureViewEditMode();
