@@ -199,7 +199,7 @@ this.SuspendLayout();
             this.lblRequestsEmpty.Name = "lblRequestsEmpty";
             this.lblRequestsEmpty.Size = new System.Drawing.Size(840, 60);
             this.lblRequestsEmpty.TabIndex = 6;
-            this.lblRequestsEmpty.Text = "No requests loaded. Request loading will be connected next.";
+            this.lblRequestsEmpty.Text = "No active requests match your filters.";
             this.lblRequestsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblRequestsEmpty.UseMnemonic = false;
             // 
@@ -656,6 +656,7 @@ this.dgvReleaseItems.SelectionChanged += new System.EventHandler(this.QuantitySe
 this.pnlQuantityEditor.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblQuantityItem, this.lblQuantityCaption, this.numItemQuantity, this.btnSetQuantity });
 this.pnlReleaseDetails.Controls.Add(this.pnlQuantityEditor);
 this.dgvReleaseItems.Height = 125;
+this.btnPrintIssuanceSlip.Click += new System.EventHandler(this.PrintIssuanceSlip_Click);
 this.ResumeLayout(false);
 
         }
