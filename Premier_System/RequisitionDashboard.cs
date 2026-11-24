@@ -93,11 +93,11 @@ namespace Premier_System
         private void ConfigureCard(Panel card, Label titleLabel, Label count, string title)
         {
             card.BackColor = Color.White;
-            card.BorderStyle = BorderStyle.FixedSingle;
+            card.BorderStyle = BorderStyle.None;
             card.Tag = title;
             card.Cursor = Cursors.Hand;
 
-            titleLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
+            titleLabel.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
             titleLabel.ForeColor = PremierTheme.Ink;
             titleLabel.Location = new Point(10, 8);
             titleLabel.Text = title;
@@ -105,8 +105,8 @@ namespace Premier_System
             titleLabel.Click += (sender, e) => FilterCard_Click(card, e);
 
             count.AutoSize = true;
-            count.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
-            count.ForeColor = PremierTheme.DarkAccent;
+            count.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            count.ForeColor = PremierTheme.Ink;
             count.Location = new Point(10, 32);
             count.Text = "0";
             count.Cursor = Cursors.Hand;
