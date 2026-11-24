@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using System.Linq;
 using System.Data.SqlClient;
+using System.Collections.Generic;
 
 namespace Premier_System
 {
@@ -12,6 +13,11 @@ namespace Premier_System
     {
            premier_dbDataContext db = new premier_dbDataContext(
     Properties.Settings.Default.PremierDBConnectionString);
+        private List<Usp_items_getResult> loadedItems = new List<Usp_items_getResult>();
+        private string selectedStockStatus = "All items";
+        private int itemPage;
+        private const int ItemsPerPage = 10;
+
         public InventoryControl()
         {
             InitializeComponent();
@@ -25,7 +31,13 @@ namespace Premier_System
             {
                 ActionButton_Resize(button, EventArgs.Empty);
             }
+            txtSearchItems.TextChanged += ItemsSearch_Changed;
+            cboStockFilter.SelectedIndexChanged += StockDropdown_Changed;
+            btnPreviousPage.Click += (sender, e) => { if (itemPage > 0) { itemPage--; ApplyItemFilters(); } };
+            btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
+            flpInventoryRequests.SizeChanged += Requests_SizeChanged;
             this.Load += InventoryControl_Load;
+            InventoryControl_Resize(this, EventArgs.Empty);
 
 
         }
@@ -70,11 +82,11 @@ namespace Premier_System
                     colAvailable.DataPropertyName = "Available_qty";
                     colReorderPoint.DataPropertyName = "Reorder_point";
 
-                    dgvItems.DataSource = items;
+                    loadedItems = items;
+                    itemPage = 0;
+                    ApplyItemFilters();
 
-                    lblItemsEmpty.Text = "No active items to display.";
-                    lblItemsEmpty.Visible = items.Count == 0;
-                    lblItemCount.Text = $"{items.Count} items";
+
                     lblActiveItemCount.Text = $"Active items: {items.Count}";
                 }
             }
@@ -97,79 +109,109 @@ namespace Premier_System
 
         private void LoadRecentActivity()
         {
+            var panels = new[] { pnlActivity1, pnlActivity2, pnlActivity3 };
+            var titles = new[] { lblActivity1Title, lblActivity2Title, lblActivity3Title };
+            var details = new[] { lblActivity1Item, lblActivity2Item, lblActivity3Item };
+            var dates = new[] { lblActivity1Date, lblActivity2Date, lblActivity3Date };
+            var icons = new[] { picActivity1, picActivity2, picActivity3 };
+            foreach (var panel in panels) panel.Visible = false;
             try
             {
-                using (var context = new premier_dbDataContext(
-                    Properties.Settings.Default.PremierDBConnectionString))
+                using (var context = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
                 {
                     context.CommandTimeout = 15;
-
-                    var activities = context.Usp_inventory_movement_get(
-                            null, null, null, null)
-                        .Take(3)
-                        .ToList();
-
-                    lblRecentActivityEmpty.AutoSize = false;
-                    lblRecentActivityEmpty.Height = 78;
-
-                    lblRecentActivityHint.Top =
-                        lblRecentActivityEmpty.Bottom + 4;
-                    lblRecentActivityHint.Height = 24;
-
-                    if (activities.Count == 0)
+                    var activities = context.Usp_inventory_movement_get(null, null, null, null).Take(3).ToList();
+                    lblRecentActivityEmpty.Visible = activities.Count == 0;
+                    lblRecentActivityEmpty.Text = "No recent activity";
+                    lblRecentActivityHint.Visible = activities.Count == 0;
+                    for (int i = 0; i < activities.Count; i++)
                     {
-                        lblRecentActivityEmpty.Text = "No recent activity";
-                        lblRecentActivityHint.Text =
-                            "Receipts, releases, and adjustments will appear here.";
-                        return;
+                        var activity = activities[i];
+                        bool receipt = activity.Movement_type == "RECEIPT";
+                        bool issuance = activity.Movement_type == "ISSUANCE";
+                        string action = receipt ? "Received" : issuance ? "Released" : "Adjusted";
+                        long change = activity.Quantity_change ?? 0;
+                        titles[i].Text = action + " " + (action == "Adjusted" && change > 0 ? "+" : "") +
+                            (action == "Adjusted" ? change : Math.Abs(change)).ToString("N0");
+                        details[i].Text = activity.Item_name;
+                        dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "â€”";
+                        icons[i].Image = PremierTheme.Asset(receipt ? "ArrowDownload" : issuance ? "ArrowUpload" : "Options");
+                        Color fill, ink;
+                        PremierTheme.StatusColors(action, out fill, out ink);
+                        icons[i].BackColor = fill;
+                        PremierTheme.Round(icons[i], 13);
+                        panels[i].Visible = true;
                     }
-
-                    lblRecentActivityEmpty.Text = string.Join(
-                        Environment.NewLine,
-                        activities.Select(activity =>
-                        {
-                            string action;
-
-                            switch (activity.Movement_type)
-                            {
-                                case "RECEIPT":
-                                    action = "Received";
-                                    break;
-
-                                case "ISSUANCE":
-                                    action = "Released";
-                                    break;
-
-                                default:
-                                    action = "Adjusted";
-                                    break;
-                            }
-
-                            string quantity = activity.Quantity_change.HasValue
-                                ? Math.Abs((long)activity.Quantity_change.Value)
-                                    .ToString("N0")
-                                : "—";
-
-                            string date = activity.Movement_date.HasValue
-                                ? activity.Movement_date.Value
-                                    .ToString("dd MMM, HH:mm")
-                                : "—";
-
-                            return $"{action} {quantity} · {activity.Item_name} · {date}";
-                        }));
-
-                    lblRecentActivityHint.Text =
-                        "Latest stock movements · View all for details";
                 }
             }
             catch (SqlException)
             {
+                lblRecentActivityEmpty.Visible = true;
                 lblRecentActivityEmpty.Text = "Unable to load recent activity";
-                lblRecentActivityHint.Text =
-                    "Check your database connection and reopen Inventory.";
+                lblRecentActivityHint.Visible = true;
+                lblRecentActivityHint.Text = "Check your database connection and reopen Inventory.";
             }
         }
 
+        private static string StockStatus(Usp_items_getResult item)
+        {
+            if (!item.Available_qty.HasValue || !item.Reorder_point.HasValue) return "Unknown";
+            return item.Available_qty <= 0 ? "Out of stock" :
+                item.Available_qty <= item.Reorder_point ? "Low stock" : "In stock";
+        }
+
+        private void ApplyItemFilters()
+        {
+            string query = txtSearchItems.Text.Trim();
+            var matches = loadedItems.Where(item =>
+                (selectedStockStatus == "All items" || StockStatus(item) == selectedStockStatus) &&
+                (query.Length == 0 || new[] { item.Item_name, item.Item_code, item.Category_name, item.Item_id.ToString() }
+                    .Any(value => value != null && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0))).ToList();
+            itemPage = Math.Max(0, Math.Min(itemPage, Math.Max(0, (matches.Count - 1) / ItemsPerPage)));
+            dgvItems.DataSource = matches.Skip(itemPage * ItemsPerPage).Take(ItemsPerPage).ToList();
+            lblItemsEmpty.Text = loadedItems.Count == 0 ? "No active items to display." : "No items match your filters.";
+            lblItemsEmpty.Visible = matches.Count == 0;
+            lblItemCount.Text = matches.Count == 0 ? "0 items" :
+                string.Format("Showing {0}â€“{1} of {2}", itemPage * ItemsPerPage + 1,
+                    Math.Min((itemPage + 1) * ItemsPerPage, matches.Count), matches.Count);
+            btnPreviousPage.Enabled = itemPage > 0;
+            btnNextPage.Enabled = (itemPage + 1) * ItemsPerPage < matches.Count;
+            foreach (var button in new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut })
+            {
+                string status = Convert.ToString(button.Tag);
+                int count = status == "All items" ? loadedItems.Count : loadedItems.Count(item => StockStatus(item) == status);
+                button.Text = status + Environment.NewLine + count.ToString("N0");
+                button.BackColor = status == selectedStockStatus ? PremierTheme.SkyTint : Color.White;
+                button.FlatAppearance.BorderColor = status == selectedStockStatus ? PremierTheme.Accent : PremierTheme.Border;
+                button.AccessibleName = status + ", " + count + " items";
+            }
+        }
+
+        private void StockFilter_Click(object sender, EventArgs e)
+        {
+            selectedStockStatus = Convert.ToString(((Button)sender).Tag);
+            itemPage = 0;
+            ApplyItemFilters();
+        }
+
+        private void ItemsSearch_Changed(object sender, EventArgs e)
+        {
+            itemPage = 0;
+            ApplyItemFilters();
+        }
+
+        private void StockDropdown_Changed(object sender, EventArgs e)
+        {
+            selectedStockStatus = cboStockFilter.SelectedIndex <= 0 ? "All items" : cboStockFilter.Text;
+            itemPage = 0;
+            ApplyItemFilters();
+        }
+
+        private void Requests_SizeChanged(object sender, EventArgs e)
+        {
+            foreach (Control control in flpInventoryRequests.Controls)
+                control.Width = Math.Max(120, flpInventoryRequests.ClientSize.Width - 24);
+        }
 
         // Stock status is a display value; no database column or stock update is needed.
         private void dgvItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -193,7 +235,7 @@ namespace Premier_System
                 e.Value = empty ? "Out of stock" : low ? "Low stock" : "In stock";
                 e.FormattingApplied = true;
             }
-            Color color = empty ? PremierTheme.DarkAccent : low ? PremierTheme.Accent : PremierTheme.Ink;
+            Color color = PremierTheme.Ink;
             e.CellStyle.ForeColor = color;
             e.CellStyle.SelectionForeColor = color;
             e.CellStyle.SelectionBackColor = PremierTheme.SelectionTint;
@@ -231,24 +273,17 @@ namespace Premier_System
 
                 foreach (var request in requests)
                 {
-                    string action;
-
-                    if (request.Status_name == "Reserved")
-                        action = "Reserved Ã‚Â· Ready to release";
-                    else if (request.Status_name == "Partially Fulfilled")
-                        action = "Partially fulfilled Ã‚Â· Remaining items to release";
-                    else if (request.Status_name == "For Procurement")
-                        action = "For Procurement Ã‚Â· Waiting for missing stock";
-                    else
-                        action = "Approved Ã‚Â· Awaiting stock reservation";
+                    string action = request.Status_name == "Reserved" ? "Ready to release" :
+                        request.Status_name == "Partially Fulfilled" ? "Remaining items to release" :
+                        request.Status_name == "For Procurement" ? "Waiting for missing stock" : "Awaiting stock reservation";
 
                     var button = new Button
                     {
                         Text = string.Empty,
-                        AccessibleName = request.Requisition_no + " Ã‚Â· " + request.Requestor_name + " Ã‚Â· " + action,
+                        AccessibleName = request.Requisition_no + " Â· " + request.Requestor_name + " Â· " + action,
                         Width = Math.Max(
                             120, flpInventoryRequests.ClientSize.Width - 24),
-                        Height = 110,
+                        Height = 132,
                         Margin = new Padding(0, 0, 0, 12),
                         Padding = new Padding(12),
                         FlatStyle = FlatStyle.Flat,
@@ -261,17 +296,7 @@ namespace Premier_System
                         Tag = request
                     };
 
-                    Color statusColor;
-                    if (request.Status_name == "Reserved")
-                        statusColor = PremierTheme.DarkAccent;
-                    else if (request.Status_name == "Partially Fulfilled")
-                        statusColor = PremierTheme.Accent;
-                    else if (request.Status_name == "For Procurement")
-                        statusColor = PremierTheme.DarkAccent;
-                    else
-                        statusColor = PremierTheme.Accent;
-
-                    // Draw only the status line in color; keep the card and identity neutral.
+                    PremierTheme.StyleButton(button);
                     button.Paint += (paintSender, paintArgs) =>
                     {
                         var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter
@@ -280,12 +305,12 @@ namespace Premier_System
                         TextRenderer.DrawText(paintArgs.Graphics, request.Requisition_no, button.Font,
                             new Rectangle(18, 16, textWidth, 24), button.ForeColor, flags);
                         TextRenderer.DrawText(paintArgs.Graphics,
-                            request.Requestor_name + " Ã‚Â· " + request.Department_name, button.Font,
+                            request.Requestor_name + " Â· " + request.Department_name, button.Font,
                             new Rectangle(18, 41, textWidth, 24), button.ForeColor, flags);
-                        using (var brush = new SolidBrush(statusColor))
-                            paintArgs.Graphics.FillEllipse(brush, 20, 77, 8, 8);
+                        PremierTheme.DrawBadge(paintArgs.Graphics, request.Status_name, button.Font,
+                            new Rectangle(14, 66, textWidth, 28));
                         TextRenderer.DrawText(paintArgs.Graphics, action, button.Font,
-                            new Rectangle(35, 68, Math.Max(1, textWidth - 17), 26), statusColor, flags);
+                            new Rectangle(18, 97, textWidth, 22), PremierTheme.Muted, flags);
                     };
                     button.FlatAppearance.BorderSize = 0;
                     button.Cursor = Cursors.Hand;
@@ -335,13 +360,17 @@ namespace Premier_System
                 {
                     var item = alerts[i];
                     bool empty = item.Available_qty <= 0;
-                    Color color = empty ? PremierTheme.DarkAccent : PremierTheme.Accent;
+                    Color color = empty ? PremierTheme.Danger : PremierTheme.Warning;
                     names[i].Text = item.Item_name;
                     quantities[i].Text = $"{item.Available_qty:N0} {item.Unit_of_measure} available";
                     quantities[i].ForeColor = color;
                     badges[i].Text = empty ? "Out of stock" : "Low stock";
                     badges[i].ForeColor = color;
-                    badges[i].BackColor = empty ? PremierTheme.SkyTint : PremierTheme.SelectionTint;
+                    Color fill, ink;
+                    PremierTheme.StatusColors(badges[i].Text, out fill, out ink);
+                    badges[i].BackColor = fill;
+                    badges[i].ForeColor = ink;
+                    PremierTheme.Round(badges[i], 6);
                     accents[i].BackColor = color;
                     rows[i].Visible = true;
                 }
@@ -364,14 +393,16 @@ namespace Premier_System
             int width = Math.Max(660, ClientSize.Width - 48 - (VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0));
             bool wide = width >= 1100;
             int half = (width - 16) / 2;
-            int left = wide ? width - 432 : width;
-            int height = Math.Max(430, ClientSize.Height - 334);
-            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? 302 + height : 606 + height);
-            pnlStockAlerts.SetBounds(0, 92, half, 190);
-            pnlRecentActivity.SetBounds(half + 16, 92, half, 190);
-            pnlItemsStock.SetBounds(0, wide ? 302 : 400, left, height);
-            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, 302, wide ? 416 : width, 82);
-            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 400 : 416 + height, wide ? 416 : width, wide ? height - 98 : 190);
+            int left = wide ? width - 372 : width;
+            int height = Math.Max(480, ClientSize.Height - 380);
+            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? 346 + height : 656 + height);
+            pnlStockAlerts.SetBounds(0, 82, half, 244);
+            pnlRecentActivity.SetBounds(half + 16, 82, half, 244);
+            pnlItemsStock.SetBounds(0, wide ? 346 : 438, left, height);
+            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, 346, wide ? 356 : width, 76);
+            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? 438 : 454 + height,
+                wide ? 356 : width, wide ? height - 92 : 202);
+
         }
 
         private void dgvItems_CellClick(
@@ -425,6 +456,7 @@ namespace Premier_System
             LoadItems();
             LoadInventoryRequests();
             LoadStockAlerts();
+            LoadRecentActivity();
         }
 
         /*----------------------------
