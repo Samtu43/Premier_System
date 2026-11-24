@@ -22,6 +22,7 @@ namespace Premier_System
         public RecentActivityForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
 
             cboActivityType.SelectedIndex = 0;
             cboDateRange.SelectedIndex = 0;
@@ -188,11 +189,8 @@ namespace Premier_System
                 // This procedure does not return remarks.
                 row.Cells["colActivityRemarks"].Value = "—";
 
-                Color color = activity.Movement_type == "RECEIPT"
-                    ? Color.FromArgb(36, 118, 70)
-                    : activity.Movement_type == "ISSUANCE"
-                        ? Color.FromArgb(40, 94, 163)
-                        : Color.FromArgb(145, 94, 0);
+                Color fill, color;
+                PremierTheme.StatusColors(GetActivityName(activity.Movement_type), out fill, out color);
 
                 row.Cells["colActivityType"].Style.ForeColor = color;
                 row.Cells["colActivityType"].Style.SelectionForeColor = color;
@@ -250,10 +248,7 @@ namespace Premier_System
             bool custom = cboDateRange.SelectedIndex == 4;
             dtpFrom.Enabled = custom;
             dtpTo.Enabled = custom;
-            lblActivityEmpty.Text = string.IsNullOrWhiteSpace(txtSearchActivity.Text)
-                && cboActivityType.SelectedIndex <= 0 && cboDateRange.SelectedIndex <= 0
-                ? "No inventory activity to display."
-                : "No activity matches these filters.";
+            ApplyFilters();
         }
 
         //________________________
