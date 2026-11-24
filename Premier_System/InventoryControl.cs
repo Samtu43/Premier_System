@@ -495,13 +495,19 @@ namespace Premier_System
                 var dates = new[] { lblActivity1Date, lblActivity2Date, lblActivity3Date };
                 for (int i = 0; i < 3; i++)
                 {
-                    alerts[i].SetBounds(px(20), px(54 + i * 44), pnlStockAlerts.Width - px(40), px(44));
+                    alerts[i].SetBounds(px(20), px(54 + i * 44), pnlStockAlerts.Width - px(40), px(36));
                     accents[i].SetBounds(0, px(8), px(3), px(28));
                     accents[i].Text = string.Empty;
-                    names[i].SetBounds(0, px(26), alerts[i].Width, px(20));
-                    int quantityLeft = Math.Max(px(132), alerts[i].Width / 3);
-                    quantities[i].SetBounds(quantityLeft, 0, alerts[i].Width - quantityLeft, px(24));
-                    badges[i].SetBounds(0, 0, px(112), px(24));
+                    int statusWidth = px(106);
+                    int quantityWidth = px(128);
+                    int statusLeft = alerts[i].Width - statusWidth;
+                    int quantityLeft = statusLeft - quantityWidth - px(12);
+                    names[i].SetBounds(0, px(4), Math.Max(px(64), quantityLeft - px(12)), px(26));
+                    names[i].AutoEllipsis = true;
+                    names[i].TextAlign = ContentAlignment.MiddleLeft;
+                    quantities[i].SetBounds(quantityLeft, px(4), quantityWidth, px(26));
+                    quantities[i].TextAlign = ContentAlignment.MiddleLeft;
+                    badges[i].SetBounds(statusLeft, px(4), statusWidth, px(26));
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
                     titles[i].SetBounds(0, 0, px(112), px(24));

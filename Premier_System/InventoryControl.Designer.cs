@@ -1199,6 +1199,27 @@ this.lblActivity3Summary.Font = new System.Drawing.Font("Segoe UI", 9F);
 this.lblActivity3Summary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 this.pnlActivity3.Controls.Add(this.lblActivity3Summary);
 this.lblStockAlert3Accent.Visible = false;
+this.pnlStockAlert1.Height = 36;
+this.lblStockAlert1Name.SetBounds(0, 4, 344, 26);
+this.lblStockAlert1Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert1Name.AutoEllipsis = true;
+this.lblStockAlert1Quantity.SetBounds(356, 4, 128, 26);
+this.lblStockAlert1Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert1Badge.SetBounds(496, 4, 106, 26);
+this.pnlStockAlert2.Height = 36;
+this.lblStockAlert2Name.SetBounds(0, 4, 344, 26);
+this.lblStockAlert2Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert2Name.AutoEllipsis = true;
+this.lblStockAlert2Quantity.SetBounds(356, 4, 128, 26);
+this.lblStockAlert2Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert2Badge.SetBounds(496, 4, 106, 26);
+this.pnlStockAlert3.Height = 36;
+this.lblStockAlert3Name.SetBounds(0, 4, 344, 26);
+this.lblStockAlert3Name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert3Name.AutoEllipsis = true;
+this.lblStockAlert3Quantity.SetBounds(356, 4, 128, 26);
+this.lblStockAlert3Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblStockAlert3Badge.SetBounds(496, 4, 106, 26);
 this.ResumeLayout(false);
 
         }
