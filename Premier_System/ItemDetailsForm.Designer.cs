@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ItemDetailsForm
     {
@@ -590,7 +590,11 @@ this.btnRequestReplenishment.FlatAppearance.MouseDownBackColor = System.Drawing.
             this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
             this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
 
-            this.ResumeLayout(false);
+            this.btnEditItem.Click += new System.EventHandler(this.EditItem_Click);
+this.btnAdjustStock.Click += new System.EventHandler(this.AdjustStock_Click);
+this.btnDeactivate.Click += new System.EventHandler(this.DeactivateItem_Click);
+this.lnkStockHistory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.StockHistory_LinkClicked);
+this.ResumeLayout(false);
 
         }
         #endregion
