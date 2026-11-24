@@ -64,12 +64,12 @@ namespace Premier_System
             this.dgvCategories.Columns.Add(this.colCategoryId);
             this.colCategoryName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategoryName.Name = "colCategoryName";
-            this.colCategoryName.HeaderText = "Category name";
+            this.colCategoryName.HeaderText = "CATEGORY NAME";
             this.colCategoryName.FillWeight = 250F;
             this.dgvCategories.Columns.Add(this.colCategoryName);
             this.colCategoryStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategoryStatus.Name = "colCategoryStatus";
-            this.colCategoryStatus.HeaderText = "Status";
+            this.colCategoryStatus.HeaderText = "STATUS";
             this.colCategoryStatus.FillWeight = 100F;
             this.dgvCategories.Columns.Add(this.colCategoryStatus);
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
@@ -218,6 +218,28 @@ this.dgvCategories.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.Fr
 this.dgvCategories.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvCategories.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.txtSearchCategories.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvCategories.RowTemplate.Height = 34;
+            this.lblCategoriesEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblEditorTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblEditorTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblCategoryName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtCategoryName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblCategoryEditorHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCategoryEditorHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCategoryEditorHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
         }
