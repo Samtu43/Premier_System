@@ -72,6 +72,7 @@
             this.lblNeedsAttentionEmpty = new System.Windows.Forms.Label();
             this.lblNeedsAttentionHint = new System.Windows.Forms.Label();
             this.flpInventoryRequests = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnInventoryRequestsViewAll = new System.Windows.Forms.Button();
             this.pnlInventoryCanvas.SuspendLayout();
             this.pnlStockAlerts.SuspendLayout();
             this.pnlStockAlert1.SuspendLayout();
@@ -416,6 +417,7 @@
             this.pnlRecentActivity.Name = "pnlRecentActivity";
             this.pnlRecentActivity.Size = new System.Drawing.Size(668, 190);
             this.pnlRecentActivity.TabIndex = 4;
+            this.pnlRecentActivity.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlRecentActivity_Paint);
             // 
             // lblRecentActivityTitle
             // 
@@ -427,6 +429,7 @@
             this.lblRecentActivityTitle.TabIndex = 0;
             this.lblRecentActivityTitle.Text = "Recent activity";
             this.lblRecentActivityTitle.UseMnemonic = false;
+            this.lblRecentActivityTitle.Click += new System.EventHandler(this.lblRecentActivityTitle_Click);
             // 
             // lblRecentActivityEmpty
             // 
@@ -440,6 +443,7 @@
             this.lblRecentActivityEmpty.TabIndex = 1;
             this.lblRecentActivityEmpty.Text = "No recent activity";
             this.lblRecentActivityEmpty.UseMnemonic = false;
+            this.lblRecentActivityEmpty.Click += new System.EventHandler(this.lblRecentActivityEmpty_Click);
             // 
             // lblRecentActivityHint
             // 
@@ -453,6 +457,7 @@
             this.lblRecentActivityHint.TabIndex = 2;
             this.lblRecentActivityHint.Text = "Receipts, releases, and adjustments will appear here.";
             this.lblRecentActivityHint.UseMnemonic = false;
+            this.lblRecentActivityHint.Click += new System.EventHandler(this.lblRecentActivityHint_Click);
             // 
             // btnRecentActivityViewAll
             // 
@@ -519,6 +524,23 @@
             this.btnAddItem.UseVisualStyleBackColor = false;
             this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
             this.btnAddItem.Resize += new System.EventHandler(this.ActionButton_Resize);
+            // 
+            // btnManageCategories
+            // 
+            this.btnManageCategories.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnManageCategories.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnManageCategories.FlatAppearance.BorderSize = 0;
+            this.btnManageCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnManageCategories.ForeColor = System.Drawing.Color.White;
+            this.btnManageCategories.Location = new System.Drawing.Point(588, 15);
+            this.btnManageCategories.Name = "btnManageCategories";
+            this.btnManageCategories.Size = new System.Drawing.Size(182, 38);
+            this.btnManageCategories.TabIndex = 2;
+            this.btnManageCategories.Text = "Manage Categories";
+            this.btnManageCategories.UseVisualStyleBackColor = false;
+            this.btnManageCategories.Click += new System.EventHandler(this.btnManageCategories_Click);
+            this.btnManageCategories.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // lblSearchItems
             // 
@@ -781,9 +803,6 @@
             this.btnReceiveItems.UseVisualStyleBackColor = false;
             this.btnReceiveItems.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
-            // btnReleaseItems
-            // 
-            // 
             // btnInventoryRecords
             // 
             this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
@@ -807,6 +826,7 @@
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionEmpty);
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionHint);
             this.pnlNeedsAttention.Controls.Add(this.flpInventoryRequests);
+            this.pnlNeedsAttention.Controls.Add(this.btnInventoryRequestsViewAll);
             this.pnlNeedsAttention.Location = new System.Drawing.Point(936, 400);
             this.pnlNeedsAttention.Name = "pnlNeedsAttention";
             this.pnlNeedsAttention.Size = new System.Drawing.Size(416, 418);
@@ -865,33 +885,23 @@
             this.flpInventoryRequests.TabIndex = 3;
             this.flpInventoryRequests.WrapContents = false;
             // 
+            // btnInventoryRequestsViewAll
+            // 
+            this.btnInventoryRequestsViewAll.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.White;
+            this.btnInventoryRequestsViewAll.FlatAppearance.BorderSize = 0;
+            this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnInventoryRequestsViewAll.Location = new System.Drawing.Point(308, 15);
+            this.btnInventoryRequestsViewAll.Name = "btnInventoryRequestsViewAll";
+            this.btnInventoryRequestsViewAll.Size = new System.Drawing.Size(86, 34);
+            this.btnInventoryRequestsViewAll.TabIndex = 4;
+            this.btnInventoryRequestsViewAll.Text = "View all";
+            this.btnInventoryRequestsViewAll.UseVisualStyleBackColor = false;
+            this.btnInventoryRequestsViewAll.Click += new System.EventHandler(this.btnInventoryRequestsViewAll_Click);
+            // 
             // InventoryControl
             // 
-            this.btnManageCategories.Name = "btnManageCategories";
-            this.btnManageCategories.Text = "Manage Categories";
-            this.btnManageCategories.Location = new System.Drawing.Point(588, 15);
-            this.btnManageCategories.Size = new System.Drawing.Size(182, 38);
-            this.btnManageCategories.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnManageCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnManageCategories.FlatAppearance.BorderSize = 0;
-            this.btnManageCategories.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
-            this.btnManageCategories.ForeColor = System.Drawing.Color.White;
-            this.btnManageCategories.UseVisualStyleBackColor = false;
-            this.btnManageCategories.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnManageCategories.Resize += new System.EventHandler(this.ActionButton_Resize);
-            this.btnManageCategories.Click += new System.EventHandler(this.btnManageCategories_Click);
-            this.btnInventoryRequestsViewAll = new System.Windows.Forms.Button();
-            this.btnInventoryRequestsViewAll.Name = "btnInventoryRequestsViewAll";
-            this.btnInventoryRequestsViewAll.Text = "View all";
-            this.btnInventoryRequestsViewAll.Location = new System.Drawing.Point(308, 15);
-            this.btnInventoryRequestsViewAll.Size = new System.Drawing.Size(86, 34);
-            this.btnInventoryRequestsViewAll.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInventoryRequestsViewAll.FlatAppearance.BorderSize = 0;
-            this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.White;
-            this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(43, 83, 125);
-            this.btnInventoryRequestsViewAll.Click += new System.EventHandler(this.btnInventoryRequestsViewAll_Click);
-            this.pnlNeedsAttention.Controls.Add(this.btnInventoryRequestsViewAll);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;

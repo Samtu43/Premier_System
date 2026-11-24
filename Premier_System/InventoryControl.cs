@@ -29,7 +29,9 @@ namespace Premier_System
 
         }
 
-
+        //------------------------
+        // LOAD
+        //-------------------------
 
         private void InventoryControl_Load(object sender, EventArgs e)
         {
@@ -86,6 +88,7 @@ namespace Premier_System
                     MessageBoxIcon.Warning);
             }
         }
+
 
 
         // Stock status is a display value; no database column or stock update is needed.
@@ -393,6 +396,26 @@ namespace Premier_System
         
 
         private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void pnlRecentActivity_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblRecentActivityEmpty_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblRecentActivityTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblRecentActivityHint_Click(object sender, EventArgs e)
         {
 
         }
