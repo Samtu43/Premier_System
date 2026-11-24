@@ -90,6 +90,85 @@ namespace Premier_System
             }
         }
 
+        //________________________
+        // LOAD RECENT ACTIVITY
+        //________________________
+
+        private void LoadRecentActivity()
+        {
+            try
+            {
+                using (var context = new premier_dbDataContext(
+                    Properties.Settings.Default.PremierDBConnectionString))
+                {
+                    context.CommandTimeout = 15;
+
+                    var activities = context.Usp_inventory_movement_get(
+                            null, null, null, null)
+                        .Take(3)
+                        .ToList();
+
+                    lblRecentActivityEmpty.AutoSize = false;
+                    lblRecentActivityEmpty.Height = 78;
+
+                    lblRecentActivityHint.Top =
+                        lblRecentActivityEmpty.Bottom + 4;
+                    lblRecentActivityHint.Height = 24;
+
+                    if (activities.Count == 0)
+                    {
+                        lblRecentActivityEmpty.Text = "No recent activity";
+                        lblRecentActivityHint.Text =
+                            "Receipts, releases, and adjustments will appear here.";
+                        return;
+                    }
+
+                    lblRecentActivityEmpty.Text = string.Join(
+                        Environment.NewLine,
+                        activities.Select(activity =>
+                        {
+                            string action;
+
+                            switch (activity.Movement_type)
+                            {
+                                case "RECEIPT":
+                                    action = "Received";
+                                    break;
+
+                                case "ISSUANCE":
+                                    action = "Released";
+                                    break;
+
+                                default:
+                                    action = "Adjusted";
+                                    break;
+                            }
+
+                            string quantity = activity.Quantity_change.HasValue
+                                ? Math.Abs((long)activity.Quantity_change.Value)
+                                    .ToString("N0")
+                                : "—";
+
+                            string date = activity.Movement_date.HasValue
+                                ? activity.Movement_date.Value
+                                    .ToString("dd MMM, HH:mm")
+                                : "—";
+
+                            return $"{action} {quantity} · {activity.Item_name} · {date}";
+                        }));
+
+                    lblRecentActivityHint.Text =
+                        "Latest stock movements · View all for details";
+                }
+            }
+            catch (SqlException)
+            {
+                lblRecentActivityEmpty.Text = "Unable to load recent activity";
+                lblRecentActivityHint.Text =
+                    "Check your database connection and reopen Inventory.";
+            }
+        }
+
 
         // Stock status is a display value; no database column or stock update is needed.
         private void dgvItems_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
