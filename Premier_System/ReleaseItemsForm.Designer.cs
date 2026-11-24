@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ReleaseItemsForm
     {
@@ -57,7 +57,12 @@ namespace Premier_System
             this.pnlReleaseDetails.SuspendLayout();
             this.pnlRequestSummary.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReleaseItems)).BeginInit();
-            this.SuspendLayout();
+            this.pnlQuantityEditor = new System.Windows.Forms.Panel();
+this.lblQuantityItem = new System.Windows.Forms.Label();
+this.lblQuantityCaption = new System.Windows.Forms.Label();
+this.numItemQuantity = new System.Windows.Forms.NumericUpDown();
+this.btnSetQuantity = new Premier_System.PremierButton();
+this.SuspendLayout();
             // 
             // pnlRequestList
             // 
@@ -629,7 +634,29 @@ this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.lblReleaseResult.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
             this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
 
-            this.ResumeLayout(false);
+            this.dgvReleaseItems.ReadOnly = true;
+this.dgvReleaseItems.MultiSelect = false;
+this.dgvReleaseItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+this.pnlQuantityEditor.Name = "pnlQuantityEditor";
+this.pnlQuantityEditor.SetBounds(28, 396, 864, 82);
+this.pnlQuantityEditor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityItem.SetBounds(0, 0, 820, 22);
+this.lblQuantityItem.Text = "Select an item to set its quantity.";
+this.lblQuantityItem.AutoEllipsis = true;
+this.lblQuantityItem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityCaption.SetBounds(0, 30, 130, 24);
+this.lblQuantityCaption.Text = "Release now";
+this.numItemQuantity.SetBounds(140, 29, 130, 26);
+this.numItemQuantity.Maximum = 2147483647M;
+this.btnSetQuantity.SetBounds(290, 26, 150, 34);
+this.btnSetQuantity.Text = "Set Quantity";
+this.btnSetQuantity.Enabled = false;
+this.btnSetQuantity.Click += new System.EventHandler(this.SetItemQuantity_Click);
+this.dgvReleaseItems.SelectionChanged += new System.EventHandler(this.QuantitySelectionChanged);
+this.pnlQuantityEditor.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblQuantityItem, this.lblQuantityCaption, this.numItemQuantity, this.btnSetQuantity });
+this.pnlReleaseDetails.Controls.Add(this.pnlQuantityEditor);
+this.dgvReleaseItems.Height = 125;
+this.ResumeLayout(false);
 
         }
         #endregion
@@ -672,5 +699,9 @@ this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.Button btnPrintIssuanceSlip;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnConfirmRelease;
+private System.Windows.Forms.Panel pnlQuantityEditor;
+private System.Windows.Forms.Label lblQuantityItem, lblQuantityCaption;
+private System.Windows.Forms.NumericUpDown numItemQuantity;
+private System.Windows.Forms.Button btnSetQuantity;
     }
 }

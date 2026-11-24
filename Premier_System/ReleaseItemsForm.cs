@@ -120,7 +120,7 @@ namespace Premier_System
 
                     dgvReleaseItems.DataSource = releaseLines;
 
-                    dgvReleaseItems.ReadOnly = false;
+                    dgvReleaseItems.ReadOnly = true;
 
                     foreach (DataGridViewColumn column in dgvReleaseItems.Columns)
                         column.ReadOnly = true;
@@ -130,7 +130,7 @@ namespace Premier_System
                     bool canIssue = ready && user != null &&
                         (user.Role == "Warehouse" || user.Role == "Admin");
 
-                    colReleaseIssueNow.ReadOnly = !canIssue;
+                    colReleaseIssueNow.ReadOnly = true;
                     colReleaseIssueNow.Visible = ready;
                     colReleaseApproved.Visible = !ready;
                     colReleaseShortage.Visible = !ready;
@@ -149,6 +149,7 @@ namespace Premier_System
                         .Any(row => row.Field<int>("Reserved") > 0);
 
                     btnConfirmRelease.Enabled = canIssue && hasReservation;
+                    QuantitySelectionChanged(this, EventArgs.Empty);
 
                     lblReleaseStatus.Text = !ready
                         ? request.Status_name == "For Procurement"
@@ -178,6 +179,12 @@ namespace Premier_System
 
         private void btnConfirmRelease_Click(object sender, EventArgs e)
         {
+            if (QuantityEditorHasPendingChanges())
+            {
+                MessageBox.Show(this, "Click Set Quantity or Set Quantities to apply the entered values before continuing.");
+                return;
+            }
+
             if (releaseSaved || !SelectedRequisitionId.HasValue ||
                 releaseLines == null)
                 return;
@@ -251,6 +258,7 @@ namespace Premier_System
                     ).Single();
 
                     releaseSaved = true;
+                    pnlQuantityEditor.Visible = false;
 
                     lblReleaseResult.Text =
                         "Release saved · " + result.Issuance_number;
@@ -358,6 +366,41 @@ namespace Premier_System
         private void btnClose_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void QuantitySelectionChanged(object sender, EventArgs e)
+        {
+            if (numItemQuantity == null) return;
+            var row = dgvReleaseItems.CurrentRow;
+            bool usable = row != null && !row.IsNewRow;
+            btnSetQuantity.Enabled = usable;
+            numItemQuantity.Enabled = usable;
+            if (!usable) { lblQuantityItem.Text = "Select an item to set its quantity."; return; }
+            lblQuantityItem.Text = "Selected item: " + Convert.ToString(row.Cells["colReleaseItem"].Value);
+            numItemQuantity.Maximum = int.MaxValue;
+            bool canSet = !releaseSaved && btnConfirmRelease.Enabled && colReleaseIssueNow.Visible;
+            btnSetQuantity.Enabled = canSet;
+            numItemQuantity.Enabled = canSet;
+            pnlQuantityEditor.Visible = colReleaseIssueNow.Visible && !releaseSaved;
+            numItemQuantity.Maximum = Math.Max(0, Convert.ToDecimal(row.Cells["colReleaseReserved"].Value ?? 0));
+            numItemQuantity.Value = Math.Max(0, Math.Min(numItemQuantity.Maximum, Convert.ToDecimal(row.Cells["colReleaseIssueNow"].Value ?? 0)));
+        }
+
+        private void SetItemQuantity_Click(object sender, EventArgs e)
+        {
+            var row = dgvReleaseItems.CurrentRow;
+            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return;
+            if (!ValidateChildren()) return;
+            row.Cells["colReleaseIssueNow"].Value = (int)numItemQuantity.Value;
+            dgvReleaseItems.EndEdit();
+            if (dgvReleaseItems.DataSource != null) BindingContext[dgvReleaseItems.DataSource].EndCurrentEdit();
+        }
+
+        private bool QuantityEditorHasPendingChanges()
+        {
+            var row = dgvReleaseItems.CurrentRow;
+            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return false;
+            return numItemQuantity.Value != Convert.ToDecimal(row.Cells["colReleaseIssueNow"].Value ?? 0);
         }
     }
 }
