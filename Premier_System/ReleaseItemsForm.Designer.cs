@@ -158,7 +158,7 @@ namespace Premier_System
             // colRequestNumber
             // 
             this.colRequestNumber.FillWeight = 140F;
-            this.colRequestNumber.HeaderText = "RF number";
+            this.colRequestNumber.HeaderText = "RF NUMBER";
             this.colRequestNumber.Name = "colRequestNumber";
             this.colRequestNumber.ReadOnly = true;
             this.colRequestNumber.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -166,7 +166,7 @@ namespace Premier_System
             // colRequestor
             // 
             this.colRequestor.FillWeight = 180F;
-            this.colRequestor.HeaderText = "Requestor";
+            this.colRequestor.HeaderText = "REQUESTOR";
             this.colRequestor.Name = "colRequestor";
             this.colRequestor.ReadOnly = true;
             this.colRequestor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -174,7 +174,7 @@ namespace Premier_System
             // colDepartment
             // 
             this.colDepartment.FillWeight = 160F;
-            this.colDepartment.HeaderText = "Department";
+            this.colDepartment.HeaderText = "DEPARTMENT";
             this.colDepartment.Name = "colDepartment";
             this.colDepartment.ReadOnly = true;
             this.colDepartment.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -182,7 +182,7 @@ namespace Premier_System
             // colRequestStatus
             // 
             this.colRequestStatus.FillWeight = 175F;
-            this.colRequestStatus.HeaderText = "Status";
+            this.colRequestStatus.HeaderText = "STATUS";
             this.colRequestStatus.Name = "colRequestStatus";
             this.colRequestStatus.ReadOnly = true;
             this.colRequestStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -363,14 +363,14 @@ namespace Premier_System
             // colReleaseItem
             // 
             this.colReleaseItem.FillWeight = 300F;
-            this.colReleaseItem.HeaderText = "Item";
+            this.colReleaseItem.HeaderText = "ITEM";
             this.colReleaseItem.Name = "colReleaseItem";
             this.colReleaseItem.ReadOnly = true;
             this.colReleaseItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colReleaseUnit
             // 
-            this.colReleaseUnit.HeaderText = "Unit";
+            this.colReleaseUnit.HeaderText = "UNIT";
             this.colReleaseUnit.Name = "colReleaseUnit";
             this.colReleaseUnit.ReadOnly = true;
             this.colReleaseUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -378,7 +378,7 @@ namespace Premier_System
             // colReleaseReserved
             // 
             this.colReleaseReserved.FillWeight = 130F;
-            this.colReleaseReserved.HeaderText = "Reserved";
+            this.colReleaseReserved.HeaderText = "RESERVED";
             this.colReleaseReserved.Name = "colReleaseReserved";
             this.colReleaseReserved.ReadOnly = true;
             this.colReleaseReserved.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -386,21 +386,21 @@ namespace Premier_System
             // colReleaseIssueNow
             // 
             this.colReleaseIssueNow.FillWeight = 150F;
-            this.colReleaseIssueNow.HeaderText = "Release now";
+            this.colReleaseIssueNow.HeaderText = "RELEASE NOW";
             this.colReleaseIssueNow.Name = "colReleaseIssueNow";
             this.colReleaseIssueNow.ReadOnly = true;
             this.colReleaseIssueNow.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colReleaseApproved
             // 
-            this.colReleaseApproved.HeaderText = "Approved";
+            this.colReleaseApproved.HeaderText = "APPROVED";
             this.colReleaseApproved.Name = "colReleaseApproved";
             this.colReleaseApproved.ReadOnly = true;
             this.colReleaseApproved.Visible = false;
             // 
             // colReleaseShortage
             // 
-            this.colReleaseShortage.HeaderText = "Shortage";
+            this.colReleaseShortage.HeaderText = "SHORTAGE";
             this.colReleaseShortage.Name = "colReleaseShortage";
             this.colReleaseShortage.ReadOnly = true;
             this.colReleaseShortage.Visible = false;
@@ -594,6 +594,41 @@ this.dgvReleaseItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.
 this.dgvReleaseItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvReleaseItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.pnlRequestList.BackColor = System.Drawing.Color.White;
+            this.lblListTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblListSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblListSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblListSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblSearchCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtSearchRequests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvRequests.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvRequests.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvRequests.RowTemplate.Height = 34;
+            this.lblRequestsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestsHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRequestsHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.pnlReleaseDetails.BackColor = System.Drawing.Color.White;
+            this.lblDetailsTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblDetailsTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedRequest.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlRequestSummary.BackColor = System.Drawing.Color.White;
+            this.lblDepartment.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestStatus.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblApprovedBy.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblPurpose.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvReleaseItems.RowTemplate.Height = 34;
+            this.lblReleaseItemsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReleaseStatus.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRemarks.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtReleaseRemarks.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblIssuedBy.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReleaseResult.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
 
         }

@@ -10,7 +10,7 @@ namespace Premier_System
 {
     public partial class ReleaseItemsForm : Form
     {
-        // Database loading, issuance and printing are not implemented here yet.
+        // Selected request details retain the existing database and issuance workflow.
         public int? SelectedRequisitionId { get; private set; }
         private DataTable releaseLines;
         private bool releaseSaved;
@@ -57,7 +57,13 @@ namespace Premier_System
                         request.Requisition_no + " · " + request.Requestor_name;
 
                     lblDepartment.Text = "Department: " + request.Department_name;
-                    lblRequestStatus.Text = "Status: " + request.Status_name;
+                    lblRequestStatus.Text = request.Status_name;
+                    Color statusFill, statusInk;
+                    PremierTheme.StatusColors(request.Status_name, out statusFill, out statusInk);
+                    lblRequestStatus.BackColor = statusFill;
+                    lblRequestStatus.ForeColor = statusInk;
+                    lblRequestStatus.TextAlign = ContentAlignment.MiddleCenter;
+                    PremierTheme.Round(lblRequestStatus, 6);
                     lblPurpose.Text = "Purpose: " + request.Purpose;
                     lblDetailsTitle.Text = ready ? "Release items" : "Request details";
 
@@ -286,7 +292,13 @@ namespace Premier_System
             Text = ready ? "Release Items" : "Request Details";
             lblSelectedRequest.Text = request.Requisition_no + " · " + request.Requestor_name;
             lblDepartment.Text = "Department: " + request.Department_name;
-            lblRequestStatus.Text = "Status: " + request.Status_name;
+            lblRequestStatus.Text = request.Status_name;
+                    Color statusFill, statusInk;
+                    PremierTheme.StatusColors(request.Status_name, out statusFill, out statusInk);
+                    lblRequestStatus.BackColor = statusFill;
+                    lblRequestStatus.ForeColor = statusInk;
+                    lblRequestStatus.TextAlign = ContentAlignment.MiddleCenter;
+                    PremierTheme.Round(lblRequestStatus, 6);
             lblPurpose.Text = "Purpose: " + request.Purpose;
             lblApprovedBy.Text = "Approved by: Not loaded";
             lblReleaseStatus.Text = ready ? "Reserved items can be released after their details are loaded."
