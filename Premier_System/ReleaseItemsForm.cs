@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -18,6 +18,7 @@ namespace Premier_System
         public ReleaseItemsForm()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(dgvRequests);
             PremierTheme.Apply(this);
             btnPrintIssuanceSlip.Visible = false;
             pnlReleaseDetails.Visible = false;

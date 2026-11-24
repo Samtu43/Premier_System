@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -14,6 +14,7 @@ namespace Premier_System
         public DeliveryControl()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(grid);
             PremierTheme.ApplyPalette(this);
             receiving.Click += (sender, e) => LoadDeliveries();
             replacements.Click += (sender, e) => LoadReplacements();
