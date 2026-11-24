@@ -48,8 +48,8 @@ namespace Premier_System
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.txtAddress = new System.Windows.Forms.TextBox();
             this.chkIsActive = new System.Windows.Forms.CheckBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new Premier_System.PremierButton();
+            this.btnCancel = new Premier_System.PremierButton();
             this.headerPanel.SuspendLayout();
             this.grpSupplier.SuspendLayout();
             this.SuspendLayout();
