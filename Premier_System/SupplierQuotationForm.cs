@@ -16,6 +16,7 @@ namespace Premier_System
             PremierTheme.Apply(this);
             ConfigureQuotationNumberControl();
             validUntilPicker.Value = DateTime.Today.AddDays(30);
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
             LoadPurchaseRequests();
             LoadSuppliers();
             LoadRequestItems();
