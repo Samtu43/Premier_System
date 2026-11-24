@@ -30,14 +30,14 @@ namespace Premier_System
         {
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblWorkspace = new System.Windows.Forms.Label();
-            this.btnPurchaseRequest = new System.Windows.Forms.Button();
-            this.btnPurchaseOrders = new System.Windows.Forms.Button();
-            this.btnSupplierQuotations = new System.Windows.Forms.Button();
-            this.btnSupplier = new System.Windows.Forms.Button();
+            this.btnPurchaseRequest = new Premier_System.PremierButton();
+            this.btnPurchaseOrders = new Premier_System.PremierButton();
+            this.btnSupplierQuotations = new Premier_System.PremierButton();
+            this.btnSupplier = new Premier_System.PremierButton();
             this.pnlWorkspace = new System.Windows.Forms.Panel();
             this.lblSectionTitle = new System.Windows.Forms.Label();
             this.lblSectionDescription = new System.Windows.Forms.Label();
-            this.btnAddRecord = new System.Windows.Forms.Button();
+            this.btnAddRecord = new Premier_System.PremierButton();
             this.dgvRecords = new System.Windows.Forms.DataGridView();
             this.pnlWorkspace.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecords)).BeginInit();

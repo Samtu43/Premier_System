@@ -50,8 +50,8 @@ namespace Premier_System
             this.approvalLabel = new System.Windows.Forms.Label();
             this.remarksLabel = new System.Windows.Forms.Label();
             this.remarks = new System.Windows.Forms.TextBox();
-            this.cancelButton = new System.Windows.Forms.Button();
-            this.saveButton = new System.Windows.Forms.Button();
+            this.cancelButton = new Premier_System.PremierButton();
+            this.saveButton = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)(this.estimatedUnitPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.quantity)).BeginInit();
             this.SuspendLayout();
