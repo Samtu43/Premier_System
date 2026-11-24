@@ -374,9 +374,9 @@ namespace Premier_System
             {
                 var input = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical };
                 input.SetBounds(12, 12, 406, 82);
-                var ok = new Button { Text = "Return for Revision", DialogResult = DialogResult.OK };
+                var ok = new PremierButton { Text = "Return for Revision", DialogResult = DialogResult.OK };
                 ok.SetBounds(278, 108, 140, 30);
-                var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel };
+                var cancel = new PremierButton { Text = "Cancel", DialogResult = DialogResult.Cancel };
                 cancel.SetBounds(190, 108, 78, 30);
                 dialog.Controls.AddRange(new Control[] { input, ok, cancel });
                 PremierTheme.ApplyPalette(dialog);

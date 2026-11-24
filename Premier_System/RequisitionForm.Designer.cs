@@ -29,7 +29,7 @@ namespace Premier_System
         private void InitializeComponent()
         {
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnPrint = new Premier_System.PremierButton();
             this.pnlDetails = new System.Windows.Forms.Panel();
             this.txtRequestor = new System.Windows.Forms.TextBox();
             this.txtPurpose = new System.Windows.Forms.TextBox();
@@ -43,19 +43,19 @@ namespace Premier_System
             this.lblRequisitionNo = new System.Windows.Forms.Label();
             this.lblRequestDetails = new System.Windows.Forms.Label();
             this.lblFormTitle = new System.Windows.Forms.Label();
-            this.btnCancelRequisition = new System.Windows.Forms.Button();
+            this.btnCancelRequisition = new Premier_System.PremierButton();
             this.txtQuantity = new System.Windows.Forms.TextBox();
             this.lblItemsRequested = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.dgvItems = new System.Windows.Forms.DataGridView();
-            this.btnRemoveItem = new System.Windows.Forms.Button();
-            this.btnAddItem = new System.Windows.Forms.Button();
+            this.btnRemoveItem = new Premier_System.PremierButton();
+            this.btnAddItem = new Premier_System.PremierButton();
             this.cboItem = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.btnSubmit = new System.Windows.Forms.Button();
-            this.btnResubmit = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnSubmit = new Premier_System.PremierButton();
+            this.btnResubmit = new Premier_System.PremierButton();
+            this.btnClose = new Premier_System.PremierButton();
             this.label13 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
