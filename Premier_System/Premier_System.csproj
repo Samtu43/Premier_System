@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="PremierTheme.cs" />
+    <Compile Include="PremierButton.cs"><SubType>Component</SubType></Compile>
     <Compile Include="dashboard.cs">
       <SubType>Form</SubType>
     </Compile>
