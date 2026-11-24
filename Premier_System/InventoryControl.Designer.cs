@@ -468,6 +468,7 @@
             this.btnRecentActivityViewAll.TabIndex = 3;
             this.btnRecentActivityViewAll.Text = "View all";
             this.btnRecentActivityViewAll.UseVisualStyleBackColor = false;
+            this.btnRecentActivityViewAll.Click += new System.EventHandler(this.btnRecentActivityViewAll_Click);
             this.btnRecentActivityViewAll.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // pnlItemsStock

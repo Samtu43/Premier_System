@@ -375,6 +375,14 @@ namespace Premier_System
             }
         }
 
+        private void btnRecentActivityViewAll_Click(object sender, EventArgs e)
+        {
+            using (var form = new RecentActivityForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void btnInventoryRequestsViewAll_Click(object sender, EventArgs e)
         {
             using (var form = new ReleaseItemsForm())
