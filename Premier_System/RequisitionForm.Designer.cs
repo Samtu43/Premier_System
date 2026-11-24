@@ -524,6 +524,34 @@ this.dataGridView1.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.Fr
 this.dataGridView1.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.pnlDetails.BackColor = System.Drawing.Color.White;
+            this.txtRequestor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPurpose.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblPurpose.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblDepartment.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtRequestDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRequisitionNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblRequestor.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestDate.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequisitionNo.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestDetails.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txtQuantity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblItemsRequested.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvItems.RowTemplate.Height = 34;
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.label13.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dataGridView1.RowTemplate.Height = 34;
+            this.panel2.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
 
