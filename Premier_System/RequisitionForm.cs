@@ -36,6 +36,7 @@ namespace Premier_System
             PremierTheme.Apply(this);
             BuildResponsiveLayout();
             ApplyDashboardStyle();
+            PremierTheme.ApplyPalette(this);
             if (!(System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime)) InitializeBackend();
             if (requisitionId > 0) lblFormTitle.Text = "Requisition Details";
         }

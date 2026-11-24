@@ -96,7 +96,8 @@ namespace Premier_System
             string text = button.Text.ToLowerInvariant();
             bool primary = text.Contains("save") || text.Contains("submit") ||
                 text.Contains("confirm") || text.StartsWith("+") ||
-                text == "sign in" || text == "receive";
+                text == "sign in" || text == "receive" || text.StartsWith("create") ||
+                text == "add item" || text == "add category" || text == "request replenishment";
             button.FlatStyle = FlatStyle.Flat;
             button.UseVisualStyleBackColor = false;
             button.BackColor = primary ? Accent : Surface;
