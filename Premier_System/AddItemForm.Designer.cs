@@ -24,8 +24,8 @@ namespace Premier_System
             this.lblReorderHint = new System.Windows.Forms.Label();
             this.lblStockNotice = new System.Windows.Forms.Label();
             this.lblRequiredFields = new System.Windows.Forms.Label();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnSaveItem = new System.Windows.Forms.Button();
+            this.btnCancel = new Premier_System.PremierButton();
+            this.btnSaveItem = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)(this.numReorderPoint)).BeginInit();
             this.SuspendLayout();
             // 

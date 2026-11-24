@@ -111,7 +111,7 @@ namespace Premier_System
             this.lblCategoryEditorHint.Text = "New categories are active by default.";
             this.lblCategoryEditorHint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblCategoryEditorHint);
-            this.btnAddCategory = new System.Windows.Forms.Button();
+            this.btnAddCategory = new Premier_System.PremierButton();
             this.btnAddCategory.Name = "btnAddCategory";
             this.btnAddCategory.Location = new System.Drawing.Point(28, 548);
             this.btnAddCategory.Size = new System.Drawing.Size(156, 38);
@@ -121,7 +121,7 @@ namespace Premier_System
             this.btnAddCategory.ForeColor = System.Drawing.Color.White;
             this.btnAddCategory.Enabled = false;
             this.Controls.Add(this.btnAddCategory);
-            this.btnSaveChanges = new System.Windows.Forms.Button();
+            this.btnSaveChanges = new Premier_System.PremierButton();
             this.btnSaveChanges.Name = "btnSaveChanges";
             this.btnSaveChanges.Location = new System.Drawing.Point(198, 548);
             this.btnSaveChanges.Size = new System.Drawing.Size(156, 38);
@@ -131,7 +131,7 @@ namespace Premier_System
             this.btnSaveChanges.ForeColor = System.Drawing.Color.White;
             this.btnSaveChanges.Enabled = false;
             this.Controls.Add(this.btnSaveChanges);
-            this.btnDeactivateCategory = new System.Windows.Forms.Button();
+            this.btnDeactivateCategory = new Premier_System.PremierButton();
             this.btnDeactivateCategory.Name = "btnDeactivateCategory";
             this.btnDeactivateCategory.Location = new System.Drawing.Point(368, 548);
             this.btnDeactivateCategory.Size = new System.Drawing.Size(174, 38);
@@ -141,7 +141,7 @@ namespace Premier_System
             this.btnDeactivateCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnDeactivateCategory.Enabled = false;
             this.Controls.Add(this.btnDeactivateCategory);
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
             this.btnClose.Name = "btnClose";
             this.btnClose.Location = new System.Drawing.Point(576, 548);
             this.btnClose.Size = new System.Drawing.Size(156, 38);
