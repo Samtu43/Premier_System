@@ -1153,7 +1153,17 @@ this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.lblStockAlert3Quantity.Location = new System.Drawing.Point(32, 22);
             this.lblStockAlertsHint.Top = 214;
             this.lblStockAlertsHint.Height = 24;
-            this.ResumeLayout(false);
+            this.txtSearchItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+this.lblActivity1Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblStockAlert1Quantity.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblStockAlert1Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblActivity2Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblStockAlert2Quantity.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblStockAlert2Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.lblActivity3Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblStockAlert3Quantity.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblStockAlert3Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.ResumeLayout(false);
 
         }
         #endregion
