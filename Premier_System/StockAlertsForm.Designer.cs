@@ -21,8 +21,8 @@ namespace Premier_System
             this.lblAlertsEmpty = new System.Windows.Forms.Label();
             this.lblSelectedCount = new System.Windows.Forms.Label();
             this.lblSelectionHint = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
+            this.btnRequestReplenishment = new Premier_System.PremierButton();
             this.colSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.colAlertItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertItem = new System.Windows.Forms.DataGridViewTextBoxColumn();

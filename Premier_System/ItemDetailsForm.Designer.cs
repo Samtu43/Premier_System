@@ -41,13 +41,13 @@ namespace Premier_System
             this.lblStatusValue = new System.Windows.Forms.Label();
             this.lblStockStatusCaption = new System.Windows.Forms.Label();
             this.lblStockStatusValue = new System.Windows.Forms.Label();
-            this.btnEditItem = new System.Windows.Forms.Button();
-            this.btnAdjustStock = new System.Windows.Forms.Button();
-            this.btnDeactivate = new System.Windows.Forms.Button();
+            this.btnEditItem = new Premier_System.PremierButton();
+            this.btnAdjustStock = new Premier_System.PremierButton();
+            this.btnDeactivate = new Premier_System.PremierButton();
             this.lnkStockHistory = new System.Windows.Forms.LinkLabel();
             this.lblFrontendNotice = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
+            this.btnRequestReplenishment = new Premier_System.PremierButton();
             this.pnlItemInformation.SuspendLayout();
             this.pnlOnHand.SuspendLayout();
             this.pnlReserved.SuspendLayout();
