@@ -72,11 +72,17 @@ namespace Premier_System
                             "In stock";
 
                         Color color =
-                            available <= 0 ? PremierTheme.DarkAccent :
-                            available <= item.Reorder_point.Value ? PremierTheme.Accent :
+                            available <= 0 ? PremierTheme.Danger :
+                            available <= item.Reorder_point.Value ? PremierTheme.Warning :
                             PremierTheme.Ink;
 
                         lblStockStatusValue.ForeColor = color;
+                        Color fill, ink;
+                        PremierTheme.StatusColors(lblStockStatusValue.Text, out fill, out ink);
+                        lblStockStatusValue.BackColor = fill;
+                        lblStockStatusValue.ForeColor = ink;
+                        lblStockStatusValue.TextAlign = ContentAlignment.MiddleCenter;
+                        PremierTheme.Round(lblStockStatusValue, 6);
                         lblAvailableValue.ForeColor = color;
                     }
 
