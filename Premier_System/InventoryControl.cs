@@ -491,6 +491,7 @@ namespace Premier_System
                 Requests_SizeChanged(this, EventArgs.Empty);
             }
             finally { ResumeLayout(true); arrangingInventory = false; }
+            PerformLayout();
             if (viewportBeforeLayout != ClientSize) InventoryControl_Resize(this, EventArgs.Empty);
 
         }
