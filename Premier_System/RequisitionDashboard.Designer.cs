@@ -18,7 +18,7 @@ namespace Premier_System
             this.tlpDashboardLayout = new System.Windows.Forms.TableLayoutPanel();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblDashboardTitle = new System.Windows.Forms.Label();
-            this.btnNewRequisition = new System.Windows.Forms.Button();
+            this.btnNewRequisition = new Premier_System.PremierButton();
             this.tlpStatusCards = new System.Windows.Forms.TableLayoutPanel();
             this.pnlCardPending = new System.Windows.Forms.Panel();
             this.lblCardPendingCount = new System.Windows.Forms.Label();
@@ -52,7 +52,7 @@ namespace Premier_System
             this.cboStatusFilter = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblListTitle = new System.Windows.Forms.Label();
-            this.btnClearFilter = new System.Windows.Forms.Button();
+            this.btnClearFilter = new Premier_System.PremierButton();
             this.tlpDashboardLayout.SuspendLayout();
             this.headerPanel.SuspendLayout();
             this.tlpStatusCards.SuspendLayout();

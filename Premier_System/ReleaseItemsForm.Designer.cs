@@ -26,9 +26,9 @@ namespace Premier_System
             this.colRequestStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblRequestsEmpty = new System.Windows.Forms.Label();
             this.lblRequestsHint = new System.Windows.Forms.Label();
-            this.btnCloseList = new System.Windows.Forms.Button();
+            this.btnCloseList = new Premier_System.PremierButton();
             this.pnlReleaseDetails = new System.Windows.Forms.Panel();
-            this.btnBackToRequests = new System.Windows.Forms.Button();
+            this.btnBackToRequests = new Premier_System.PremierButton();
             this.lblDetailsTitle = new System.Windows.Forms.Label();
             this.lblSelectedRequest = new System.Windows.Forms.Label();
             this.pnlRequestSummary = new System.Windows.Forms.Panel();
@@ -49,9 +49,9 @@ namespace Premier_System
             this.txtReleaseRemarks = new System.Windows.Forms.TextBox();
             this.lblIssuedBy = new System.Windows.Forms.Label();
             this.lblReleaseResult = new System.Windows.Forms.Label();
-            this.btnPrintIssuanceSlip = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnConfirmRelease = new System.Windows.Forms.Button();
+            this.btnPrintIssuanceSlip = new Premier_System.PremierButton();
+            this.btnCancel = new Premier_System.PremierButton();
+            this.btnConfirmRelease = new Premier_System.PremierButton();
             this.pnlRequestList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequests)).BeginInit();
             this.pnlReleaseDetails.SuspendLayout();
