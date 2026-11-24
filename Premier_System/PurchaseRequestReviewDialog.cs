@@ -13,6 +13,7 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             txtForRf.Text = forRf;
             txtRequestedBy.Text = preparedBy;
             txtRequestDate.Text = requestDate;
