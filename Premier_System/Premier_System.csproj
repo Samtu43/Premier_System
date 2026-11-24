@@ -122,6 +122,15 @@
     <EmbeddedResource Include="ReleaseItemsForm.resx">
       <DependentUpon>ReleaseItemsForm.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="RecentActivityForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RecentActivityForm.Designer.cs">
+      <DependentUpon>RecentActivityForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="RecentActivityForm.resx">
+      <DependentUpon>RecentActivityForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="StockAlertsForm.cs">
       <SubType>Form</SubType>
     </Compile>
