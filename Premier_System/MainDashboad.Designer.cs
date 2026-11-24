@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class MainDashboard
     {
@@ -249,6 +249,9 @@ namespace Premier_System
             this.panelSidebar.Controls.Add(this.sessionIdentity);
             this.panelSidebar.Controls.Add(this.btnSignOut);
             this.MinimumSize = new System.Drawing.Size(1000, 700);
+            this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
+            this.MinimumSize = new System.Drawing.Size(900, 600);
             this.ResumeLayout(false);
 
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -16,6 +16,7 @@ namespace Premier_System
         private List<Usp_items_getResult> loadedItems = new List<Usp_items_getResult>();
         private string selectedStockStatus = "All items";
         private int itemPage;
+        private bool arrangingInventory;
         private const int ItemsPerPage = 10;
 
         public InventoryControl()
@@ -144,7 +145,7 @@ namespace Premier_System
                         titles[i].Text = action + " " + (action == "Adjusted" && change > 0 ? "+" : "") +
                             (action == "Adjusted" ? change : Math.Abs(change)).ToString("N0");
                         details[i].Text = activity.Item_name;
-                        dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "â€”";
+                        dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "\u00e2\u20ac\u201d";
                         icons[i].Image = PremierTheme.Asset(receipt ? "ArrowDownload" : issuance ? "ArrowUpload" : "Options");
                         Color fill, ink;
                         PremierTheme.StatusColors(action, out fill, out ink);
@@ -182,7 +183,7 @@ namespace Premier_System
             lblItemsEmpty.Text = loadedItems.Count == 0 ? "No active items to display." : "No items match your filters.";
             lblItemsEmpty.Visible = matches.Count == 0;
             lblItemCount.Text = matches.Count == 0 ? "0 items" :
-                string.Format("Showing {0}â€“{1} of {2}", itemPage * ItemsPerPage + 1,
+                string.Format("Showing {0}\u00e2\u20ac\u201c{1} of {2}", itemPage * ItemsPerPage + 1,
                     Math.Min((itemPage + 1) * ItemsPerPage, matches.Count), matches.Count);
             btnPreviousPage.Enabled = itemPage > 0;
             btnNextPage.Enabled = (itemPage + 1) * ItemsPerPage < matches.Count;
@@ -220,7 +221,7 @@ namespace Premier_System
         private void Requests_SizeChanged(object sender, EventArgs e)
         {
             foreach (Control control in flpInventoryRequests.Controls)
-                control.Width = Math.Max(120, flpInventoryRequests.ClientSize.Width - 24);
+                control.Width = Math.Max(120, flpInventoryRequests.ClientSize.Width - (int)Math.Round(20 * DeviceDpi / 96.0));
         }
 
         // Stock status is a display value; no database column or stock update is needed.
@@ -256,6 +257,7 @@ namespace Premier_System
         private void LoadInventoryRequests()
         {
             // Dispose old entries before rebuilding the list.
+            flpInventoryRequests.AutoScrollPosition = Point.Empty;
             while (flpInventoryRequests.Controls.Count > 0)
             {
                 var control = flpInventoryRequests.Controls[0];
@@ -287,15 +289,16 @@ namespace Premier_System
                         request.Status_name == "Partially Fulfilled" ? "Remaining items to release" :
                         request.Status_name == "For Procurement" ? "Waiting for missing stock" : "Awaiting stock reservation";
 
+                    Func<int, int> requestPx = value => (int)Math.Round(value * DeviceDpi / 96.0);
                     var button = new Button
                     {
                         Text = string.Empty,
-                        AccessibleName = request.Requisition_no + " Â· " + request.Requestor_name + " Â· " + action,
+                        AccessibleName = request.Requisition_no + " \u00c2\u00b7 " + request.Requestor_name + " \u00c2\u00b7 " + action,
                         Width = Math.Max(
                             120, flpInventoryRequests.ClientSize.Width - 24),
-                        Height = 132,
-                        Margin = new Padding(0, 0, 0, 12),
-                        Padding = new Padding(12),
+                        Height = requestPx(132),
+                        Margin = new Padding(0, 0, 0, requestPx(12)),
+                        Padding = new Padding(requestPx(12)),
                         FlatStyle = FlatStyle.Flat,
                         BackColor = PremierTheme.Canvas,
                         ForeColor = PremierTheme.Ink,
@@ -311,16 +314,16 @@ namespace Premier_System
                     {
                         var flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter
                             | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix;
-                        int textWidth = Math.Max(1, button.ClientSize.Width - 36);
+                        int textWidth = Math.Max(1, button.ClientSize.Width - requestPx(36));
                         TextRenderer.DrawText(paintArgs.Graphics, request.Requisition_no, button.Font,
-                            new Rectangle(18, 16, textWidth, 24), button.ForeColor, flags);
+                            new Rectangle(requestPx(18), requestPx(16), textWidth, requestPx(24)), button.ForeColor, flags);
                         TextRenderer.DrawText(paintArgs.Graphics,
-                            request.Requestor_name + " Â· " + request.Department_name, button.Font,
-                            new Rectangle(18, 41, textWidth, 24), button.ForeColor, flags);
+                            request.Requestor_name + " \u00c2\u00b7 " + request.Department_name, button.Font,
+                            new Rectangle(requestPx(18), requestPx(41), textWidth, requestPx(24)), button.ForeColor, flags);
                         PremierTheme.DrawBadge(paintArgs.Graphics, request.Status_name, button.Font,
-                            new Rectangle(14, 66, textWidth, 28));
+                            new Rectangle(requestPx(14), requestPx(66), textWidth, requestPx(28)));
                         TextRenderer.DrawText(paintArgs.Graphics, action, button.Font,
-                            new Rectangle(18, 97, textWidth, 22), PremierTheme.Muted, flags);
+                            new Rectangle(requestPx(18), requestPx(97), textWidth, requestPx(22)), PremierTheme.Muted, flags);
                     };
                     button.FlatAppearance.BorderSize = 0;
                     button.Cursor = Cursors.Hand;
@@ -330,6 +333,7 @@ namespace Premier_System
 
                     flpInventoryRequests.Controls.Add(button);
                 }
+                flpInventoryRequests.AutoScrollPosition = Point.Empty;
             }
             catch (SqlException ex)
             {
@@ -399,34 +403,95 @@ namespace Premier_System
         // Only presentation behavior lives here; no inventory data or business logic.
         private void InventoryControl_Resize(object sender, EventArgs e)
         {
-            if (pnlInventoryCanvas == null || DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
-            int width = Math.Max(660, ClientSize.Width - 48 - (VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0));
-            bool wide = width >= 1100;
-            int half = (width - 16) / 2;
-            int left = wide ? width - 372 : width;
-            int workTop = wide ? 318 : 410;
-            int height = Math.Max(460, ClientSize.Height - workTop - 38);
-            pnlInventoryCanvas.SetBounds(24, 22, width, wide ? workTop + height : workTop + height + 218);
-            pnlStockAlerts.SetBounds(0, 82, half, 216);
-            pnlRecentActivity.SetBounds(half + 16, 82, half, 216);
-            pnlItemsStock.SetBounds(0, workTop, left, height);
-            pnlInventoryActions.SetBounds(wide ? left + 16 : 0, wide ? workTop : 318, wide ? 356 : width, 76);
-            pnlNeedsAttention.SetBounds(wide ? left + 16 : 0, wide ? workTop + 92 : workTop + height + 16,
-                wide ? 356 : width, wide ? height - 92 : 202);
-            lblStockAlertsHint.Top = 190;
-            bool inlineFilters = left >= 1080;
-            var filters = new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut };
-            for (int i = 0; i < filters.Length; i++)
-                filters[i].SetBounds((inlineFilters ? 184 : 20) + i * 86, inlineFilters ? 14 : 62, 80, 48);
-            int searchTop = inlineFilters ? 78 : 128;
-            lblSearchItems.SetBounds(20, searchTop, 250, 20);
-            txtSearchItems.SetBounds(20, searchTop + 23, left - 40, 26);
-            dgvItems.SetBounds(20, searchTop + 65, left - 40, height - searchTop - 160);
-            foreach (var row in new[] { pnlActivity1, pnlActivity2, pnlActivity3 })
-                row.Top = 54 + Array.IndexOf(new[] { pnlActivity1, pnlActivity2, pnlActivity3 }, row) * 44;
-            foreach (var row in new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 })
-                row.Top = 54 + Array.IndexOf(new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 }, row) * 42;
-
+            if (pnlInventoryCanvas == null || arrangingInventory || DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            arrangingInventory = true;
+            Size viewportBeforeLayout = ClientSize;
+            SuspendLayout();
+            try
+            {
+                double scale = DeviceDpi / 96.0;
+                Func<int, int> px = value => (int)Math.Round(value * scale);
+                int width = Math.Max(px(440), ClientSize.Width - px(40));
+                int logicalWidth = (int)(width / scale);
+                bool side = logicalWidth >= 1180;
+                bool stackedCards = logicalWidth < 760;
+                int gap = px(16);
+                int cardHeight = px(224);
+                int top = px(82);
+                int left = side ? width - px(340) - gap : width;
+                int workTop = top + cardHeight + gap;
+                int half = (width - gap) / 2;
+                pnlStockAlerts.SetBounds(0, top, stackedCards ? width : half, cardHeight);
+                pnlRecentActivity.SetBounds(stackedCards ? 0 : half + gap,
+                    stackedCards ? workTop : top, stackedCards ? width : half, cardHeight);
+                if (stackedCards) workTop += cardHeight + gap;
+                pnlInventoryActions.SetBounds(side ? left + gap : 0, workTop, side ? px(340) : width, px(70));
+                int itemsTop = side ? workTop : workTop + px(86);
+                int height = Math.Max(px(470), ClientSize.Height - itemsTop - px(40));
+                pnlItemsStock.SetBounds(0, itemsTop, left, height);
+                pnlNeedsAttention.SetBounds(side ? left + gap : 0, side ? workTop + px(86) : itemsTop + height + gap,
+                    side ? px(340) : width, side ? height - px(86) : px(330));
+                int canvasHeight = side ? itemsTop + height : pnlNeedsAttention.Bottom;
+                var scroll = AutoScrollPosition;
+                pnlInventoryCanvas.SetBounds(px(20) + scroll.X, px(20) + scroll.Y, width, canvasHeight);
+                AutoScrollMinSize = new Size(0, canvasHeight + px(40));
+                lblInventoryTitle.SetBounds(0, 0, Math.Min(px(400), width - px(130)), px(40));
+                lblInventorySubtitle.SetBounds(0, px(43), width - px(10), px(24));
+                lblActiveItemCount.SetBounds(width - px(130), px(12), px(130), px(24));
+                lblItemsStockTitle.SetBounds(px(20), px(18), px(150), px(30));
+                bool inline = left >= px(1080);
+                var filters = new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut };
+                for (int i = 0; i < filters.Length; i++)
+                    filters[i].SetBounds(px((inline ? 180 : 20) + i * 88), px(inline ? 12 : 65), px(82), px(48));
+                btnAddItem.SetBounds(left - px(136), px(16), px(116), px(38));
+                btnManageCategories.SetBounds(left - px(312), px(16), px(164), px(38));
+                int search = inline ? 78 : 128;
+                lblSearchItems.SetBounds(px(20), px(search), px(250), px(20));
+                txtSearchItems.SetBounds(px(20), px(search + 23), left - px(40), px(27));
+                dgvItems.SetBounds(px(20), px(search + 65), left - px(40), height - px(search + 155));
+                lblItemsEmpty.SetBounds(px(30), px(search + 118), left - px(60), px(48));
+                lblStockExplanation.SetBounds(px(20), height - px(72), left - px(40), px(22));
+                lblItemCount.SetBounds(px(20), height - px(38), Math.Max(px(180), left - px(260)), px(24));
+                btnPreviousPage.SetBounds(left - px(196), height - px(44), px(90), px(36));
+                btnNextPage.SetBounds(left - px(98), height - px(44), px(78), px(36));
+                btnReceiveItems.SetBounds(px(16), px(16), px(124), px(38));
+                btnInventoryRecords.SetBounds(px(150), px(16), px(174), px(38));
+                lblNeedsAttentionTitle.SetBounds(px(20), px(16), pnlNeedsAttention.Width - px(128), px(28));
+                btnInventoryRequestsViewAll.SetBounds(pnlNeedsAttention.Width - px(96), px(13), px(76), px(34));
+                flpInventoryRequests.SetBounds(px(16), px(58), pnlNeedsAttention.Width - px(32), pnlNeedsAttention.Height - px(74));
+                foreach (var panel in new[] { pnlStockAlerts, pnlRecentActivity })
+                {
+                    var view = panel == pnlStockAlerts ? btnStockAlertsViewAll : btnRecentActivityViewAll;
+                    view.SetBounds(panel.Width - px(96), px(13), px(76), px(34));
+                }
+                var alerts = new[] { pnlStockAlert1, pnlStockAlert2, pnlStockAlert3 };
+                var accents = new[] { lblStockAlert1Accent, lblStockAlert2Accent, lblStockAlert3Accent };
+                var names = new[] { lblStockAlert1Name, lblStockAlert2Name, lblStockAlert3Name };
+                var quantities = new[] { lblStockAlert1Quantity, lblStockAlert2Quantity, lblStockAlert3Quantity };
+                var badges = new[] { lblStockAlert1Badge, lblStockAlert2Badge, lblStockAlert3Badge };
+                var activities = new[] { pnlActivity1, pnlActivity2, pnlActivity3 };
+                var titles = new[] { lblActivity1Title, lblActivity2Title, lblActivity3Title };
+                var details = new[] { lblActivity1Item, lblActivity2Item, lblActivity3Item };
+                var dates = new[] { lblActivity1Date, lblActivity2Date, lblActivity3Date };
+                for (int i = 0; i < 3; i++)
+                {
+                    alerts[i].SetBounds(px(20), px(54 + i * 44), pnlStockAlerts.Width - px(40), px(44));
+                    accents[i].SetBounds(0, px(8), px(3), px(28));
+                    accents[i].Text = string.Empty;
+                    names[i].SetBounds(px(14), 0, alerts[i].Width - px(126), px(22));
+                    quantities[i].SetBounds(px(14), px(22), alerts[i].Width - px(126), px(20));
+                    badges[i].SetBounds(alerts[i].Width - px(106), px(6), px(106), px(26));
+                    PremierTheme.Round(badges[i], px(6));
+                    activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
+                    titles[i].SetBounds(px(40), 0, Math.Max(px(90), activities[i].Width - px(170)), px(22));
+                    details[i].SetBounds(px(40), px(23), activities[i].Width - px(40), px(22));
+                    dates[i].SetBounds(activities[i].Width - px(122), 0, px(122), px(22));
+                }
+                lblStockAlertsHint.SetBounds(px(20), px(194), pnlStockAlerts.Width - px(40), px(22));
+                Requests_SizeChanged(this, EventArgs.Empty);
+            }
+            finally { ResumeLayout(true); arrangingInventory = false; }
+            if (viewportBeforeLayout != ClientSize) InventoryControl_Resize(this, EventArgs.Empty);
 
         }
 
