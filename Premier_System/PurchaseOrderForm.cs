@@ -149,7 +149,7 @@ namespace Premier_System
 
             if (isOpen)
             {
-                var btnSaveChanges = new Button
+                var btnSaveChanges = new PremierButton
                 {
                     BackColor = PremierTheme.DarkAccent,
                     FlatStyle = FlatStyle.Flat,
@@ -181,7 +181,7 @@ namespace Premier_System
                 Controls.Add(btnSaveChanges);
                 btnSaveChanges.BringToFront();
 
-                var btnCancelOrder = new Button
+                var btnCancelOrder = new PremierButton
                 {
                     BackColor = PremierTheme.Accent,
                     FlatStyle = FlatStyle.Flat,
@@ -216,7 +216,7 @@ namespace Premier_System
 
             if (isOpen || string.Equals(status, "Cancelled", StringComparison.OrdinalIgnoreCase))
             {
-                var btnDelete = new Button
+                var btnDelete = new PremierButton
                 {
                     BackColor = PremierTheme.HoverAccent,
                     FlatStyle = FlatStyle.Flat,
@@ -299,7 +299,7 @@ namespace Premier_System
             pnlDetails.Controls.Add(dgvRequestLines);
             dgvRequestLines.BringToFront();
 
-            btnCreateOrder = new Button
+            btnCreateOrder = new PremierButton
             {
                 BackColor = PremierTheme.DarkAccent,
                 FlatStyle = FlatStyle.Flat,

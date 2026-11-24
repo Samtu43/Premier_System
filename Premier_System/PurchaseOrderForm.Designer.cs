@@ -79,7 +79,7 @@ namespace Premier_System
             this.nudQuantityOrdered = new System.Windows.Forms.NumericUpDown();
             this.txtUnitPrice = new System.Windows.Forms.TextBox();
             this.txtSubtotal = new System.Windows.Forms.TextBox();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
             this.pnlHeader.SuspendLayout();
             this.pnlSummary.SuspendLayout();
             this.pnlDetails.SuspendLayout();
