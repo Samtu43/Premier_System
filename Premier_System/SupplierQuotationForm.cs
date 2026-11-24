@@ -9,7 +9,6 @@ namespace Premier_System
     public partial class SupplierQuotationForm : Form
     {
         private readonly SupplierQuotationRepository repository = new SupplierQuotationRepository();
-        private TextBox quotationNumberTextBox;
 
         public SupplierQuotationForm()
         {
@@ -26,23 +25,6 @@ namespace Premier_System
         {
             suppliersLabel.Text = "Suppliers";
             suppliersCheckedListBox.Size = new System.Drawing.Size(390, 48);
-            var quoteNumberLabel = new Label
-            {
-                AutoSize = true,
-                Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
-                ForeColor = PremierTheme.Ink,
-                Location = new System.Drawing.Point(440, 105),
-                Text = "Supplier Quotation Number"
-            };
-            quotationNumberTextBox = new TextBox
-            {
-                Font = new System.Drawing.Font("Segoe UI", 10F),
-                Location = new System.Drawing.Point(440, 130),
-                MaxLength = 50,
-                Size = new System.Drawing.Size(450, 27)
-            };
-            detailsGroupBox.Controls.Add(quoteNumberLabel);
-            detailsGroupBox.Controls.Add(quotationNumberTextBox);
             quoteNumberLabel.BringToFront();
             quotationNumberTextBox.BringToFront();
         }

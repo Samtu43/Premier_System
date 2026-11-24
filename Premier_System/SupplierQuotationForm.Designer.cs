@@ -3,6 +3,8 @@ namespace Premier_System
     partial class SupplierQuotationForm
     {
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Label quoteNumberLabel;
+        private System.Windows.Forms.TextBox quotationNumberTextBox;
         private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Label subtitleLabel;
         private System.Windows.Forms.GroupBox detailsGroupBox;
@@ -34,6 +36,8 @@ namespace Premier_System
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.quoteNumberLabel = new System.Windows.Forms.Label();
+            this.quotationNumberTextBox = new System.Windows.Forms.TextBox();
             this.titleLabel = new System.Windows.Forms.Label();
             this.subtitleLabel = new System.Windows.Forms.Label();
             this.detailsGroupBox = new System.Windows.Forms.GroupBox();
@@ -152,20 +156,20 @@ namespace Premier_System
             this.itemsGrid.MultiSelect = false;
             this.itemsGrid.Location = new System.Drawing.Point(28, 345);
             this.itemsGrid.Size = new System.Drawing.Size(924, 280);
-            this.prDetailIdColumn.HeaderText = "PRDetail_ID";
+            this.prDetailIdColumn.HeaderText = "PRDETAIL_ID";
             this.prDetailIdColumn.Name = "PrDetailId";
             this.prDetailIdColumn.ReadOnly = true;
-            this.itemNameColumn.HeaderText = "Item Name";
+            this.itemNameColumn.HeaderText = "ITEM NAME";
             this.itemNameColumn.Name = "ItemName";
             this.itemNameColumn.ReadOnly = true;
-            this.requestedQuantityColumn.HeaderText = "PR Quantity";
+            this.requestedQuantityColumn.HeaderText = "PR QUANTITY";
             this.requestedQuantityColumn.Name = "RequestedQuantity";
             this.requestedQuantityColumn.ReadOnly = true;
-            this.quotedQuantityColumn.HeaderText = "Quoted Quantity";
+            this.quotedQuantityColumn.HeaderText = "QUOTED QUANTITY";
             this.quotedQuantityColumn.Name = "QuotedQuantity";
-            this.quotedUnitPriceColumn.HeaderText = "Quoted Unit Price";
+            this.quotedUnitPriceColumn.HeaderText = "QUOTED UNIT PRICE";
             this.quotedUnitPriceColumn.Name = "QuotedUnitPrice";
-            this.subtotalColumn.HeaderText = "Subtotal";
+            this.subtotalColumn.HeaderText = "SUBTOTAL";
             this.subtotalColumn.Name = "Subtotal";
             this.subtotalColumn.ReadOnly = true;
             this.itemsGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -231,6 +235,31 @@ this.itemsGrid.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromAr
 this.itemsGrid.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.itemsGrid.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.itemsGrid.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.subtitleLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.detailsGroupBox.BackColor = System.Drawing.Color.White;
+            this.purchaseRequestLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.quoteDateLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.validUntilLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.suppliersLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.itemsLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.itemsGrid.RowTemplate.Height = 34;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
+            this.quoteNumberLabel.Name = "quoteNumberLabel";
+            this.quoteNumberLabel.Text = "Supplier Quotation Number";
+            this.quoteNumberLabel.SetBounds(440, 105, 300, 24);
+            this.quotationNumberTextBox.Name = "quotationNumberTextBox";
+            this.quotationNumberTextBox.SetBounds(440, 130, 450, 27);
+            this.quotationNumberTextBox.MaxLength = 50;
+            this.detailsGroupBox.Controls.Add(this.quoteNumberLabel);
+            this.detailsGroupBox.Controls.Add(this.quotationNumberTextBox);
+            this.suppliersCheckedListBox.Size = new System.Drawing.Size(390, 48);
             this.ResumeLayout(false);
             this.PerformLayout();
         }
