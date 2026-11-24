@@ -245,6 +245,8 @@ namespace Premier_System
             string key = (column.Name + column.DataPropertyName + column.HeaderText).ToLowerInvariant();
             if (!key.Contains("status") && !key.Contains("movement") && !key.Contains("activity") && !key.Contains("decision")) return;
             string text = Convert.ToString(e.FormattedValue);
+            if (grid.Name.IndexOf("replacement", StringComparison.OrdinalIgnoreCase) >= 0 && text == "Pending")
+                text = "Replacement Pending";
             Color background, foreground;
             if (!StatusColors(text, out background, out foreground)) return;
             e.PaintBackground(e.ClipBounds, true);

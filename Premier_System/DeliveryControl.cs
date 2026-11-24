@@ -1,33 +1,113 @@
 using System;
+using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace Premier_System
 {
-    public sealed class DeliveryControl : UserControl
+    public sealed partial class DeliveryControl : UserControl
     {
-        readonly DeliveryRepository repo = new DeliveryRepository();
-        readonly Label title=new Label(), sub=new Label(), section=new Label();
-        readonly Button receiving=new Button(), replacements=new Button(), add=new Button();
-        readonly DataGridView grid=new DataGridView(); string mode="Receiving";
+        private readonly DeliveryRepository repo = new DeliveryRepository();
+        private string mode = "Receiving";
+
         public DeliveryControl()
         {
-            BackColor=PremierTheme.Canvas; title.SetBounds(28,24,500,34);title.Text="Delivery";title.Font=new Font("Microsoft Sans Serif",18,FontStyle.Bold);title.ForeColor=PremierTheme.DarkAccent;
-            sub.SetBounds(28,66,500,22);sub.Text="PREMIER WORKSPACE";sub.Font=new Font("Microsoft Sans Serif",10,FontStyle.Bold);sub.ForeColor=PremierTheme.Ink;
-            Style(receiving,"Receive Delivery",28);Style(replacements,"Replacement",164);receiving.Click+=(s,e)=>LoadDeliveries();replacements.Click+=(s,e)=>LoadReplacements();
-            section.SetBounds(28,158,600,28);section.Font=new Font("Microsoft Sans Serif",14,FontStyle.Bold);
-            add.SetBounds(Width-180,150,150,38);add.Anchor=AnchorStyles.Top|AnchorStyles.Right;add.Click+=Add;
-            grid.SetBounds(28,205,Width-56,Height-230);grid.Anchor=AnchorStyles.Top|AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;grid.ReadOnly=true;grid.AllowUserToAddRows=false;grid.AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill;grid.SelectionMode=DataGridViewSelectionMode.FullRowSelect;grid.BackgroundColor=Color.White;grid.CellDoubleClick+=Details;
-            Controls.AddRange(new Control[]{title,sub,receiving,replacements,section,add,grid});PremierTheme.ApplyPalette(this);LoadDeliveries();
+            InitializeComponent();
+            PremierTheme.ApplyPalette(this);
+            receiving.Click += (sender, e) => LoadDeliveries();
+            replacements.Click += (sender, e) => LoadReplacements();
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) LoadDeliveries();
         }
-        void Style(Button b,string text,int x){b.Text=text;b.SetBounds(x,96,128,42);b.FlatStyle=FlatStyle.Flat;b.FlatAppearance.BorderSize=0;b.BackColor=PremierTheme.DarkAccent;b.ForeColor=Color.White;b.Font=new Font("Microsoft Sans Serif",8.5f,FontStyle.Bold);}
-        void LoadDeliveries(){mode="Receiving";section.Text="Receive Delivery";add.Text="+ Receive Delivery";try{grid.DataSource=repo.Deliveries();RenameColumns();}catch(Exception ex){Error(ex);}}
-        void LoadReplacements(){mode="Replacement";section.Text="Replacement Requests";add.Text="+ Replacement Request";try{grid.DataSource=repo.Replacements();RenameColumns();}catch(Exception ex){Error(ex);}}
-        void RenameColumns(){foreach(DataGridViewColumn c in grid.Columns){switch(c.Name){case "delivery_id":c.HeaderText="Delivery ID (read only)";break;case "purchase_order_id":c.HeaderText="Purchase Order ID";break;case "dr_number":c.HeaderText="DR Number";break;case "delivery_date":c.HeaderText="Delivery Date";break;case "received_by":c.HeaderText="Received By";break;case "delivery_status":c.HeaderText="Delivery Status";break;case "delivery_detail_id":c.HeaderText="Delivery Detail ID (read only)";break;case "replacement_id":c.HeaderText="Replacement ID (read only)";break;case "quantity_accepted":c.HeaderText="Quantity Accepted";break;case "quantity_damaged":c.HeaderText="Quantity Damaged";break;case "quantity_short":c.HeaderText="Quantity Short";break;case "replacement_quantity":c.HeaderText="Replacement Quantity";break;case "po_detail_id":c.HeaderText="Purchase Order Detail ID";break;}}}
-        void Add(object s,EventArgs e){try{using(var f=(mode=="Replacement" ? (Form)new ReplacementForm() : new ReceivingForm()))if(f.ShowDialog(FindForm())==DialogResult.OK){if(mode=="Replacement")LoadReplacements();else LoadDeliveries();}}catch(Exception ex){Error(ex);}}
-        void Details(object s,DataGridViewCellEventArgs e){if(e.RowIndex<0)return;try{if(mode=="Receiving"&&grid.Rows[e.RowIndex].Cells["delivery_id"].Value!=null){var t=repo.DeliveryLines(Convert.ToInt32(grid.Rows[e.RowIndex].Cells["delivery_id"].Value));using(var f=new DataGridView{DataSource=t,ReadOnly=true,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill,Width=900,Height=300})using(var d=new Form{Text="Received delivery details",Width=950,Height=380,StartPosition=FormStartPosition.CenterParent}){f.Dock=DockStyle.Fill;d.Controls.Add(f);PremierTheme.ApplyPalette(d);d.ShowDialog(FindForm());}}}catch(Exception ex){Error(ex);}}
-        void Error(Exception ex){MessageBox.Show(this,"Could not load or save delivery records.\n\n"+ex.Message,"Delivery",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+
+        private void UpdateTabStyle()
+        {
+            receiving.BackColor = mode == "Receiving" ? PremierTheme.SkyTint : Color.White;
+            replacements.BackColor = mode == "Replacement" ? PremierTheme.SkyTint : Color.White;
+            receiving.ForeColor = mode == "Receiving" ? PremierTheme.Accent : PremierTheme.Ink;
+            replacements.ForeColor = mode == "Replacement" ? PremierTheme.Accent : PremierTheme.Ink;
+        }
+
+        private void LoadDeliveries()
+        {
+            mode = "Receiving";
+            section.Text = "Receive Delivery";
+            add.Text = "+ Receive Delivery";
+            grid.Name = "deliveryRecords";
+            UpdateTabStyle();
+            try { grid.DataSource = repo.Deliveries(); RenameColumns(); }
+            catch (Exception ex) { Error(ex); }
+        }
+
+        private void LoadReplacements()
+        {
+            mode = "Replacement";
+            section.Text = "Replacement Requests";
+            add.Text = "+ Replacement Request";
+            grid.Name = "deliveryReplacementRecords";
+            UpdateTabStyle();
+            try { grid.DataSource = repo.Replacements(); RenameColumns(); }
+            catch (Exception ex) { Error(ex); }
+        }
+
+        private void RenameColumns()
+        {
+            foreach (DataGridViewColumn column in grid.Columns)
+                column.HeaderText = column.Name.Replace("_", " ").ToUpperInvariant();
+        }
+
+        private void Add(object sender, EventArgs e)
+        {
+            try
+            {
+                using (var form = mode == "Replacement" ? (Form)new ReplacementForm() : new ReceivingForm())
+                {
+                    if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
+                    if (mode == "Replacement") LoadReplacements();
+                    else LoadDeliveries();
+                }
+            }
+            catch (Exception ex) { Error(ex); }
+        }
+
+        private void Details(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || mode != "Receiving") return;
+            var value = grid.Rows[e.RowIndex].Cells["delivery_id"].Value;
+            if (value == null || value == DBNull.Value) return;
+            try
+            {
+                var lines = repo.DeliveryLines(Convert.ToInt32(value));
+                using (var detailsGrid = new DataGridView
+                {
+                    DataSource = lines,
+                    ReadOnly = true,
+                    AllowUserToAddRows = false,
+                    RowHeadersVisible = false,
+                    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells,
+                    Dock = DockStyle.Fill
+                })
+                using (var dialog = new Form
+                {
+                    Text = "Received delivery details",
+                    Size = new Size(1000, 460),
+                    MinimumSize = new Size(700, 350),
+                    StartPosition = FormStartPosition.CenterParent
+                })
+                {
+                    dialog.Controls.Add(detailsGrid);
+                    PremierTheme.ApplyPalette(dialog);
+                    dialog.ShowDialog(FindForm());
+                }
+            }
+            catch (Exception ex) { Error(ex); }
+        }
+
+        private void Error(Exception exception)
+        {
+            MessageBox.Show(this, "Could not load or save delivery records.\n\n" + exception.Message,
+                "Delivery", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     internal class DeliveryEntryForm : Form
