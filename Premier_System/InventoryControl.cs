@@ -124,6 +124,7 @@ namespace Premier_System
             var titles = new[] { lblActivity1Title, lblActivity2Title, lblActivity3Title };
             var details = new[] { lblActivity1Item, lblActivity2Item, lblActivity3Item };
             var dates = new[] { lblActivity1Date, lblActivity2Date, lblActivity3Date };
+            var summaries = new[] { lblActivity1Summary, lblActivity2Summary, lblActivity3Summary };
 
             foreach (var panel in panels) panel.Visible = false;
             try
@@ -142,15 +143,31 @@ namespace Premier_System
                         bool issuance = activity.Movement_type == "ISSUANCE";
                         string action = receipt ? "Received" : issuance ? "Released" : "Adjusted";
                         long change = activity.Quantity_change ?? 0;
-                        titles[i].Text = action + " " + (action == "Adjusted" && change > 0 ? "+" : "") +
-                            (action == "Adjusted" ? change : Math.Abs(change)).ToString("N0");
+                        titles[i].Text = action;
+                        string unit = loadedItems.FirstOrDefault(item => item.Item_id == activity.Item_id)?.Unit_of_measure;
+                        if (string.IsNullOrWhiteSpace(unit)) unit = "units";
+                        if (Math.Abs(change) != 1)
+                        {
+                            switch (unit.ToLowerInvariant())
+                            {
+                                case "pc": case "piece": unit = "pieces"; break;
+                                case "roll": unit = "rolls"; break;
+                                case "meter": unit = "meters"; break;
+                                case "box": unit = "boxes"; break;
+                                case "set": unit = "sets"; break;
+                            }
+                        }
+                        summaries[i].Text = action == "Adjusted"
+                            ? "Stock " + (change >= 0 ? "increased" : "decreased") + " by " + Math.Abs(change).ToString("N0") + " " + unit
+                            : Math.Abs(change).ToString("N0") + " " + unit + " " + action.ToLowerInvariant();
                         details[i].Text = activity.Item_name;
-                        dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "\u00e2\u20ac\u201d";
+                        dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "\u2014";
 
                         Color fill, ink;
                         PremierTheme.StatusColors(action, out fill, out ink);
                         titles[i].BackColor = fill;
                         titles[i].ForeColor = ink;
+                        summaries[i].ForeColor = ink;
                         titles[i].TextAlign = ContentAlignment.MiddleCenter;
                         PremierTheme.Round(titles[i], 6);
                         panels[i].Visible = true;
@@ -387,7 +404,7 @@ namespace Premier_System
                     badges[i].BackColor = fill;
                     badges[i].ForeColor = ink;
                     PremierTheme.Round(badges[i], 6);
-                    accents[i].BackColor = color;
+                    accents[i].Visible = false;
                     rows[i].Visible = true;
                 }
                 // View All and replenishment selection will be connected separately.
@@ -480,15 +497,21 @@ namespace Premier_System
                     alerts[i].SetBounds(px(20), px(54 + i * 44), pnlStockAlerts.Width - px(40), px(44));
                     accents[i].SetBounds(0, px(8), px(3), px(28));
                     accents[i].Text = string.Empty;
-                    names[i].SetBounds(px(14), 0, alerts[i].Width - px(126), px(22));
-                    quantities[i].SetBounds(px(14), px(22), alerts[i].Width - px(126), px(20));
-                    badges[i].SetBounds(alerts[i].Width - px(106), px(6), px(106), px(26));
+                    names[i].SetBounds(0, px(26), alerts[i].Width, px(20));
+                    quantities[i].SetBounds(px(132), 0, alerts[i].Width - px(132), px(24));
+                    badges[i].SetBounds(0, 0, px(112), px(24));
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
                     titles[i].SetBounds(0, 0, px(112), px(24));
                     PremierTheme.Round(titles[i], px(6));
                     details[i].SetBounds(0, px(26), activities[i].Width, px(22));
                     dates[i].SetBounds(activities[i].Width - px(122), 0, px(122), px(22));
+                    var summary = new[] { lblActivity1Summary, lblActivity2Summary, lblActivity3Summary }[i];
+                    bool narrowRow = activities[i].Width < px(470);
+                    summary.SetBounds(px(132), narrowRow ? px(24) : 0,
+                        Math.Max(px(80), activities[i].Width - px(narrowRow ? 132 : 264)), px(24));
+                    if (narrowRow) details[i].Width = px(125);
+
                 }
                 lblStockAlertsHint.SetBounds(px(20), px(194), pnlStockAlerts.Width - px(40), px(22));
                 Requests_SizeChanged(this, EventArgs.Empty);

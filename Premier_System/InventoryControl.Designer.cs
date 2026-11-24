@@ -102,6 +102,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
             this.pnlInventoryActions.SuspendLayout();
             this.pnlNeedsAttention.SuspendLayout();
+            this.lblActivity1Summary = new System.Windows.Forms.Label();
+            this.lblActivity2Summary = new System.Windows.Forms.Label();
+            this.lblActivity3Summary = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // pnlInventoryCanvas
@@ -1178,6 +1181,24 @@ this.lblActivity3Title.SetBounds(0, 0, 112, 24);
 this.lblActivity3Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
 this.lblActivity3Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 this.lblActivity3Item.SetBounds(0, 26, 628, 22);
+this.lblActivity1Summary.Name = "lblActivity1Summary";
+this.lblActivity1Summary.AutoEllipsis = true;
+this.lblActivity1Summary.Font = new System.Drawing.Font("Segoe UI", 9F);
+this.lblActivity1Summary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.pnlActivity1.Controls.Add(this.lblActivity1Summary);
+this.lblStockAlert1Accent.Visible = false;
+this.lblActivity2Summary.Name = "lblActivity2Summary";
+this.lblActivity2Summary.AutoEllipsis = true;
+this.lblActivity2Summary.Font = new System.Drawing.Font("Segoe UI", 9F);
+this.lblActivity2Summary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.pnlActivity2.Controls.Add(this.lblActivity2Summary);
+this.lblStockAlert2Accent.Visible = false;
+this.lblActivity3Summary.Name = "lblActivity3Summary";
+this.lblActivity3Summary.AutoEllipsis = true;
+this.lblActivity3Summary.Font = new System.Drawing.Font("Segoe UI", 9F);
+this.lblActivity3Summary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.pnlActivity3.Controls.Add(this.lblActivity3Summary);
+this.lblStockAlert3Accent.Visible = false;
 this.ResumeLayout(false);
 
         }
@@ -1262,5 +1283,8 @@ this.ResumeLayout(false);
         private System.Windows.Forms.Label lblActivity3Item;
         private System.Windows.Forms.Label lblActivity3Date;
         private System.Windows.Forms.PictureBox picActivity3;
+        private System.Windows.Forms.Label lblActivity1Summary;
+        private System.Windows.Forms.Label lblActivity2Summary;
+        private System.Windows.Forms.Label lblActivity3Summary;
     }
 }
