@@ -18,6 +18,7 @@ namespace Premier_System
             this.supplierId = supplierId;
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             if (this.supplierId > 0)
             {
                 LoadSupplier();
