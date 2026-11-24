@@ -510,15 +510,16 @@ namespace Premier_System
                     badges[i].SetBounds(statusLeft, px(4), statusWidth, px(26));
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
-                    titles[i].SetBounds(0, 0, px(112), px(24));
-                    PremierTheme.Round(titles[i], px(6));
-                    details[i].SetBounds(0, px(26), activities[i].Width, px(22));
-                    dates[i].SetBounds(activities[i].Width - px(122), 0, px(122), px(22));
+                    int dateLeft = activities[i].Width - px(122);
+                    int badgeLeft = dateLeft - px(124);
+                    int infoWidth = Math.Max(px(72), badgeLeft - px(12));
+                    details[i].SetBounds(0, 0, infoWidth, px(23));
                     var summary = new[] { lblActivity1Summary, lblActivity2Summary, lblActivity3Summary }[i];
-                    bool narrowRow = activities[i].Width < px(470);
-                    summary.SetBounds(px(132), narrowRow ? px(24) : 0,
-                        Math.Max(px(80), activities[i].Width - px(narrowRow ? 132 : 264)), px(24));
-                    if (narrowRow) details[i].Width = px(125);
+                    summary.SetBounds(0, px(24), infoWidth, px(22));
+                    titles[i].SetBounds(badgeLeft, px(10), px(112), px(24));
+                    PremierTheme.Round(titles[i], px(6));
+                    dates[i].SetBounds(dateLeft, px(11), px(122), px(22));
+
 
                 }
                 lblStockAlertsHint.SetBounds(px(20), px(194), pnlStockAlerts.Width - px(40), px(22));

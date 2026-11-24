@@ -1220,6 +1220,18 @@ this.lblStockAlert3Name.AutoEllipsis = true;
 this.lblStockAlert3Quantity.SetBounds(356, 4, 128, 26);
 this.lblStockAlert3Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 this.lblStockAlert3Badge.SetBounds(496, 4, 106, 26);
+this.lblActivity1Item.SetBounds(0, 0, 370, 23);
+this.lblActivity1Summary.SetBounds(0, 24, 370, 22);
+this.lblActivity1Title.SetBounds(382, 10, 112, 24);
+this.lblActivity1Date.SetBounds(506, 11, 122, 22);
+this.lblActivity2Item.SetBounds(0, 0, 370, 23);
+this.lblActivity2Summary.SetBounds(0, 24, 370, 22);
+this.lblActivity2Title.SetBounds(382, 10, 112, 24);
+this.lblActivity2Date.SetBounds(506, 11, 122, 22);
+this.lblActivity3Item.SetBounds(0, 0, 370, 23);
+this.lblActivity3Summary.SetBounds(0, 24, 370, 22);
+this.lblActivity3Title.SetBounds(382, 10, 112, 24);
+this.lblActivity3Date.SetBounds(506, 11, 122, 22);
 this.ResumeLayout(false);
 
         }
