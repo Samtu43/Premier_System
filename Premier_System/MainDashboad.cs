@@ -1,4 +1,4 @@
-
+﻿
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -90,6 +90,7 @@ namespace Premier_System
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
             page.BringToFront();
+            page.AutoScrollPosition = Point.Empty;
             if (activeNavigationButton != null)
             {
                 activeNavigationButton.BackColor = Color.White;
