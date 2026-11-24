@@ -52,7 +52,7 @@ namespace Premier_System
                 graphics.FillPath(brush, path);
                 if (FlatAppearance.BorderSize > 0) graphics.DrawPath(pen, path);
             }
-            var textBounds = Rectangle.Inflate(bounds, -9, -3);
+            var textBounds = Rectangle.Inflate(bounds, -7, -3);
             if (Image != null)
             {
                 var imageBounds = new Rectangle(bounds.Left + 11, bounds.Top + (bounds.Height - Image.Height) / 2, Image.Width, Image.Height);
@@ -61,7 +61,7 @@ namespace Premier_System
                 textBounds.X += Image.Width + 10;
                 textBounds.Width -= Image.Width + 10;
             }
-            var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.WordBreak;
+            var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
             flags |= TextAlign == ContentAlignment.MiddleLeft || TextAlign == ContentAlignment.TopLeft ||
                 TextAlign == ContentAlignment.BottomLeft ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter;
             if (!UseMnemonic) flags |= TextFormatFlags.NoPrefix;
