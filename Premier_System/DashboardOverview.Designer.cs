@@ -25,7 +25,7 @@ namespace Premier_System
             this.movementsAccent = new System.Windows.Forms.Panel();
             this.headingLabel = new System.Windows.Forms.Label();
             this.subtitleLabel = new System.Windows.Forms.Label();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnRefresh = new Premier_System.PremierButton();
             this.lblActiveItemsTitle = new System.Windows.Forms.Label();
             this.lblUnitsOnHandTitle = new System.Windows.Forms.Label();
             this.lblLowStockTitle = new System.Windows.Forms.Label();

@@ -12,10 +12,10 @@ namespace Premier_System
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.btnStockAll = new System.Windows.Forms.Button();
-            this.btnStockIn = new System.Windows.Forms.Button();
-            this.btnStockLow = new System.Windows.Forms.Button();
-            this.btnStockOut = new System.Windows.Forms.Button();
+            this.btnStockAll = new Premier_System.PremierButton();
+            this.btnStockIn = new Premier_System.PremierButton();
+            this.btnStockLow = new Premier_System.PremierButton();
+            this.btnStockOut = new Premier_System.PremierButton();
             this.pnlActivity1 = new System.Windows.Forms.Panel();
             this.lblActivity1Title = new System.Windows.Forms.Label();
             this.lblActivity1Item = new System.Windows.Forms.Label();
@@ -39,7 +39,7 @@ namespace Premier_System
             this.lblStockAlertsTitle = new System.Windows.Forms.Label();
             this.lblStockAlertsEmpty = new System.Windows.Forms.Label();
             this.lblStockAlertsHint = new System.Windows.Forms.Label();
-            this.btnStockAlertsViewAll = new System.Windows.Forms.Button();
+            this.btnStockAlertsViewAll = new Premier_System.PremierButton();
             this.pnlStockAlert1 = new System.Windows.Forms.Panel();
             this.lblStockAlert1Accent = new System.Windows.Forms.Label();
             this.lblStockAlert1Name = new System.Windows.Forms.Label();
@@ -59,11 +59,11 @@ namespace Premier_System
             this.lblRecentActivityTitle = new System.Windows.Forms.Label();
             this.lblRecentActivityEmpty = new System.Windows.Forms.Label();
             this.lblRecentActivityHint = new System.Windows.Forms.Label();
-            this.btnRecentActivityViewAll = new System.Windows.Forms.Button();
+            this.btnRecentActivityViewAll = new Premier_System.PremierButton();
             this.pnlItemsStock = new System.Windows.Forms.Panel();
             this.lblItemsStockTitle = new System.Windows.Forms.Label();
-            this.btnAddItem = new System.Windows.Forms.Button();
-            this.btnManageCategories = new System.Windows.Forms.Button();
+            this.btnAddItem = new Premier_System.PremierButton();
+            this.btnManageCategories = new Premier_System.PremierButton();
             this.lblSearchItems = new System.Windows.Forms.Label();
             this.txtSearchItems = new System.Windows.Forms.TextBox();
             this.cboStockFilter = new System.Windows.Forms.ComboBox();
@@ -81,17 +81,17 @@ namespace Premier_System
             this.lblItemsEmpty = new System.Windows.Forms.Label();
             this.lblStockExplanation = new System.Windows.Forms.Label();
             this.lblItemCount = new System.Windows.Forms.Label();
-            this.btnPreviousPage = new System.Windows.Forms.Button();
-            this.btnNextPage = new System.Windows.Forms.Button();
+            this.btnPreviousPage = new Premier_System.PremierButton();
+            this.btnNextPage = new Premier_System.PremierButton();
             this.pnlInventoryActions = new System.Windows.Forms.Panel();
-            this.btnReceiveItems = new System.Windows.Forms.Button();
-            this.btnInventoryRecords = new System.Windows.Forms.Button();
+            this.btnReceiveItems = new Premier_System.PremierButton();
+            this.btnInventoryRecords = new Premier_System.PremierButton();
             this.pnlNeedsAttention = new System.Windows.Forms.Panel();
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
             this.lblNeedsAttentionEmpty = new System.Windows.Forms.Label();
             this.lblNeedsAttentionHint = new System.Windows.Forms.Label();
             this.flpInventoryRequests = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnInventoryRequestsViewAll = new System.Windows.Forms.Button();
+            this.btnInventoryRequestsViewAll = new Premier_System.PremierButton();
             this.pnlInventoryCanvas.SuspendLayout();
             this.pnlStockAlerts.SuspendLayout();
             this.pnlStockAlert1.SuspendLayout();
