@@ -124,7 +124,7 @@ namespace Premier_System
             var titles = new[] { lblActivity1Title, lblActivity2Title, lblActivity3Title };
             var details = new[] { lblActivity1Item, lblActivity2Item, lblActivity3Item };
             var dates = new[] { lblActivity1Date, lblActivity2Date, lblActivity3Date };
-            var icons = new[] { picActivity1, picActivity2, picActivity3 };
+
             foreach (var panel in panels) panel.Visible = false;
             try
             {
@@ -146,11 +146,13 @@ namespace Premier_System
                             (action == "Adjusted" ? change : Math.Abs(change)).ToString("N0");
                         details[i].Text = activity.Item_name;
                         dates[i].Text = activity.Movement_date?.ToString("dd MMM, HH:mm") ?? "\u00e2\u20ac\u201d";
-                        icons[i].Image = PremierTheme.Asset(receipt ? "ArrowDownload" : issuance ? "ArrowUpload" : "Options");
+
                         Color fill, ink;
                         PremierTheme.StatusColors(action, out fill, out ink);
-                        icons[i].BackColor = fill;
-                        PremierTheme.Round(icons[i], 13);
+                        titles[i].BackColor = fill;
+                        titles[i].ForeColor = ink;
+                        titles[i].TextAlign = ContentAlignment.MiddleCenter;
+                        PremierTheme.Round(titles[i], 6);
                         panels[i].Visible = true;
                     }
                 }
@@ -483,8 +485,9 @@ namespace Premier_System
                     badges[i].SetBounds(alerts[i].Width - px(106), px(6), px(106), px(26));
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
-                    titles[i].SetBounds(px(40), 0, Math.Max(px(90), activities[i].Width - px(170)), px(22));
-                    details[i].SetBounds(px(40), px(23), activities[i].Width - px(40), px(22));
+                    titles[i].SetBounds(0, 0, px(112), px(24));
+                    PremierTheme.Round(titles[i], px(6));
+                    details[i].SetBounds(0, px(26), activities[i].Width, px(22));
                     dates[i].SetBounds(activities[i].Width - px(122), 0, px(122), px(22));
                 }
                 lblStockAlertsHint.SetBounds(px(20), px(194), pnlStockAlerts.Width - px(40), px(22));

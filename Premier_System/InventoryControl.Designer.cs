@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class InventoryControl
     {
@@ -1163,6 +1163,21 @@ this.lblStockAlert2Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLe
 this.lblActivity3Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
 this.lblStockAlert3Quantity.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
 this.lblStockAlert3Quantity.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+this.picActivity1.Visible = false;
+this.lblActivity1Title.SetBounds(0, 0, 112, 24);
+this.lblActivity1Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblActivity1Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+this.lblActivity1Item.SetBounds(0, 26, 628, 22);
+this.picActivity2.Visible = false;
+this.lblActivity2Title.SetBounds(0, 0, 112, 24);
+this.lblActivity2Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblActivity2Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+this.lblActivity2Item.SetBounds(0, 26, 628, 22);
+this.picActivity3.Visible = false;
+this.lblActivity3Title.SetBounds(0, 0, 112, 24);
+this.lblActivity3Title.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+this.lblActivity3Title.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+this.lblActivity3Item.SetBounds(0, 26, 628, 22);
 this.ResumeLayout(false);
 
         }
