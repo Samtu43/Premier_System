@@ -18,9 +18,34 @@ namespace Premier_System
         private void LoadLines(){if(cmbOrder.SelectedValue==null||!(cmbOrder.SelectedValue is int))return;try{var t=repository.OrderLines((int)cmbOrder.SelectedValue);t.Columns.Add("quantity_received",typeof(int));t.Columns.Add("quantity_damaged",typeof(int));t.Columns.Add("condition_status",typeof(string));t.Columns.Add("remarks",typeof(string));foreach(DataRow r in t.Rows){r["quantity_received"]=0;r["quantity_damaged"]=0;r["condition_status"]="Good";r["remarks"]="";}gridLines.DataSource=t;SetLineColumnLabels();}catch(Exception ex){MessageBox.Show(this,ex.Message,"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
         private void SetLineColumnLabels()
         {
-            string[,] labels={{"po_detail_id","Purchase Order Detail ID"},{"item_id","Item ID"},{"item_name","Item"},{"quantity_ordered","Quantity Ordered"},{"quantity_received","Quantity Received"},{"quantity_damaged","Quantity Damaged"},{"condition_status","Condition"},{"remarks","Remarks"}};
-            for(int i=0;i<labels.GetLength(0);i++) if(gridLines.Columns.Contains(labels[i,0])) gridLines.Columns[labels[i,0]].HeaderText=labels[i,1];
-            foreach(string name in new[]{"po_detail_id","item_id","item_name","quantity_ordered"}) if(gridLines.Columns.Contains(name)) gridLines.Columns[name].ReadOnly=true;
+            string[,] labels = {
+                { "item_name", "ITEM" }, { "item_code", "CODE" },
+                { "quantity_ordered", "ORDERED" }, { "quantity_received", "RECEIVED NOW" },
+                { "quantity_damaged", "DAMAGED" }, { "condition_status", "CONDITION" },
+                { "remarks", "REMARKS" }
+            };
+            foreach (DataGridViewColumn column in gridLines.Columns)
+            {
+                column.Visible = false;
+                column.ReadOnly = true;
+            }
+            int position = 0;
+            for (int i = 0; i < labels.GetLength(0); i++)
+            {
+                string name = labels[i, 0];
+                if (!gridLines.Columns.Contains(name)) continue;
+                var column = gridLines.Columns[name];
+                column.Visible = true;
+                column.HeaderText = labels[i, 1];
+                column.DisplayIndex = position++;
+                column.MinimumWidth = name == "item_name" ? 170 : name == "remarks" ? 140 : 95;
+                column.FillWeight = name == "item_name" ? 180 : name == "remarks" ? 160 : 100;
+                column.ReadOnly = name != "quantity_received" && name != "quantity_damaged" &&
+                    name != "condition_status" && name != "remarks";
+                if (!column.ReadOnly) column.DefaultCellStyle.BackColor = PremierTheme.SkyTint;
+            }
+            gridLines.EditMode = DataGridViewEditMode.EditOnEnter;
+
         }
         private void btnSave_Click(object sender,EventArgs e){try{gridLines.EndEdit();var source=gridLines.DataSource as DataTable;if(source==null||source.Rows.Count==0)throw new InvalidOperationException("Select a purchase order with lines.");var data=new DataTable();data.Columns.Add("po_detail_id",typeof(int));data.Columns.Add("quantity_received",typeof(int));data.Columns.Add("quantity_damaged",typeof(int));data.Columns.Add("condition_status",typeof(string));data.Columns.Add("remarks",typeof(string));foreach(DataRow r in source.Rows){int received=Convert.ToInt32(r["quantity_received"]),damaged=Convert.ToInt32(r["quantity_damaged"]);if(received>0)data.Rows.Add(r["po_detail_id"],received,damaged,r["condition_status"],r["remarks"]);}if(data.Rows.Count==0)throw new InvalidOperationException("Enter a received quantity for at least one line.");var result=repository.Receive(Convert.ToInt32(cmbOrder.SelectedValue),txtDrNumber.Text.Trim(),UserSession.Current.UserId,txtRemarks.Text.Trim(),data);MessageBox.Show(this,"Delivery received. ID: "+result.Rows[0]["delivery_id"]+"; receiving memo: "+result.Rows[0]["rm_number"],"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Information);DialogResult=DialogResult.OK;Close();}catch(Exception ex){MessageBox.Show(this,ex.Message,"Could not receive delivery",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
     }

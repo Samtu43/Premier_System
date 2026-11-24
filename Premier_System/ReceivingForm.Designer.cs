@@ -17,7 +17,10 @@ namespace Premier_System
             this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
 
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
-this.MinimumSize = this.Size;
+this.ClientSize = new System.Drawing.Size(1080, 650);
+this.MinimumSize = new System.Drawing.Size(900, 550);
+this.gridLines.RowHeadersVisible = false;
+this.gridLines.ColumnHeadersHeight = 42;
 this.CancelButton = this.btnCancel;
 this.ResumeLayout(false);this.PerformLayout();}
   private System.Windows.Forms.Label lblTitle,lblOrder,lblDr,lblRemarks;private System.Windows.Forms.ComboBox cmbOrder;private System.Windows.Forms.TextBox txtDrNumber,txtRemarks;private System.Windows.Forms.DataGridView gridLines;private System.Windows.Forms.Button btnSave,btnCancel;
