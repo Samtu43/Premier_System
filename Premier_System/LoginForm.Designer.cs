@@ -5,7 +5,6 @@ namespace Premier_System
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Panel cardPanel;
         private System.Windows.Forms.PictureBox logoPicture;
-        private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Label subtitleLabel;
         private System.Windows.Forms.Label usernameLabel;
         private System.Windows.Forms.TextBox usernameBox;
@@ -13,7 +12,6 @@ namespace Premier_System
         private System.Windows.Forms.TextBox passwordBox;
         private System.Windows.Forms.CheckBox showPasswordCheckBox;
         private System.Windows.Forms.Label messageLabel;
-        private System.Windows.Forms.Button loginButton;
 
         protected override void Dispose(bool disposing)
         {
@@ -25,7 +23,6 @@ namespace Premier_System
         {
             this.logoPicture = new System.Windows.Forms.PictureBox();
             this.cardPanel = new System.Windows.Forms.Panel();
-            this.titleLabel = new System.Windows.Forms.Label();
             this.subtitleLabel = new System.Windows.Forms.Label();
             this.usernameLabel = new System.Windows.Forms.Label();
             this.usernameBox = new System.Windows.Forms.TextBox();
@@ -34,15 +31,25 @@ namespace Premier_System
             this.showPasswordCheckBox = new System.Windows.Forms.CheckBox();
             this.messageLabel = new System.Windows.Forms.Label();
             this.loginButton = new Premier_System.PremierButton();
+            ((System.ComponentModel.ISupportInitialize)(this.logoPicture)).BeginInit();
             this.cardPanel.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // logoPicture
+            // 
+            this.logoPicture.Image = global::Premier_System.Properties.Resources.PremierLogo;
+            this.logoPicture.Location = new System.Drawing.Point(72, 41);
+            this.logoPicture.Name = "logoPicture";
+            this.logoPicture.Size = new System.Drawing.Size(210, 88);
+            this.logoPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.logoPicture.TabIndex = 0;
+            this.logoPicture.TabStop = false;
             // 
             // cardPanel
             // 
             this.cardPanel.BackColor = System.Drawing.Color.White;
             this.cardPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardPanel.Controls.Add(this.logoPicture);
-            this.cardPanel.Controls.Add(this.titleLabel);
             this.cardPanel.Controls.Add(this.subtitleLabel);
             this.cardPanel.Controls.Add(this.usernameLabel);
             this.cardPanel.Controls.Add(this.usernameBox);
@@ -51,27 +58,15 @@ namespace Premier_System
             this.cardPanel.Controls.Add(this.showPasswordCheckBox);
             this.cardPanel.Controls.Add(this.messageLabel);
             this.cardPanel.Controls.Add(this.loginButton);
-            // Match LayoutLoginCard() for the Designer's 480x480 client surface.
             this.cardPanel.Location = new System.Drawing.Point(60, 24);
             this.cardPanel.Name = "cardPanel";
             this.cardPanel.Size = new System.Drawing.Size(360, 500);
             this.cardPanel.TabIndex = 0;
             // 
-            // titleLabel
-            // 
-            this.titleLabel.AutoSize = true;
-            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
-            this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.titleLabel.Location = new System.Drawing.Point(28, 110);
-            this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(222, 38);
-            this.titleLabel.TabIndex = 0;
-            this.titleLabel.Text = "Premier System";
-            // 
             // subtitleLabel
             // 
             this.subtitleLabel.AutoSize = true;
-            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(101)))), ((int)(((byte)(121)))));
             this.subtitleLabel.Location = new System.Drawing.Point(31, 151);
             this.subtitleLabel.Name = "subtitleLabel";
             this.subtitleLabel.Size = new System.Drawing.Size(195, 15);
@@ -82,7 +77,7 @@ namespace Premier_System
             // 
             this.usernameLabel.AutoSize = true;
             this.usernameLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.usernameLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.usernameLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.usernameLabel.Location = new System.Drawing.Point(31, 192);
             this.usernameLabel.Name = "usernameLabel";
             this.usernameLabel.Size = new System.Drawing.Size(64, 15);
@@ -91,6 +86,8 @@ namespace Premier_System
             // 
             // usernameBox
             // 
+            this.usernameBox.BackColor = System.Drawing.Color.White;
+            this.usernameBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.usernameBox.Location = new System.Drawing.Point(31, 215);
             this.usernameBox.MaxLength = 50;
             this.usernameBox.Name = "usernameBox";
@@ -101,7 +98,7 @@ namespace Premier_System
             // 
             this.passwordLabel.AutoSize = true;
             this.passwordLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.passwordLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.passwordLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.passwordLabel.Location = new System.Drawing.Point(31, 256);
             this.passwordLabel.Name = "passwordLabel";
             this.passwordLabel.Size = new System.Drawing.Size(59, 15);
@@ -110,6 +107,8 @@ namespace Premier_System
             // 
             // passwordBox
             // 
+            this.passwordBox.BackColor = System.Drawing.Color.White;
+            this.passwordBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.passwordBox.Location = new System.Drawing.Point(31, 279);
             this.passwordBox.MaxLength = 200;
             this.passwordBox.Name = "passwordBox";
@@ -121,7 +120,7 @@ namespace Premier_System
             // showPasswordCheckBox
             // 
             this.showPasswordCheckBox.AutoSize = true;
-            this.showPasswordCheckBox.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.showPasswordCheckBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.showPasswordCheckBox.Location = new System.Drawing.Point(31, 319);
             this.showPasswordCheckBox.Name = "showPasswordCheckBox";
             this.showPasswordCheckBox.Size = new System.Drawing.Size(108, 19);
@@ -132,7 +131,7 @@ namespace Premier_System
             // 
             // messageLabel
             // 
-            this.messageLabel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.messageLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.messageLabel.Location = new System.Drawing.Point(31, 346);
             this.messageLabel.Name = "messageLabel";
             this.messageLabel.Size = new System.Drawing.Size(298, 35);
@@ -141,8 +140,12 @@ namespace Premier_System
             // 
             // loginButton
             // 
-            this.loginButton.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+            this.loginButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(212)))));
+            this.loginButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.loginButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(199)))), ((int)(((byte)(224)))), ((int)(((byte)(244)))));
             this.loginButton.FlatAppearance.BorderSize = 0;
+            this.loginButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(212)))));
+            this.loginButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(212)))));
             this.loginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.loginButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.loginButton.ForeColor = System.Drawing.Color.White;
@@ -159,41 +162,24 @@ namespace Premier_System
             this.AcceptButton = this.loginButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
             this.ClientSize = new System.Drawing.Size(480, 548);
             this.Controls.Add(this.cardPanel);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "LoginForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign in | Premier System";
+            ((System.ComponentModel.ISupportInitialize)(this.logoPicture)).EndInit();
             this.cardPanel.ResumeLayout(false);
             this.cardPanel.PerformLayout();
-            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
-this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-this.loginButton.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-this.loginButton.ForeColor = System.Drawing.Color.White;
-this.loginButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-this.loginButton.UseVisualStyleBackColor = false;
-this.loginButton.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.loginButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-this.loginButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-this.usernameBox.BackColor = System.Drawing.Color.White;
-this.usernameBox.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-this.passwordBox.BackColor = System.Drawing.Color.White;
-this.passwordBox.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.logoPicture.Name = "logoPicture";
-            this.logoPicture.Location = new System.Drawing.Point(74, 16);
-            this.logoPicture.Size = new System.Drawing.Size(210, 88);
-            this.logoPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.logoPicture.Image = global::Premier_System.Properties.Resources.PremierLogo;
-            this.logoPicture.TabStop = false;
-            this.cardPanel.BackColor = System.Drawing.Color.White;
-            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
             this.ResumeLayout(false);
 
         }
+
+        private PremierButton loginButton;
     }
 }
