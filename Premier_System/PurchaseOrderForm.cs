@@ -32,6 +32,7 @@ namespace Premier_System
             {
                 ConfigureCreationMode();
             }
+            PremierTheme.ApplyPalette(this);
         }
 
         private void ConfigureCreationMode()
