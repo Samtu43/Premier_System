@@ -33,7 +33,7 @@ namespace Premier_System
             this.passwordBox = new System.Windows.Forms.TextBox();
             this.showPasswordCheckBox = new System.Windows.Forms.CheckBox();
             this.messageLabel = new System.Windows.Forms.Label();
-            this.loginButton = new System.Windows.Forms.Button();
+            this.loginButton = new Premier_System.PremierButton();
             this.cardPanel.SuspendLayout();
             this.SuspendLayout();
             // 

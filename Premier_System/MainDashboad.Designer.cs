@@ -30,13 +30,13 @@ namespace Premier_System
         {
             this.brandPicture = new System.Windows.Forms.PictureBox();
             this.sessionIdentity = new System.Windows.Forms.Label();
-            this.btnSignOut = new System.Windows.Forms.Button();
+            this.btnSignOut = new Premier_System.PremierButton();
             this.panelSidebar = new System.Windows.Forms.Panel();
-            this.btnDelivery = new System.Windows.Forms.Button();
-            this.btnPurchasing = new System.Windows.Forms.Button();
-            this.btnInventory = new System.Windows.Forms.Button();
-            this.btnRequisition = new System.Windows.Forms.Button();
-            this.btnDashboard = new System.Windows.Forms.Button();
+            this.btnDelivery = new Premier_System.PremierButton();
+            this.btnPurchasing = new Premier_System.PremierButton();
+            this.btnInventory = new Premier_System.PremierButton();
+            this.btnRequisition = new Premier_System.PremierButton();
+            this.btnDashboard = new Premier_System.PremierButton();
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
             this.panelContent = new System.Windows.Forms.Panel();
