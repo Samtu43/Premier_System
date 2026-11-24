@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ManageCategoriesForm
     {
@@ -80,7 +80,7 @@ namespace Premier_System
             this.lblCategoriesEmpty.Name = "lblCategoriesEmpty";
             this.lblCategoriesEmpty.Location = new System.Drawing.Point(50, 245);
             this.lblCategoriesEmpty.Size = new System.Drawing.Size(660, 45);
-            this.lblCategoriesEmpty.Text = "No categories loaded. Database loading is not connected.";
+            this.lblCategoriesEmpty.Text = "No categories match your filters.";
             this.lblCategoriesEmpty.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblCategoriesEmpty);
             this.lblCategoriesEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -156,7 +156,7 @@ namespace Premier_System
             this.lblFrontendNotice.Name = "lblFrontendNotice";
             this.lblFrontendNotice.Location = new System.Drawing.Point(28, 604);
             this.lblFrontendNotice.Size = new System.Drawing.Size(704, 36);
-            this.lblFrontendNotice.Text = "Frontend only. Category loading, search, adding, editing, and deactivation are not connected.";
+            this.lblFrontendNotice.Text = "Select a category to edit it, or enter a name and choose Add Category.";
             this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblFrontendNotice);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
