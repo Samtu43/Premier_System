@@ -85,8 +85,8 @@ namespace Premier_System
             this.grpItems = new System.Windows.Forms.GroupBox();
             this.itemsLayout = new System.Windows.Forms.TableLayoutPanel();
             this.itemToolbar = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnAddItem = new System.Windows.Forms.Button();
-            this.btnRemoveItem = new System.Windows.Forms.Button();
+            this.btnAddItem = new Premier_System.PremierButton();
+            this.btnRemoveItem = new Premier_System.PremierButton();
             this.dgvItems = new System.Windows.Forms.DataGridView();
             this.colItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -98,8 +98,8 @@ namespace Premier_System
             this.footerLayout = new System.Windows.Forms.TableLayoutPanel();
             this.footerSpacer = new System.Windows.Forms.Panel();
             this.footerButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new Premier_System.PremierButton();
+            this.btnCancel = new Premier_System.PremierButton();
             this.rootLayout.SuspendLayout();
             this.headerPanel.SuspendLayout();
             this.bodyLayout.SuspendLayout();

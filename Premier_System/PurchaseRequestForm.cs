@@ -118,7 +118,7 @@ namespace Premier_System
                     cboApproval.Enabled = true;
                     txtRemarks.ReadOnly = false;
 
-                    btnDelete = new Button
+                    btnDelete = new PremierButton
                     {
                         Text = "Delete Request",
                         Size = new System.Drawing.Size(130, 38),
