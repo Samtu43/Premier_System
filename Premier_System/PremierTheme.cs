@@ -1,184 +1,257 @@
-﻿using System;
+using System;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 namespace Premier_System
 {
-    /// <summary>Shared visual language for Premier System WinForms screens.</summary>
     internal static class PremierTheme
     {
-        internal static readonly Color Canvas = Color.FromArgb(248, 250, 252);
+        internal static readonly Color Canvas = Color.FromArgb(244, 246, 249);
         internal static readonly Color Surface = Color.White;
-        internal static readonly Color Ink = Color.FromArgb(15, 23, 42);
-        internal static readonly Color Muted = Ink;
-        internal static readonly Color Accent = Color.FromArgb(0, 120, 212); // #0078D4 Microsoft blue
-        internal static readonly Color ActiveAccent = Color.FromArgb(199, 224, 244); // #C7E0F4
-        internal static readonly Color DarkAccent = Color.FromArgb(0, 120, 212); // #0078D4
-        internal static readonly Color SteelAccent = Color.FromArgb(239, 246, 252); // #EFF6FC
-        internal static readonly Color HoverAccent = Color.FromArgb(222, 236, 249); // #DEECF9
-        internal static readonly Color SkyTint = Color.FromArgb(239, 246, 252); // #EFF6FC
-        internal static readonly Color SelectionTint = Color.FromArgb(222, 236, 249); // #DEECF9
-        internal static readonly Color Border = Color.FromArgb(199, 224, 244); // #C7E0F4
-        internal static readonly Color GridHeader = Color.FromArgb(239, 246, 252); // #EFF6FC
-        internal static readonly Color Success = DarkAccent;
-        internal static readonly Color Warning = SteelAccent;
-        internal static readonly Color Danger = DarkAccent;
-        private static readonly Font BodyFont = new Font("Segoe UI", 9F, FontStyle.Regular);
-        private static readonly Font TitleFont = new Font("Segoe UI", 18F, FontStyle.Bold);
+        internal static readonly Color Ink = Color.FromArgb(24, 35, 56);
+        internal static readonly Color Muted = Color.FromArgb(88, 101, 121);
+        internal static readonly Color Accent = Color.FromArgb(21, 91, 181);
+        internal static readonly Color DarkAccent = Color.FromArgb(16, 75, 153);
+        internal static readonly Color ActiveAccent = Color.FromArgb(226, 237, 252);
+        internal static readonly Color SteelAccent = Color.FromArgb(248, 250, 252);
+        internal static readonly Color HoverAccent = Color.FromArgb(240, 244, 249);
+        internal static readonly Color SkyTint = Color.FromArgb(237, 244, 255);
+        internal static readonly Color SelectionTint = Color.FromArgb(237, 243, 250);
+        internal static readonly Color Border = Color.FromArgb(220, 227, 237);
+        internal static readonly Color GridHeader = Color.White;
+        internal static readonly Color Success = Color.FromArgb(37, 100, 67);
+        internal static readonly Color Warning = Color.FromArgb(134, 81, 0);
+        internal static readonly Color Danger = Color.FromArgb(152, 43, 55);
+
+        private static readonly ConditionalWeakTable<Control, object> styled =
+            new ConditionalWeakTable<Control, object>();
+        private static readonly Font HeaderFont = new Font("Segoe UI", 8F, FontStyle.Bold);
+
+        internal static Image Asset(string name)
+        {
+            return Properties.Resources.ResourceManager.GetObject(name) as Image;
+        }
 
         internal static void Apply(Control root)
         {
-            if (root == null) return;
-            var form = root as Form;
-            if (form != null)
-            {
-                form.BackColor = Canvas;
-                form.ForeColor = Ink;
-                form.Font = BodyFont;
-                form.AutoScaleMode = AutoScaleMode.Font;
-            }
-            ApplyChildren(root, false);
+            ApplyPalette(root);
         }
 
-        /// <summary>Applies the Cool Blues palette without changing bounds, spacing, docking, or fonts.</summary>
         internal static void ApplyPalette(Control root)
         {
             if (root == null) return;
-            var form = root as Form;
-            if (form != null) { form.BackColor = Canvas; form.ForeColor = Ink; }
-            ApplyColorChildren(root, false);
+            root.ForeColor = Ink;
+            if (root is Form || root is UserControl) root.BackColor = Canvas;
+            StyleControl(root);
+            foreach (Control child in root.Controls) ApplyPalette(child);
         }
 
-        private static void ApplyColorChildren(Control parent, bool darkSurface)
+        private static bool Once(Control control)
         {
-            var parentName = parent.Name ?? String.Empty;
-            var parentIsNavigation = parentName.IndexOf("sidebar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                     parentName.IndexOf("navigation", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            foreach (Control control in parent.Controls)
-            {
-                var name = control.Name ?? String.Empty;
-                var isNavigation = name.IndexOf("sidebar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                   name.IndexOf("navigation", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                var isHeader = name.IndexOf("header", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                               name.IndexOf("brand", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                control.ForeColor = darkSurface ? Color.White : Ink;
-                if (control is Panel || control is GroupBox || control is TableLayoutPanel || control is FlowLayoutPanel)
-                    control.BackColor = isNavigation || isHeader ? SteelAccent :
-                        (control is GroupBox ? Surface : Canvas);
+            object marker;
+            if (styled.TryGetValue(control, out marker)) return false;
+            styled.Add(control, new object());
+            return true;
+        }
 
-                var label = control as Label;
-                if (label != null && (label.Name.IndexOf("title", System.StringComparison.OrdinalIgnoreCase) >= 0 || label.Font.Size >= 16F))
-                    label.ForeColor = darkSurface ? Color.White : DarkAccent;
-                var button = control as Button;
-                if (button != null)
+        private static void StyleControl(Control control)
+        {
+            string name = control.Name.ToLowerInvariant();
+            var panel = control as Panel;
+            if (panel != null)
+            {
+                panel.BackColor = Surface;
+                if (name.Contains("canvas") || name == "pnlcontent") panel.BackColor = Canvas;
+                if (panel.BorderStyle == BorderStyle.FixedSingle)
                 {
-                    var secondary = button.Text.IndexOf("cancel", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("close", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("back", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("view all", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                    button.BackColor = secondary || parentIsNavigation ? HoverAccent : (darkSurface ? DarkAccent : Accent);
-                    button.ForeColor = secondary || parentIsNavigation ? Ink : Color.White;
-                    button.FlatStyle = FlatStyle.Flat;
-                    button.UseVisualStyleBackColor = false;
-                    button.FlatAppearance.BorderColor = secondary || parentIsNavigation ? Border : DarkAccent;
-                    button.FlatAppearance.MouseOverBackColor = secondary || parentIsNavigation ? ActiveAccent : DarkAccent;
+                    panel.BorderStyle = BorderStyle.None;
+                    if (Once(panel)) panel.Paint += Surface_Paint;
                 }
-                if (control is TextBox || control is ComboBox || control is NumericUpDown ||
-                    control is DateTimePicker || control is CheckBox || control is RadioButton)
-                { control.BackColor = Surface; control.ForeColor = Ink; }
-                var grid = control as DataGridView;
-                if (grid != null) StyleGridColors(grid);
-                ApplyColorChildren(control, false);
+            }
+            if (control is GroupBox) control.BackColor = Surface;
+            var label = control as Label;
+            if (label != null)
+            {
+                label.ForeColor = name.Contains("hint") || name.Contains("subtitle") ||
+                    name.Contains("notice") ? Muted : Ink;
+                if (name.Contains("subtitle") && label.Font.Size > 12)
+                    label.Font = new Font("Segoe UI", 9F);
+            }
+            if (control is TextBox || control is ComboBox || control is NumericUpDown ||
+                control is DateTimePicker || control is RichTextBox)
+            {
+                control.BackColor = Surface;
+                control.ForeColor = Ink;
+            }
+            var button = control as Button;
+            if (button != null) StyleButton(button);
+            var grid = control as DataGridView;
+            if (grid != null) StyleGrid(grid);
+        }
+
+        internal static void StyleButton(Button button)
+        {
+            string text = button.Text.ToLowerInvariant();
+            bool primary = text.Contains("save") || text.Contains("submit") ||
+                text.Contains("confirm") || text.StartsWith("+") ||
+                text == "sign in" || text == "receive";
+            button.FlatStyle = FlatStyle.Flat;
+            button.UseVisualStyleBackColor = false;
+            button.BackColor = primary ? Accent : Surface;
+            button.ForeColor = primary ? Color.White : Ink;
+            button.FlatAppearance.BorderColor = primary ? Accent : Border;
+            button.FlatAppearance.BorderSize = 1;
+            button.FlatAppearance.MouseOverBackColor = primary ? DarkAccent : HoverAccent;
+            button.FlatAppearance.MouseDownBackColor = primary ? DarkAccent : ActiveAccent;
+            button.Cursor = Cursors.Hand;
+            if (Once(button))
+            {
+                button.Resize += Rounded_Resize;
+                button.Paint += Button_Paint;
+                Round(button, 8);
             }
         }
 
-        private static void ApplyChildren(Control parent, bool darkSurface)
+        private static void Button_Paint(object sender, PaintEventArgs e)
         {
-            var parentName = parent.Name ?? String.Empty;
-            var parentIsNavigation = parentName.IndexOf("sidebar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                     parentName.IndexOf("navigation", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            foreach (Control control in parent.Controls)
+            var button = (Button)sender;
+            if (!button.Focused) return;
+            var bounds = button.ClientRectangle;
+            bounds.Inflate(-4, -4);
+            ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
+        }
+
+        private static void Surface_Paint(object sender, PaintEventArgs e)
+        {
+            var control = (Control)sender;
+            if (control.Width < 2 || control.Height < 2) return;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (var path = RoundedPath(new Rectangle(0, 0, control.Width - 1, control.Height - 1), 10))
+            using (var pen = new Pen(Border))
+                e.Graphics.DrawPath(pen, path);
+        }
+
+        internal static GraphicsPath RoundedPath(Rectangle bounds, int radius)
+        {
+            int diameter = Math.Max(1, Math.Min(radius * 2, Math.Min(bounds.Width, bounds.Height)));
+            var path = new GraphicsPath();
+            path.AddArc(bounds.Left, bounds.Top, diameter, diameter, 180, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Top, diameter, diameter, 270, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+            path.AddArc(bounds.Left, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
+
+        internal static void Round(Control control, int radius)
+        {
+            if (control.Width < 2 || control.Height < 2) return;
+            using (var path = RoundedPath(control.ClientRectangle, radius))
             {
-                control.Font = BodyFont;
-                var panel = control as Panel;
-                var name = control.Name ?? String.Empty;
-                var isNavigation = name.IndexOf("sidebar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                   name.IndexOf("navigation", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                var isHeader = name.IndexOf("header", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                               name.IndexOf("brand", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                control.ForeColor = darkSurface ? Color.White : Ink;
-                if (panel != null || control is GroupBox || control is TableLayoutPanel || control is FlowLayoutPanel)
-                    control.BackColor = isNavigation || isHeader ? SteelAccent :
-                        (control is GroupBox ? Surface : Canvas);
-                if (control is Label)
-                {
-                    var label = (Label)control;
-                    if (label.Name.IndexOf("title", System.StringComparison.OrdinalIgnoreCase) >= 0 || label.Font.Size >= 16F)
-                    {
-                        label.Font = TitleFont;
-                        label.ForeColor = darkSurface ? Color.White : DarkAccent;
-                        label.Margin = new Padding(0, 0, 0, 8);
-                    }
-                    else if (label.Name.IndexOf("subtitle", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                        label.ForeColor = darkSurface ? Color.White : Ink;
-                }
-                var button = control as Button;
-                if (button != null)
-                {
-                    var secondary = button.Text.IndexOf("cancel", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("close", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("back", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                    button.Text.IndexOf("view all", System.StringComparison.OrdinalIgnoreCase) >= 0;
-                    button.FlatStyle = FlatStyle.Flat;
-                    button.FlatAppearance.BorderColor = secondary || parentIsNavigation ? Border : DarkAccent;
-                    button.FlatAppearance.MouseOverBackColor = secondary || parentIsNavigation ? ActiveAccent : DarkAccent;
-                    button.BackColor = secondary || parentIsNavigation ? HoverAccent : (darkSurface ? DarkAccent : Accent);
-                    button.ForeColor = secondary || parentIsNavigation ? Ink : Color.White;
-                    button.Padding = new Padding(12, 5, 12, 5);
-                    button.Margin = new Padding(4);
-                    button.MinimumSize = new Size(84, 34);
-                    button.Cursor = Cursors.Hand;
-                }
-                var textBox = control as TextBox;
-                if (textBox != null) { textBox.BackColor = Surface; textBox.ForeColor = Ink; textBox.Margin = new Padding(3, 5, 8, 5); }
-                var combo = control as ComboBox;
-                if (combo != null) { combo.BackColor = Surface; combo.ForeColor = Ink; combo.FlatStyle = FlatStyle.Flat; combo.Margin = new Padding(3, 5, 8, 5); }
-                var numeric = control as NumericUpDown;
-                if (numeric != null) { numeric.BackColor = Surface; numeric.ForeColor = Ink; numeric.Margin = new Padding(3, 5, 8, 5); }
-                if (control is RichTextBox || control is DateTimePicker || control is CheckBox || control is RadioButton)
-                { control.BackColor = Surface; control.ForeColor = Ink; }
-                var grid = control as DataGridView;
-                if (grid != null) StyleGrid(grid);
-                ApplyChildren(control, false);
+                var oldRegion = control.Region;
+                control.Region = new Region(path);
+                if (oldRegion != null) oldRegion.Dispose();
             }
+        }
+
+        private static void Rounded_Resize(object sender, EventArgs e)
+        {
+            Round((Control)sender, 8);
         }
 
         internal static void StyleGrid(DataGridView grid)
         {
-            StyleGridColors(grid);
-            grid.ColumnHeadersHeight = Math.Max(38, grid.ColumnHeadersHeight);
-            grid.RowTemplate.Height = Math.Max(32, grid.RowTemplate.Height);
-            grid.Margin = new Padding(0, 8, 0, 8);
-        }
-
-        private static void StyleGridColors(DataGridView grid)
-        {
             grid.BackgroundColor = Surface;
             grid.BorderStyle = BorderStyle.None;
-            grid.GridColor = Border;
+            grid.GridColor = Color.FromArgb(230, 234, 240);
             grid.EnableHeadersVisualStyles = false;
+            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             grid.ColumnHeadersDefaultCellStyle.BackColor = GridHeader;
-            grid.ColumnHeadersDefaultCellStyle.ForeColor = Ink;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Surface;
+            grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.Black;
+            grid.ColumnHeadersDefaultCellStyle.Font = HeaderFont;
+            grid.ColumnHeadersHeight = Math.Max(38, grid.ColumnHeadersHeight);
             grid.DefaultCellStyle.BackColor = Surface;
             grid.DefaultCellStyle.ForeColor = Ink;
             grid.DefaultCellStyle.SelectionBackColor = SelectionTint;
             grid.DefaultCellStyle.SelectionForeColor = Ink;
-            grid.DefaultCellStyle.Padding = new Padding(6, 3, 6, 3);
-            grid.AlternatingRowsDefaultCellStyle.BackColor = Canvas;
+            grid.DefaultCellStyle.Padding = new Padding(5, 3, 5, 3);
+            grid.AlternatingRowsDefaultCellStyle.BackColor = Surface;
+            grid.RowTemplate.Height = Math.Max(34, grid.RowTemplate.Height);
+            if (!Once(grid)) return;
+            grid.ColumnAdded += (sender, e) => e.Column.HeaderText = e.Column.HeaderText.ToUpperInvariant();
+            grid.DataBindingComplete += (sender, e) =>
+            {
+                foreach (DataGridViewColumn column in grid.Columns)
+                    column.HeaderText = column.HeaderText.ToUpperInvariant();
+            };
+            foreach (DataGridViewColumn column in grid.Columns)
+                column.HeaderText = column.HeaderText.ToUpperInvariant();
+            grid.CellPainting += Grid_CellPainting;
+        }
+
+        internal static bool StatusColors(string text, out Color background, out Color foreground)
+        {
+            switch ((text ?? "").Trim().ToLowerInvariant())
+            {
+                case "pending": background = Color.FromArgb(255, 245, 235); foreground = Color.FromArgb(151, 73, 29); break;
+                case "approved": case "fulfilled": case "in stock": case "active":
+                    background = Color.FromArgb(237, 248, 239); foreground = Success; break;
+                case "reserved": case "open": case "received":
+                    background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
+                case "for procurement": background = Color.FromArgb(246, 240, 252); foreground = Color.FromArgb(98, 54, 138); break;
+                case "partially fulfilled": background = Color.FromArgb(237, 249, 247); foreground = Color.FromArgb(34, 101, 96); break;
+                case "for revision": case "returned": case "low stock":
+                    background = Color.FromArgb(255, 247, 233); foreground = Warning; break;
+                case "cancelled": case "out of stock": case "damaged":
+                    background = Color.FromArgb(253, 241, 241); foreground = Danger; break;
+                case "inactive": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
+                case "issuance": case "released":
+                    background = Color.FromArgb(255, 241, 237); foreground = Color.FromArgb(155, 72, 53); break;
+                case "adjustment": case "adjusted":
+                    background = Color.FromArgb(238, 241, 244); foreground = Color.FromArgb(72, 88, 104); break;
+                case "receipt": background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
+                case "partially received": case "partially delivered":
+                    background = Color.FromArgb(242, 245, 233); foreground = Color.FromArgb(88, 99, 41); break;
+                case "replacement pending": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
+                default: background = Surface; foreground = Ink; return false;
+            }
+            return true;
+        }
+
+        internal static void DrawBadge(Graphics graphics, string text, Font font, Rectangle bounds)
+        {
+            Color background, foreground;
+            if (!StatusColors(text, out background, out foreground)) return;
+            int width = Math.Min(bounds.Width - 8, TextRenderer.MeasureText(text, font).Width + 12);
+            if (width <= 0 || bounds.Height < 8) return;
+            var badge = new Rectangle(bounds.X + 4, bounds.Y + (bounds.Height - 25) / 2, width, 25);
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (var path = RoundedPath(badge, 6))
+            using (var brush = new SolidBrush(background)) graphics.FillPath(brush, path);
+            TextRenderer.DrawText(graphics, text, font, badge, foreground,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        }
+
+        private static void Grid_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            var grid = (DataGridView)sender;
+            var column = grid.Columns[e.ColumnIndex];
+            string key = (column.Name + column.DataPropertyName + column.HeaderText).ToLowerInvariant();
+            if (!key.Contains("status") && !key.Contains("movement") && !key.Contains("activity") && !key.Contains("decision")) return;
+            string text = Convert.ToString(e.FormattedValue);
+            Color background, foreground;
+            if (!StatusColors(text, out background, out foreground)) return;
+            e.PaintBackground(e.ClipBounds, true);
+            DrawBadge(e.Graphics, text, e.CellStyle.Font ?? grid.Font, e.CellBounds);
+            e.Paint(e.ClipBounds, DataGridViewPaintParts.Border | DataGridViewPaintParts.Focus);
+            e.Handled = true;
         }
     }
+
 }
-
-
-

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -114,4 +114,13 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+<data name="ArrowDownload" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\ArrowDownload.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="ArrowUpload" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\ArrowUpload.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="Box" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Box.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="Cart" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Cart.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="Document" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Document.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="Home" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Home.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="Options" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Options.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="PremierLogo" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\PremierLogo.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="VehicleTruck" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\VehicleTruck.png;System.Drawing.Bitmap, System.Drawing</value></data>
 </root>

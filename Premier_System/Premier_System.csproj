@@ -289,6 +289,25 @@
       <LastGenOutput>premier-db.designer.cs</LastGenOutput>
     </None>
     <None Include="App.config" />
+    <None Include="Assets\ArrowDownload.png" />
+    <None Include="Assets\ArrowDownload.svg" />
+    <None Include="Assets\ArrowUpload.png" />
+    <None Include="Assets\ArrowUpload.svg" />
+    <None Include="Assets\Box.png" />
+    <None Include="Assets\Box.svg" />
+    <None Include="Assets\Cart.png" />
+    <None Include="Assets\Cart.svg" />
+    <None Include="Assets\Document.png" />
+    <None Include="Assets\Document.svg" />
+    <None Include="Assets\Home.png" />
+    <None Include="Assets\Home.svg" />
+    <None Include="Assets\Options.png" />
+    <None Include="Assets\Options.svg" />
+    <None Include="Assets\PremierLogo.png" />
+    <None Include="Assets\PremierLogo.svg" />
+    <None Include="Assets\VehicleTruck.png" />
+    <None Include="Assets\VehicleTruck.svg" />
+
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
