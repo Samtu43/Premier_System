@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class RequisitionForm
     {
@@ -74,7 +74,7 @@
             this.btnPrint.Size = new System.Drawing.Size(56, 19);
             this.btnPrint.TabIndex = 24;
             this.btnPrint.Text = "Print RF";
-            this.btnPrint.UseVisualStyleBackColor = true;
+            this.btnPrint.UseVisualStyleBackColor = false;
             // 
             // pnlDetails
             // 
@@ -225,7 +225,7 @@
             this.btnCancelRequisition.Size = new System.Drawing.Size(110, 19);
             this.btnCancelRequisition.TabIndex = 25;
             this.btnCancelRequisition.Text = "Cancel Requisition";
-            this.btnCancelRequisition.UseVisualStyleBackColor = true;
+            this.btnCancelRequisition.UseVisualStyleBackColor = false;
             // 
             // txtQuantity
             // 
@@ -293,7 +293,7 @@
             this.btnRemoveItem.Size = new System.Drawing.Size(81, 19);
             this.btnRemoveItem.TabIndex = 28;
             this.btnRemoveItem.Text = "Remove Item";
-            this.btnRemoveItem.UseVisualStyleBackColor = true;
+            this.btnRemoveItem.UseVisualStyleBackColor = false;
             // 
             // btnAddItem
             // 
@@ -303,7 +303,7 @@
             this.btnAddItem.Size = new System.Drawing.Size(74, 19);
             this.btnAddItem.TabIndex = 27;
             this.btnAddItem.Text = "Add Item";
-            this.btnAddItem.UseVisualStyleBackColor = true;
+            this.btnAddItem.UseVisualStyleBackColor = false;
             // 
             // cboItem
             // 
@@ -333,7 +333,7 @@
             this.btnSubmit.Size = new System.Drawing.Size(56, 19);
             this.btnSubmit.TabIndex = 26;
             this.btnSubmit.Text = "Submit";
-            this.btnSubmit.UseVisualStyleBackColor = true;
+            this.btnSubmit.UseVisualStyleBackColor = false;
             // 
             // btnResubmit
             // 
@@ -343,7 +343,7 @@
             this.btnResubmit.Size = new System.Drawing.Size(60, 19);
             this.btnResubmit.TabIndex = 27;
             this.btnResubmit.Text = "Return for Revision";
-            this.btnResubmit.UseVisualStyleBackColor = true;
+            this.btnResubmit.UseVisualStyleBackColor = false;
             // 
             // btnClose
             // 
@@ -353,7 +353,7 @@
             this.btnClose.Size = new System.Drawing.Size(55, 19);
             this.btnClose.TabIndex = 28;
             this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.UseVisualStyleBackColor = false;
             // 
             // label13
             // 
@@ -404,6 +404,35 @@
             this.MinimumSize = new System.Drawing.Size(800, 720);
             this.Name = "RequisitionForm";
             this.Text = "c";
+            // Mirror the default responsive layout computed by LayoutSections()
+            // at this form's serialized 920x717 design size.
+            this.lblFormTitle.Location = new System.Drawing.Point(20, 16);
+            this.pnlDetails.SetBounds(20, 58, 880, 243);
+            this.lblRequisitionNo.Location = new System.Drawing.Point(15, 49);
+            this.txtRequisitionNo.SetBounds(15, 66, 275, 23);
+            this.lblRequestDate.Location = new System.Drawing.Point(302, 49);
+            this.txtRequestDate.SetBounds(302, 66, 275, 23);
+            this.lblRequestor.Location = new System.Drawing.Point(589, 49);
+            this.txtRequestor.SetBounds(589, 66, 276, 23);
+            this.lblDepartment.Location = new System.Drawing.Point(15, 100);
+            this.cboDepartment.SetBounds(15, 115, 850, 24);
+            this.lblPurpose.Location = new System.Drawing.Point(15, 150);
+            this.txtPurpose.SetBounds(15, 165, 850, 64);
+            this.panel1.SetBounds(20, 313, 880, 216);
+            this.label6.Location = new System.Drawing.Point(15, 49);
+            this.cboItem.SetBounds(15, 66, 574, 24);
+            this.label5.Location = new System.Drawing.Point(597, 49);
+            this.txtQuantity.SetBounds(597, 66, 72, 24);
+            this.btnAddItem.SetBounds(677, 62, 84, 32);
+            this.btnRemoveItem.SetBounds(769, 62, 96, 32);
+            this.dgvItems.SetBounds(15, 104, 850, 98);
+            this.panel2.SetBounds(20, 541, 880, 112);
+            this.dataGridView1.SetBounds(16, 43, 846, 59);
+            this.btnClose.SetBounds(4, 661, 120, 48);
+            this.btnCancelRequisition.SetBounds(133, 661, 240, 48);
+            this.btnPrint.SetBounds(381, 661, 148, 48);
+            this.btnResubmit.SetBounds(537, 661, 185, 48);
+            this.btnSubmit.SetBounds(730, 661, 186, 48);
             this.pnlDetails.ResumeLayout(false);
             this.pnlDetails.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -412,6 +441,89 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPrint.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnPrint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPrint.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnPrint.UseVisualStyleBackColor = false;
+this.btnPrint.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPrint.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPrint.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancelRequisition.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCancelRequisition.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancelRequisition.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCancelRequisition.UseVisualStyleBackColor = false;
+this.btnCancelRequisition.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancelRequisition.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancelRequisition.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRemoveItem.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnRemoveItem.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnRemoveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnRemoveItem.UseVisualStyleBackColor = false;
+this.btnRemoveItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRemoveItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRemoveItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.ForeColor = System.Drawing.Color.White;
+this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAddItem.UseVisualStyleBackColor = false;
+this.btnAddItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSubmit.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSubmit.ForeColor = System.Drawing.Color.White;
+this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSubmit.UseVisualStyleBackColor = false;
+this.btnSubmit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSubmit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSubmit.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnResubmit.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnResubmit.ForeColor = System.Drawing.Color.White;
+this.btnResubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnResubmit.UseVisualStyleBackColor = false;
+this.btnResubmit.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnResubmit.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnResubmit.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnClose.UseVisualStyleBackColor = false;
+this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.txtRequestor.BackColor = System.Drawing.Color.White;
+this.txtRequestor.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtPurpose.BackColor = System.Drawing.Color.White;
+this.txtPurpose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboDepartment.BackColor = System.Drawing.Color.White;
+this.cboDepartment.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRequestDate.BackColor = System.Drawing.Color.White;
+this.txtRequestDate.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRequisitionNo.BackColor = System.Drawing.Color.White;
+this.txtRequisitionNo.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtQuantity.BackColor = System.Drawing.Color.White;
+this.txtQuantity.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboItem.BackColor = System.Drawing.Color.White;
+this.cboItem.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.EnableHeadersVisualStyles = false;
+this.dgvItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvItems.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.dataGridView1.EnableHeadersVisualStyles = false;
+this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dataGridView1.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dataGridView1.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dataGridView1.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dataGridView1.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
 

@@ -69,7 +69,7 @@ namespace Premier_System
             //
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblTitle.Location = new System.Drawing.Point(28, 14);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(287, 38);
@@ -80,7 +80,7 @@ namespace Premier_System
             //
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(112, 122, 130);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSubtitle.Location = new System.Drawing.Point(31, 62);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(330, 19);
@@ -104,7 +104,7 @@ namespace Premier_System
             this.grpSupplier.Controls.Add(this.txtAddress);
             this.grpSupplier.Controls.Add(this.chkIsActive);
             this.grpSupplier.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.grpSupplier.ForeColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.grpSupplier.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.grpSupplier.Location = new System.Drawing.Point(28, 126);
             this.grpSupplier.Name = "grpSupplier";
             this.grpSupplier.Padding = new System.Windows.Forms.Padding(14);
@@ -117,37 +117,37 @@ namespace Premier_System
             //
             this.lblSupplierCode.AutoSize = true;
             this.lblSupplierCode.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblSupplierCode.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblSupplierCode.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSupplierCode.Location = new System.Drawing.Point(24, 48);
             this.lblSupplierCode.Name = "lblSupplierCode";
             this.lblSupplierCode.Text = "Supplier Code";
             this.lblSupplierName.AutoSize = true;
             this.lblSupplierName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblSupplierName.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblSupplierName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSupplierName.Location = new System.Drawing.Point(364, 48);
             this.lblSupplierName.Name = "lblSupplierName";
             this.lblSupplierName.Text = "Supplier Name";
             this.lblContactPerson.AutoSize = true;
             this.lblContactPerson.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblContactPerson.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblContactPerson.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblContactPerson.Location = new System.Drawing.Point(704, 48);
             this.lblContactPerson.Name = "lblContactPerson";
             this.lblContactPerson.Text = "Contact Person";
             this.lblPhone.AutoSize = true;
             this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblPhone.Location = new System.Drawing.Point(24, 144);
             this.lblPhone.Name = "lblPhone";
             this.lblPhone.Text = "Phone";
             this.lblEmail.AutoSize = true;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblEmail.Location = new System.Drawing.Point(364, 144);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Text = "Email";
             this.lblAddress.AutoSize = true;
             this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblAddress.Location = new System.Drawing.Point(24, 240);
             this.lblAddress.Name = "lblAddress";
             this.lblAddress.Text = "Address";
@@ -193,7 +193,7 @@ namespace Premier_System
             this.chkIsActive.Checked = true;
             this.chkIsActive.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkIsActive.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.chkIsActive.ForeColor = System.Drawing.Color.FromArgb(83, 94, 102);
+            this.chkIsActive.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.chkIsActive.Location = new System.Drawing.Point(24, 435);
             this.chkIsActive.Name = "chkIsActive";
             this.chkIsActive.Size = new System.Drawing.Size(120, 21);
@@ -203,7 +203,7 @@ namespace Premier_System
             //
             // btnSave
             //
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(43, 53, 61);
+            this.btnSave.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnSave.FlatAppearance.BorderSize = 0;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -226,7 +226,7 @@ namespace Premier_System
             this.btnCancel.Size = new System.Drawing.Size(110, 38);
             this.btnCancel.TabIndex = 8;
             this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             //
             // SupplierForm
@@ -234,7 +234,7 @@ namespace Premier_System
             this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(246, 248, 249);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(1100, 730);
             this.Controls.Add(this.btnSave);
@@ -250,6 +250,34 @@ namespace Premier_System
             this.headerPanel.PerformLayout();
             this.grpSupplier.ResumeLayout(false);
             this.grpSupplier.PerformLayout();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnSave.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSave.ForeColor = System.Drawing.Color.White;
+this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSave.UseVisualStyleBackColor = false;
+this.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCancel.UseVisualStyleBackColor = false;
+this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.txtSupplierCode.BackColor = System.Drawing.Color.White;
+this.txtSupplierCode.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtSupplierName.BackColor = System.Drawing.Color.White;
+this.txtSupplierName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtContactPerson.BackColor = System.Drawing.Color.White;
+this.txtContactPerson.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtPhone.BackColor = System.Drawing.Color.White;
+this.txtPhone.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtEmail.BackColor = System.Drawing.Color.White;
+this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtAddress.BackColor = System.Drawing.Color.White;
+this.txtAddress.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.ResumeLayout(false);
         }
     }

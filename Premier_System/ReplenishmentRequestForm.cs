@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -23,6 +23,7 @@ namespace Premier_System
         public ReplenishmentRequestForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             btnSubmitToPurchasing.Click += btnSubmitToPurchasing_Click;
         }
 

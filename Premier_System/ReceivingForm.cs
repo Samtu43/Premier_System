@@ -7,7 +7,8 @@ namespace Premier_System
     public partial class ReceivingForm : Form
     {
         private readonly DeliveryRepository repository = new DeliveryRepository();
-        public ReceivingForm() { InitializeComponent(); LoadOrders(); }
+        public ReceivingForm() { InitializeComponent();
+            PremierTheme.Apply(this); LoadOrders(); }
         private void LoadOrders()
         {
             try { cmbOrder.DataSource=repository.Orders(); cmbOrder.DisplayMember="po_number"; cmbOrder.ValueMember="purchase_order_id"; cmbOrder.SelectedIndexChanged+=OrderChanged; LoadLines(); }

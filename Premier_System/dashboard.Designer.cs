@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class dashboard
     {
@@ -35,6 +35,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Name = "dashboard";
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.ResumeLayout(false);
             this.PerformLayout();
 

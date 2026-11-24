@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class ReleaseItemsForm
     {
@@ -134,9 +134,9 @@
             this.dgvRequests.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRequests.BackgroundColor = System.Drawing.Color.White;
             this.dgvRequests.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvRequests.ColumnHeadersHeight = 40;
             this.dgvRequests.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -210,10 +210,10 @@
             // 
             // btnCloseList
             // 
-            this.btnCloseList.BackColor = System.Drawing.Color.White;
+            this.btnCloseList.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnCloseList.FlatAppearance.BorderSize = 0;
             this.btnCloseList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCloseList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnCloseList.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnCloseList.Location = new System.Drawing.Point(782, 704);
             this.btnCloseList.Name = "btnCloseList";
             this.btnCloseList.Size = new System.Drawing.Size(130, 40);
@@ -246,10 +246,10 @@
             // 
             // btnBackToRequests
             // 
-            this.btnBackToRequests.BackColor = System.Drawing.Color.White;
+            this.btnBackToRequests.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnBackToRequests.FlatAppearance.BorderSize = 0;
             this.btnBackToRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBackToRequests.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnBackToRequests.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnBackToRequests.Location = new System.Drawing.Point(28, 20);
             this.btnBackToRequests.Name = "btnBackToRequests";
             this.btnBackToRequests.Size = new System.Drawing.Size(146, 40);
@@ -337,9 +337,9 @@
             this.dgvReleaseItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReleaseItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvReleaseItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvReleaseItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvReleaseItems.ColumnHeadersHeight = 40;
             this.dgvReleaseItems.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -467,11 +467,11 @@
             // 
             // btnPrintIssuanceSlip
             // 
-            this.btnPrintIssuanceSlip.BackColor = System.Drawing.Color.White;
+            this.btnPrintIssuanceSlip.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnPrintIssuanceSlip.Enabled = false;
             this.btnPrintIssuanceSlip.FlatAppearance.BorderSize = 0;
             this.btnPrintIssuanceSlip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPrintIssuanceSlip.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnPrintIssuanceSlip.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnPrintIssuanceSlip.Location = new System.Drawing.Point(28, 718);
             this.btnPrintIssuanceSlip.Name = "btnPrintIssuanceSlip";
             this.btnPrintIssuanceSlip.Size = new System.Drawing.Size(200, 40);
@@ -481,10 +481,10 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.White;
+            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnCancel.FlatAppearance.BorderSize = 0;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnCancel.Location = new System.Drawing.Point(570, 718);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(130, 40);
@@ -495,7 +495,7 @@
             // 
             // btnConfirmRelease
             // 
-            this.btnConfirmRelease.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnConfirmRelease.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnConfirmRelease.Enabled = false;
             this.btnConfirmRelease.FlatAppearance.BorderSize = 0;
             this.btnConfirmRelease.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -513,12 +513,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.ClientSize = new System.Drawing.Size(940, 780);
             this.Controls.Add(this.pnlRequestList);
             this.Controls.Add(this.pnlReleaseDetails);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -533,6 +533,67 @@
             this.pnlReleaseDetails.PerformLayout();
             this.pnlRequestSummary.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvReleaseItems)).EndInit();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCloseList.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCloseList.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCloseList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCloseList.UseVisualStyleBackColor = false;
+this.btnCloseList.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCloseList.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCloseList.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnBackToRequests.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnBackToRequests.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnBackToRequests.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnBackToRequests.UseVisualStyleBackColor = false;
+this.btnBackToRequests.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnBackToRequests.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnBackToRequests.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPrintIssuanceSlip.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnPrintIssuanceSlip.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnPrintIssuanceSlip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnPrintIssuanceSlip.UseVisualStyleBackColor = false;
+this.btnPrintIssuanceSlip.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPrintIssuanceSlip.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnPrintIssuanceSlip.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCancel.UseVisualStyleBackColor = false;
+this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnConfirmRelease.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnConfirmRelease.ForeColor = System.Drawing.Color.White;
+this.btnConfirmRelease.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnConfirmRelease.UseVisualStyleBackColor = false;
+this.btnConfirmRelease.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnConfirmRelease.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnConfirmRelease.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.txtSearchRequests.BackColor = System.Drawing.Color.White;
+this.txtSearchRequests.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboRequestStatus.BackColor = System.Drawing.Color.White;
+this.cboRequestStatus.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtReleaseRemarks.BackColor = System.Drawing.Color.White;
+this.txtReleaseRemarks.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRequests.EnableHeadersVisualStyles = false;
+this.dgvRequests.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvRequests.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRequests.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvRequests.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRequests.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvRequests.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvRequests.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvRequests.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.dgvReleaseItems.EnableHeadersVisualStyles = false;
+this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReleaseItems.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvReleaseItems.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReleaseItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvReleaseItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvReleaseItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
 
         }

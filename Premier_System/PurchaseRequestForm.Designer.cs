@@ -147,7 +147,7 @@ namespace Premier_System
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 21F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblTitle.Location = new System.Drawing.Point(0, 0);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(246, 38);
@@ -158,7 +158,7 @@ namespace Premier_System
             // 
             this.lblSubtitle.AutoSize = true;
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(112)))), ((int)(((byte)(122)))), ((int)(((byte)(130)))));
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSubtitle.Location = new System.Drawing.Point(3, 42);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(509, 19);
@@ -203,7 +203,7 @@ namespace Premier_System
             this.grpRequest.Controls.Add(this.requestLayout);
             this.grpRequest.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpRequest.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.grpRequest.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.grpRequest.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.grpRequest.Location = new System.Drawing.Point(3, 3);
             this.grpRequest.Name = "grpRequest";
             this.grpRequest.Padding = new System.Windows.Forms.Padding(12);
@@ -245,7 +245,7 @@ namespace Premier_System
             // 
             this.lblApprovedRf.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblApprovedRf.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblApprovedRf.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblApprovedRf.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblApprovedRf.Location = new System.Drawing.Point(17, 14);
             this.lblApprovedRf.Name = "lblApprovedRf";
             this.lblApprovedRf.Size = new System.Drawing.Size(166, 49);
@@ -266,7 +266,7 @@ namespace Premier_System
             // 
             this.lblPrNo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblPrNo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblPrNo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblPrNo.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblPrNo.Location = new System.Drawing.Point(189, 14);
             this.lblPrNo.Name = "lblPrNo";
             this.lblPrNo.Size = new System.Drawing.Size(166, 49);
@@ -275,7 +275,7 @@ namespace Premier_System
             // 
             // txtPrNo
             // 
-            this.txtPrNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.txtPrNo.BackColor = System.Drawing.Color.White;
             this.txtPrNo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtPrNo.Location = new System.Drawing.Point(189, 66);
             this.txtPrNo.Name = "txtPrNo";
@@ -287,7 +287,7 @@ namespace Premier_System
             // 
             this.lblRequisitionRef.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblRequisitionRef.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblRequisitionRef.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblRequisitionRef.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRequisitionRef.Location = new System.Drawing.Point(17, 112);
             this.lblRequisitionRef.Name = "lblRequisitionRef";
             this.lblRequisitionRef.Size = new System.Drawing.Size(166, 49);
@@ -296,7 +296,7 @@ namespace Premier_System
             // 
             // txtRequisitionRef
             // 
-            this.txtRequisitionRef.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.txtRequisitionRef.BackColor = System.Drawing.Color.White;
             this.txtRequisitionRef.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtRequisitionRef.Location = new System.Drawing.Point(17, 164);
             this.txtRequisitionRef.Name = "txtRequisitionRef";
@@ -308,7 +308,7 @@ namespace Premier_System
             // 
             this.lblRequestedBy.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblRequestedBy.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblRequestedBy.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblRequestedBy.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRequestedBy.Location = new System.Drawing.Point(189, 112);
             this.lblRequestedBy.Name = "lblRequestedBy";
             this.lblRequestedBy.Size = new System.Drawing.Size(166, 49);
@@ -317,7 +317,7 @@ namespace Premier_System
             // 
             // txtRequestedBy
             // 
-            this.txtRequestedBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.txtRequestedBy.BackColor = System.Drawing.Color.White;
             this.txtRequestedBy.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtRequestedBy.Location = new System.Drawing.Point(189, 164);
             this.txtRequestedBy.Name = "txtRequestedBy";
@@ -329,7 +329,7 @@ namespace Premier_System
             // 
             this.lblRequestDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblRequestDate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblRequestDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblRequestDate.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRequestDate.Location = new System.Drawing.Point(17, 210);
             this.lblRequestDate.Name = "lblRequestDate";
             this.lblRequestDate.Size = new System.Drawing.Size(166, 49);
@@ -338,7 +338,7 @@ namespace Premier_System
             // 
             // txtRequestDate
             // 
-            this.txtRequestDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.txtRequestDate.BackColor = System.Drawing.Color.White;
             this.txtRequestDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtRequestDate.Location = new System.Drawing.Point(17, 262);
             this.txtRequestDate.Name = "txtRequestDate";
@@ -352,7 +352,7 @@ namespace Premier_System
             this.grpReview.Controls.Add(this.reviewLayout);
             this.grpReview.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpReview.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.grpReview.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.grpReview.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.grpReview.Location = new System.Drawing.Point(3, 378);
             this.grpReview.Name = "grpReview";
             this.grpReview.Padding = new System.Windows.Forms.Padding(12);
@@ -388,7 +388,7 @@ namespace Premier_System
             // 
             this.lblBudget.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblBudget.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblBudget.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblBudget.Location = new System.Drawing.Point(17, 14);
             this.lblBudget.Name = "lblBudget";
             this.lblBudget.Size = new System.Drawing.Size(166, 18);
@@ -412,7 +412,7 @@ namespace Premier_System
             // 
             this.lblApproval.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblApproval.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblApproval.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblApproval.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblApproval.Location = new System.Drawing.Point(189, 14);
             this.lblApproval.Name = "lblApproval";
             this.lblApproval.Size = new System.Drawing.Size(166, 18);
@@ -437,7 +437,7 @@ namespace Premier_System
             this.reviewLayout.SetColumnSpan(this.lblRemarks, 2);
             this.lblRemarks.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblRemarks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblRemarks.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(83)))), ((int)(((byte)(94)))), ((int)(((byte)(102)))));
+            this.lblRemarks.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRemarks.Location = new System.Drawing.Point(17, 56);
             this.lblRemarks.Name = "lblRemarks";
             this.lblRemarks.Size = new System.Drawing.Size(338, 18);
@@ -461,7 +461,7 @@ namespace Premier_System
             this.grpItems.Controls.Add(this.itemsLayout);
             this.grpItems.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpItems.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.grpItems.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.grpItems.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.grpItems.Location = new System.Drawing.Point(421, 7);
             this.grpItems.Name = "grpItems";
             this.grpItems.Padding = new System.Windows.Forms.Padding(12);
@@ -527,11 +527,11 @@ namespace Premier_System
             this.dgvItems.BackgroundColor = System.Drawing.Color.White;
             this.dgvItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvItems.ColumnHeadersHeight = 38;
@@ -601,7 +601,7 @@ namespace Premier_System
             // 
             this.lblTotal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblTotal.Location = new System.Drawing.Point(3, 0);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(332, 52);
@@ -611,7 +611,7 @@ namespace Premier_System
             // 
             // txtTotalAmount
             // 
-            this.txtTotalAmount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.txtTotalAmount.BackColor = System.Drawing.Color.White;
             this.txtTotalAmount.Dock = System.Windows.Forms.DockStyle.Fill;
             this.txtTotalAmount.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.txtTotalAmount.Location = new System.Drawing.Point(341, 3);
@@ -656,7 +656,7 @@ namespace Premier_System
             // 
             // btnSave
             // 
-            this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnSave.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.ForeColor = System.Drawing.Color.White;
             this.btnSave.Location = new System.Drawing.Point(121, 3);
@@ -682,7 +682,7 @@ namespace Premier_System
             this.AcceptButton = this.btnSave;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(248)))), ((int)(((byte)(249)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(1100, 760);
             this.Controls.Add(this.rootLayout);
@@ -711,6 +711,63 @@ namespace Premier_System
             this.totalPanel.PerformLayout();
             this.footerLayout.ResumeLayout(false);
             this.footerButtons.ResumeLayout(false);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnAddItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.ForeColor = System.Drawing.Color.White;
+this.btnAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAddItem.UseVisualStyleBackColor = false;
+this.btnAddItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAddItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAddItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnRemoveItem.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnRemoveItem.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnRemoveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnRemoveItem.UseVisualStyleBackColor = false;
+this.btnRemoveItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRemoveItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRemoveItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSave.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSave.ForeColor = System.Drawing.Color.White;
+this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSave.UseVisualStyleBackColor = false;
+this.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSave.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCancel.UseVisualStyleBackColor = false;
+this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.cboApprovedRf.BackColor = System.Drawing.Color.White;
+this.cboApprovedRf.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtPrNo.BackColor = System.Drawing.Color.White;
+this.txtPrNo.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRequisitionRef.BackColor = System.Drawing.Color.White;
+this.txtRequisitionRef.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRequestedBy.BackColor = System.Drawing.Color.White;
+this.txtRequestedBy.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRequestDate.BackColor = System.Drawing.Color.White;
+this.txtRequestDate.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboBudget.BackColor = System.Drawing.Color.White;
+this.cboBudget.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboApproval.BackColor = System.Drawing.Color.White;
+this.cboApproval.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtRemarks.BackColor = System.Drawing.Color.White;
+this.txtRemarks.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtTotalAmount.BackColor = System.Drawing.Color.White;
+this.txtTotalAmount.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.EnableHeadersVisualStyles = false;
+this.dgvItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvItems.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
 
         }

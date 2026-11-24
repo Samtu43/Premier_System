@@ -23,6 +23,7 @@ namespace Premier_System
         {
             this.purchaseRequestId = purchaseRequestId;
             InitializeComponent();
+            PremierTheme.Apply(this);
             ConfigureViewEditMode();
         }
 
@@ -30,6 +31,7 @@ namespace Premier_System
         {
             this.purchaseRequestId = 0;
             InitializeComponent();
+            PremierTheme.Apply(this);
             lblTitle.Text = "New Purchase Request";
             lblSubtitle.Text = "Choose an approved requisition and enter estimated prices for its remaining items.";
             grpRequest.Text = "Approved Requisition and Request Information";
@@ -118,7 +120,7 @@ namespace Premier_System
                     {
                         Text = "Delete Request",
                         Size = new System.Drawing.Size(130, 38),
-                        BackColor = System.Drawing.Color.FromArgb(192, 57, 43),
+                        BackColor = PremierTheme.HoverAccent,
                         ForeColor = System.Drawing.Color.White,
                         FlatStyle = FlatStyle.Flat,
                         Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),

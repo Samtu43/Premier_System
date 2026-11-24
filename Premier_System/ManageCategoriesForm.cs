@@ -1,4 +1,4 @@
-﻿using System.Windows.Forms;
+using System.Windows.Forms;
 
 namespace Premier_System
 {
@@ -7,6 +7,7 @@ namespace Premier_System
         public ManageCategoriesForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
         }
     }
 }

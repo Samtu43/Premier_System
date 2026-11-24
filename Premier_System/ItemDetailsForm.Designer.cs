@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class ItemDetailsForm
     {
@@ -58,7 +58,7 @@
             // lblPageTitle
             // 
             this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
-            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblPageTitle.Location = new System.Drawing.Point(28, 22);
             this.lblPageTitle.Name = "lblPageTitle";
             this.lblPageTitle.Size = new System.Drawing.Size(480, 38);
@@ -69,7 +69,7 @@
             // lblPageDescription
             // 
             this.lblPageDescription.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPageDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblPageDescription.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblPageDescription.Location = new System.Drawing.Point(30, 66);
             this.lblPageDescription.Name = "lblPageDescription";
             this.lblPageDescription.Size = new System.Drawing.Size(570, 28);
@@ -99,7 +99,7 @@
             // lblItemName
             // 
             this.lblItemName.Font = new System.Drawing.Font("Segoe UI", 17F, System.Drawing.FontStyle.Bold);
-            this.lblItemName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblItemName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblItemName.Location = new System.Drawing.Point(20, 17);
             this.lblItemName.Name = "lblItemName";
             this.lblItemName.Size = new System.Drawing.Size(550, 32);
@@ -110,7 +110,7 @@
             // lblItemCodeCaption
             // 
             this.lblItemCodeCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblItemCodeCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblItemCodeCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblItemCodeCaption.Location = new System.Drawing.Point(20, 66);
             this.lblItemCodeCaption.Name = "lblItemCodeCaption";
             this.lblItemCodeCaption.Size = new System.Drawing.Size(160, 22);
@@ -121,7 +121,7 @@
             // lblItemCodeValue
             // 
             this.lblItemCodeValue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblItemCodeValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblItemCodeValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblItemCodeValue.Location = new System.Drawing.Point(20, 92);
             this.lblItemCodeValue.Name = "lblItemCodeValue";
             this.lblItemCodeValue.Size = new System.Drawing.Size(160, 28);
@@ -132,7 +132,7 @@
             // lblCategoryCaption
             // 
             this.lblCategoryCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblCategoryCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblCategoryCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblCategoryCaption.Location = new System.Drawing.Point(220, 66);
             this.lblCategoryCaption.Name = "lblCategoryCaption";
             this.lblCategoryCaption.Size = new System.Drawing.Size(160, 22);
@@ -143,7 +143,7 @@
             // lblCategoryValue
             // 
             this.lblCategoryValue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblCategoryValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblCategoryValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblCategoryValue.Location = new System.Drawing.Point(220, 92);
             this.lblCategoryValue.Name = "lblCategoryValue";
             this.lblCategoryValue.Size = new System.Drawing.Size(160, 28);
@@ -154,7 +154,7 @@
             // lblUnitCaption
             // 
             this.lblUnitCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblUnitCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblUnitCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblUnitCaption.Location = new System.Drawing.Point(420, 66);
             this.lblUnitCaption.Name = "lblUnitCaption";
             this.lblUnitCaption.Size = new System.Drawing.Size(160, 22);
@@ -165,7 +165,7 @@
             // lblUnitValue
             // 
             this.lblUnitValue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblUnitValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblUnitValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblUnitValue.Location = new System.Drawing.Point(420, 92);
             this.lblUnitValue.Name = "lblUnitValue";
             this.lblUnitValue.Size = new System.Drawing.Size(160, 28);
@@ -194,7 +194,7 @@
             // lblStockTitle
             // 
             this.lblStockTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lblStockTitle.ForeColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lblStockTitle.Location = new System.Drawing.Point(30, 306);
             this.lblStockTitle.Name = "lblStockTitle";
             this.lblStockTitle.Size = new System.Drawing.Size(570, 28);
@@ -215,7 +215,7 @@
             // lblOnHandCaption
             // 
             this.lblOnHandCaption.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblOnHandCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblOnHandCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblOnHandCaption.Location = new System.Drawing.Point(16, 14);
             this.lblOnHandCaption.Name = "lblOnHandCaption";
             this.lblOnHandCaption.Size = new System.Drawing.Size(160, 24);
@@ -226,7 +226,7 @@
             // lblOnHandValue
             // 
             this.lblOnHandValue.Font = new System.Drawing.Font("Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblOnHandValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblOnHandValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblOnHandValue.Location = new System.Drawing.Point(16, 46);
             this.lblOnHandValue.Name = "lblOnHandValue";
             this.lblOnHandValue.Size = new System.Drawing.Size(160, 45);
@@ -247,7 +247,7 @@
             // lblReservedCaption
             // 
             this.lblReservedCaption.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblReservedCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblReservedCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblReservedCaption.Location = new System.Drawing.Point(16, 14);
             this.lblReservedCaption.Name = "lblReservedCaption";
             this.lblReservedCaption.Size = new System.Drawing.Size(160, 24);
@@ -258,7 +258,7 @@
             // lblReservedValue
             // 
             this.lblReservedValue.Font = new System.Drawing.Font("Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblReservedValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblReservedValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblReservedValue.Location = new System.Drawing.Point(16, 46);
             this.lblReservedValue.Name = "lblReservedValue";
             this.lblReservedValue.Size = new System.Drawing.Size(160, 45);
@@ -279,7 +279,7 @@
             // lblAvailableCaption
             // 
             this.lblAvailableCaption.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblAvailableCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblAvailableCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblAvailableCaption.Location = new System.Drawing.Point(16, 14);
             this.lblAvailableCaption.Name = "lblAvailableCaption";
             this.lblAvailableCaption.Size = new System.Drawing.Size(160, 24);
@@ -290,7 +290,7 @@
             // lblAvailableValue
             // 
             this.lblAvailableValue.Font = new System.Drawing.Font("Segoe UI", 25F, System.Drawing.FontStyle.Bold);
-            this.lblAvailableValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblAvailableValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblAvailableValue.Location = new System.Drawing.Point(16, 46);
             this.lblAvailableValue.Name = "lblAvailableValue";
             this.lblAvailableValue.Size = new System.Drawing.Size(160, 45);
@@ -301,7 +301,7 @@
             // lblAvailabilityExplanation
             // 
             this.lblAvailabilityExplanation.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblAvailabilityExplanation.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblAvailabilityExplanation.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblAvailabilityExplanation.Location = new System.Drawing.Point(30, 469);
             this.lblAvailabilityExplanation.Name = "lblAvailabilityExplanation";
             this.lblAvailabilityExplanation.Size = new System.Drawing.Size(600, 25);
@@ -328,7 +328,7 @@
             // lblReorderPointCaption
             // 
             this.lblReorderPointCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblReorderPointCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblReorderPointCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblReorderPointCaption.Location = new System.Drawing.Point(20, 14);
             this.lblReorderPointCaption.Name = "lblReorderPointCaption";
             this.lblReorderPointCaption.Size = new System.Drawing.Size(250, 22);
@@ -339,7 +339,7 @@
             // lblReorderPointValue
             // 
             this.lblReorderPointValue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblReorderPointValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblReorderPointValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblReorderPointValue.Location = new System.Drawing.Point(20, 42);
             this.lblReorderPointValue.Name = "lblReorderPointValue";
             this.lblReorderPointValue.Size = new System.Drawing.Size(250, 26);
@@ -350,7 +350,7 @@
             // lblStatusCaption
             // 
             this.lblStatusCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblStatusCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblStatusCaption.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblStatusCaption.Location = new System.Drawing.Point(320, 14);
             this.lblStatusCaption.Name = "lblStatusCaption";
             this.lblStatusCaption.Size = new System.Drawing.Size(250, 22);
@@ -361,7 +361,7 @@
             // lblStatusValue
             // 
             this.lblStatusValue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lblStatusValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.lblStatusValue.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblStatusValue.Location = new System.Drawing.Point(320, 42);
             this.lblStatusValue.Name = "lblStatusValue";
             this.lblStatusValue.Size = new System.Drawing.Size(250, 26);
@@ -389,7 +389,7 @@
             // 
             // btnEditItem
             // 
-            this.btnEditItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnEditItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnEditItem.Enabled = false;
             this.btnEditItem.FlatAppearance.BorderSize = 0;
             this.btnEditItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -403,7 +403,7 @@
             // 
             // btnAdjustStock
             // 
-            this.btnAdjustStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnAdjustStock.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnAdjustStock.Enabled = false;
             this.btnAdjustStock.FlatAppearance.BorderSize = 0;
             this.btnAdjustStock.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -417,11 +417,11 @@
             // 
             // btnDeactivate
             // 
-            this.btnDeactivate.BackColor = System.Drawing.Color.White;
+            this.btnDeactivate.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnDeactivate.Enabled = false;
             this.btnDeactivate.FlatAppearance.BorderSize = 0;
             this.btnDeactivate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDeactivate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(143)))), ((int)(((byte)(57)))), ((int)(((byte)(48)))));
+            this.btnDeactivate.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnDeactivate.Location = new System.Drawing.Point(412, 648);
             this.btnDeactivate.Name = "btnDeactivate";
             this.btnDeactivate.Size = new System.Drawing.Size(220, 42);
@@ -432,7 +432,7 @@
             // lnkStockHistory
             // 
             this.lnkStockHistory.Enabled = false;
-            this.lnkStockHistory.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.lnkStockHistory.LinkColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.lnkStockHistory.Location = new System.Drawing.Point(28, 754);
             this.lnkStockHistory.Name = "lnkStockHistory";
             this.lnkStockHistory.Size = new System.Drawing.Size(280, 28);
@@ -443,7 +443,7 @@
             // lblFrontendNotice
             // 
             this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblFrontendNotice.Location = new System.Drawing.Point(30, 794);
             this.lblFrontendNotice.Name = "lblFrontendNotice";
             this.lblFrontendNotice.Size = new System.Drawing.Size(600, 36);
@@ -454,7 +454,7 @@
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Location = new System.Drawing.Point(512, 850);
@@ -467,10 +467,10 @@
             // 
             // btnRequestReplenishment
             // 
-            this.btnRequestReplenishment.BackColor = System.Drawing.Color.White;
+            this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnRequestReplenishment.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRequestReplenishment.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
             this.btnRequestReplenishment.Location = new System.Drawing.Point(28, 702);
             this.btnRequestReplenishment.Name = "btnRequestReplenishment";
             this.btnRequestReplenishment.Size = new System.Drawing.Size(604, 40);
@@ -484,7 +484,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(660, 910);
             this.Controls.Add(this.lblPageTitle);
@@ -516,6 +516,43 @@
             this.pnlReserved.ResumeLayout(false);
             this.pnlAvailable.ResumeLayout(false);
             this.pnlItemSettings.ResumeLayout(false);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnEditItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnEditItem.ForeColor = System.Drawing.Color.White;
+this.btnEditItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnEditItem.UseVisualStyleBackColor = false;
+this.btnEditItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnEditItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnEditItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAdjustStock.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAdjustStock.ForeColor = System.Drawing.Color.White;
+this.btnAdjustStock.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnAdjustStock.UseVisualStyleBackColor = false;
+this.btnAdjustStock.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnAdjustStock.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnAdjustStock.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnDeactivate.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnDeactivate.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnDeactivate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnDeactivate.UseVisualStyleBackColor = false;
+this.btnDeactivate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnDeactivate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnDeactivate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnClose.UseVisualStyleBackColor = false;
+this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
+this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnRequestReplenishment.UseVisualStyleBackColor = false;
+this.btnRequestReplenishment.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRequestReplenishment.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnRequestReplenishment.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.ResumeLayout(false);
 
         }

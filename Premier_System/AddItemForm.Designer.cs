@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class AddItemForm
     {
@@ -42,7 +42,7 @@
             // lblSubtitle
             // 
             this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSubtitle.Location = new System.Drawing.Point(30, 70);
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(480, 26);
@@ -129,7 +129,7 @@
             // lblReorderHint
             // 
             this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblReorderHint.Location = new System.Drawing.Point(30, 369);
             this.lblReorderHint.Name = "lblReorderHint";
             this.lblReorderHint.Size = new System.Drawing.Size(480, 24);
@@ -151,7 +151,7 @@
             // lblRequiredFields
             // 
             this.lblRequiredFields.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(116)))), ((int)(((byte)(125)))));
+            this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblRequiredFields.Location = new System.Drawing.Point(30, 495);
             this.lblRequiredFields.Name = "lblRequiredFields";
             this.lblRequiredFields.Size = new System.Drawing.Size(200, 24);
@@ -161,7 +161,7 @@
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = System.Drawing.Color.White;
+            this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -174,7 +174,7 @@
             // 
             // btnSaveItem
             // 
-            this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnSaveItem.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSaveItem.Enabled = false;
             this.btnSaveItem.FlatAppearance.BorderSize = 0;
@@ -192,7 +192,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(540, 610);
             this.Controls.Add(this.lblTitle);
@@ -211,7 +211,7 @@
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSaveItem);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -221,6 +221,30 @@
             this.Text = "Add Item";
             this.Load += new System.EventHandler(this.AddItemForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numReorderPoint)).EndInit();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancel.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnCancel.UseVisualStyleBackColor = false;
+this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnCancel.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSaveItem.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSaveItem.ForeColor = System.Drawing.Color.White;
+this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnSaveItem.UseVisualStyleBackColor = false;
+this.btnSaveItem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnSaveItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnSaveItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.txtItemName.BackColor = System.Drawing.Color.White;
+this.txtItemName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboCategory.BackColor = System.Drawing.Color.White;
+this.cboCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboUnitOfMeasure.BackColor = System.Drawing.Color.White;
+this.cboUnitOfMeasure.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.numReorderPoint.BackColor = System.Drawing.Color.White;
+this.numReorderPoint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.ResumeLayout(false);
             this.PerformLayout();
 

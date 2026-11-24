@@ -33,6 +33,7 @@ namespace Premier_System
         {
             requisitionId = id;
             InitializeComponent();
+            PremierTheme.Apply(this);
             BuildResponsiveLayout();
             ApplyDashboardStyle();
             InitializeBackend();
@@ -49,7 +50,7 @@ namespace Premier_System
             btnPrint.Click += Print_Click;
             btnResubmit.Enabled = false;
             btnResubmit.Visible = false;
-            btnResubmit.BackColor = Color.FromArgb(102, 153, 204);
+            btnResubmit.BackColor = PremierTheme.Accent;
             btnResubmit.ForeColor = Color.White;
             btnResubmit.FlatStyle = FlatStyle.Flat;
             btnResubmit.FlatAppearance.BorderSize = 0;
@@ -376,6 +377,7 @@ namespace Premier_System
                 var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel };
                 cancel.SetBounds(190, 108, 78, 30);
                 dialog.Controls.AddRange(new Control[] { input, ok, cancel });
+                PremierTheme.ApplyPalette(dialog);
                 dialog.AcceptButton = ok;
                 dialog.CancelButton = cancel;
                 if (dialog.ShowDialog(this) != DialogResult.OK) return null;
@@ -600,8 +602,11 @@ namespace Premier_System
             LayoutDetails(sectionWidth);
             y += pnlDetails.Height + sectionGap;
 
-            panel1.SetBounds(left, y, sectionWidth, S(216));
-            LayoutItems(sectionWidth);
+            var reservedBottomHeight = panel2.Visible ? sectionGap + S(112) : S(16);
+            var availableItemsHeight = contentPanel.ClientSize.Height - y - reservedBottomHeight;
+            var itemsPanelHeight = Math.Max(S(216), availableItemsHeight);
+            panel1.SetBounds(left, y, sectionWidth, itemsPanelHeight);
+            LayoutItems(sectionWidth, itemsPanelHeight);
             y += panel1.Height + sectionGap;
 
             panel2.SetBounds(left, y, sectionWidth, S(112));
@@ -632,7 +637,7 @@ namespace Premier_System
             txtPurpose.SetBounds(left, S(165), sectionWidth - left * 2, S(64));
         }
 
-        private void LayoutItems(int sectionWidth)
+        private void LayoutItems(int sectionWidth, int panelHeight)
         {
             var left = S(15);
             var gap = S(8);
@@ -648,7 +653,8 @@ namespace Premier_System
             txtQuantity.SetBounds(left + itemWidth + gap, S(66), quantityWidth, S(24));
             btnAddItem.SetBounds(left + itemWidth + gap + quantityWidth + gap, S(62), addWidth, S(32));
             btnRemoveItem.SetBounds(left + itemWidth + gap + quantityWidth + gap + addWidth + gap, S(62), removeWidth, S(32));
-            dgvItems.SetBounds(left, S(104), sectionWidth - left * 2, S(98));
+            var gridHeight = Math.Max(S(98), panelHeight - S(118));
+            dgvItems.SetBounds(left, S(104), sectionWidth - left * 2, gridHeight);
         }
 
         private int S(int logicalPixels)
@@ -658,9 +664,9 @@ namespace Premier_System
 
         private void ApplyDashboardStyle()
         {
-            var slate = Color.FromArgb(43, 53, 61);
-            var blue = Color.FromArgb(102, 153, 204);
-            BackColor = Color.FromArgb(251, 244, 238);
+            var slate = PremierTheme.Ink;
+            var blue = PremierTheme.Accent;
+            BackColor = PremierTheme.Canvas;
             Font = new Font("Microsoft Sans Serif", 9F);
 
             lblFormTitle.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
@@ -681,7 +687,7 @@ namespace Premier_System
             foreach (var label in new[] { lblRequisitionNo, lblRequestDate, lblRequestor, lblDepartment, lblPurpose, label5, label6 })
             {
                 label.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-                label.ForeColor = Color.FromArgb(83, 93, 100);
+                label.ForeColor = PremierTheme.Ink;
             }
 
             StyleGrid(dgvItems);
@@ -690,10 +696,10 @@ namespace Premier_System
             StyleButton(btnSubmit, blue, Color.White);
             StyleButton(btnResubmit, blue, Color.White);
             StyleButton(btnAddItem, blue, Color.White);
-            StyleButton(btnRemoveItem, Color.FromArgb(232, 239, 246), slate);
-            StyleButton(btnClose, Color.FromArgb(232, 239, 246), slate);
-            StyleButton(btnCancelRequisition, Color.FromArgb(232, 239, 246), slate);
-            StyleButton(btnPrint, Color.FromArgb(232, 239, 246), slate);
+            StyleButton(btnRemoveItem, PremierTheme.HoverAccent, PremierTheme.Ink);
+            StyleButton(btnClose, PremierTheme.HoverAccent, PremierTheme.Ink);
+            StyleButton(btnCancelRequisition, PremierTheme.HoverAccent, PremierTheme.Ink);
+            StyleButton(btnPrint, PremierTheme.HoverAccent, PremierTheme.Ink);
         }
 
         private void StyleGrid(DataGridView grid)
@@ -701,11 +707,11 @@ namespace Premier_System
             grid.BackgroundColor = Color.White;
             grid.BorderStyle = BorderStyle.None;
             grid.EnableHeadersVisualStyles = false;
-            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(102, 153, 204);
-            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.BackColor = PremierTheme.GridHeader;
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = PremierTheme.Ink;
             grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold);
-            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(232, 239, 246);
-            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(43, 53, 61);
+            grid.DefaultCellStyle.SelectionBackColor = PremierTheme.SelectionTint;
+            grid.DefaultCellStyle.SelectionForeColor = PremierTheme.Ink;
         }
 
         private void StyleButton(Button button, Color background, Color foreground)

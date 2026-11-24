@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -15,6 +15,7 @@ namespace Premier_System
         public ItemDetailsForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             Load += ItemDetailsForm_Load;
         }
 
@@ -55,10 +56,10 @@ namespace Premier_System
                     lblItemCodeValue.Text = item.Item_code;
                     lblCategoryValue.Text = item.Category_name;
                     lblUnitValue.Text = item.Unit_of_measure;
-                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "—";
-                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "—";
-                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "—";
-                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "—";
+                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "Ã¢â‚¬â€";
+                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
+                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
+                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "Ã¢â‚¬â€";
                     lblStatusValue.Text = item.Is_active == true ? "Active" : "Inactive";
 
                     if (item.Available_qty.HasValue && item.Reorder_point.HasValue)
@@ -71,9 +72,9 @@ namespace Premier_System
                             "In stock";
 
                         Color color =
-                            available <= 0 ? Color.FromArgb(174, 47, 47) :
-                            available <= item.Reorder_point.Value ? Color.FromArgb(145, 94, 0) :
-                            Color.FromArgb(43, 53, 61);
+                            available <= 0 ? PremierTheme.DarkAccent :
+                            available <= item.Reorder_point.Value ? PremierTheme.Accent :
+                            PremierTheme.Ink;
 
                         lblStockStatusValue.ForeColor = color;
                         lblAvailableValue.ForeColor = color;

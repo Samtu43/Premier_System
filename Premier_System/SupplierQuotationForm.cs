@@ -14,6 +14,7 @@ namespace Premier_System
         public SupplierQuotationForm()
         {
             InitializeComponent();
+            PremierTheme.Apply(this);
             ConfigureQuotationNumberControl();
             validUntilPicker.Value = DateTime.Today.AddDays(30);
             LoadPurchaseRequests();
@@ -29,7 +30,7 @@ namespace Premier_System
             {
                 AutoSize = true,
                 Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
-                ForeColor = System.Drawing.Color.FromArgb(83, 94, 102),
+                ForeColor = PremierTheme.Ink,
                 Location = new System.Drawing.Point(440, 105),
                 Text = "Supplier Quotation Number"
             };

@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class StockAlertsForm
     {
@@ -91,9 +91,9 @@
             this.dgvStockAlerts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvStockAlerts.BackgroundColor = System.Drawing.Color.White;
             this.dgvStockAlerts.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.dgvStockAlerts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvStockAlerts.ColumnHeadersHeight = 40;
             this.dgvStockAlerts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -148,11 +148,11 @@
             // 
             // btnClose
             // 
-            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.FlatAppearance.BorderSize = 0;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(83)))), ((int)(((byte)(125)))));
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnClose.Location = new System.Drawing.Point(514, 560);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(120, 42);
@@ -162,7 +162,7 @@
             // 
             // btnRequestReplenishment
             // 
-            this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
             this.btnRequestReplenishment.FlatAppearance.BorderSize = 0;
             this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
@@ -231,7 +231,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(251)))), ((int)(((byte)(244)))), ((int)(((byte)(238)))));
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(920, 630);
             this.Controls.Add(this.lblTitle);
@@ -246,7 +246,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnRequestReplenishment);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(53)))), ((int)(((byte)(61)))));
+            this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -256,6 +256,35 @@
             this.Text = this.lblTitle.Text;
             this.Load += new System.EventHandler(this.StockAlertsForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).EndInit();
+            this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnClose.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.btnClose.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnClose.UseVisualStyleBackColor = false;
+this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnClose.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRequestReplenishment.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnRequestReplenishment.ForeColor = System.Drawing.Color.White;
+this.btnRequestReplenishment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+this.btnRequestReplenishment.UseVisualStyleBackColor = false;
+this.btnRequestReplenishment.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
+this.btnRequestReplenishment.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.btnRequestReplenishment.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
+this.txtSearchItems.BackColor = System.Drawing.Color.White;
+this.txtSearchItems.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.cboAlertStatus.BackColor = System.Drawing.Color.White;
+this.cboAlertStatus.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvStockAlerts.EnableHeadersVisualStyles = false;
+this.dgvStockAlerts.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(239, 246, 252);
+this.dgvStockAlerts.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvStockAlerts.DefaultCellStyle.BackColor = System.Drawing.Color.White;
+this.dgvStockAlerts.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvStockAlerts.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(222, 236, 249);
+this.dgvStockAlerts.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.dgvStockAlerts.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+this.dgvStockAlerts.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.ResumeLayout(false);
             this.PerformLayout();
 

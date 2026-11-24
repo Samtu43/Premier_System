@@ -52,6 +52,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="PremierTheme.cs" />
     <Compile Include="dashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -184,6 +185,12 @@
     </Compile>
     <Compile Include="MainDashboad.Designer.cs">
       <DependentUpon>MainDashboad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DashboardOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DashboardOverview.Designer.cs">
+      <DependentUpon>DashboardOverview.cs</DependentUpon>
     </Compile>
     <Compile Include="Purchasing.cs">
       <SubType>UserControl</SubType>
