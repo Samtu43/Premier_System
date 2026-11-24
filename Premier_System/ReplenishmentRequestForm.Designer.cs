@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ReplenishmentRequestForm
     {
@@ -11,7 +11,12 @@ namespace Premier_System
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            this.pnlQuantityEditor = new System.Windows.Forms.Panel();
+this.lblQuantityItem = new System.Windows.Forms.Label();
+this.lblQuantityCaption = new System.Windows.Forms.Label();
+this.numItemQuantity = new System.Windows.Forms.NumericUpDown();
+this.btnSetQuantity = new Premier_System.PremierButton();
+this.SuspendLayout();
             this.lblTitle = new System.Windows.Forms.Label();
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Location = new System.Drawing.Point(28, 22);
@@ -47,28 +52,28 @@ namespace Premier_System
             this.Controls.Add(this.dgvReplenishmentItems);
             this.colRequestItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRequestItem.Name = "colRequestItem";
-            this.colRequestItem.HeaderText = "Item";
+            this.colRequestItem.HeaderText = "ITEM";
             this.colRequestItem.FillWeight = 270F;
             this.colRequestItem.ReadOnly = true;
             this.colRequestItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.dgvReplenishmentItems.Columns.Add(this.colRequestItem);
             this.colRequestAvailable = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRequestAvailable.Name = "colRequestAvailable";
-            this.colRequestAvailable.HeaderText = "Available";
+            this.colRequestAvailable.HeaderText = "AVAILABLE";
             this.colRequestAvailable.FillWeight = 105F;
             this.colRequestAvailable.ReadOnly = true;
             this.colRequestAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.dgvReplenishmentItems.Columns.Add(this.colRequestAvailable);
             this.colRequestUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRequestUnit.Name = "colRequestUnit";
-            this.colRequestUnit.HeaderText = "Unit";
+            this.colRequestUnit.HeaderText = "UNIT";
             this.colRequestUnit.FillWeight = 90F;
             this.colRequestUnit.ReadOnly = true;
             this.colRequestUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.dgvReplenishmentItems.Columns.Add(this.colRequestUnit);
             this.colRequestQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRequestQuantity.Name = "colRequestQuantity";
-            this.colRequestQuantity.HeaderText = "Request quantity";
+            this.colRequestQuantity.HeaderText = "REQUEST QUANTITY";
             this.colRequestQuantity.FillWeight = 150F;
             this.colRequestQuantity.ReadOnly = false;
             this.colRequestQuantity.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -132,7 +137,7 @@ namespace Premier_System
             this.lblRequestNotice.UseMnemonic = false;
             this.lblRequestNotice.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblRequestNotice);
-            this.btnBack = new System.Windows.Forms.Button();
+            this.btnBack = new Premier_System.PremierButton();
             this.btnBack.Name = "btnBack";
             this.btnBack.Location = new System.Drawing.Point(514, 699);
             this.btnBack.Size = new System.Drawing.Size(120, 42);
@@ -144,7 +149,7 @@ namespace Premier_System
             this.btnBack.Enabled = true;
             this.btnBack.UseVisualStyleBackColor = false;
             this.Controls.Add(this.btnBack);
-            this.btnSubmitToPurchasing = new System.Windows.Forms.Button();
+            this.btnSubmitToPurchasing = new Premier_System.PremierButton();
             this.btnSubmitToPurchasing.Name = "btnSubmitToPurchasing";
             this.btnSubmitToPurchasing.Location = new System.Drawing.Point(650, 699);
             this.btnSubmitToPurchasing.Size = new System.Drawing.Size(242, 42);
@@ -201,7 +206,49 @@ this.dgvReplenishmentItems.DefaultCellStyle.SelectionBackColor = System.Drawing.
 this.dgvReplenishmentItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvReplenishmentItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvReplenishmentItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
-            this.ResumeLayout(false);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.dgvReplenishmentItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvReplenishmentItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvReplenishmentItems.RowTemplate.Height = 34;
+            this.lblRequestItemsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReason.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRemarks.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtReplenishmentRemarks.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblRequestedBy.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestNotice.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRequestNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblRequestNotice.Text = "Review quantities before submitting to Purchasing.";
+            this.dgvReplenishmentItems.ReadOnly = true;
+this.dgvReplenishmentItems.MultiSelect = false;
+this.dgvReplenishmentItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+this.pnlQuantityEditor.Name = "pnlQuantityEditor";
+this.pnlQuantityEditor.SetBounds(28, 294, 864, 70);
+this.pnlQuantityEditor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityItem.SetBounds(0, 0, 820, 22);
+this.lblQuantityItem.Text = "Select an item to set its quantity.";
+this.lblQuantityItem.AutoEllipsis = true;
+this.lblQuantityItem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityCaption.SetBounds(0, 30, 130, 24);
+this.lblQuantityCaption.Text = "Request quantity";
+this.numItemQuantity.SetBounds(140, 29, 130, 26);
+this.numItemQuantity.Maximum = 2147483647M;
+this.btnSetQuantity.SetBounds(290, 26, 150, 34);
+this.btnSetQuantity.Text = "Set Quantity";
+this.btnSetQuantity.Enabled = false;
+this.btnSetQuantity.Click += new System.EventHandler(this.SetItemQuantity_Click);
+this.dgvReplenishmentItems.SelectionChanged += new System.EventHandler(this.QuantitySelectionChanged);
+this.pnlQuantityEditor.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblQuantityItem, this.lblQuantityCaption, this.numItemQuantity, this.btnSetQuantity });
+this.Controls.Add(this.pnlQuantityEditor);
+this.dgvReplenishmentItems.Height = 165;
+this.ResumeLayout(false);
             this.PerformLayout();
         }
         #endregion
@@ -221,5 +268,9 @@ this.dgvReplenishmentItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 2
         private System.Windows.Forms.Label lblRequestNotice;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnSubmitToPurchasing;
+private System.Windows.Forms.Panel pnlQuantityEditor;
+private System.Windows.Forms.Label lblQuantityItem, lblQuantityCaption;
+private System.Windows.Forms.NumericUpDown numItemQuantity;
+private System.Windows.Forms.Button btnSetQuantity;
     }
 }

@@ -24,6 +24,7 @@ namespace Premier_System
             this.purchaseRequestId = purchaseRequestId;
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             ConfigureViewEditMode();
         }
 
@@ -32,6 +33,7 @@ namespace Premier_System
             this.purchaseRequestId = 0;
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             lblTitle.Text = "New Purchase Request";
             lblSubtitle.Text = "Choose an approved requisition and enter estimated prices for its remaining items.";
             grpRequest.Text = "Approved Requisition and Request Information";
@@ -116,7 +118,7 @@ namespace Premier_System
                     cboApproval.Enabled = true;
                     txtRemarks.ReadOnly = false;
 
-                    btnDelete = new Button
+                    btnDelete = new PremierButton
                     {
                         Text = "Delete Request",
                         Size = new System.Drawing.Size(130, 38),

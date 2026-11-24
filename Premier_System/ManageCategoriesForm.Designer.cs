@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ManageCategoriesForm
     {
@@ -64,12 +64,12 @@ namespace Premier_System
             this.dgvCategories.Columns.Add(this.colCategoryId);
             this.colCategoryName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategoryName.Name = "colCategoryName";
-            this.colCategoryName.HeaderText = "Category name";
+            this.colCategoryName.HeaderText = "CATEGORY NAME";
             this.colCategoryName.FillWeight = 250F;
             this.dgvCategories.Columns.Add(this.colCategoryName);
             this.colCategoryStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategoryStatus.Name = "colCategoryStatus";
-            this.colCategoryStatus.HeaderText = "Status";
+            this.colCategoryStatus.HeaderText = "STATUS";
             this.colCategoryStatus.FillWeight = 100F;
             this.dgvCategories.Columns.Add(this.colCategoryStatus);
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
@@ -80,7 +80,7 @@ namespace Premier_System
             this.lblCategoriesEmpty.Name = "lblCategoriesEmpty";
             this.lblCategoriesEmpty.Location = new System.Drawing.Point(50, 245);
             this.lblCategoriesEmpty.Size = new System.Drawing.Size(660, 45);
-            this.lblCategoriesEmpty.Text = "No categories loaded. Database loading is not connected.";
+            this.lblCategoriesEmpty.Text = "No categories match your filters.";
             this.lblCategoriesEmpty.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblCategoriesEmpty);
             this.lblCategoriesEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -111,7 +111,7 @@ namespace Premier_System
             this.lblCategoryEditorHint.Text = "New categories are active by default.";
             this.lblCategoryEditorHint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblCategoryEditorHint);
-            this.btnAddCategory = new System.Windows.Forms.Button();
+            this.btnAddCategory = new Premier_System.PremierButton();
             this.btnAddCategory.Name = "btnAddCategory";
             this.btnAddCategory.Location = new System.Drawing.Point(28, 548);
             this.btnAddCategory.Size = new System.Drawing.Size(156, 38);
@@ -121,7 +121,7 @@ namespace Premier_System
             this.btnAddCategory.ForeColor = System.Drawing.Color.White;
             this.btnAddCategory.Enabled = false;
             this.Controls.Add(this.btnAddCategory);
-            this.btnSaveChanges = new System.Windows.Forms.Button();
+            this.btnSaveChanges = new Premier_System.PremierButton();
             this.btnSaveChanges.Name = "btnSaveChanges";
             this.btnSaveChanges.Location = new System.Drawing.Point(198, 548);
             this.btnSaveChanges.Size = new System.Drawing.Size(156, 38);
@@ -131,7 +131,7 @@ namespace Premier_System
             this.btnSaveChanges.ForeColor = System.Drawing.Color.White;
             this.btnSaveChanges.Enabled = false;
             this.Controls.Add(this.btnSaveChanges);
-            this.btnDeactivateCategory = new System.Windows.Forms.Button();
+            this.btnDeactivateCategory = new Premier_System.PremierButton();
             this.btnDeactivateCategory.Name = "btnDeactivateCategory";
             this.btnDeactivateCategory.Location = new System.Drawing.Point(368, 548);
             this.btnDeactivateCategory.Size = new System.Drawing.Size(174, 38);
@@ -141,7 +141,7 @@ namespace Premier_System
             this.btnDeactivateCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.btnDeactivateCategory.Enabled = false;
             this.Controls.Add(this.btnDeactivateCategory);
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
             this.btnClose.Name = "btnClose";
             this.btnClose.Location = new System.Drawing.Point(576, 548);
             this.btnClose.Size = new System.Drawing.Size(156, 38);
@@ -156,7 +156,7 @@ namespace Premier_System
             this.lblFrontendNotice.Name = "lblFrontendNotice";
             this.lblFrontendNotice.Location = new System.Drawing.Point(28, 604);
             this.lblFrontendNotice.Size = new System.Drawing.Size(704, 36);
-            this.lblFrontendNotice.Text = "Frontend only. Category loading, search, adding, editing, and deactivation are not connected.";
+            this.lblFrontendNotice.Text = "Select a category to edit it, or enter a name and choose Add Category.";
             this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.Controls.Add(this.lblFrontendNotice);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -218,6 +218,28 @@ this.dgvCategories.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.Fr
 this.dgvCategories.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvCategories.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvCategories.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.txtSearchCategories.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvCategories.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvCategories.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvCategories.RowTemplate.Height = 34;
+            this.lblCategoriesEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblEditorTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblEditorTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblCategoryName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtCategoryName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblCategoryEditorHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCategoryEditorHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCategoryEditorHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
         }

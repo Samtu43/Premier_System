@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ItemDetailsForm
     {
@@ -41,13 +41,13 @@ namespace Premier_System
             this.lblStatusValue = new System.Windows.Forms.Label();
             this.lblStockStatusCaption = new System.Windows.Forms.Label();
             this.lblStockStatusValue = new System.Windows.Forms.Label();
-            this.btnEditItem = new System.Windows.Forms.Button();
-            this.btnAdjustStock = new System.Windows.Forms.Button();
-            this.btnDeactivate = new System.Windows.Forms.Button();
+            this.btnEditItem = new Premier_System.PremierButton();
+            this.btnAdjustStock = new Premier_System.PremierButton();
+            this.btnDeactivate = new Premier_System.PremierButton();
             this.lnkStockHistory = new System.Windows.Forms.LinkLabel();
             this.lblFrontendNotice = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
+            this.btnRequestReplenishment = new Premier_System.PremierButton();
             this.pnlItemInformation.SuspendLayout();
             this.pnlOnHand.SuspendLayout();
             this.pnlReserved.SuspendLayout();
@@ -553,7 +553,48 @@ this.btnRequestReplenishment.UseVisualStyleBackColor = false;
 this.btnRequestReplenishment.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnRequestReplenishment.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
 this.btnRequestReplenishment.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-            this.ResumeLayout(false);
+                        this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblPageTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblPageDescription.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlItemInformation.BackColor = System.Drawing.Color.White;
+            this.lblItemName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblItemCodeCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblItemCodeValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCategoryCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCategoryValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblUnitCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblUnitValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblItemIdCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblItemIdValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStockTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStockTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.pnlOnHand.BackColor = System.Drawing.Color.White;
+            this.lblOnHandCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblOnHandValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlReserved.BackColor = System.Drawing.Color.White;
+            this.lblReservedCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReservedValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlAvailable.BackColor = System.Drawing.Color.White;
+            this.lblAvailableCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblAvailableValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblAvailabilityExplanation.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlItemSettings.BackColor = System.Drawing.Color.White;
+            this.lblReorderPointCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReorderPointValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStatusCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStatusValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStockStatusCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStockStatusValue.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFrontendNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblFrontendNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
+            this.btnEditItem.Click += new System.EventHandler(this.EditItem_Click);
+this.btnAdjustStock.Click += new System.EventHandler(this.AdjustStock_Click);
+this.btnDeactivate.Click += new System.EventHandler(this.DeactivateItem_Click);
+this.lnkStockHistory.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.StockHistory_LinkClicked);
+this.ResumeLayout(false);
 
         }
         #endregion

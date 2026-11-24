@@ -36,7 +36,9 @@ namespace Premier_System
             PremierTheme.Apply(this);
             BuildResponsiveLayout();
             ApplyDashboardStyle();
-            InitializeBackend();
+            PremierTheme.ApplyPalette(this);
+            if (!(System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime)) InitializeBackend();
+            if (requisitionId > 0) lblFormTitle.Text = "Requisition Details";
         }
 
         private void InitializeBackend()
@@ -372,9 +374,9 @@ namespace Premier_System
             {
                 var input = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical };
                 input.SetBounds(12, 12, 406, 82);
-                var ok = new Button { Text = "Return for Revision", DialogResult = DialogResult.OK };
+                var ok = new PremierButton { Text = "Return for Revision", DialogResult = DialogResult.OK };
                 ok.SetBounds(278, 108, 140, 30);
-                var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel };
+                var cancel = new PremierButton { Text = "Cancel", DialogResult = DialogResult.Cancel };
                 cancel.SetBounds(190, 108, 78, 30);
                 dialog.Controls.AddRange(new Control[] { input, ok, cancel });
                 PremierTheme.ApplyPalette(dialog);
@@ -667,9 +669,9 @@ namespace Premier_System
             var slate = PremierTheme.Ink;
             var blue = PremierTheme.Accent;
             BackColor = PremierTheme.Canvas;
-            Font = new Font("Microsoft Sans Serif", 9F);
+            Font = new Font("Segoe UI", 9F);
 
-            lblFormTitle.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            lblFormTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblFormTitle.ForeColor = slate;
 
             foreach (var card in new[] { pnlDetails, panel1, panel2 })
@@ -680,13 +682,13 @@ namespace Premier_System
 
             foreach (var heading in new[] { lblRequestDetails, lblItemsRequested, label13 })
             {
-                heading.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
-                heading.ForeColor = blue;
+                heading.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+                heading.ForeColor = PremierTheme.Ink;
             }
 
             foreach (var label in new[] { lblRequisitionNo, lblRequestDate, lblRequestor, lblDepartment, lblPurpose, label5, label6 })
             {
-                label.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
+                label.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
                 label.ForeColor = PremierTheme.Ink;
             }
 
@@ -704,12 +706,13 @@ namespace Premier_System
 
         private void StyleGrid(DataGridView grid)
         {
+            PremierTheme.StyleGrid(grid);
             grid.BackgroundColor = Color.White;
             grid.BorderStyle = BorderStyle.None;
             grid.EnableHeadersVisualStyles = false;
             grid.ColumnHeadersDefaultCellStyle.BackColor = PremierTheme.GridHeader;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = PremierTheme.Ink;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
             grid.DefaultCellStyle.SelectionBackColor = PremierTheme.SelectionTint;
             grid.DefaultCellStyle.SelectionForeColor = PremierTheme.Ink;
         }

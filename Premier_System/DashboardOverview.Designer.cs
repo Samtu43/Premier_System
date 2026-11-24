@@ -25,7 +25,7 @@ namespace Premier_System
             this.movementsAccent = new System.Windows.Forms.Panel();
             this.headingLabel = new System.Windows.Forms.Label();
             this.subtitleLabel = new System.Windows.Forms.Label();
-            this.btnRefresh = new System.Windows.Forms.Button();
+            this.btnRefresh = new Premier_System.PremierButton();
             this.lblActiveItemsTitle = new System.Windows.Forms.Label();
             this.lblUnitsOnHandTitle = new System.Windows.Forms.Label();
             this.lblLowStockTitle = new System.Windows.Forms.Label();
@@ -209,7 +209,7 @@ namespace Premier_System
             this.lblLowStockTitle.AutoSize = true;
             this.lblLowStockTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
             this.lblLowStockTitle.Name = "lblLowStockTitle";
-            this.lblLowStockTitle.Text = "LOW STOCK ITEMS";
+            this.lblLowStockTitle.Text = "ITEMS NEEDING ATTENTION";
             this.lblMovementsTodayTitle.SetBounds(18, 17, 180, 18);
             this.lblMovementsTodayTitle.AutoSize = true;
             this.lblMovementsTodayTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
@@ -454,6 +454,13 @@ namespace Premier_System
             this.recentLayout.ResumeLayout(false);
             this.recentPanel.ResumeLayout(false);
             this.recentPanel.PerformLayout();
+            this.headingLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.headerPanel.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+            this.lblLowStockTitle.Text = "ITEMS NEEDING ATTENTION";
+            this.movementsGrid.RowTemplate.Height = 36;
+            this.movementsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.movementsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
             this.ResumeLayout(false);
         }
 

@@ -50,8 +50,8 @@ namespace Premier_System
             this.approvalLabel = new System.Windows.Forms.Label();
             this.remarksLabel = new System.Windows.Forms.Label();
             this.remarks = new System.Windows.Forms.TextBox();
-            this.cancelButton = new System.Windows.Forms.Button();
-            this.saveButton = new System.Windows.Forms.Button();
+            this.cancelButton = new Premier_System.PremierButton();
+            this.saveButton = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)(this.estimatedUnitPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.quantity)).BeginInit();
             this.SuspendLayout();
@@ -185,6 +185,32 @@ this.prNumber.BackColor = System.Drawing.Color.White;
 this.prNumber.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.item.BackColor = System.Drawing.Color.White;
 this.item.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+                        this.subtotal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.totalAmountField.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtForRf.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRequestedBy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRequestDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.title.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.title.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.requestSection.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.requisitionRefLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.itemSection.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.itemLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.quantityLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.unitPriceLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.subtotalLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.totalLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.reviewSection.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.budgetLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.approvalLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.remarksLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.remarks.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.requisitionRef.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.prLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.prNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.item.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false); this.PerformLayout();
         }
 

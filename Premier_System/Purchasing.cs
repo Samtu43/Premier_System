@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,6 +21,7 @@ namespace Premier_System
         public PurchasingControl()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(dgvRecords);
             PremierTheme.Apply(this);
             foreach (var button in new[]
             {
@@ -240,6 +241,7 @@ namespace Premier_System
         {
             ShowSection("Purchase Requests", "Approved requisitions with stock shortages arrive here automatically. Double-click a pending request to enter prices and review it.",
                 "+ Purchase Request", "PR #", "RF #", "Requested By", "Request Date", "Total Amount", "Status");
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             try
             {
                 foreach (System.Data.DataRow request in purchaseRequestRepository.GetPurchaseRequests().Rows)
@@ -295,11 +297,8 @@ namespace Premier_System
         private void ResizePurchasingRows()
         {
             if (dgvRecords.Rows.Count == 0) return;
-            var availableHeight = Math.Max(0, dgvRecords.ClientSize.Height - dgvRecords.ColumnHeadersHeight - 2);
-            var targetHeight = availableHeight / dgvRecords.Rows.Count;
-            var rowHeight = Math.Max(44, Math.Min(90, targetHeight));
             foreach (DataGridViewRow row in dgvRecords.Rows)
-                row.Height = rowHeight;
+                row.Height = 36;
         }
 
         private void RefreshQuotationRows()

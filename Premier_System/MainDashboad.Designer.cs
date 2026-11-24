@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class MainDashboard
     {
@@ -28,12 +28,15 @@ namespace Premier_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.brandPicture = new System.Windows.Forms.PictureBox();
+            this.sessionIdentity = new System.Windows.Forms.Label();
+            this.btnSignOut = new Premier_System.PremierButton();
             this.panelSidebar = new System.Windows.Forms.Panel();
-            this.btnDelivery = new System.Windows.Forms.Button();
-            this.btnPurchasing = new System.Windows.Forms.Button();
-            this.btnInventory = new System.Windows.Forms.Button();
-            this.btnRequisition = new System.Windows.Forms.Button();
-            this.btnDashboard = new System.Windows.Forms.Button();
+            this.btnDelivery = new Premier_System.PremierButton();
+            this.btnPurchasing = new Premier_System.PremierButton();
+            this.btnInventory = new Premier_System.PremierButton();
+            this.btnRequisition = new Premier_System.PremierButton();
+            this.btnDashboard = new Premier_System.PremierButton();
             this.panelBrand = new System.Windows.Forms.Panel();
             this.lblBrand = new System.Windows.Forms.Label();
             this.panelContent = new System.Windows.Forms.Panel();
@@ -228,6 +231,27 @@ namespace Premier_System
             this.panelBrand.PerformLayout();
             this.panelContent.ResumeLayout(false);
             this.pnlContent.ResumeLayout(false);
+            this.panelBrand.Controls.Add(this.brandPicture);
+            this.brandPicture.Name = "brandPicture";
+            this.brandPicture.Location = new System.Drawing.Point(24, 18);
+            this.brandPicture.Size = new System.Drawing.Size(152, 70);
+            this.brandPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.brandPicture.Image = global::Premier_System.Properties.Resources.PremierLogo;
+            this.brandPicture.TabStop = false;
+            this.sessionIdentity.Name = "sessionIdentity";
+            this.sessionIdentity.SetBounds(16, 724, 168, 44);
+            this.sessionIdentity.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.sessionIdentity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSignOut.Name = "btnSignOut";
+            this.btnSignOut.Text = "Sign out";
+            this.btnSignOut.SetBounds(12, 774, 176, 34);
+            this.btnSignOut.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.panelSidebar.Controls.Add(this.sessionIdentity);
+            this.panelSidebar.Controls.Add(this.btnSignOut);
+            this.MinimumSize = new System.Drawing.Size(1000, 700);
+            this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
+            this.MinimumSize = new System.Drawing.Size(900, 600);
             this.ResumeLayout(false);
 
         }
@@ -245,6 +269,9 @@ namespace Premier_System
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel pnlContent;
         private Premier_System.DashboardOverview dashboardOverview;
+        private System.Windows.Forms.PictureBox brandPicture;
+        private System.Windows.Forms.Label sessionIdentity;
+        private System.Windows.Forms.Button btnSignOut;
     }
 }
 
