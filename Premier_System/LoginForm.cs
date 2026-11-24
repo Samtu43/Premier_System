@@ -13,6 +13,7 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            PremierTheme.Round(cardPanel, 12);
             subtitleLabel.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular);
             Resize += (sender, e) => LayoutLoginCard();
             LayoutLoginCard();
@@ -89,7 +90,7 @@ namespace Premier_System
                 if (user == null)
                 {
                     passwordBox.Clear();
-                    messageLabel.ForeColor = PremierTheme.DarkAccent;
+                    messageLabel.ForeColor = PremierTheme.Danger;
                     messageLabel.Text = "Username or password is incorrect, or the account is inactive.";
                     passwordBox.Focus();
                     return;
@@ -100,7 +101,7 @@ namespace Premier_System
             }
             catch (Exception ex)
             {
-                messageLabel.ForeColor = PremierTheme.DarkAccent;
+                messageLabel.ForeColor = PremierTheme.Danger;
                 messageLabel.Text = "Could not connect to the Premier database.";
                 MessageBox.Show(this, ex.Message, "Sign in failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
