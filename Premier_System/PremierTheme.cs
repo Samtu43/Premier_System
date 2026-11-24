@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.CompilerServices;
@@ -195,6 +195,40 @@ namespace Premier_System
             grid.CellPainting += Grid_CellPainting;
         }
 
+        private sealed class RowHoverState
+        {
+            internal DataGridViewRow Row;
+        }
+        private static readonly ConditionalWeakTable<DataGridView, RowHoverState> hoverRows =
+            new ConditionalWeakTable<DataGridView, RowHoverState>();
+
+        internal static void EnableRowHover(DataGridView grid)
+        {
+            RowHoverState existing;
+            if (hoverRows.TryGetValue(grid, out existing)) return;
+            var state = new RowHoverState();
+            hoverRows.Add(grid, state);
+            Action<DataGridViewRow> update = row =>
+            {
+                if (state.Row == row) return;
+                var previous = state.Row;
+                state.Row = row;
+                if (previous != null && previous.DataGridView == grid && previous.Index >= 0)
+                    grid.InvalidateRow(previous.Index);
+                if (row != null && row.Index >= 0) grid.InvalidateRow(row.Index);
+                grid.Cursor = row == null ? Cursors.Default : Cursors.Hand;
+            };
+            grid.MouseMove += (sender, e) =>
+            {
+                int index = grid.HitTest(e.X, e.Y).RowIndex;
+                update(index >= 0 && index < grid.Rows.Count && !grid.Rows[index].IsNewRow
+                    ? grid.Rows[index] : null);
+            };
+            grid.MouseLeave += (sender, e) => update(null);
+            grid.Scroll += (sender, e) => update(null);
+            grid.DataBindingComplete += (sender, e) => update(null);
+        }
+
         internal static bool StatusColors(string text, out Color background, out Color foreground)
         {
             switch ((text ?? "").Trim().ToLowerInvariant())
@@ -243,14 +277,32 @@ namespace Premier_System
             if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
             var grid = (DataGridView)sender;
             var column = grid.Columns[e.ColumnIndex];
+            RowHoverState hover;
+            bool isHovered = hoverRows.TryGetValue(grid, out hover) && hover.Row == grid.Rows[e.RowIndex];
+            if (isHovered)
+            {
+                using (var brush = new SolidBrush(grid.Rows[e.RowIndex].Selected ? ActiveAccent : SkyTint))
+                    e.Graphics.FillRectangle(brush, Rectangle.Intersect(e.CellBounds, e.ClipBounds));
+            }
             string key = (column.Name + column.DataPropertyName + column.HeaderText).ToLowerInvariant();
-            if (!key.Contains("status") && !key.Contains("movement") && !key.Contains("activity") && !key.Contains("decision")) return;
+            bool statusColumn = key.Contains("status") || key.Contains("movement") || key.Contains("activity") || key.Contains("decision");
+            Color background, foreground;
+            string value = Convert.ToString(e.FormattedValue);
+            if (!statusColumn || !StatusColors(value, out background, out foreground))
+            {
+                if (isHovered)
+                {
+                    e.Paint(e.ClipBounds, DataGridViewPaintParts.ContentForeground | DataGridViewPaintParts.Border |
+                        DataGridViewPaintParts.Focus | DataGridViewPaintParts.ErrorIcon);
+                    e.Handled = true;
+                }
+                return;
+            }
             string text = Convert.ToString(e.FormattedValue);
             if (grid.Name.IndexOf("replacement", StringComparison.OrdinalIgnoreCase) >= 0 && text == "Pending")
                 text = "Replacement Pending";
-            Color background, foreground;
             if (!StatusColors(text, out background, out foreground)) return;
-            e.PaintBackground(e.ClipBounds, true);
+            if (!isHovered) e.PaintBackground(e.ClipBounds, true);
             DrawBadge(e.Graphics, text, e.CellStyle.Font ?? grid.Font, e.CellBounds);
             e.Paint(e.ClipBounds, DataGridViewPaintParts.Border | DataGridViewPaintParts.Focus);
             e.Handled = true;

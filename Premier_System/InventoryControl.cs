@@ -22,6 +22,7 @@ namespace Premier_System
         public InventoryControl()
         {
             InitializeComponent();
+            PremierTheme.EnableRowHover(dgvItems);
             PremierTheme.Apply(this);
             foreach (var button in new[]
             {
@@ -498,7 +499,8 @@ namespace Premier_System
                     accents[i].SetBounds(0, px(8), px(3), px(28));
                     accents[i].Text = string.Empty;
                     names[i].SetBounds(0, px(26), alerts[i].Width, px(20));
-                    quantities[i].SetBounds(px(132), 0, alerts[i].Width - px(132), px(24));
+                    int quantityLeft = Math.Max(px(132), alerts[i].Width / 3);
+                    quantities[i].SetBounds(quantityLeft, 0, alerts[i].Width - quantityLeft, px(24));
                     badges[i].SetBounds(0, 0, px(112), px(24));
                     PremierTheme.Round(badges[i], px(6));
                     activities[i].SetBounds(px(20), px(54 + i * 48), pnlRecentActivity.Width - px(40), px(48));
