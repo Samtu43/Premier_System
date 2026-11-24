@@ -8,7 +8,7 @@ namespace Premier_System
     {
         private readonly DeliveryRepository repository = new DeliveryRepository();
         public ReceivingForm() { InitializeComponent();
-            PremierTheme.Apply(this); LoadOrders(); }
+            PremierTheme.Apply(this); if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) LoadOrders(); }
         private void LoadOrders()
         {
             try { cmbOrder.DataSource=repository.Orders(); cmbOrder.DisplayMember="po_number"; cmbOrder.ValueMember="purchase_order_id"; cmbOrder.SelectedIndexChanged+=OrderChanged; LoadLines(); }
