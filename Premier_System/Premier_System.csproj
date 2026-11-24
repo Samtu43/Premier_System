@@ -140,7 +140,10 @@
     <EmbeddedResource Include="StockAlertsForm.resx">
       <DependentUpon>StockAlertsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Include="ReplenishmentRequestForm.cs" />
+    <Compile Include="ReplenishmentItem.cs" />
+    <Compile Include="ReplenishmentRequestForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReplenishmentRequestForm.Designer.cs">
       <DependentUpon>ReplenishmentRequestForm.cs</DependentUpon>
     </Compile>
