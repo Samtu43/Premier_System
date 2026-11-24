@@ -26,6 +26,7 @@ namespace Premier_System
             lblTitle.Text = "Edit item";
             lblSubtitle.Text = "Update item details. Stock quantities are managed separately.";
             btnSaveItem.Text = "Save Changes";
+            lblStockNotice.Text = "Item code and stock quantities are preserved. Use Adjust Stock for corrections.";
         }
 
         //__________________________________________________
