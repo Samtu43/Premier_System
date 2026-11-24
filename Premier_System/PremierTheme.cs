@@ -105,7 +105,7 @@ namespace Premier_System
             button.FlatAppearance.BorderColor = primary ? Accent : Border;
             button.FlatAppearance.BorderSize = 1;
             button.FlatAppearance.MouseOverBackColor = primary ? DarkAccent : HoverAccent;
-            button.FlatAppearance.MouseDownBackColor = primary ? DarkAccent : ActiveAccent;
+            button.FlatAppearance.MouseDownBackColor = primary ? Color.FromArgb(12, 61, 127) : ActiveAccent;
             button.Cursor = Cursors.Hand;
             if (Once(button))
             {

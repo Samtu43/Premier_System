@@ -56,10 +56,10 @@ namespace Premier_System
                     lblItemCodeValue.Text = item.Item_code;
                     lblCategoryValue.Text = item.Category_name;
                     lblUnitValue.Text = item.Unit_of_measure;
-                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "Ã¢â‚¬â€";
+                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "\u2014";
+                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "\u2014";
+                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "\u2014";
+                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "\u2014";
                     lblStatusValue.Text = item.Is_active == true ? "Active" : "Inactive";
 
                     if (item.Available_qty.HasValue && item.Reorder_point.HasValue)
