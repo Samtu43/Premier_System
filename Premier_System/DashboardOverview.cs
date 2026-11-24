@@ -15,7 +15,6 @@ namespace Premier_System
             // ApplyPalette colors controls without replacing their configured fonts.
             PremierTheme.ApplyPalette(this);
             ApplyMetricCardStyle();
-            movementsGrid.Rows.Add("—", "Sample inventory item", "Receipt", "+12", "48", "Warehouse");
             Load += (sender, e) => LoadDashboard();
         }
 
@@ -24,13 +23,13 @@ namespace Premier_System
             foreach (var card in new[] { metricActiveCard, metricUnitsCard, metricLowStockCard, metricMovementsCard })
             {
                 card.BackColor = System.Drawing.Color.White;
-                card.BorderStyle = BorderStyle.FixedSingle;
+                card.BorderStyle = BorderStyle.None;
             }
 
-            activeAccent.BackColor = System.Drawing.Color.FromArgb(30, 144, 255);
-            unitsAccent.BackColor = System.Drawing.Color.FromArgb(0, 191, 255);
-            lowStockAccent.BackColor = System.Drawing.Color.FromArgb(135, 206, 235);
-            movementsAccent.BackColor = System.Drawing.Color.FromArgb(100, 149, 237);
+            activeAccent.BackColor = PremierTheme.Border;
+            unitsAccent.BackColor = PremierTheme.Border;
+            lowStockAccent.BackColor = PremierTheme.Border;
+            movementsAccent.BackColor = PremierTheme.Border;
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
@@ -54,7 +53,7 @@ namespace Premier_System
                     var inventory = db.Inventory.Where(x => x.Items.Is_active).ToList();
                     totalItemsValue.Text = inventory.Count.ToString("N0");
                     stockUnitsValue.Text = inventory.Sum(x => x.Quantity_on_hand).ToString("N0");
-                    lowStockValue.Text = inventory.Count(x => x.Quantity_on_hand <= x.Items.Reorder_point).ToString("N0");
+                    lowStockValue.Text = db.Usp_items_get(null, null, true, true).Count().ToString("N0");
                     var today = DateTime.Today;
                     todayMovementValue.Text = db.Inventory_movement.Count(x =>
                         x.Movement_date >= today && x.Movement_date < today.AddDays(1)).ToString("N0");
