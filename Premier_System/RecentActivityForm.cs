@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data.SqlClient;
@@ -18,6 +18,7 @@ namespace Premier_System
             new Dictionary<int, string>();
 
         private bool ready;
+        private int? filterItemId;
 
         public RecentActivityForm()
         {
@@ -28,6 +29,12 @@ namespace Premier_System
             cboDateRange.SelectedIndex = 0;
 
             Load += RecentActivityForm_Load;
+        }
+
+        public RecentActivityForm(int itemId) : this()
+        {
+            filterItemId = itemId;
+            Text = "Item Stock History";
         }
 
         private void RecentActivityForm_Load(object sender, EventArgs e)
@@ -54,7 +61,7 @@ namespace Premier_System
                     db.CommandTimeout = 15;
 
                     activities = db.Usp_inventory_movement_get(
-                        null, null, null, null).ToList();
+                        filterItemId, null, null, null).ToList();
 
                     // Movement results do not include unit of measure.
                     itemUnits = db.Usp_items_get(null, null, false, false)
@@ -145,6 +152,7 @@ namespace Premier_System
             string search = txtSearchActivity.Text.Trim();
 
             var filtered = activities.Where(activity =>
+                (!filterItemId.HasValue || activity.Item_id == filterItemId) &&
                 (movementType == null ||
                     activity.Movement_type == movementType) &&
                 (!dateFrom.HasValue ||

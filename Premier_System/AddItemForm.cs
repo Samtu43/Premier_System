@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
@@ -8,12 +8,24 @@ namespace Premier_System
 {
     public partial class AddItemForm : Form
     {
+        private int? editingItemId;
+        private Usp_items_getResult editingItem;
+
         public AddItemForm()
         {
             InitializeComponent();
             PremierTheme.Apply(this);
             AutoScroll = true;
            
+        }
+
+        public AddItemForm(int itemId) : this()
+        {
+            editingItemId = itemId;
+            Text = "Edit Item";
+            lblTitle.Text = "Edit item";
+            lblSubtitle.Text = "Update item details. Stock quantities are managed separately.";
+            btnSaveItem.Text = "Save Changes";
         }
 
         //__________________________________________________
@@ -23,6 +35,9 @@ namespace Premier_System
 
         private void btnSaveItem_Click(object sender, EventArgs e)
         {
+            if (UserSession.Current == null || (UserSession.Current.Role != "Warehouse" && UserSession.Current.Role != "Admin"))
+            { MessageBox.Show(this, "Only Warehouse or Admin users can save items."); return; }
+
             string name = txtItemName.Text.Trim();
             string unit = cboUnitOfMeasure.Text.Trim();
 
@@ -62,6 +77,15 @@ namespace Premier_System
                 using (var db = new premier_dbDataContext(
                     Properties.Settings.Default.PremierDBConnectionString))
                 {
+                    if (editingItemId.HasValue)
+                    {
+                        var current = db.Usp_items_get(editingItemId, null, false, false).SingleOrDefault();
+                        if (current == null) { MessageBox.Show(this, "Item no longer exists."); return; }
+                        db.Usp_items_update(editingItemId, name, Convert.ToInt32(cboCategory.SelectedValue), unit,
+                            Decimal.ToInt32(numReorderPoint.Value), current.Is_active);
+                    }
+                    else
+                    {
                     db.Usp_items_insert(
                         code,
                         name,
@@ -69,11 +93,13 @@ namespace Premier_System
                         unit,
                         Decimal.ToInt32(numReorderPoint.Value)
                     ).ToList();
+                    }
+
                 }
 
                 MessageBox.Show(
-                    "Item added successfully. Stock starts at zero.",
-                    "Item Added",
+                    editingItemId.HasValue ? "Item changes saved." : "Item added successfully. Stock starts at zero.",
+                    editingItemId.HasValue ? "Item Updated" : "Item Added",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
@@ -117,7 +143,25 @@ namespace Premier_System
                 "pc", "roll", "box", "meter", "set", "unit"
             });
 
+            if (editingItemId.HasValue)
+            {
+                try
+                {
+                    using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
+                        editingItem = db.Usp_items_get(editingItemId, null, false, false).SingleOrDefault();
+                    if (editingItem == null) { MessageBox.Show(this, "Item not found."); Close(); return; }
+                }
+                catch (SqlException ex) { MessageBox.Show(this, ex.Message, "Unable to load item"); Close(); return; }
+            }
             LoadCategories();
+            if (editingItem != null)
+            {
+                txtItemName.Text = editingItem.Item_name;
+                cboCategory.SelectedValue = editingItem.Category_id;
+                if (!cboUnitOfMeasure.Items.Contains(editingItem.Unit_of_measure)) cboUnitOfMeasure.Items.Add(editingItem.Unit_of_measure);
+                cboUnitOfMeasure.SelectedItem = editingItem.Unit_of_measure;
+                numReorderPoint.Value = Math.Max(numReorderPoint.Minimum, Math.Min(numReorderPoint.Maximum, editingItem.Reorder_point ?? 0));
+            }
         }
 
         private void LoadCategories()
@@ -130,7 +174,7 @@ namespace Premier_System
                     Properties.Settings.Default.PremierDBConnectionString))
                 {
                     var categories =
-                        db.Usp_categories_get(null, true).ToList();
+                        db.Usp_categories_get(null, false).Where(c => c.Is_active == true || (editingItem != null && c.Category_id == editingItem.Category_id)).ToList();
 
                     cboCategory.DisplayMember = "Category_name";
                     cboCategory.ValueMember = "Category_id";
