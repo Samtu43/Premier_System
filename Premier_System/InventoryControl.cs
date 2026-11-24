@@ -547,6 +547,10 @@ namespace Premier_System
             {
                 details.ShowDialog(this);
             }
+            LoadItems();
+            LoadStockAlerts();
+            LoadInventoryRequests();
+            LoadRecentActivity();
 
         }
 
@@ -597,6 +601,7 @@ namespace Premier_System
             {
                 form.ShowDialog(this);
             }
+            LoadItems();
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
@@ -633,6 +638,10 @@ namespace Premier_System
             {
                 form.ShowDialog(this);
             }
+            LoadItems();
+            LoadStockAlerts();
+            LoadInventoryRequests();
+            LoadRecentActivity();
         }
         
 

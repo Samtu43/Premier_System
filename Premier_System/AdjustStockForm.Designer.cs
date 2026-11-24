@@ -2,7 +2,7 @@
 {
     partial class AdjustStockForm
     {
-        private System.ComponentModel.IContainer components;
+        private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Label lblTitle, lblItem, lblStock, lblChange, lblHint;
         private System.Windows.Forms.NumericUpDown numChange;
         private System.Windows.Forms.Button btnSave, btnCancel;
@@ -50,7 +50,15 @@
             this.CancelButton = this.btnCancel;
             this.Text = "Adjust Stock";
             ((System.ComponentModel.ISupportInitialize)this.numChange).EndInit();
-            this.ResumeLayout(false);
+            this.lblTitle.Name = "lblTitle";
+this.lblItem.Name = "lblItem";
+this.lblStock.Name = "lblStock";
+this.lblChange.Name = "lblChange";
+this.lblHint.Name = "lblHint";
+this.numChange.Name = "numChange";
+this.btnSave.Name = "btnSave";
+this.btnCancel.Name = "btnCancel";
+this.ResumeLayout(false);
         }
     }
 }
