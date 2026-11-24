@@ -265,6 +265,18 @@ this.dgvRecords.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromA
 this.dgvRecords.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvRecords.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvRecords.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblWorkspace.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlWorkspace.BackColor = System.Drawing.Color.White;
+            this.lblSectionTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSectionTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblSectionDescription.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvRecords.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvRecords.RowTemplate.Height = 34;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
         }

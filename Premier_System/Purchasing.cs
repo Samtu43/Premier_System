@@ -295,11 +295,8 @@ namespace Premier_System
         private void ResizePurchasingRows()
         {
             if (dgvRecords.Rows.Count == 0) return;
-            var availableHeight = Math.Max(0, dgvRecords.ClientSize.Height - dgvRecords.ColumnHeadersHeight - 2);
-            var targetHeight = availableHeight / dgvRecords.Rows.Count;
-            var rowHeight = Math.Max(44, Math.Min(90, targetHeight));
             foreach (DataGridViewRow row in dgvRecords.Rows)
-                row.Height = rowHeight;
+                row.Height = 36;
         }
 
         private void RefreshQuotationRows()
