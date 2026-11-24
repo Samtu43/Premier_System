@@ -28,6 +28,9 @@ namespace Premier_System
         /// </summary>
         private void InitializeComponent()
         {
+            this.brandPicture = new System.Windows.Forms.PictureBox();
+            this.sessionIdentity = new System.Windows.Forms.Label();
+            this.btnSignOut = new System.Windows.Forms.Button();
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.btnDelivery = new System.Windows.Forms.Button();
             this.btnPurchasing = new System.Windows.Forms.Button();
@@ -228,6 +231,24 @@ namespace Premier_System
             this.panelBrand.PerformLayout();
             this.panelContent.ResumeLayout(false);
             this.pnlContent.ResumeLayout(false);
+            this.panelBrand.Controls.Add(this.brandPicture);
+            this.brandPicture.Name = "brandPicture";
+            this.brandPicture.Location = new System.Drawing.Point(24, 18);
+            this.brandPicture.Size = new System.Drawing.Size(152, 70);
+            this.brandPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.brandPicture.Image = global::Premier_System.Properties.Resources.PremierLogo;
+            this.brandPicture.TabStop = false;
+            this.sessionIdentity.Name = "sessionIdentity";
+            this.sessionIdentity.SetBounds(16, 724, 168, 44);
+            this.sessionIdentity.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.sessionIdentity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSignOut.Name = "btnSignOut";
+            this.btnSignOut.Text = "Sign out";
+            this.btnSignOut.SetBounds(12, 774, 176, 34);
+            this.btnSignOut.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.panelSidebar.Controls.Add(this.sessionIdentity);
+            this.panelSidebar.Controls.Add(this.btnSignOut);
+            this.MinimumSize = new System.Drawing.Size(1000, 700);
             this.ResumeLayout(false);
 
         }
@@ -245,6 +266,9 @@ namespace Premier_System
         private System.Windows.Forms.Panel panelContent;
         private System.Windows.Forms.Panel pnlContent;
         private Premier_System.DashboardOverview dashboardOverview;
+        private System.Windows.Forms.PictureBox brandPicture;
+        private System.Windows.Forms.Label sessionIdentity;
+        private System.Windows.Forms.Button btnSignOut;
     }
 }
 
