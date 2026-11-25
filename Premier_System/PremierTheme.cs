@@ -253,7 +253,7 @@ namespace Premier_System
                 case "receipt": background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
                 case "partially received": case "partially delivered": case "partial":
                     background = Color.FromArgb(242, 245, 233); foreground = Color.FromArgb(88, 99, 41); break;
-                case "replacement pending": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
+                case "replacement pending": case "requested": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
                 default: background = Surface; foreground = Ink; return false;
             }
             return true;
