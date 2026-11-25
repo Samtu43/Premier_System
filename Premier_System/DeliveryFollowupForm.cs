@@ -15,6 +15,29 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            btnReceive.BackColor = PremierTheme.Accent;
+            btnReceive.ForeColor = Color.White;
+            btnReceive.FlatAppearance.BorderColor = PremierTheme.Accent;
+            btnReceive.FlatAppearance.MouseOverBackColor = PremierTheme.DarkAccent;
+            btnReceive.FlatAppearance.MouseDownBackColor = Color.FromArgb(12, 61, 127);
+            btnCancelRemaining.ForeColor = PremierTheme.Danger;
+            lblAcceptedValue.ForeColor = PremierTheme.Success;
+            pnlProgressTrack.BackColor = PremierTheme.SkyTint;
+            pnlProgressFill.BackColor = PremierTheme.Accent;
+            pnlProgressTrack.SizeChanged += (sender, e) => UpdateProgress();
+            lblStatus.SizeChanged += (sender, e) => PremierTheme.Round(lblStatus, 6);
+            foreach (var panel in new[] { pnlSummary, pnlRequested, pnlAccepted, pnlRemaining, pnlHistory, pnlCancellation })
+            {
+                panel.SizeChanged += (sender, e) => PremierTheme.Round((Control)sender, 10);
+                PremierTheme.Round(panel, 10);
+            }
+            pnlCancellation.SizeChanged += (sender, e) =>
+            {
+                txtCancelReason.Width = Math.Max(100, pnlCancellation.ClientSize.Width - 28);
+                lblHint.Width = Math.Max(100, pnlCancellation.ClientSize.Width - 28);
+            };
+
+
             Load += (sender, e) => { if (LicenseManager.UsageMode != LicenseUsageMode.Designtime && followupId.HasValue) LoadDetails(); };
             btnClose.Click += (sender, e) => Close();
             btnReceive.Click += ReceiveFollowup;
@@ -27,9 +50,7 @@ namespace Premier_System
             {
                 record = repository.Followup(followupId.Value);
                 lblTitle.Text = Convert.ToString(record["Type"]) + " follow-up";
-                txtSummary.Text = String.Join(Environment.NewLine, record.Table.Columns.Cast<DataColumn>()
-                    .Where(c => !c.ColumnName.StartsWith("_")).Select(c => c.ColumnName + ": " +
-                    (record.IsNull(c) ? "-" : record[c] is DateTime ? ((DateTime)record[c]).ToString("dd MMM yyyy, HH:mm") : Convert.ToString(record[c]))));
+                RenderSummary();
                 dgvReceipts.DataSource = repository.FollowupReceipts(followupId.Value);
                 foreach (DataGridViewColumn column in dgvReceipts.Columns)
                 { column.Width = 145; if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm"; }
@@ -38,9 +59,53 @@ namespace Premier_System
                 btnReceive.Text = "Receive " + record["Type"];
                 btnReceive.Enabled = active && Convert.ToInt32(record["_max_receivable"]) > 0 && (role == "Warehouse" || role == "Admin");
                 btnCancelRemaining.Enabled = txtCancelReason.Enabled = active && (role == "Warehouse" || role == "Admin" || role == "Purchasing");
-                lblHint.Text = "Only accepted goods increase stock. Older completed requests may not have receipt links.";
+                lblHint.Text = "A cancellation reason is required. Accepted goods and receipt history are kept.";
+                pnlCancellation.Visible = btnCancelRemaining.Enabled;
+                layoutRoot.RowStyles[5].Height = btnCancelRemaining.Enabled ? 96 * DeviceDpi / 96F : 0;
+                bool hasReceipts = dgvReceipts.Rows.Count > 0;
+                dgvReceipts.Visible = hasReceipts;
+                lblEmptyReceipts.Visible = !hasReceipts;
+                lblEmptyReceipts.Text = Convert.ToString(record["Status"]) == "Completed"
+                    ? "This request is completed. Older requests may not have linked receipt history."
+                    : "No receipts yet. Receive the goods when the supplier delivers them.";
+                lblHistoryTitle.Text = "Receipt history" + (hasReceipts ? " (" + dgvReceipts.Rows.Count + ")" : "");
             }
             catch (Exception ex) { btnReceive.Enabled = btnCancelRemaining.Enabled = false; MessageBox.Show(this, ex.Message, "Follow-up unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+        private string RecordText(string column)
+        {
+            if (record == null || record.IsNull(column)) return "-";
+            return record[column] is DateTime ? ((DateTime)record[column]).ToString("dd MMM yyyy, HH:mm") : Convert.ToString(record[column]);
+        }
+        private void RenderSummary()
+        {
+            lblItem.Text = RecordText("Item");
+            lblReferences.Text = RecordText("Receiving Memo") + "  |  " + RecordText("PO Number");
+            lblMeta.Text = RecordText("Supplier") + "  |  Requested " + RecordText("Request Date");
+            lblRemarks.Text = RecordText("Remarks");
+            if (RecordText("Status") == "Cancelled")
+                lblRemarks.Text += " | Cancelled: " + RecordText("Cancellation Reason") + " | " + RecordText("Cancelled By") + " | " + RecordText("Cancelled On");
+            detailsTip.SetToolTip(lblRemarks, lblRemarks.Text);
+            lblRequestedValue.Text = RecordText("Requested") + " " + RecordText("Unit");
+            lblAcceptedValue.Text = RecordText("Accepted") + " " + RecordText("Unit");
+            lblRemainingValue.Text = RecordText("Remaining") + " " + RecordText("Unit");
+            lblRemainingValue.ForeColor = RecordText("Status") == "Cancelled" ? PremierTheme.Muted : PremierTheme.Accent;
+            lblStatus.Text = RecordText("Status");
+            Color background, foreground;
+            PremierTheme.StatusColors(lblStatus.Text, out background, out foreground);
+            lblStatus.BackColor = background;
+            lblStatus.ForeColor = foreground;
+            PremierTheme.Round(lblStatus, 6);
+            UpdateProgress();
+        }
+        private void UpdateProgress()
+        {
+            if (record == null) return;
+            decimal requested = Convert.ToDecimal(record["Requested"]);
+            decimal accepted = Convert.ToDecimal(record["Accepted"]);
+            decimal ratio = requested <= 0 ? 0 : Math.Min(1, Math.Max(0, accepted / requested));
+            pnlProgressFill.Width = (int)(pnlProgressTrack.ClientSize.Width * ratio);
+            lblProgress.Text = accepted.ToString("N0") + " of " + requested.ToString("N0") + " accepted";
         }
         private void ReceiveFollowup(object sender, EventArgs e)
         {
