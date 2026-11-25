@@ -75,6 +75,7 @@ namespace Premier_System
         }
         public void CancelFollowup(int id, string reason)
         {
+            UserSession.Require(UserSession.CanManageStock);
             if (UserSession.Current == null) throw new InvalidOperationException("Please sign in again.");
             Query("usp_delivery_followup_cancel",P("@replacement_id",SqlDbType.Int,id),P("@cancelled_by",SqlDbType.Int,UserSession.Current.UserId),P("@remarks",SqlDbType.VarChar,reason,255));
         }
@@ -110,6 +111,7 @@ namespace Premier_System
         public DataTable DeliveryDetailsForReplacement() { using(var c=new SqlConnection(connectionString)) using(var a=new SqlDataAdapter("SELECT dd.delivery_detail_id, CONCAT('Delivery ',dd.delivery_id,' / PO line ',dd.po_detail_id,' / damaged ',dd.quantity_damaged,' / short ',dd.quantity_short) AS label FROM delivery_details dd",c)){var t=new DataTable();a.Fill(t);return t;} }
         public DataTable Receive(int po, string dr, int user, string remarks, DataTable lines, int? followupId = null)
         {
+            UserSession.Require(UserSession.CanManageStock && user == UserSession.Current.UserId);
             using (var c = new SqlConnection(connectionString)) {
                 c.Open();
                 using (var settings = new SqlCommand("SET QUOTED_IDENTIFIER ON; SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON; SET CONCAT_NULL_YIELDS_NULL ON; SET NUMERIC_ROUNDABORT OFF;", c)) settings.ExecuteNonQuery();
@@ -124,6 +126,6 @@ namespace Premier_System
             }
         }
         public void Request(int detail,int qty,string remarks)
-        { using(var c=new SqlConnection(connectionString)) using(var cmd=new SqlCommand("usp_delivery_request_resupply",c){CommandType=CommandType.StoredProcedure}) { cmd.Parameters.Add(P("@delivery_detail_id",SqlDbType.Int,detail));cmd.Parameters.Add(P("@request_type",SqlDbType.VarChar,"Replacement",20));cmd.Parameters.Add(P("@quantity",SqlDbType.Int,qty));cmd.Parameters.Add(P("@requested_by",SqlDbType.Int,UserSession.Current.UserId));cmd.Parameters.Add(P("@remarks",SqlDbType.VarChar,remarks,255));c.Open();cmd.ExecuteScalar(); } }
+        { UserSession.Require(UserSession.CanManageStock); using(var c=new SqlConnection(connectionString)) using(var cmd=new SqlCommand("usp_delivery_request_resupply",c){CommandType=CommandType.StoredProcedure}) { cmd.Parameters.Add(P("@delivery_detail_id",SqlDbType.Int,detail));cmd.Parameters.Add(P("@request_type",SqlDbType.VarChar,"Replacement",20));cmd.Parameters.Add(P("@quantity",SqlDbType.Int,qty));cmd.Parameters.Add(P("@requested_by",SqlDbType.Int,UserSession.Current.UserId));cmd.Parameters.Add(P("@remarks",SqlDbType.VarChar,remarks,255));c.Open();cmd.ExecuteScalar(); } }
     }
 }

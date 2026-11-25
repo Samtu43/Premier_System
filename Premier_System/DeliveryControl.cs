@@ -34,6 +34,7 @@ namespace Premier_System
             mode = "Receiving";
             section.Text = "Receive Delivery";
             add.Text = "+ Receive Delivery";
+            add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryRecords";
             UpdateTabStyle();
             try { grid.DataSource = repo.Deliveries(); RenameColumns(); }
@@ -45,6 +46,7 @@ namespace Premier_System
             mode = "Replacement";
             section.Text = "Delivery Follow-ups";
             add.Text = "+ Request Replacement";
+            add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryReplacementRecords";
             UpdateTabStyle();
             try { grid.DataSource = repo.Followups(); RenameColumns(); }
@@ -63,6 +65,7 @@ namespace Premier_System
 
         private void Add(object sender, EventArgs e)
         {
+            if (!UserSession.CanManageStock) return;
             try
             {
                 using (var form = mode == "Replacement" ? (Form)new ReplacementForm() : new ReceivingForm())
