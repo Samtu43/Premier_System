@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing.Printing;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -395,90 +394,15 @@ namespace Premier_System
             if (!releaseSaved || !savedIssuanceId.HasValue) return;
             try
             {
-                List<string> lines = new List<string>();
-                string issuanceNumber;
-                using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
-                {
-                    db.CommandTimeout = 15;
-                    var header = db.Usp_inventory_issuances_get(savedIssuanceId, null).SingleOrDefault();
-                    if (header == null) throw new InvalidOperationException("Saved issuance was not found.");
-                    issuanceNumber = header.Issuance_number;
-                    var request = db.Usp_requisitions_get(header.Requisition_id, null, null, null).SingleOrDefault();
-                    var units = db.Usp_items_get(null, null, false, false).ToList()
-                        .Where(item => item.Item_id.HasValue).ToDictionary(item => item.Item_id.Value, item => item.Unit_of_measure);
-                    lines.Add("Requisition: " + header.Requisition_no);
-                    lines.Add("Issued on: " + header.Issuance_date?.ToString("dd MMM yyyy, HH:mm"));
-                    lines.Add("Requestor: " + request?.Requestor_name);
-                    lines.Add("Department: " + request?.Department_name);
-                    lines.Add("Issued by: " + header.Issued_by_name);
-                    lines.Add("Status: " + header.Status);
-                    lines.Add("");
-                    lines.Add("ITEM / CODE                         QUANTITY ISSUED");
-                    foreach (var line in db.Usp_inventory_issuance_details_get(savedIssuanceId))
-                    {
-                        string unit;
-                        units.TryGetValue(line.Item_id ?? 0, out unit);
-                        lines.Add(line.Item_name + " / " + line.Item_code + "     " + line.Quantity_issued + " " + unit);
-                    }
-                    lines.Add("");
-                    lines.Add("Remarks: " + (string.IsNullOrWhiteSpace(header.Remarks) ? "None" : header.Remarks));
-                    lines.Add("");
-                    lines.Add("Received by: ____________________    Signature: ____________________");
-                }
-                using (var document = new PrintDocument())
-                using (var font = new Font("Segoe UI", 10F))
-                using (var titleFont = new Font("Segoe UI", 16F, FontStyle.Bold))
-                using (var preview = new PrintPreviewDialog())
-                {
-                    document.DocumentName = "Issuance " + issuanceNumber;
-                    document.DefaultPageSettings.Margins = new Margins(50, 50, 50, 50);
-                    List<string> wrapped = null;
-                    int position = 0;
-                    int page = 0;
-                    document.BeginPrint += (printSender, printArgs) => { position = 0; page = 0; wrapped = null; };
-                    document.PrintPage += (printSender, printArgs) =>
-                    {
-                        page++;
-                        var bounds = printArgs.MarginBounds;
-                        if (wrapped == null)
-                            wrapped = lines.SelectMany(line => WrapPrintLine(printArgs.Graphics, font, line, bounds.Width)).ToList();
-                        float y = bounds.Top;
-                        printArgs.Graphics.DrawString("Premier - Issuance Slip", titleFont, Brushes.Black, bounds.Left, y);
-                        y += titleFont.GetHeight(printArgs.Graphics) + 10;
-                        printArgs.Graphics.DrawString(issuanceNumber + " | Page " + page, font, Brushes.Black, bounds.Left, y);
-                        y += font.GetHeight(printArgs.Graphics) + 18;
-                        float lineHeight = font.GetHeight(printArgs.Graphics) + 7;
-                        while (position < wrapped.Count && y + lineHeight <= bounds.Bottom - lineHeight)
-                        {
-                            printArgs.Graphics.DrawString(wrapped[position++], font, Brushes.Black, bounds.Left, y);
-                            y += lineHeight;
-                        }
-                        printArgs.HasMorePages = position < wrapped.Count;
-                    };
-                    preview.Document = document;
-                    preview.ShowIcon = false;
-                    preview.Width = Math.Min(1000, Screen.FromControl(this).WorkingArea.Width);
-                    preview.Height = Math.Min(780, Screen.FromControl(this).WorkingArea.Height);
-                    preview.ShowDialog(this);
-                }
+                var savedRecord = new InventoryRecordsRepository()
+                    .Details(InventoryRecordType.ReleasedItems, savedIssuanceId.Value);
+                BusinessDocumentPrinting.PreviewInventory(this, savedRecord);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(this, "The release is already saved. Unable to preview its slip: " + ex.Message,
                     "Print Issuance Slip", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
-        private static IEnumerable<string> WrapPrintLine(Graphics graphics, Font font, string text, int width)
-        {
-            if (string.IsNullOrEmpty(text)) { yield return ""; yield break; }
-            string current = "";
-            foreach (char character in text)
-            {
-                if (current.Length > 0 && (character == '\n' || graphics.MeasureString(current + character, font).Width > width))
-                { yield return current; current = ""; }
-                if (character != '\r' && character != '\n') current += character;
-            }
-            if (current.Length > 0) yield return current;
         }
 
         private void dgvRequests_CellClick(object sender, DataGridViewCellEventArgs e)
