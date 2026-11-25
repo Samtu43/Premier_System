@@ -14,9 +14,9 @@ namespace Premier_System
 
     internal sealed class BusinessDocument
     {
-        internal string Title, Number, Status, Mark, Note, Signature;
+        internal string Title, Number, Status, Mark, Note, Signature, SecondaryTitle;
         internal decimal? Total;
-        internal DataTable Header, Lines;
+        internal DataTable Header, Lines, SecondaryLines;
     }
 
     internal static class BusinessDocumentPrinting
@@ -154,9 +154,118 @@ namespace Premier_System
 
         internal static void Preview(IWin32Window owner, BusinessDocumentKind kind, int id)
         {
+            try { Preview(owner, Load(kind, id)); } // Always reload; unsaved editor values are never printed.
+            catch (Exception ex) { MessageBox.Show(owner, ex.Message, "Unable to preview saved document", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+
+        internal static void PreviewRequisition(IWin32Window owner, int id)
+        {
             try
             {
-                var data = Load(kind, id); // Always reload; unsaved editor values are never printed.
+                if (id <= 0) throw new InvalidOperationException("Submit the requisition before printing.");
+                var repository = new RequisitionRepository();
+                var header = repository.GetRequisition(id);
+                if (header.Rows.Count != 1) throw new InvalidOperationException("The saved requisition no longer exists.");
+                var row = header.Rows[0];
+                var details = repository.GetDetails(id);
+                var approvals = repository.GetApprovals(id);
+                var data = new BusinessDocument
+                {
+                    Title = "REQUISITION FORM",
+                    Number = Convert.ToString(row["requisition_no"]),
+                    Status = Convert.ToString(row["status_name"]),
+                    Mark = String.Equals(Convert.ToString(row["status_name"]), "Cancelled", StringComparison.OrdinalIgnoreCase) ? "CANCELLED" :
+                        String.Equals(Convert.ToString(row["status_name"]), "Approved", StringComparison.OrdinalIgnoreCase) ? "" : "DRAFT",
+                    Note = "Internal requisition record. Quantities and approval history reflect the saved system record.",
+                    Signature = "Requested by: ____________________      Approved by: ____________________",
+                    Header = new DataTable(),
+                    Lines = new DataTable(),
+                    SecondaryTitle = "APPROVAL HISTORY",
+                    SecondaryLines = new DataTable()
+                };
+                data.Header.Columns.Add("Request Date", typeof(DateTime));
+                data.Header.Columns.Add("Requestor", typeof(string));
+                data.Header.Columns.Add("Department", typeof(string));
+                data.Header.Columns.Add("Purpose", typeof(string));
+                data.Header.Columns.Add("Remarks", typeof(string));
+                data.Header.Rows.Add(row["request_date"], row["requestor_name"], row["department_name"], row["purpose"], row["remarks"]);
+                data.Lines.Columns.Add("Item", typeof(string));
+                data.Lines.Columns.Add("Unit", typeof(string));
+                data.Lines.Columns.Add("Requested", typeof(int));
+                data.Lines.Columns.Add("Approved", typeof(int));
+                data.Lines.Columns.Add("Reserved", typeof(int));
+                data.Lines.Columns.Add("Issued", typeof(int));
+                data.Lines.Columns.Add("Remarks", typeof(string));
+                foreach (DataRow line in details.Rows)
+                    data.Lines.Rows.Add(line["item_name"], line["unit_of_measure"], line["requested_qty"], line["approved_qty"], line["reserved_qty"], line["issued_qty"], line["remarks"]);
+                data.SecondaryLines.Columns.Add("Approver", typeof(string));
+                data.SecondaryLines.Columns.Add("Decision", typeof(string));
+                data.SecondaryLines.Columns.Add("Date", typeof(DateTime));
+                data.SecondaryLines.Columns.Add("Remarks", typeof(string));
+                foreach (DataRow approval in approvals.Rows)
+                    data.SecondaryLines.Rows.Add(approval["approver_name"], approval["decision"], approval["approval_date"], approval["remarks"]);
+                Preview(owner, data);
+            }
+            catch (Exception ex) { MessageBox.Show(owner, ex.Message, "Unable to preview saved requisition", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+
+        internal static void PreviewInventory(IWin32Window owner, InventoryRecordDetails details)
+        {
+            try
+            {
+                UserSession.Require(UserSession.CanViewDeliveries);
+                if (details == null || details.Header == null || details.Header.Rows.Count != 1)
+                    throw new InvalidOperationException("The saved inventory record is unavailable.");
+                var source = details.Header.Rows[0];
+                var data = new BusinessDocument
+                {
+                    Title = details.Title.ToUpperInvariant(),
+                    Number = FindValue(source, "Issuance Number", "Receiving Memo", "RQ Number", "Reference", "Movement ID"),
+                    Status = FindValue(source, "Status", "Activity"),
+                    Mark = String.Equals(FindValue(source, "Status"), "Cancelled", StringComparison.OrdinalIgnoreCase) ? "CANCELLED" : "",
+                    Note = "Generated from a saved Inventory Records entry. Quantities reflect the transaction record.",
+                    Signature = details.Title == "Issuance Slip" ? "Issued by: ____________________      Received by: ____________________" : "Recorded by: ____________________",
+                    Header = InventoryHeaderCopy(details),
+                    Lines = VisibleCopy(details.Lines),
+                    SecondaryTitle = details.References == null || details.References.Rows.Count == 0 ? null : "LINKED DOCUMENTS",
+                    SecondaryLines = details.References == null ? new DataTable() : VisibleCopy(details.References)
+                };
+                if (String.IsNullOrWhiteSpace(data.Number)) data.Number = details.Title + " #" + Convert.ToString(source["_id"]);
+                if (String.IsNullOrWhiteSpace(data.Status)) data.Status = "Saved";
+                foreach (var name in new[] { "Total Amount", "Total" })
+                    if (source.Table.Columns.Contains(name) && !source.IsNull(name)) { data.Total = Convert.ToDecimal(source[name]); break; }
+                Preview(owner, data);
+            }
+            catch (Exception ex) { MessageBox.Show(owner, ex.Message, "Unable to preview saved Inventory record", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+
+        private static DataTable InventoryHeaderCopy(InventoryRecordDetails details)
+        {
+            if (details.Title != "Stock Movement" && details.Title != "Stock Adjustment") return VisibleCopy(details.Header);
+            var names = new[] { "Date", "Reference", "Performed By", "Source Reference", "PR Number", "PO Number" }
+                .Where(name => details.Header.Columns.Contains(name)).ToArray();
+            return details.Header.DefaultView.ToTable(false, names);
+        }
+
+        private static string FindValue(DataRow row, params string[] names)
+        {
+            foreach (var name in names)
+                if (row.Table.Columns.Contains(name) && !row.IsNull(name)) return Convert.ToString(row[name]);
+            return "";
+        }
+
+        private static DataTable VisibleCopy(DataTable source)
+        {
+            var columns = source.Columns.Cast<DataColumn>()
+                .Where(column => !column.ColumnName.StartsWith("_", StringComparison.Ordinal)).Select(column => column.ColumnName).ToArray();
+            if (columns.Length == 0) return source.Clone();
+            return source.DefaultView.ToTable(false, columns);
+        }
+
+        private static void Preview(IWin32Window owner, BusinessDocument data)
+        {
+            try
+            {
                 using (var renderer = new BusinessDocumentRenderer(data))
                 using (var document = new PrintDocument())
                 using (var dialog = new Form { Text = data.Title + " - " + data.Number + " | Saved record", Width = 1080, Height = 820, StartPosition = FormStartPosition.CenterParent })
@@ -203,13 +312,12 @@ namespace Premier_System
     // DrawPage also renders to bitmap graphics for printer-independent layout checks.
     internal sealed class BusinessDocumentRenderer : IDisposable
     {
-        private sealed class Band { internal string[] Cells; internal bool Bold, Item, Shade, Rule; internal float[] Widths; }
+        private sealed class Band { internal string[] Cells; internal bool Bold, Item, Shade, Rule; internal float[] Widths; internal List<Band> RepeatHeaders; }
         private readonly BusinessDocument data;
         private readonly Font body = new Font("Segoe UI", 9F), bold = new Font("Segoe UI", 9F, FontStyle.Bold), title = new Font("Segoe UI", 18F, FontStyle.Bold);
         private readonly List<Band> bands = new List<Band>();
         private int index, page;
         private float rowHeight;
-        private List<Band> tableHeaders;
         internal BusinessDocumentRenderer(BusinessDocument value) { data = value; }
         internal void Reset() { index = page = 0; bands.Clear(); }
         private List<Band> Wrap(Graphics g, string[] cells, float[] widths, float width, bool isBold, bool item, bool shade)
@@ -228,20 +336,35 @@ namespace Premier_System
                 if (column.ColumnName != "Document Number" && column.ColumnName != "Status" && column.ColumnName != "Total")
                     bands.AddRange(Wrap(g, new[] { column.ColumnName.ToUpperInvariant(), BusinessDocumentPrinting.Display(data.Header.Rows[0][column]) }, new[] { .27F, .73F }, width, false, false, false));
             bands.Add(new Band { Cells = new[] { "" }, Widths = new[] { 1F } });
-            var columns = data.Lines.Columns.Cast<DataColumn>().ToArray();
-            var widths = columns.Select((c, i) => i == 0 ? .34F : .66F / Math.Max(1, columns.Length - 1)).ToArray();
-            tableHeaders = Wrap(g, columns.Select(c => c.ColumnName.ToUpperInvariant()).ToArray(), widths, width, true, false, false);
-            bands.AddRange(tableHeaders);
-            int row = 0;
-            foreach (DataRow values in data.Lines.Rows)
-                bands.AddRange(Wrap(g, columns.Select(c => BusinessDocumentPrinting.Display(values[c])).ToArray(), widths, width, false, true, row++ % 2 == 0));
-            if (data.Lines.Rows.Count == 0) bands.AddRange(Wrap(g, new[] { "No saved item lines." }, new[] { 1F }, width, false, false, false));
+            AddTable(g, width, data.Lines, "ITEM DETAILS");
+            if (data.SecondaryLines != null && data.SecondaryLines.Columns.Count > 0)
+                AddTable(g, width, data.SecondaryLines, data.SecondaryTitle ?? "ADDITIONAL DETAILS");
             bands.Add(new Band { Cells = new[] { "" }, Widths = new[] { 1F } });
             if (data.Total.HasValue) bands.AddRange(Wrap(g, new[] { "TOTAL AMOUNT  PHP " + data.Total.Value.ToString("N2", CultureInfo.GetCultureInfo("en-PH")) }, new[] { 1F }, width, true, false, false));
             bands.AddRange(Wrap(g, new[] { data.Note }, new[] { 1F }, width, false, false, false));
             bands.Add(new Band { Cells = new[] { "" }, Widths = new[] { 1F } });
             bands.AddRange(Wrap(g, new[] { data.Signature }, new[] { 1F }, width, false, false, false));
         }
+        private void AddTable(Graphics g, float width, DataTable table, string heading)
+        {
+            bands.AddRange(Wrap(g, new[] { heading }, new[] { 1F }, width, true, false, false));
+            var columns = table.Columns.Cast<DataColumn>().ToArray();
+            var first = columns.Length >= 7 ? .25F : .34F;
+            var widths = columns.Select((c, i) => i == 0 ? first : (1F - first) / Math.Max(1, columns.Length - 1)).ToArray();
+            var headers = Wrap(g, columns.Select(c => c.ColumnName.ToUpperInvariant()).ToArray(), widths, width, true, false, false);
+            bands.AddRange(headers);
+            int row = 0;
+            foreach (DataRow values in table.Rows)
+            {
+                var itemBands = Wrap(g, columns.Select(c => BusinessDocumentPrinting.Display(values[c])).ToArray(), widths, width, false, true, row++ % 2 == 0);
+                foreach (var itemBand in itemBands) itemBand.RepeatHeaders = headers;
+                bands.AddRange(itemBands);
+            }
+            if (table.Rows.Count == 0)
+                bands.AddRange(Wrap(g, new[] { "No saved records." }, new[] { 1F }, width, false, false, false));
+            bands.Add(new Band { Cells = new[] { "" }, Widths = new[] { 1F } });
+        }
+
         private void DrawBand(Graphics g, Band band, float x, float y, float width)
         {
             if (band.Shade) using (var brush = new SolidBrush(Color.FromArgb(246, 248, 251))) g.FillRectangle(brush, x, y, width, rowHeight);
@@ -272,8 +395,8 @@ namespace Premier_System
             y += 30;
             using (var pen = new Pen(Color.FromArgb(30, 86, 143), 2)) g.DrawLine(pen, bounds.Left, y, bounds.Right, y);
             y += 14;
-            if (index < bands.Count && bands[index].Item)
-                foreach (var header in tableHeaders) { DrawBand(g, header, bounds.Left, y, bounds.Width); y += rowHeight; }
+            if (index < bands.Count && bands[index].Item && bands[index].RepeatHeaders != null)
+                foreach (var header in bands[index].RepeatHeaders) { DrawBand(g, header, bounds.Left, y, bounds.Width); y += rowHeight; }
             int start = index;
             while (index < bands.Count && y + rowHeight <= bounds.Bottom - 36)
             {

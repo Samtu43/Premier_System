@@ -8,7 +8,7 @@
         private System.Windows.Forms.Label lblTitle, lblSubtitle, lblStatus, lblItem, lblReferences, lblMeta, lblRemarks, lblRequestedCaption, lblRequestedValue, lblAcceptedCaption, lblAcceptedValue, lblRemainingCaption, lblRemainingValue, lblProgress, lblHistoryTitle, lblEmptyReceipts, lblReason, lblHint;
         private System.Windows.Forms.TextBox txtCancelReason;
         private System.Windows.Forms.DataGridView dgvReceipts;
-        private System.Windows.Forms.Button btnReceive, btnCancelRemaining, btnClose;
+        private System.Windows.Forms.Button btnReceive, btnCancelRemaining, btnPrint, btnClose;
         private System.Windows.Forms.ToolTip detailsTip;
         protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
@@ -50,6 +50,7 @@
             this.dgvReceipts = new System.Windows.Forms.DataGridView();
             this.btnReceive = new Premier_System.PremierButton();
             this.btnCancelRemaining = new Premier_System.PremierButton();
+            this.btnPrint = new Premier_System.PremierButton();
             this.btnClose = new Premier_System.PremierButton();
             this.layoutHeader = new System.Windows.Forms.TableLayoutPanel();
             this.layoutRequestedCard = new System.Windows.Forms.TableLayoutPanel();
@@ -205,24 +206,29 @@
             this.lblHint.Text = "A reason is required. Accepted goods and receipt history are kept.";
             this.lblHint.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.pnlCancellation.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblReason, this.txtCancelReason, this.lblHint });
-            this.layoutActions.ColumnCount = 4;
+            this.layoutActions.ColumnCount = 5;
             this.layoutActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 202F));
             this.layoutActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 202F));
             this.layoutActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.layoutActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
-            this.btnReceive.Dock = this.btnCancelRemaining.Dock = this.btnClose.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.layoutActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+            this.btnReceive.Dock = this.btnCancelRemaining.Dock = this.btnPrint.Dock = this.btnClose.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnReceive.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
             this.btnCancelRemaining.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
+            this.btnPrint.Margin = new System.Windows.Forms.Padding(0, 6, 10, 6);
             this.btnClose.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
             this.btnReceive.Text = "Receive Replacement";
             this.btnReceive.Enabled = false;
             this.btnCancelRemaining.Text = "Cancel Remaining";
             this.btnCancelRemaining.Enabled = false;
+            this.btnPrint.Text = "Print Follow-up";
+            this.btnPrint.Enabled = false;
             this.btnClose.Text = "Close";
             this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.layoutActions.Controls.Add(this.btnReceive, 0, 0);
             this.layoutActions.Controls.Add(this.btnCancelRemaining, 1, 0);
-            this.layoutActions.Controls.Add(this.btnClose, 3, 0);
+            this.layoutActions.Controls.Add(this.btnPrint, 3, 0);
+            this.layoutActions.Controls.Add(this.btnClose, 4, 0);
             this.Controls.Add(this.layoutRoot);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -268,6 +274,7 @@
             this.dgvReceipts.Name = "dgvReceipts";
             this.btnReceive.Name = "btnReceive";
             this.btnCancelRemaining.Name = "btnCancelRemaining";
+            this.btnPrint.Name = "btnPrint";
             this.btnClose.Name = "btnClose";
             this.lblItem.AutoEllipsis = true;
             this.lblItem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
