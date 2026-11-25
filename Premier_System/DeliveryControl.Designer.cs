@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     public sealed partial class DeliveryControl
     {
@@ -44,7 +44,7 @@ namespace Premier_System
             this.title.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             this.sub.Text = "Receive supplier deliveries and track replacement requests.";
             this.receiving.Text = "Receive Delivery";
-            this.replacements.Text = "Replacement";
+            this.replacements.Text = "Follow-ups";
             this.section.Text = "Receive Delivery";
             this.section.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.add.Text = "+ Receive Delivery";
