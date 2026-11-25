@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -71,7 +71,7 @@ namespace Premier_System
                 {
                     Id = Convert.ToInt32(row["purchase_request_id"]),
                     Number = Convert.ToString(row["pr_number"]),
-                    RequisitionNumber = Convert.ToString(row["requisition_no"]),
+                    RequisitionNumber = PurchaseRequestRepository.GetSourceReference(row),
                     TotalAmount = Convert.ToDecimal(row["total_amount"])
                 }).ToList();
         }
