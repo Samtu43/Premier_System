@@ -15,6 +15,7 @@ namespace Premier_System
             PremierTheme.Apply(this);
             cmbDelivery.SelectedIndexChanged += DeliveryChanged;
             cmbDetail.SelectedIndexChanged += DetailChanged;
+            numQuantity.ValueChanged += (sender, e) => btnSave.Enabled = CanRequest && numQuantity.Maximum > 0 && numQuantity.Value > 0;
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) LoadDetails();
         }
         private void LoadDetails()

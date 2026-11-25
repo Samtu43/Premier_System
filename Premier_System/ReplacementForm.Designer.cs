@@ -68,7 +68,19 @@
             this.Name = "ReplacementForm";
             this.Text = "Request Replacement";
             ((System.ComponentModel.ISupportInitialize)this.numQuantity).EndInit();
-            this.ResumeLayout(false);
+            this.lblTitle.Name = "lblTitle";
+this.lblDelivery.Name = "lblDelivery";
+this.lblDetail.Name = "lblDetail";
+this.lblSummary.Name = "lblSummary";
+this.lblQty.Name = "lblQty";
+this.lblRemarks.Name = "lblRemarks";
+this.cmbDelivery.Name = "cmbDelivery";
+this.cmbDetail.Name = "cmbDetail";
+this.numQuantity.Name = "numQuantity";
+this.txtRemarks.Name = "txtRemarks";
+this.btnSave.Name = "btnSave";
+this.btnCancel.Name = "btnCancel";
+this.ResumeLayout(false);
             this.PerformLayout();
         }
     }
