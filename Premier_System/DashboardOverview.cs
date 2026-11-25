@@ -87,7 +87,9 @@ namespace Premier_System
                         {
                             Movement_date = x.Movement_date,
                             Item_name = x.Items.Item_name,
-                            Movement_type = x.Movement_type,
+                            Movement_type = x.Movement_type == "RECEIPT" ? "Received" :
+                                x.Movement_type == "ISSUANCE" ? "Released" :
+                                x.Movement_type == "ADJUSTMENT" ? "Adjusted" : x.Movement_type,
                             Quantity_change = x.Quantity_change,
                             Quantity_after = x.Quantity_after,
                             Performed_by_name = x.Users.Full_name
