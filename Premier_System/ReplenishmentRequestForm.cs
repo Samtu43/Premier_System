@@ -9,6 +9,7 @@ namespace Premier_System
 {
     public partial class ReplenishmentRequestForm : Form
     {
+        private bool syncingQuantityEditor;
         private List<ReplenishmentItem> selectedItems =
             new List<ReplenishmentItem>();
 
@@ -70,9 +71,10 @@ namespace Premier_System
 
         private void btnSubmitToPurchasing_Click(object sender, EventArgs e)
         {
-            if (QuantityEditorHasPendingChanges())
+            if (!ValidateChildren() || !UpdateRequestQuantity())
             {
-                MessageBox.Show(this, "Click Set Quantity or Set Quantities to apply the entered values before continuing.");
+                MessageBox.Show(this, "Enter a non-negative whole-number request quantity.");
+                numItemQuantity.Focus();
                 return;
             }
 
@@ -202,33 +204,47 @@ namespace Premier_System
 
         private void QuantitySelectionChanged(object sender, EventArgs e)
         {
-            if (numItemQuantity == null) return;
-            var row = dgvReplenishmentItems.CurrentRow;
-            bool usable = row != null && !row.IsNewRow;
-            btnSetQuantity.Enabled = usable;
-            numItemQuantity.Enabled = usable;
-            if (!usable) { lblQuantityItem.Text = "Select an item to set its quantity."; return; }
-            lblQuantityItem.Text = "Selected item: " + Convert.ToString(row.Cells["colRequestItem"].Value);
-            numItemQuantity.Maximum = int.MaxValue;
-            numItemQuantity.Value = Math.Max(0, Math.Min(numItemQuantity.Maximum, Convert.ToDecimal(row.Cells["colRequestQuantity"].Value ?? 0)));
+            if (syncingQuantityEditor) return;
+            syncingQuantityEditor = true;
+            try
+            {
+                var row = dgvReplenishmentItems.CurrentRow;
+                bool usable = row != null && !row.IsNewRow;
+                numItemQuantity.Enabled = usable;
+                lblQuantityItem.Text = usable ? "Selected item: " + Convert.ToString(row.Cells["colRequestItem"].Value) : "Select an item to enter its quantity.";
+                numItemQuantity.Value = usable ? Convert.ToDecimal(row.Cells["colRequestQuantity"].Value ?? 0) : 0;
+                numItemQuantity.Text = numItemQuantity.Value.ToString();
+            }
+            finally { syncingQuantityEditor = false; }
         }
 
-        private void SetItemQuantity_Click(object sender, EventArgs e)
+        private void RequestQuantityValueChanged(object sender, EventArgs e)
         {
-            var row = dgvReplenishmentItems.CurrentRow;
-            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return;
-            if (!ValidateChildren()) return;
-            if (numItemQuantity.Value < 1) { MessageBox.Show(this, "Request quantity must be greater than zero."); return; }
-            row.Cells["colRequestQuantity"].Value = (int)numItemQuantity.Value;
-            dgvReplenishmentItems.EndEdit();
-            if (dgvReplenishmentItems.DataSource != null) BindingContext[dgvReplenishmentItems.DataSource].EndCurrentEdit();
+            if (syncingQuantityEditor) return;
+            syncingQuantityEditor = true;
+            try { numItemQuantity.Text = numItemQuantity.Value.ToString(); }
+            finally { syncingQuantityEditor = false; }
+            UpdateRequestQuantity();
         }
 
-        private bool QuantityEditorHasPendingChanges()
+        private void RequestQuantityTextChanged(object sender, EventArgs e)
+        {
+            if (!syncingQuantityEditor) UpdateRequestQuantity();
+        }
+
+        private bool UpdateRequestQuantity()
         {
             var row = dgvReplenishmentItems.CurrentRow;
-            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return false;
-            return numItemQuantity.Value != Convert.ToDecimal(row.Cells["colRequestQuantity"].Value ?? 0);
+            if (syncingQuantityEditor || row == null || row.IsNewRow) return false;
+            int quantity;
+            if (!int.TryParse(numItemQuantity.Text, out quantity) || quantity < 0)
+            {
+                row.ErrorText = "Enter a non-negative whole-number request quantity.";
+                return false;
+            }
+            row.Cells["colRequestQuantity"].Value = quantity;
+            row.ErrorText = string.Empty;
+            return true;
         }
     }
 }
