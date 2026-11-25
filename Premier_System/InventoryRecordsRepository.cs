@@ -136,6 +136,8 @@ namespace Premier_System
                 default:
                     result.Title = type == InventoryRecordType.StockAdjustments ? "Stock Adjustment" : "Stock Movement";
                     result.Lines = result.Header.Copy();
+                    if (type == InventoryRecordType.AllMovements && Convert.ToString(result.Header.Rows[0]["Activity"]) != "Adjusted")
+                        result.References = result.Header.DefaultView.ToTable(false, "Reference", "Source Reference", "PR Number", "PO Number");
                     break;
             }
             return result;
