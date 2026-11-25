@@ -100,6 +100,16 @@ namespace Premier_System
 
         }
         private void btnSave_Click(object sender,EventArgs e){
+            if (string.IsNullOrWhiteSpace(txtDrNumber.Text))
+            {
+                MessageBox.Show(this,
+                    "Enter the supplier's delivery receipt number.",
+                    "Supplier DR required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txtDrNumber.Focus();
+                return;
+            }
             if (!ValidateChildren()) return;
             if (!UpdateDeliveryRow())
             { MessageBox.Show(this, "Select an item and enter non-negative whole numbers. Damaged quantity cannot exceed received quantity."); return; }
