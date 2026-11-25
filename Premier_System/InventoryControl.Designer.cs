@@ -84,7 +84,6 @@
             this.btnPreviousPage = new Premier_System.PremierButton();
             this.btnNextPage = new Premier_System.PremierButton();
             this.pnlInventoryActions = new System.Windows.Forms.Panel();
-            this.btnReceiveItems = new Premier_System.PremierButton();
             this.btnInventoryRecords = new Premier_System.PremierButton();
             this.pnlNeedsAttention = new System.Windows.Forms.Panel();
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
@@ -803,27 +802,13 @@
             // 
             this.pnlInventoryActions.BackColor = System.Drawing.Color.White;
             this.pnlInventoryActions.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlInventoryActions.Controls.Add(this.btnReceiveItems);
             this.pnlInventoryActions.Controls.Add(this.btnInventoryRecords);
             this.pnlInventoryActions.Location = new System.Drawing.Point(936, 302);
             this.pnlInventoryActions.Name = "pnlInventoryActions";
             this.pnlInventoryActions.Size = new System.Drawing.Size(416, 82);
             this.pnlInventoryActions.TabIndex = 6;
             // 
-            // btnReceiveItems
             // 
-            this.btnReceiveItems.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-            this.btnReceiveItems.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnReceiveItems.FlatAppearance.BorderSize = 0;
-            this.btnReceiveItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReceiveItems.ForeColor = System.Drawing.Color.White;
-            this.btnReceiveItems.Location = new System.Drawing.Point(14, 18);
-            this.btnReceiveItems.Name = "btnReceiveItems";
-            this.btnReceiveItems.Size = new System.Drawing.Size(160, 38);
-            this.btnReceiveItems.TabIndex = 0;
-            this.btnReceiveItems.Text = "Receive";
-            this.btnReceiveItems.UseVisualStyleBackColor = false;
-            this.btnReceiveItems.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
             // btnInventoryRecords
             // 
@@ -989,13 +974,6 @@ this.btnNextPage.UseVisualStyleBackColor = false;
 this.btnNextPage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnNextPage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnNextPage.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.btnReceiveItems.BackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-this.btnReceiveItems.ForeColor = System.Drawing.Color.White;
-this.btnReceiveItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-this.btnReceiveItems.UseVisualStyleBackColor = false;
-this.btnReceiveItems.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.btnReceiveItems.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
-this.btnReceiveItems.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
 this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
 this.btnInventoryRecords.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -1131,8 +1109,7 @@ this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.lblItemsStockTitle.Size = new System.Drawing.Size(190, 30);
             this.btnManageCategories.Text = "Manage Categories";
             this.btnManageCategories.Width = 165;
-            this.btnReceiveItems.SetBounds(16, 17, 130, 38);
-            this.btnInventoryRecords.SetBounds(154, 17, 186, 38);
+            this.btnInventoryRecords.SetBounds(16, 17, 384, 38);
             this.pnlStockAlert1.Location = new System.Drawing.Point(20, 58);
             this.pnlStockAlert1.Height = 46;
             this.lblStockAlert1Accent.Text = "!";
@@ -1307,7 +1284,6 @@ this.ResumeLayout(false);
         private System.Windows.Forms.Button btnPreviousPage;
         private System.Windows.Forms.Button btnNextPage;
         private System.Windows.Forms.Panel pnlInventoryActions;
-        private System.Windows.Forms.Button btnReceiveItems;
         private System.Windows.Forms.Button btnInventoryRecords;
         private System.Windows.Forms.Button btnInventoryRequestsViewAll;
         private System.Windows.Forms.Panel pnlNeedsAttention;
