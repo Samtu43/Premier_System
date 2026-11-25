@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Drawing;
@@ -11,12 +11,18 @@ namespace Premier_System
     {
         private readonly int? selectedItemId;
         private ReplenishmentItem selectedItem;
+        private Usp_items_getResult loadedItem;
+        private bool CanManage { get { return UserSession.Current != null && (UserSession.Current.Role == "Warehouse" || UserSession.Current.Role == "Admin"); } }
+
 
         public ItemDetailsForm()
         {
             InitializeComponent();
             PremierTheme.Apply(this);
             Load += ItemDetailsForm_Load;
+            btnEditItem.Enabled = btnAdjustStock.Enabled = btnDeactivate.Enabled = false;
+            lnkStockHistory.Enabled = false;
+
         }
 
         public ItemDetailsForm(int itemId) : this()
@@ -51,15 +57,20 @@ namespace Premier_System
                         return;
                     }
 
+                    loadedItem = item;
+                    btnEditItem.Enabled = CanManage;
+                    btnAdjustStock.Enabled = btnDeactivate.Enabled = CanManage && item.Is_active == true;
+                    btnRequestReplenishment.Enabled = CanManage && item.Is_active == true;
+                    lnkStockHistory.Enabled = true;
                     lblItemIdValue.Text = item.Item_id.ToString();
                     lblItemName.Text = item.Item_name;
                     lblItemCodeValue.Text = item.Item_code;
                     lblCategoryValue.Text = item.Category_name;
                     lblUnitValue.Text = item.Unit_of_measure;
-                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "Ã¢â‚¬â€";
-                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "Ã¢â‚¬â€";
+                    lblOnHandValue.Text = item.Quantity_on_hand?.ToString("N0") ?? "\u2014";
+                    lblReservedValue.Text = item.Reserved_qty?.ToString("N0") ?? "\u2014";
+                    lblAvailableValue.Text = item.Available_qty?.ToString("N0") ?? "\u2014";
+                    lblReorderPointValue.Text = item.Reorder_point?.ToString("N0") ?? "\u2014";
                     lblStatusValue.Text = item.Is_active == true ? "Active" : "Inactive";
 
                     if (item.Available_qty.HasValue && item.Reorder_point.HasValue)
@@ -72,11 +83,17 @@ namespace Premier_System
                             "In stock";
 
                         Color color =
-                            available <= 0 ? PremierTheme.DarkAccent :
-                            available <= item.Reorder_point.Value ? PremierTheme.Accent :
+                            available <= 0 ? PremierTheme.Danger :
+                            available <= item.Reorder_point.Value ? PremierTheme.Warning :
                             PremierTheme.Ink;
 
                         lblStockStatusValue.ForeColor = color;
+                        Color fill, ink;
+                        PremierTheme.StatusColors(lblStockStatusValue.Text, out fill, out ink);
+                        lblStockStatusValue.BackColor = fill;
+                        lblStockStatusValue.ForeColor = ink;
+                        lblStockStatusValue.TextAlign = ContentAlignment.MiddleCenter;
+                        PremierTheme.Round(lblStockStatusValue, 6);
                         lblAvailableValue.ForeColor = color;
                     }
 
@@ -90,7 +107,7 @@ namespace Premier_System
                     };
 
                     lblFrontendNotice.Text =
-                        "Item details loaded. Replenishment opens for this item.";
+                        "Changes are reflected in Inventory when this window closes.";
                 }
             }
             catch (SqlException)
@@ -117,6 +134,36 @@ namespace Premier_System
             {
                 form.ShowDialog(this);
             }
+        }
+
+        private void EditItem_Click(object sender, EventArgs e)
+        {
+            if (!CanManage || loadedItem == null) return;
+            using (var form = new AddItemForm(selectedItemId.Value))
+                if (form.ShowDialog(this) == DialogResult.OK) ItemDetailsForm_Load(this, EventArgs.Empty);
+        }
+        private void AdjustStock_Click(object sender, EventArgs e)
+        {
+            if (!CanManage || loadedItem?.Is_active != true) return;
+            using (var form = new AdjustStockForm(selectedItemId.Value))
+                if (form.ShowDialog(this) == DialogResult.OK) ItemDetailsForm_Load(this, EventArgs.Empty);
+        }
+        private void DeactivateItem_Click(object sender, EventArgs e)
+        {
+            if (!CanManage || loadedItem?.Is_active != true) return;
+            if (MessageBox.Show(this, "Deactivate " + loadedItem.Item_name + "? Historical records are preserved.", "Deactivate item", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
+            {
+                using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
+                { db.CommandTimeout = 15; db.Usp_items_deactivate(selectedItemId); }
+                ItemDetailsForm_Load(this, EventArgs.Empty);
+            }
+            catch (SqlException ex) { MessageBox.Show(this, ex.Message, "Item not deactivated", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        }
+        private void StockHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (!selectedItemId.HasValue || loadedItem == null) return;
+            using (var form = new RecentActivityForm(selectedItemId.Value)) form.ShowDialog(this);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

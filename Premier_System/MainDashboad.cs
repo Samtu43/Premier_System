@@ -1,4 +1,4 @@
-
+﻿
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -28,29 +28,10 @@ namespace Premier_System
         private void ConfigureBrandPanel()
         {
             panelBrand.Height = 132;
-            var logoPlaceholder = new Panel
-            {
-                Name = "companyLogoPlaceholder",
-                Bounds = new Rectangle(24, 12, 152, 76),
-                BackColor = PremierTheme.SteelAccent,
-                BorderStyle = BorderStyle.FixedSingle
-            };
-            logoPlaceholder.Controls.Add(new Label
-            {
-                Text = "COMPANY LOGO\r\nPlace logo here",
-                Dock = DockStyle.Fill,
-                TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = PremierTheme.Ink,
-                Font = new Font("Microsoft Sans Serif", 8F, FontStyle.Italic)
-            });
-            panelBrand.Controls.Clear();
-            panelBrand.Controls.Add(logoPlaceholder);
-            lblBrand.AutoSize = false;
-            lblBrand.Location = new Point(8, 98);
-            lblBrand.Size = new Size(184, 25);
-            lblBrand.Text = "Premier Airconditioning";
-            lblBrand.TextAlign = ContentAlignment.MiddleCenter;
-            panelBrand.Controls.Add(lblBrand);
+            panelSidebar.BackColor = Color.White;
+            panelBrand.BackColor = Color.White;
+            lblBrand.Text = String.Empty;
+            brandPicture.BringToFront();
             btnDashboard.Location = new Point(12, 142);
             btnRequisition.Location = new Point(12, 190);
             btnInventory.Location = new Point(12, 238);
@@ -70,52 +51,37 @@ namespace Premier_System
         private void AddSessionControls()
         {
             var user = UserSession.Current;
-            var identity = new Label
+            sessionIdentity.Text = user == null ? String.Empty : user.FullName + "\r\n" + user.Role;
+            btnSignOut.Click += (s, e) =>
             {
-                AutoSize = false,
-                ForeColor = PremierTheme.Ink,
-                Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold),
-                Text = user == null ? String.Empty : user.FullName + "\r\n" + user.Role,
-                TextAlign = ContentAlignment.MiddleLeft,
-                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom
-            };
-            identity.SetBounds(12, panelSidebar.Height - 86, 176, 42);
-            var logout = new Button
-            {
-                Text = "Sign out",
-                BackColor = PremierTheme.HoverAccent,
-                ForeColor = PremierTheme.Ink,
-                FlatStyle = FlatStyle.Flat,
-                TextAlign = ContentAlignment.MiddleLeft,
-                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom
-            };
-            logout.FlatAppearance.BorderSize = 0;
-            logout.SetBounds(12, panelSidebar.Height - 40, 176, 32);
-            logout.Click += (s, e) =>
-            {
-                // Hide the signed-in user's dashboard before the login dialog is
-                // opened by the application context after this form closes.
                 Hide();
                 UserSession.Clear();
                 var handler = LogoutRequested;
                 if (handler != null) handler(this, EventArgs.Empty);
                 Close();
             };
-            panelSidebar.Controls.Add(identity);
-            panelSidebar.Controls.Add(logout);
         }
 
         private void ConfigureNavigationButtons()
         {
             foreach (var button in new[] { btnDashboard, btnRequisition, btnInventory, btnPurchasing, btnDelivery })
             {
-                button.Padding = new Padding(14, 0, 8, 0);
+                button.Padding = new Padding(10, 0, 8, 0);
+                button.Font = new Font("Segoe UI", 9F);
+                button.ImageAlign = ContentAlignment.MiddleLeft;
+                button.TextImageRelation = TextImageRelation.ImageBeforeText;
+                button.FlatAppearance.BorderSize = 0;
                 button.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
                 button.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
-                button.BackColor = PremierTheme.HoverAccent;
+                button.BackColor = Color.White;
                 button.ForeColor = PremierTheme.Ink;
                 button.Cursor = Cursors.Hand;
             }
+            btnDashboard.Image = PremierTheme.Asset("Home");
+            btnRequisition.Image = PremierTheme.Asset("Document");
+            btnInventory.Image = PremierTheme.Asset("Box");
+            btnPurchasing.Image = PremierTheme.Asset("Cart");
+            btnDelivery.Image = PremierTheme.Asset("VehicleTruck");
         }
 
         private void ShowPage(UserControl page, Button navigationButton)
@@ -124,17 +90,18 @@ namespace Premier_System
             page.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(page);
             page.BringToFront();
+            page.AutoScrollPosition = Point.Empty;
             if (activeNavigationButton != null)
             {
-                activeNavigationButton.BackColor = PremierTheme.HoverAccent;
-                activeNavigationButton.ForeColor = PremierTheme.Ink;
+                activeNavigationButton.BackColor = Color.White;
+                activeNavigationButton.ForeColor = PremierTheme.Accent;
                 activeNavigationButton.FlatAppearance.BorderSize = 0;
                 activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
                 activeNavigationButton.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
             }
             activeNavigationButton = navigationButton;
             activeNavigationButton.BackColor = PremierTheme.ActiveAccent;
-            activeNavigationButton.ForeColor = PremierTheme.Ink;
+            activeNavigationButton.ForeColor = PremierTheme.Accent;
             activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
             activeNavigationButton.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
             activeNavigationButton.FlatAppearance.BorderSize = 0;

@@ -29,7 +29,7 @@ namespace Premier_System
         private void InitializeComponent()
         {
             this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-            this.btnPrint = new System.Windows.Forms.Button();
+            this.btnPrint = new Premier_System.PremierButton();
             this.pnlDetails = new System.Windows.Forms.Panel();
             this.txtRequestor = new System.Windows.Forms.TextBox();
             this.txtPurpose = new System.Windows.Forms.TextBox();
@@ -43,19 +43,19 @@ namespace Premier_System
             this.lblRequisitionNo = new System.Windows.Forms.Label();
             this.lblRequestDetails = new System.Windows.Forms.Label();
             this.lblFormTitle = new System.Windows.Forms.Label();
-            this.btnCancelRequisition = new System.Windows.Forms.Button();
+            this.btnCancelRequisition = new Premier_System.PremierButton();
             this.txtQuantity = new System.Windows.Forms.TextBox();
             this.lblItemsRequested = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.dgvItems = new System.Windows.Forms.DataGridView();
-            this.btnRemoveItem = new System.Windows.Forms.Button();
-            this.btnAddItem = new System.Windows.Forms.Button();
+            this.btnRemoveItem = new Premier_System.PremierButton();
+            this.btnAddItem = new Premier_System.PremierButton();
             this.cboItem = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.btnSubmit = new System.Windows.Forms.Button();
-            this.btnResubmit = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.btnSubmit = new Premier_System.PremierButton();
+            this.btnResubmit = new Premier_System.PremierButton();
+            this.btnClose = new Premier_System.PremierButton();
             this.label13 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -524,6 +524,34 @@ this.dataGridView1.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.Fr
 this.dataGridView1.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.pnlDetails.BackColor = System.Drawing.Color.White;
+            this.txtRequestor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPurpose.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblPurpose.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblDepartment.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtRequestDate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRequisitionNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblRequestor.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestDate.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequisitionNo.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestDetails.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.txtQuantity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblItemsRequested.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvItems.RowTemplate.Height = 34;
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.label13.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dataGridView1.RowTemplate.Height = 34;
+            this.panel2.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
 

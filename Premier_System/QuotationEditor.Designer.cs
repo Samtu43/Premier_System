@@ -59,8 +59,8 @@ namespace Premier_System
             this.quotedQuantityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.quotedUnitPriceColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.subtotalColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cancelButton = new System.Windows.Forms.Button();
-            this.saveButton = new System.Windows.Forms.Button();
+            this.cancelButton = new Premier_System.PremierButton();
+            this.saveButton = new Premier_System.PremierButton();
             this.detailsGroupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.itemsGrid)).BeginInit();
             this.SuspendLayout();
@@ -172,21 +172,21 @@ namespace Premier_System
             this.itemsGrid.MultiSelect = false;
             this.itemsGrid.Location = new System.Drawing.Point(28, 338);
             this.itemsGrid.Size = new System.Drawing.Size(924, 285);
-            this.prDetailIdColumn.HeaderText = "PRDetail_ID";
+            this.prDetailIdColumn.HeaderText = "PRDETAIL_ID";
             this.prDetailIdColumn.Name = "PrDetailId";
             this.prDetailIdColumn.ReadOnly = true;
-            this.itemNameColumn.HeaderText = "Item Name";
+            this.itemNameColumn.HeaderText = "ITEM NAME";
             this.itemNameColumn.Name = "ItemName";
             this.itemNameColumn.ReadOnly = true;
-            this.requestedQuantityColumn.HeaderText = "PR Quantity";
+            this.requestedQuantityColumn.HeaderText = "PR QUANTITY";
             this.requestedQuantityColumn.Name = "RequestedQuantity";
             this.requestedQuantityColumn.ReadOnly = true;
             this.requestedQuantityColumn.Visible = false;
-            this.quotedQuantityColumn.HeaderText = "Quoted Quantity";
+            this.quotedQuantityColumn.HeaderText = "QUOTED QUANTITY";
             this.quotedQuantityColumn.Name = "QuotedQuantity";
-            this.quotedUnitPriceColumn.HeaderText = "Quoted Unit Price";
+            this.quotedUnitPriceColumn.HeaderText = "QUOTED UNIT PRICE";
             this.quotedUnitPriceColumn.Name = "QuotedUnitPrice";
-            this.subtotalColumn.HeaderText = "Subtotal";
+            this.subtotalColumn.HeaderText = "SUBTOTAL";
             this.subtotalColumn.Name = "Subtotal";
             this.subtotalColumn.ReadOnly = true;
             this.itemsGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -257,6 +257,25 @@ this.itemsGrid.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromAr
 this.itemsGrid.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.itemsGrid.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.itemsGrid.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.titleLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.detailsGroupBox.BackColor = System.Drawing.Color.White;
+            this.quotationNumberLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.purchaseRequestLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.supplierLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.quoteDateLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.validUntilLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.statusLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.numberTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.purchaseRequestTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.supplierTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.quoteDateTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.itemsLabel.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.itemsGrid.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.itemsGrid.RowTemplate.Height = 34;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
         }

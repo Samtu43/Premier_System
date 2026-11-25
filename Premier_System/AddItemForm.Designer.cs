@@ -24,8 +24,8 @@ namespace Premier_System
             this.lblReorderHint = new System.Windows.Forms.Label();
             this.lblStockNotice = new System.Windows.Forms.Label();
             this.lblRequiredFields = new System.Windows.Forms.Label();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnSaveItem = new System.Windows.Forms.Button();
+            this.btnCancel = new Premier_System.PremierButton();
+            this.btnSaveItem = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)(this.numReorderPoint)).BeginInit();
             this.SuspendLayout();
             // 
@@ -245,6 +245,25 @@ this.cboUnitOfMeasure.BackColor = System.Drawing.Color.White;
 this.cboUnitOfMeasure.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.numReorderPoint.BackColor = System.Drawing.Color.White;
 this.numReorderPoint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblItemName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtItemName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblUnitOfMeasure.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReorderPoint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblStockNotice.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblStockNotice.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblStockNotice.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
 

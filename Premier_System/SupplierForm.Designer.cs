@@ -48,8 +48,8 @@ namespace Premier_System
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.txtAddress = new System.Windows.Forms.TextBox();
             this.chkIsActive = new System.Windows.Forms.CheckBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnSave = new Premier_System.PremierButton();
+            this.btnCancel = new Premier_System.PremierButton();
             this.headerPanel.SuspendLayout();
             this.grpSupplier.SuspendLayout();
             this.SuspendLayout();
@@ -278,6 +278,27 @@ this.txtEmail.BackColor = System.Drawing.Color.White;
 this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.txtAddress.BackColor = System.Drawing.Color.White;
 this.txtAddress.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+                        this.headerPanel.BackColor = System.Drawing.Color.White;
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.grpSupplier.BackColor = System.Drawing.Color.White;
+            this.lblSupplierCode.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSupplierName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblContactPerson.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtSupplierCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtSupplierName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtContactPerson.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
         }
     }

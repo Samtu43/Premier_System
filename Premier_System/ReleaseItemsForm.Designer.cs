@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class ReleaseItemsForm
     {
@@ -26,9 +26,9 @@ namespace Premier_System
             this.colRequestStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblRequestsEmpty = new System.Windows.Forms.Label();
             this.lblRequestsHint = new System.Windows.Forms.Label();
-            this.btnCloseList = new System.Windows.Forms.Button();
+            this.btnCloseList = new Premier_System.PremierButton();
             this.pnlReleaseDetails = new System.Windows.Forms.Panel();
-            this.btnBackToRequests = new System.Windows.Forms.Button();
+            this.btnBackToRequests = new Premier_System.PremierButton();
             this.lblDetailsTitle = new System.Windows.Forms.Label();
             this.lblSelectedRequest = new System.Windows.Forms.Label();
             this.pnlRequestSummary = new System.Windows.Forms.Panel();
@@ -49,15 +49,20 @@ namespace Premier_System
             this.txtReleaseRemarks = new System.Windows.Forms.TextBox();
             this.lblIssuedBy = new System.Windows.Forms.Label();
             this.lblReleaseResult = new System.Windows.Forms.Label();
-            this.btnPrintIssuanceSlip = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnConfirmRelease = new System.Windows.Forms.Button();
+            this.btnPrintIssuanceSlip = new Premier_System.PremierButton();
+            this.btnCancel = new Premier_System.PremierButton();
+            this.btnConfirmRelease = new Premier_System.PremierButton();
             this.pnlRequestList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequests)).BeginInit();
             this.pnlReleaseDetails.SuspendLayout();
             this.pnlRequestSummary.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReleaseItems)).BeginInit();
-            this.SuspendLayout();
+            this.pnlQuantityEditor = new System.Windows.Forms.Panel();
+this.lblQuantityItem = new System.Windows.Forms.Label();
+this.lblQuantityCaption = new System.Windows.Forms.Label();
+this.numItemQuantity = new System.Windows.Forms.NumericUpDown();
+this.btnSetQuantity = new Premier_System.PremierButton();
+this.SuspendLayout();
             // 
             // pnlRequestList
             // 
@@ -158,7 +163,7 @@ namespace Premier_System
             // colRequestNumber
             // 
             this.colRequestNumber.FillWeight = 140F;
-            this.colRequestNumber.HeaderText = "RF number";
+            this.colRequestNumber.HeaderText = "RF NUMBER";
             this.colRequestNumber.Name = "colRequestNumber";
             this.colRequestNumber.ReadOnly = true;
             this.colRequestNumber.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -166,7 +171,7 @@ namespace Premier_System
             // colRequestor
             // 
             this.colRequestor.FillWeight = 180F;
-            this.colRequestor.HeaderText = "Requestor";
+            this.colRequestor.HeaderText = "REQUESTOR";
             this.colRequestor.Name = "colRequestor";
             this.colRequestor.ReadOnly = true;
             this.colRequestor.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -174,7 +179,7 @@ namespace Premier_System
             // colDepartment
             // 
             this.colDepartment.FillWeight = 160F;
-            this.colDepartment.HeaderText = "Department";
+            this.colDepartment.HeaderText = "DEPARTMENT";
             this.colDepartment.Name = "colDepartment";
             this.colDepartment.ReadOnly = true;
             this.colDepartment.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -182,7 +187,7 @@ namespace Premier_System
             // colRequestStatus
             // 
             this.colRequestStatus.FillWeight = 175F;
-            this.colRequestStatus.HeaderText = "Status";
+            this.colRequestStatus.HeaderText = "STATUS";
             this.colRequestStatus.Name = "colRequestStatus";
             this.colRequestStatus.ReadOnly = true;
             this.colRequestStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -194,7 +199,7 @@ namespace Premier_System
             this.lblRequestsEmpty.Name = "lblRequestsEmpty";
             this.lblRequestsEmpty.Size = new System.Drawing.Size(840, 60);
             this.lblRequestsEmpty.TabIndex = 6;
-            this.lblRequestsEmpty.Text = "No requests loaded. Request loading will be connected next.";
+            this.lblRequestsEmpty.Text = "No active requests match your filters.";
             this.lblRequestsEmpty.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblRequestsEmpty.UseMnemonic = false;
             // 
@@ -363,14 +368,14 @@ namespace Premier_System
             // colReleaseItem
             // 
             this.colReleaseItem.FillWeight = 300F;
-            this.colReleaseItem.HeaderText = "Item";
+            this.colReleaseItem.HeaderText = "ITEM";
             this.colReleaseItem.Name = "colReleaseItem";
             this.colReleaseItem.ReadOnly = true;
             this.colReleaseItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colReleaseUnit
             // 
-            this.colReleaseUnit.HeaderText = "Unit";
+            this.colReleaseUnit.HeaderText = "UNIT";
             this.colReleaseUnit.Name = "colReleaseUnit";
             this.colReleaseUnit.ReadOnly = true;
             this.colReleaseUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -378,7 +383,7 @@ namespace Premier_System
             // colReleaseReserved
             // 
             this.colReleaseReserved.FillWeight = 130F;
-            this.colReleaseReserved.HeaderText = "Reserved";
+            this.colReleaseReserved.HeaderText = "RESERVED";
             this.colReleaseReserved.Name = "colReleaseReserved";
             this.colReleaseReserved.ReadOnly = true;
             this.colReleaseReserved.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -386,21 +391,21 @@ namespace Premier_System
             // colReleaseIssueNow
             // 
             this.colReleaseIssueNow.FillWeight = 150F;
-            this.colReleaseIssueNow.HeaderText = "Release now";
+            this.colReleaseIssueNow.HeaderText = "RELEASE NOW";
             this.colReleaseIssueNow.Name = "colReleaseIssueNow";
             this.colReleaseIssueNow.ReadOnly = true;
             this.colReleaseIssueNow.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colReleaseApproved
             // 
-            this.colReleaseApproved.HeaderText = "Approved";
+            this.colReleaseApproved.HeaderText = "APPROVED";
             this.colReleaseApproved.Name = "colReleaseApproved";
             this.colReleaseApproved.ReadOnly = true;
             this.colReleaseApproved.Visible = false;
             // 
             // colReleaseShortage
             // 
-            this.colReleaseShortage.HeaderText = "Shortage";
+            this.colReleaseShortage.HeaderText = "SHORTAGE";
             this.colReleaseShortage.Name = "colReleaseShortage";
             this.colReleaseShortage.ReadOnly = true;
             this.colReleaseShortage.Visible = false;
@@ -594,7 +599,65 @@ this.dgvReleaseItems.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.
 this.dgvReleaseItems.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvReleaseItems.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
-            this.ResumeLayout(false);
+                        this.pnlRequestList.BackColor = System.Drawing.Color.White;
+            this.lblListTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblListSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblListSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblListSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblSearchCaption.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtSearchRequests.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvRequests.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvRequests.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvRequests.RowTemplate.Height = 34;
+            this.lblRequestsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestsHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestsHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRequestsHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.pnlReleaseDetails.BackColor = System.Drawing.Color.White;
+            this.lblDetailsTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblDetailsTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSelectedRequest.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.pnlRequestSummary.BackColor = System.Drawing.Color.White;
+            this.lblDepartment.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRequestStatus.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblApprovedBy.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblPurpose.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvReleaseItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvReleaseItems.RowTemplate.Height = 34;
+            this.lblReleaseItemsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReleaseStatus.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblRemarks.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtReleaseRemarks.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblIssuedBy.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblReleaseResult.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
+            this.dgvReleaseItems.ReadOnly = true;
+this.dgvReleaseItems.MultiSelect = false;
+this.dgvReleaseItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+this.pnlQuantityEditor.Name = "pnlQuantityEditor";
+this.pnlQuantityEditor.SetBounds(28, 396, 864, 82);
+this.pnlQuantityEditor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityItem.SetBounds(0, 0, 820, 22);
+this.lblQuantityItem.Text = "Select an item to set its quantity.";
+this.lblQuantityItem.AutoEllipsis = true;
+this.lblQuantityItem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblQuantityCaption.SetBounds(0, 30, 130, 24);
+this.lblQuantityCaption.Text = "Release now";
+this.numItemQuantity.SetBounds(140, 29, 130, 26);
+this.numItemQuantity.Maximum = 2147483647M;
+this.btnSetQuantity.SetBounds(290, 26, 150, 34);
+this.btnSetQuantity.Text = "Set Quantity";
+this.btnSetQuantity.Enabled = false;
+this.btnSetQuantity.Click += new System.EventHandler(this.SetItemQuantity_Click);
+this.dgvReleaseItems.SelectionChanged += new System.EventHandler(this.QuantitySelectionChanged);
+this.pnlQuantityEditor.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblQuantityItem, this.lblQuantityCaption, this.numItemQuantity, this.btnSetQuantity });
+this.pnlReleaseDetails.Controls.Add(this.pnlQuantityEditor);
+this.dgvReleaseItems.Height = 125;
+this.btnPrintIssuanceSlip.Click += new System.EventHandler(this.PrintIssuanceSlip_Click);
+this.ResumeLayout(false);
 
         }
         #endregion
@@ -637,5 +700,9 @@ this.dgvReleaseItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.Button btnPrintIssuanceSlip;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnConfirmRelease;
+private System.Windows.Forms.Panel pnlQuantityEditor;
+private System.Windows.Forms.Label lblQuantityItem, lblQuantityCaption;
+private System.Windows.Forms.NumericUpDown numItemQuantity;
+private System.Windows.Forms.Button btnSetQuantity;
     }
 }

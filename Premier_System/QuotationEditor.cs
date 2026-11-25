@@ -12,6 +12,7 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             this.quotation = quotation;
             PopulateQuotation();
         }

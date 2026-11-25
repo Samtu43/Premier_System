@@ -21,8 +21,8 @@ namespace Premier_System
             this.lblAlertsEmpty = new System.Windows.Forms.Label();
             this.lblSelectedCount = new System.Windows.Forms.Label();
             this.lblSelectionHint = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.btnRequestReplenishment = new System.Windows.Forms.Button();
+            this.btnClose = new Premier_System.PremierButton();
+            this.btnRequestReplenishment = new Premier_System.PremierButton();
             this.colSelect = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.colAlertItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -177,19 +177,19 @@ namespace Premier_System
             // colSelect
             // 
             this.colSelect.FillWeight = 45F;
-            this.colSelect.HeaderText = "Select";
+            this.colSelect.HeaderText = "SELECT";
             this.colSelect.Name = "colSelect";
             // 
             // colAlertItemId
             // 
-            this.colAlertItemId.HeaderText = "Item ID";
+            this.colAlertItemId.HeaderText = "ITEM ID";
             this.colAlertItemId.Name = "colAlertItemId";
             this.colAlertItemId.Visible = false;
             // 
             // colAlertItem
             // 
             this.colAlertItem.FillWeight = 230F;
-            this.colAlertItem.HeaderText = "Item";
+            this.colAlertItem.HeaderText = "ITEM";
             this.colAlertItem.Name = "colAlertItem";
             this.colAlertItem.ReadOnly = true;
             this.colAlertItem.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -197,7 +197,7 @@ namespace Premier_System
             // colAlertAvailable
             // 
             this.colAlertAvailable.FillWeight = 90F;
-            this.colAlertAvailable.HeaderText = "Available";
+            this.colAlertAvailable.HeaderText = "AVAILABLE";
             this.colAlertAvailable.Name = "colAlertAvailable";
             this.colAlertAvailable.ReadOnly = true;
             this.colAlertAvailable.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -205,7 +205,7 @@ namespace Premier_System
             // colAlertUnit
             // 
             this.colAlertUnit.FillWeight = 80F;
-            this.colAlertUnit.HeaderText = "Unit";
+            this.colAlertUnit.HeaderText = "UNIT";
             this.colAlertUnit.Name = "colAlertUnit";
             this.colAlertUnit.ReadOnly = true;
             this.colAlertUnit.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -213,7 +213,7 @@ namespace Premier_System
             // colAlertReorderPoint
             // 
             this.colAlertReorderPoint.FillWeight = 110F;
-            this.colAlertReorderPoint.HeaderText = "Reorder point";
+            this.colAlertReorderPoint.HeaderText = "REORDER POINT";
             this.colAlertReorderPoint.Name = "colAlertReorderPoint";
             this.colAlertReorderPoint.ReadOnly = true;
             this.colAlertReorderPoint.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -221,7 +221,7 @@ namespace Premier_System
             // colAlertStatus
             // 
             this.colAlertStatus.FillWeight = 145F;
-            this.colAlertStatus.HeaderText = "Stock status";
+            this.colAlertStatus.HeaderText = "STOCK STATUS";
             this.colAlertStatus.Name = "colAlertStatus";
             this.colAlertStatus.ReadOnly = true;
             this.colAlertStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -285,6 +285,23 @@ this.dgvStockAlerts.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.F
 this.dgvStockAlerts.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.dgvStockAlerts.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.dgvStockAlerts.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
+                        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.lblSearch.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.txtSearchItems.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.dgvStockAlerts.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvStockAlerts.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvStockAlerts.RowTemplate.Height = 34;
+            this.lblAlertsEmpty.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSelectedCount.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSelectionHint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblSelectionHint.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSelectionHint.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
             this.PerformLayout();
 

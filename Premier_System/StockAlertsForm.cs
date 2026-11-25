@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -16,6 +17,8 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
 
+            txtSearchItems.TextChanged += FilterAlerts;
+            cboAlertStatus.SelectedIndexChanged += FilterAlerts;
             Load += StockAlertsForm_Load;
             dgvStockAlerts.CurrentCellDirtyStateChanged +=
                 dgvStockAlerts_CurrentCellDirtyStateChanged;
@@ -23,8 +26,24 @@ namespace Premier_System
 
         private void StockAlertsForm_Load(object sender, EventArgs e)
         {
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             cboAlertStatus.SelectedIndex = 0;
             LoadStockAlerts();
+        }
+
+        private void FilterAlerts(object sender, EventArgs e)
+        {
+            string query = txtSearchItems.Text.Trim();
+            foreach (DataGridViewRow row in dgvStockAlerts.Rows)
+            {
+                var item = row.Tag as Usp_items_getResult;
+                if (item == null) continue;
+                string status = item.Available_qty <= 0 ? "Out of stock" : "Low stock";
+                row.Visible = (cboAlertStatus.SelectedIndex <= 0 || status == cboAlertStatus.Text) &&
+                    (query.Length == 0 || (item.Item_name ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     (item.Item_code ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
+            }
+            UpdateSelectionDisplay();
         }
 
         private void LoadStockAlerts()
@@ -37,17 +56,16 @@ namespace Premier_System
 
                 foreach (var item in alerts)
                 {
-                    int row = dgvStockAlerts.Rows.Add(
-    false,       // colSelect
-    null,        // colAlertItemId
-    item.Item_name,
-    item.Available_qty,
-    item.Unit_of_measure,
-    item.Reorder_point,
-    item.Available_qty <= 0 ? "Out of stock" : "Low stock");
-
-                    dgvStockAlerts.Rows[row].Cells["colAlertItemId"].Value =
-                        item.Item_id;
+                    int index = dgvStockAlerts.Rows.Add();
+                    var row = dgvStockAlerts.Rows[index];
+                    row.Tag = item;
+                    row.Cells["colSelect"].Value = false;
+                    row.Cells["colAlertItemId"].Value = item.Item_id;
+                    row.Cells["colAlertItem"].Value = item.Item_name;
+                    row.Cells["colAlertAvailable"].Value = item.Available_qty;
+                    row.Cells["colAlertUnit"].Value = item.Unit_of_measure;
+                    row.Cells["colAlertReorderPoint"].Value = item.Reorder_point;
+                    row.Cells["colAlertStatus"].Value = item.Available_qty <= 0 ? "Out of stock" : "Low stock";
                 }
 
                 lblAlertsEmpty.Visible = alerts.Count == 0;
@@ -55,7 +73,7 @@ namespace Premier_System
                     ? "No stock alerts to display."
                     : string.Empty;
 
-                UpdateSelectionDisplay();
+                FilterAlerts(this, EventArgs.Empty);
             }
             catch (Exception ex)
             {
@@ -75,7 +93,7 @@ namespace Premier_System
 
         private void dgvStockAlerts_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 &&
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 &&
                 dgvStockAlerts.Columns[e.ColumnIndex].Name == "colSelect")
                 UpdateSelectionDisplay();
         }

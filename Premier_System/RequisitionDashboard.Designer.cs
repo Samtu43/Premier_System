@@ -18,7 +18,7 @@ namespace Premier_System
             this.tlpDashboardLayout = new System.Windows.Forms.TableLayoutPanel();
             this.headerPanel = new System.Windows.Forms.Panel();
             this.lblDashboardTitle = new System.Windows.Forms.Label();
-            this.btnNewRequisition = new System.Windows.Forms.Button();
+            this.btnNewRequisition = new Premier_System.PremierButton();
             this.tlpStatusCards = new System.Windows.Forms.TableLayoutPanel();
             this.pnlCardPending = new System.Windows.Forms.Panel();
             this.lblCardPendingCount = new System.Windows.Forms.Label();
@@ -52,7 +52,7 @@ namespace Premier_System
             this.cboStatusFilter = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblListTitle = new System.Windows.Forms.Label();
-            this.btnClearFilter = new System.Windows.Forms.Button();
+            this.btnClearFilter = new Premier_System.PremierButton();
             this.tlpDashboardLayout.SuspendLayout();
             this.headerPanel.SuspendLayout();
             this.tlpStatusCards.SuspendLayout();
@@ -351,19 +351,19 @@ namespace Premier_System
             //
             // dataGridViewTextBoxColumn1
             //
-            this.dataGridViewTextBoxColumn1.HeaderText = "Item";
+            this.dataGridViewTextBoxColumn1.HeaderText = "ITEM";
             this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             this.dataGridViewTextBoxColumn1.ReadOnly = true;
             //
             // dataGridViewTextBoxColumn2
             //
-            this.dataGridViewTextBoxColumn2.HeaderText = "Available";
+            this.dataGridViewTextBoxColumn2.HeaderText = "AVAILABLE";
             this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
             this.dataGridViewTextBoxColumn2.ReadOnly = true;
             //
             // dataGridViewTextBoxColumn3
             //
-            this.dataGridViewTextBoxColumn3.HeaderText = "Reorder";
+            this.dataGridViewTextBoxColumn3.HeaderText = "REORDER";
             this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
             this.dataGridViewTextBoxColumn3.ReadOnly = true;
             //
@@ -428,19 +428,19 @@ namespace Premier_System
             //
             // dataGridViewTextBoxColumn4
             //
-            this.dataGridViewTextBoxColumn4.HeaderText = "PO No.";
+            this.dataGridViewTextBoxColumn4.HeaderText = "PO NO.";
             this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             this.dataGridViewTextBoxColumn4.ReadOnly = true;
             //
             // dataGridViewTextBoxColumn5
             //
-            this.dataGridViewTextBoxColumn5.HeaderText = "Supplier";
+            this.dataGridViewTextBoxColumn5.HeaderText = "SUPPLIER";
             this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
             this.dataGridViewTextBoxColumn5.ReadOnly = true;
             //
             // dataGridViewTextBoxColumn6
             //
-            this.dataGridViewTextBoxColumn6.HeaderText = "Status";
+            this.dataGridViewTextBoxColumn6.HeaderText = "STATUS";
             this.dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
             this.dataGridViewTextBoxColumn6.ReadOnly = true;
             //
@@ -604,6 +604,46 @@ namespace Premier_System
             this.panelTable.ResumeLayout(false);
             this.panelTable.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequisitions)).EndInit();
+                        this.headerPanel.BackColor = System.Drawing.Color.White;
+            this.lblDashboardTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblDashboardTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.pnlCardPending.BackColor = System.Drawing.Color.White;
+            this.lblCardPendingCount.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardPendingTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardPendingTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.pnlCardRevision.BackColor = System.Drawing.Color.White;
+            this.lblCardRevisionCount.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardRevisionTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardRevisionTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.pnlCardApproved.BackColor = System.Drawing.Color.White;
+            this.lblCardApprovedCount.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardApprovedTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardApprovedTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.pnlCardProcurement.BackColor = System.Drawing.Color.White;
+            this.lblCardProcurementCount.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardProcurementTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblCardProcurementTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lowStockCard.BackColor = System.Drawing.Color.White;
+            this.dgvLowStockItems.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvLowStockItems.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvLowStockItems.RowTemplate.Height = 34;
+            this.lblLowStockTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblLowStockTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.purchaseOrdersCard.BackColor = System.Drawing.Color.White;
+            this.dgvOpenPurchaseOrders.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvOpenPurchaseOrders.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvOpenPurchaseOrders.RowTemplate.Height = 34;
+            this.lblOpenPurchaseOrdersTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblOpenPurchaseOrdersTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.panelTable.BackColor = System.Drawing.Color.White;
+            this.dgvRequisitions.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            this.dgvRequisitions.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvRequisitions.RowTemplate.Height = 34;
+            this.txtSearch.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblListTitle.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
+            this.lblListTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+
             this.ResumeLayout(false);
 
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -24,6 +24,7 @@ namespace Premier_System
             this.purchaseRequestId = purchaseRequestId;
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             ConfigureViewEditMode();
         }
 
@@ -32,6 +33,7 @@ namespace Premier_System
             this.purchaseRequestId = 0;
             InitializeComponent();
             PremierTheme.Apply(this);
+            AutoScroll = true;
             lblTitle.Text = "New Purchase Request";
             lblSubtitle.Text = "Choose an approved requisition and enter estimated prices for its remaining items.";
             grpRequest.Text = "Approved Requisition and Request Information";
@@ -58,7 +60,7 @@ namespace Premier_System
 
         private void ConfigureViewEditMode()
         {
-            grpRequest.Text = "Requisition and Request Information";
+            grpRequest.Text = "Request Information";
             grpReview.Text = "Request Review";
             grpItems.Text = "Purchase Request Items";
             cboApprovedRf.Visible = false;
@@ -79,7 +81,7 @@ namespace Premier_System
                 }
 
                 txtPrNo.Text = Convert.ToString(row["pr_number"]);
-                txtRequisitionRef.Text = Convert.ToString(row["requisition_no"]);
+                txtRequisitionRef.Text = PurchaseRequestRepository.GetSourceReference(row);
                 txtRequestedBy.Text = Convert.ToString(row["requested_by_name"]);
                 txtRequestDate.Text = Convert.ToDateTime(row["request_date"]).ToShortDateString();
                 txtRemarks.Text = row["review_remarks"] == DBNull.Value ? String.Empty : Convert.ToString(row["review_remarks"]);
@@ -116,7 +118,7 @@ namespace Premier_System
                     cboApproval.Enabled = true;
                     txtRemarks.ReadOnly = false;
 
-                    btnDelete = new Button
+                    btnDelete = new PremierButton
                     {
                         Text = "Delete Request",
                         Size = new System.Drawing.Size(130, 38),
