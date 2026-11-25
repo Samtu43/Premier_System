@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -15,6 +16,14 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.EnableRowHover(grid);
+            grid.DataBindingComplete += (sender, e) => NormalizeDeliveryRows();
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            grid.RowTemplate.Height = 38;
+            grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            grid.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            grid.ColumnHeadersHeight = 46;
             PremierTheme.ApplyPalette(this);
             receiving.Click += (sender, e) => LoadDeliveries();
             replacements.Click += (sender, e) => LoadReplacements();
@@ -37,7 +46,7 @@ namespace Premier_System
             add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryRecords";
             UpdateTabStyle();
-            try { grid.DataSource = repo.Deliveries(); RenameColumns(); }
+            try { grid.DataSource = repo.Deliveries(); RenameColumns(); NormalizeDeliveryRows(); }
             catch (Exception ex) { Error(ex); }
         }
 
@@ -49,7 +58,7 @@ namespace Premier_System
             add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryReplacementRecords";
             UpdateTabStyle();
-            try { grid.DataSource = repo.Followups(); RenameColumns(); }
+            try { grid.DataSource = repo.Followups(); RenameColumns(); NormalizeDeliveryRows(); }
             catch (Exception ex) { Error(ex); }
         }
 
@@ -60,6 +69,28 @@ namespace Premier_System
                 column.HeaderText = column.Name.Replace("_", " ").ToUpperInvariant();
                 column.Visible = !column.Name.StartsWith("_");
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
+                column.MinimumWidth = Math.Min(90, Math.Max(60, column.HeaderText.Length * 6));
+                column.FillWeight = column.Name.IndexOf("remarks", StringComparison.OrdinalIgnoreCase) >= 0 ? 155F :
+                    column.Name.IndexOf("name", StringComparison.OrdinalIgnoreCase) >= 0 ? 145F :
+                    column.Name.IndexOf("date", StringComparison.OrdinalIgnoreCase) >= 0 ? 140F :
+                    column.Name.IndexOf("status", StringComparison.OrdinalIgnoreCase) >= 0 ? 125F : 95F;
+            }
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+        }
+
+        private void NormalizeDeliveryRows()
+        {
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            grid.RowTemplate.Height = 38;
+            grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            grid.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            foreach (DataGridViewRow row in grid.Rows)
+            {
+                if (row.IsNewRow) continue;
+                row.MinimumHeight = 38;
+                row.Height = 38;
+                row.Resizable = DataGridViewTriState.False;
             }
         }
 
@@ -96,29 +127,173 @@ namespace Premier_System
             try
             {
                 var lines = repo.DeliveryLines(Convert.ToInt32(value));
-                using (var detailsGrid = new DataGridView
-                {
-                    DataSource = lines,
-                    ReadOnly = true,
-                    AllowUserToAddRows = false,
-                    RowHeadersVisible = false,
-                    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells,
-                    Dock = DockStyle.Fill
-                })
-                using (var dialog = new Form
-                {
-                    Text = "Received delivery details",
-                    Size = new Size(1000, 460),
-                    MinimumSize = new Size(700, 350),
-                    StartPosition = FormStartPosition.CenterParent
-                })
-                {
-                    dialog.Controls.Add(detailsGrid);
-                    PremierTheme.ApplyPalette(dialog);
-                    dialog.ShowDialog(FindForm());
-                }
+                var delivery = grid.Rows[e.RowIndex].DataBoundItem as DataRowView;
+                ShowDeliveryDetails(lines, delivery);
             }
             catch (Exception ex) { Error(ex); }
+        }
+
+        private static string HeaderValue(DataRowView row, string column)
+        {
+            if (row == null || !row.Row.Table.Columns.Contains(column) || row.Row.IsNull(column)) return "—";
+            var value = row[column];
+            if (value is DateTime) return ((DateTime)value).ToString("dd MMM yyyy, HH:mm");
+            return Convert.ToString(value);
+        }
+
+        private static int SumColumn(DataTable table, string column)
+        {
+            if (!table.Columns.Contains(column)) return 0;
+            int total = 0;
+            foreach (DataRow row in table.Rows)
+                if (!row.IsNull(column)) total += Convert.ToInt32(row[column]);
+            return total;
+        }
+
+        private static Panel MetricCard(string caption, string value)
+        {
+            var card = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 10, 0), BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
+            var label = new Label { Text = caption.ToUpperInvariant(), Font = new Font("Segoe UI", 8F, FontStyle.Bold), ForeColor = PremierTheme.Muted, Location = new Point(12, 8), Size = new Size(190, 16), AutoEllipsis = true };
+            var amount = new Label { Text = value, Font = new Font("Segoe UI", 15F, FontStyle.Bold), ForeColor = PremierTheme.Ink, Location = new Point(12, 25), Size = new Size(190, 28), AutoEllipsis = true };
+            card.Controls.Add(label);
+            card.Controls.Add(amount);
+            card.SizeChanged += (sender, e) =>
+            {
+                label.Width = Math.Max(50, card.ClientSize.Width - 24);
+                amount.Width = Math.Max(50, card.ClientSize.Width - 24);
+            };
+            return card;
+        }
+
+        private void ShowDeliveryDetails(DataTable source, DataRowView delivery)
+        {
+            var columns = new[]
+            {
+                new[] { "item_name", "Item" },
+                new[] { "quantity_ordered", "Ordered" },
+                new[] { "quantity_received", "Received" },
+                new[] { "quantity_accepted", "Accepted" },
+                new[] { "quantity_damaged", "Damaged" },
+                new[] { "quantity_short", "Short" },
+                new[] { "condition_status", "Condition" },
+                new[] { "remarks", "Remarks" }
+            };
+            var visible = new DataTable();
+            foreach (var pair in columns)
+                if (source.Columns.Contains(pair[0])) visible.Columns.Add(pair[1], source.Columns[pair[0]].DataType);
+            foreach (DataRow row in source.Rows)
+            {
+                var values = columns.Where(pair => source.Columns.Contains(pair[0])).Select(pair => row[pair[0]]).ToArray();
+                visible.Rows.Add(values);
+            }
+            int received = SumColumn(source, "quantity_received");
+            int accepted = SumColumn(source, "quantity_accepted");
+            int damaged = SumColumn(source, "quantity_damaged");
+            string status = HeaderValue(delivery, "delivery_status");
+            var dialog = new Form
+            {
+                Text = "Received delivery details",
+                Size = new Size(1120, 680),
+                MinimumSize = new Size(820, 560),
+                StartPosition = FormStartPosition.CenterParent,
+                BackColor = PremierTheme.Canvas,
+                Font = new Font("Segoe UI", 9F)
+            };
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(22),
+                ColumnCount = 1,
+                RowCount = 4,
+                BackColor = PremierTheme.Canvas
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 78F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            var header = new Panel { Dock = DockStyle.Fill, BackColor = PremierTheme.Canvas };
+            var title = new Label { Text = "Received delivery details", Font = new Font("Segoe UI", 20F, FontStyle.Bold), ForeColor = PremierTheme.Ink, Location = new Point(0, 0), Size = new Size(700, 36) };
+            var subtitle = new Label
+            {
+                Text = "Review accepted, damaged, and short quantities recorded for this receipt.",
+                Font = new Font("Segoe UI", 9F), ForeColor = PremierTheme.Muted,
+                Location = new Point(2, 40), Size = new Size(800, 22), AutoEllipsis = true
+            };
+            var badge = new Label { Text = status, Font = new Font("Segoe UI", 9F, FontStyle.Bold), TextAlign = ContentAlignment.MiddleCenter, Size = new Size(148, 28), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Color statusBack, statusFore;
+            if (PremierTheme.StatusColors(status, out statusBack, out statusFore)) { badge.BackColor = statusBack; badge.ForeColor = statusFore; PremierTheme.Round(badge, 7); }
+            badge.Location = new Point(0, 4);
+            header.Controls.AddRange(new Control[] { title, subtitle, badge });
+            header.Resize += (sender, e) => badge.Left = header.ClientSize.Width - badge.Width;
+            var metrics = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 1, BackColor = PremierTheme.Canvas, Margin = new Padding(0, 0, 0, 10) };
+            for (int i = 0; i < 4; i++) metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            metrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            metrics.Controls.Add(MetricCard("Item lines", source.Rows.Count.ToString("N0")), 0, 0);
+            metrics.Controls.Add(MetricCard("Received units", received.ToString("N0")), 1, 0);
+            metrics.Controls.Add(MetricCard("Accepted units", accepted.ToString("N0")), 2, 0);
+            metrics.Controls.Add(MetricCard("Damaged units", damaged.ToString("N0")), 3, 0);
+            var detailsGrid = new DataGridView
+            {
+                DataSource = visible,
+                Dock = DockStyle.Fill,
+                ReadOnly = true,
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                RowHeadersVisible = false,
+                MultiSelect = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None,
+                RowTemplate = { Height = 40 },
+                DefaultCellStyle = { WrapMode = DataGridViewTriState.False },
+                ColumnHeadersDefaultCellStyle = { WrapMode = DataGridViewTriState.True },
+                ColumnHeadersHeight = 42,
+                ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+            };
+            PremierTheme.StyleGrid(detailsGrid);
+            detailsGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            detailsGrid.RowTemplate.Height = 40;
+            foreach (DataGridViewColumn column in detailsGrid.Columns)
+            {
+                column.MinimumWidth = column.Name == "ITEM" ? 150 : 90;
+                column.FillWeight = column.Name == "ITEM" ? 165F : column.Name == "REMARKS" ? 150F : 100F;
+                if (column.ValueType == typeof(int)) column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            }
+            foreach (DataGridViewRow row in detailsGrid.Rows) { row.Height = 40; row.MinimumHeight = 40; row.Resizable = DataGridViewTriState.False; }
+            detailsGrid.ClearSelection();
+            var footer = new Panel { Dock = DockStyle.Fill, BackColor = PremierTheme.Canvas };
+            var hint = new Label { Text = "Accepted units are added to inventory. Damaged and short quantities remain visible for follow-up.", ForeColor = PremierTheme.Muted, Location = new Point(0, 12), Size = new Size(760, 24), Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top, AutoEllipsis = true };
+            var close = new PremierButton { Text = "Close", Size = new Size(120, 36), Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            close.Location = new Point(0, 4);
+            PremierTheme.StyleButton(close);
+            close.Click += (sender, e) => dialog.Close();
+            footer.Controls.AddRange(new Control[] { hint, close });
+            footer.Resize += (sender, e) => { close.Left = footer.ClientSize.Width - close.Width; hint.Width = Math.Max(100, close.Left - 18); };
+            layout.Controls.Add(header, 0, 0);
+            layout.Controls.Add(metrics, 0, 1);
+            layout.Controls.Add(detailsGrid, 0, 2);
+            layout.Controls.Add(footer, 0, 3);
+            dialog.Controls.Add(layout);
+            PremierTheme.ApplyPalette(dialog);
+            PremierTheme.StyleGrid(detailsGrid);
+            title.ForeColor = PremierTheme.Ink;
+            subtitle.ForeColor = hint.ForeColor = PremierTheme.Muted;
+            foreach (Control card in metrics.Controls)
+                foreach (Control label in card.Controls)
+                    if (label is Label) label.ForeColor = label.Top < 20 ? PremierTheme.Muted : PremierTheme.Ink;
+            if (PremierTheme.StatusColors(status, out statusBack, out statusFore))
+            {
+                badge.BackColor = statusBack;
+                badge.ForeColor = statusFore;
+                PremierTheme.Round(badge, 7);
+            }
+            PremierTheme.EnableRowHover(detailsGrid);
+            detailsGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+            detailsGrid.RowTemplate.Height = 40;
+            foreach (DataGridViewRow row in detailsGrid.Rows) { row.Height = 40; row.MinimumHeight = 40; row.Resizable = DataGridViewTriState.False; }
+            dialog.ShowDialog(FindForm());
+            dialog.Dispose();
         }
 
         private void Error(Exception exception)
