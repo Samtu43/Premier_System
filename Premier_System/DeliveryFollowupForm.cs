@@ -58,7 +58,7 @@ namespace Premier_System
                 bool active = Convert.ToString(record["Status"]) == "Requested" || Convert.ToString(record["Status"]) == "Partially Received";
                 btnReceive.Text = "Receive " + record["Type"];
                 btnReceive.Enabled = active && Convert.ToInt32(record["_max_receivable"]) > 0 && (role == "Warehouse" || role == "Admin");
-                btnCancelRemaining.Enabled = txtCancelReason.Enabled = active && (role == "Warehouse" || role == "Admin" || role == "Purchasing");
+                btnCancelRemaining.Enabled = txtCancelReason.Enabled = active && UserSession.CanManageStock;
                 lblHint.Text = "A cancellation reason is required. Accepted goods and receipt history are kept.";
                 pnlCancellation.Visible = btnCancelRemaining.Enabled;
                 layoutRoot.RowStyles[5].Height = btnCancelRemaining.Enabled ? 96 * DeviceDpi / 96F : 0;

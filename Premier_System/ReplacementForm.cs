@@ -8,7 +8,7 @@ namespace Premier_System
     {
         private readonly DeliveryRepository repository = new DeliveryRepository();
         private DataTable candidates;
-        private bool CanRequest { get { return UserSession.Current != null && (UserSession.Current.Role == "Warehouse" || UserSession.Current.Role == "Admin" || UserSession.Current.Role == "Purchasing"); } }
+        private bool CanRequest { get { return UserSession.CanManageStock; } }
         public ReplacementForm()
         {
             InitializeComponent();
