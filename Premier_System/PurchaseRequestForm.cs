@@ -58,6 +58,11 @@ namespace Premier_System
             if (cboApprovedRf.Items.Count > 0) cboApprovedRf.SelectedIndex = 0;
         }
 
+        private void PrintRequest(object sender, EventArgs e)
+        {
+            BusinessDocumentPrinting.Preview(this, BusinessDocumentKind.PurchaseRequest, purchaseRequestId);
+        }
+
         private void ConfigureViewEditMode()
         {
             grpRequest.Text = "Request Information";
@@ -80,6 +85,7 @@ namespace Premier_System
                     return;
                 }
 
+                btnPrint.Visible = UserSession.CanPurchase;
                 txtPrNo.Text = Convert.ToString(row["pr_number"]);
                 txtRequisitionRef.Text = PurchaseRequestRepository.GetSourceReference(row);
                 txtRequestedBy.Text = Convert.ToString(row["requested_by_name"]);
