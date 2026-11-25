@@ -243,9 +243,9 @@ namespace Premier_System
                 case "partially fulfilled": background = Color.FromArgb(237, 249, 247); foreground = Color.FromArgb(34, 101, 96); break;
                 case "for revision": case "returned": case "low stock": case "over budget":
                     background = Color.FromArgb(255, 247, 233); foreground = Warning; break;
-                case "cancelled": case "out of stock": case "damaged": case "with damage":
+                case "cancelled": case "out of stock": case "damaged": case "with damage": case "all damaged":
                     background = Color.FromArgb(253, 241, 241); foreground = Danger; break;
-                case "inactive": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
+                case "inactive": case "not received": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
                 case "issuance": case "released": case "issued":
                     background = Color.FromArgb(255, 241, 237); foreground = Color.FromArgb(155, 72, 53); break;
                 case "adjustment": case "adjusted":

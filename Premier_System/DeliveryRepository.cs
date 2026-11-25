@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -14,7 +14,31 @@ namespace Premier_System
             using (var c = new SqlConnection(connectionString)) using (var cmd = new SqlCommand(name, c) { CommandType = CommandType.StoredProcedure })
             using (var a = new SqlDataAdapter(cmd)) { cmd.Parameters.AddRange(parameters); var t = new DataTable(); a.Fill(t); return t; }
         }
-        public DataTable Orders() { return Query("usp_purchase_orders_get", P("@purchase_order_id",SqlDbType.Int,DBNull.Value),P("@supplier_id",SqlDbType.Int,DBNull.Value),P("@status",SqlDbType.VarChar,DBNull.Value,30)); }
+        public DataTable Orders()
+        {
+            var orders = Query("usp_purchase_orders_get", P("@purchase_order_id", SqlDbType.Int, DBNull.Value),
+                P("@supplier_id", SqlDbType.Int, DBNull.Value), P("@status", SqlDbType.VarChar, DBNull.Value, 30));
+            orders.DefaultView.RowFilter = "status IN ('Open', 'Partially Delivered')";
+            return orders.DefaultView.ToTable();
+        }
+        public DataTable ReceivingLines(int id)
+        {
+            using (var connection = new SqlConnection(connectionString))
+            using (var command = new SqlCommand(@"SELECT pd.*, i.item_name, i.item_code, i.unit_of_measure,
+                COALESCE(t.accepted,0) AS previously_accepted,
+                CASE WHEN pd.quantity_ordered > COALESCE(t.accepted,0)
+                     THEN pd.quantity_ordered - COALESCE(t.accepted,0) ELSE 0 END AS remaining_to_receive
+                FROM dbo.purchase_order_details pd JOIN dbo.items i ON i.item_id=pd.item_id
+                OUTER APPLY (SELECT SUM(CONVERT(BIGINT,dd.quantity_accepted)) AS accepted FROM dbo.delivery_details dd
+                             WHERE dd.po_detail_id=pd.po_detail_id) t
+                WHERE pd.purchase_order_id=@po ORDER BY pd.po_detail_id", connection))
+            using (var adapter = new SqlDataAdapter(command))
+            {
+                command.Parameters.Add("@po", SqlDbType.Int).Value = id;
+                command.CommandTimeout = 15;
+                var lines = new DataTable(); adapter.Fill(lines); return lines;
+            }
+        }
         public DataTable OrderLines(int id) { return Query("usp_purchase_order_details_get",P("@purchase_order_id",SqlDbType.Int,id)); }
         public DataTable Deliveries() { return Query("usp_deliveries_get",P("@delivery_id",SqlDbType.Int,DBNull.Value),P("@purchase_order_id",SqlDbType.Int,DBNull.Value)); }
         public DataTable DeliveryLines(int id) { return Query("usp_delivery_details_get",P("@delivery_id",SqlDbType.Int,id)); }
