@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -29,6 +29,20 @@ namespace Premier_System
         public static AuthenticatedUser Current { get; private set; }
         public static void Start(AuthenticatedUser user) { Current = user; }
         public static void Clear() { Current = null; }
+        public static bool CanManageStock { get { return HasRole("Admin", "Warehouse"); } }
+        public static bool CanPurchase { get { return HasRole("Admin", "Purchasing"); } }
+        public static bool CanViewDeliveries { get { return CanManageStock || CanPurchase; } }
+        public static bool IsRequestor { get { return HasRole("Requestor"); } }
+        public static bool HasRole(params string[] roles)
+        {
+            if (Current == null) return false;
+            foreach (var role in roles) if (Current.Role == role) return true;
+            return false;
+        }
+        public static void Require(bool allowed)
+        {
+            if (!allowed) throw new UnauthorizedAccessException("Your account does not have permission for this action.");
+        }
     }
 
     internal sealed class AuthenticationService

@@ -41,11 +41,9 @@ namespace Premier_System
 
         private void ApplyRoleAccess()
         {
-            var role = UserSession.Current == null ? String.Empty : UserSession.Current.Role;
-            var admin = role == "Admin";
-            btnInventory.Visible = admin || role == "Warehouse";
-            btnPurchasing.Visible = admin || role == "Purchasing";
-            btnDelivery.Visible = admin || role == "Warehouse";
+            btnInventory.Visible = UserSession.CanManageStock;
+            btnPurchasing.Visible = UserSession.CanPurchase;
+            btnDelivery.Visible = UserSession.CanViewDeliveries;
         }
 
         private void AddSessionControls()
@@ -120,16 +118,19 @@ namespace Premier_System
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
+            if (!UserSession.CanManageStock) return;
             ShowPage(new InventoryControl(), btnInventory);
         }
 
         private void btnPurchasing_Click(object sender, EventArgs e)
         {
+            if (!UserSession.CanPurchase) return;
             ShowPage(new PurchasingControl(), btnPurchasing);
         }
 
         private void btnDelivery_Click(object sender, EventArgs e)
         {
+            if (!UserSession.CanViewDeliveries) return;
             ShowPage(new DeliveryControl(), btnDelivery);
         }
 
