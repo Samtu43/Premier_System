@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -50,6 +50,7 @@ namespace Premier_System
 
         public int Create(string code, string name, string contact, string phone, string email, string address)
         {
+            UserSession.Require(UserSession.CanPurchase);
             var result = Query("usp_suppliers_insert", P("@supplier_code", SqlDbType.VarChar, code, 30),
                 P("@supplier_name", SqlDbType.VarChar, name, 150), P("@contact_person", SqlDbType.VarChar, contact, 100),
                 P("@phone", SqlDbType.VarChar, phone, 20), P("@email", SqlDbType.VarChar, email, 100),
@@ -60,6 +61,7 @@ namespace Premier_System
 
         public void Update(int supplierId, string name, string contact, string phone, string email, string address, bool isActive)
         {
+            UserSession.Require(UserSession.CanPurchase);
             Query("usp_suppliers_update",
                 P("@supplier_id", SqlDbType.Int, supplierId),
                 P("@supplier_name", SqlDbType.VarChar, name, 150),
