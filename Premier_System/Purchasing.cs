@@ -239,14 +239,14 @@ namespace Premier_System
 
         private void ShowPurchaseRequests()
         {
-            ShowSection("Purchase Requests", "Approved requisitions with stock shortages arrive here automatically. Double-click a pending request to enter prices and review it.",
-                "+ Purchase Request", "PR #", "RF #", "Requested By", "Request Date", "Total Amount", "Status");
+            ShowSection("Purchase Requests", "Requisition shortages and inventory replenishment requests appear here. Double-click a pending request to enter prices and review it.",
+                "+ Purchase Request", "PR #", "Source Reference", "Requested By", "Request Date", "Total Amount", "Status");
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             try
             {
                 foreach (System.Data.DataRow request in purchaseRequestRepository.GetPurchaseRequests().Rows)
                 {
-                    var rowIndex = dgvRecords.Rows.Add(request["pr_number"], request["requisition_no"], request["requested_by_name"],
+                    var rowIndex = dgvRecords.Rows.Add(request["pr_number"], PurchaseRequestRepository.GetSourceReference(request), request["requested_by_name"],
                         Convert.ToDateTime(request["request_date"]).ToShortDateString(),
                         Convert.ToDecimal(request["total_amount"]).ToString("C2"), request["approval_status"]);
                     dgvRecords.Rows[rowIndex].Tag = Convert.ToInt32(request["purchase_request_id"]);
