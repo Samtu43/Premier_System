@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
@@ -42,6 +42,11 @@ namespace Premier_System
             PremierTheme.ApplyPalette(this);
         }
 
+        private void PrintOrder(object sender, EventArgs e)
+        {
+            BusinessDocumentPrinting.Preview(this, BusinessDocumentKind.PurchaseOrder, purchaseOrderId);
+        }
+
         private void ConfigureCreationMode()
         {
             ConfigureDatabaseControls();
@@ -79,6 +84,7 @@ namespace Premier_System
                 return;
             }
 
+            btnPrint.Visible = UserSession.CanPurchase;
             txtPoNumber.Text = Convert.ToString(order["po_number"]);
             txtPurchaseOrderId.Text = Convert.ToString(order["purchase_order_id"]);
             txtPurchaseRequestId.Text = Convert.ToString(order["pr_number"]);
