@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Collections.Generic;
@@ -60,15 +60,56 @@ namespace Premier_System
         public DataTable GetDepartments() { return Query("usp_departments_get", P("@active_only", SqlDbType.Bit, true)); }
         public DataTable GetItems() { return Query("usp_items_get", P("@active_only", SqlDbType.Bit, true)); }
         public DataTable GetUsers() { return Query("usp_users_get", P("@user_id", SqlDbType.Int, CurrentUserId), P("@active_only", SqlDbType.Bit, true)); }
-        public DataTable GetRequisitions() { return Query("usp_requisitions_get"); }
-        public DataTable GetRequisition(int id) { return Query("usp_requisitions_get", P("@requisition_id", SqlDbType.Int, id)); }
-        public DataTable GetDetails(int id) { return Query("usp_requisition_details_get", P("@requisition_id", SqlDbType.Int, id)); }
-        public DataTable GetApprovals(int id) { return Query("usp_requisition_approvals_get", P("@requisition_id", SqlDbType.Int, id)); }
-        public DataTable GetIssuances(int id) { return Query("usp_inventory_issuances_get", P("@requisition_id", SqlDbType.Int, id)); }
+        public DataTable GetRequisitions()
+        {
+            UserSession.Require(UserSession.Current != null);
+            if (UserSession.IsRequestor)
+                return Query("usp_requisitions_get", P("@requestor_id", SqlDbType.Int, CurrentUserId));
+            if (UserSession.HasRole("Department Head", "Staff In Charge"))
+                return Query("usp_requisitions_get", P("@department_id", SqlDbType.Int, UserSession.Current.DepartmentId));
+            return Query("usp_requisitions_get");
+        }
+        public DataTable GetRequisition(int id)
+        {
+            var table = Query("usp_requisitions_get", P("@requisition_id", SqlDbType.Int, id));
+            UserSession.Require(UserSession.Current != null);
+            if (table.Rows.Count > 0)
+            {
+                var row = table.Rows[0];
+                UserSession.Require(!UserSession.IsRequestor || Convert.ToInt32(row["requestor_id"]) == CurrentUserId);
+                if (UserSession.HasRole("Department Head", "Staff In Charge"))
+                    UserSession.Require(Convert.ToInt32(row["department_id"]) == UserSession.Current.DepartmentId);
+            }
+            return table;
+        }
+        private void RequireEditable(int id)
+        {
+            var table = GetRequisition(id);
+            UserSession.Require(table.Rows.Count == 1);
+            var row = table.Rows[0];
+            UserSession.Require(Convert.ToInt32(row["requestor_id"]) == CurrentUserId &&
+                Convert.ToString(row["status_name"]) == "For Revision");
+        }
+        private void RequireEditableLine(int detailId)
+        {
+            using (var connection = Open())
+            using (var command = new SqlCommand("SELECT requisition_id FROM dbo.requisition_details WHERE requisition_detail_id=@id", connection))
+            {
+                command.Parameters.Add(P("@id", SqlDbType.Int, detailId));
+                var id = command.ExecuteScalar();
+                UserSession.Require(id != null && id != DBNull.Value);
+                RequireEditable(Convert.ToInt32(id));
+            }
+        }
+        public DataTable GetDetails(int id) { GetRequisition(id); return Query("usp_requisition_details_get", P("@requisition_id", SqlDbType.Int, id)); }
+        public DataTable GetApprovals(int id) { GetRequisition(id); return Query("usp_requisition_approvals_get", P("@requisition_id", SqlDbType.Int, id)); }
+        public DataTable GetIssuances(int id) { GetRequisition(id); return Query("usp_inventory_issuances_get", P("@requisition_id", SqlDbType.Int, id)); }
         public DataTable GetApprovalStatuses() { return Query("usp_approval_statuses_get"); }
 
         public DataTable Create(int departmentId, string purpose, string remarks)
         {
+            UserSession.Require(UserSession.Current != null);
+            UserSession.Require(UserSession.HasRole("Admin") || departmentId == UserSession.Current.DepartmentId);
             return Query("usp_requisitions_insert", P("@requestor_id", SqlDbType.Int, CurrentUserId),
                 P("@department_id", SqlDbType.Int, departmentId), P("@purpose", SqlDbType.VarChar, purpose, 500),
                 P("@remarks", SqlDbType.VarChar, remarks, 500), P("@created_by", SqlDbType.Int, CurrentUserId));
@@ -76,6 +117,8 @@ namespace Premier_System
 
         public DataTable CreateWithLines(int departmentId, string purpose, string remarks, IList<KeyValuePair<int, int>> lines)
         {
+            UserSession.Require(UserSession.Current != null);
+            UserSession.Require(UserSession.HasRole("Admin") || departmentId == UserSession.Current.DepartmentId);
             using (var connection = Open())
             using (var transaction = connection.BeginTransaction())
             {
@@ -141,23 +184,30 @@ namespace Premier_System
 
         public void Update(int id, string purpose, string remarks)
         {
+            RequireEditable(id);
             Execute("usp_requisitions_update", P("@requisition_id", SqlDbType.Int, id), P("@purpose", SqlDbType.VarChar, purpose, 500),
                 P("@remarks", SqlDbType.VarChar, remarks, 500), P("@updated_by", SqlDbType.Int, CurrentUserId));
         }
 
         public void UpdateLine(int detailId, int quantity, string remarks)
         {
+            RequireEditableLine(detailId);
             Execute("usp_requisition_details_update", P("@requisition_detail_id", SqlDbType.Int, detailId),
                 P("@requested_qty", SqlDbType.Int, quantity), P("@remarks", SqlDbType.VarChar, remarks, 255));
         }
 
         public void DeleteLine(int detailId)
         {
+            RequireEditableLine(detailId);
             Execute("usp_requisition_details_delete", P("@requisition_detail_id", SqlDbType.Int, detailId));
         }
 
         public void Review(int requisitionId, int approvalStatusId, string remarks, IDictionary<int, int> approvedQuantities)
         {
+            UserSession.Require(UserSession.HasRole("Admin", "Department Head", "Staff In Charge"));
+            var header = GetRequisition(requisitionId);
+            UserSession.Require(header.Rows.Count == 1 && Convert.ToInt32(header.Rows[0]["requestor_id"]) != CurrentUserId);
+
             var quantities = new DataTable();
             quantities.Columns.Add("requisition_detail_id", typeof(int));
             quantities.Columns.Add("approved_qty", typeof(int));
@@ -177,12 +227,15 @@ namespace Premier_System
 
         public void AddLine(int requisitionId, int itemId, int quantity)
         {
+            RequireEditable(requisitionId);
             Scalar("usp_requisition_details_insert", P("@requisition_id", SqlDbType.Int, requisitionId),
                 P("@item_id", SqlDbType.Int, itemId), P("@requested_qty", SqlDbType.Int, quantity),
                 P("@remarks", SqlDbType.VarChar, null, 255));
         }
 
-        public void Resubmit(int id) { Execute("usp_requisition_resubmit", P("@requisition_id", SqlDbType.Int, id), P("@user_id", SqlDbType.Int, CurrentUserId)); }
-        public void Cancel(int id) { Execute("usp_requisition_cancel", P("@requisition_id", SqlDbType.Int, id), P("@user_id", SqlDbType.Int, CurrentUserId)); }
+        public void Resubmit(int id) { RequireEditable(id); Execute("usp_requisition_resubmit", P("@requisition_id", SqlDbType.Int, id), P("@user_id", SqlDbType.Int, CurrentUserId)); }
+        public void Cancel(int id) { var header = GetRequisition(id);
+            UserSession.Require(header.Rows.Count == 1 && (UserSession.HasRole("Admin") || Convert.ToInt32(header.Rows[0]["requestor_id"]) == CurrentUserId));
+            Execute("usp_requisition_cancel", P("@requisition_id", SqlDbType.Int, id), P("@user_id", SqlDbType.Int, CurrentUserId)); }
     }
 }
