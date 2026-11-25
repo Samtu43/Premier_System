@@ -42,6 +42,11 @@ namespace Premier_System
             btnClose.Click += (sender, e) => Close();
             btnReceive.Click += ReceiveFollowup;
             btnCancelRemaining.Click += CancelRemaining;
+            btnPrint.Click += (sender, e) =>
+            {
+                if (followupId.HasValue && record != null)
+                    BusinessDocumentPrinting.Preview(this, BusinessDocumentKind.Followup, followupId.Value);
+            };
         }
         public DeliveryFollowupForm(int id) : this() { followupId = id; }
         private void LoadDetails()
@@ -59,6 +64,7 @@ namespace Premier_System
                 btnReceive.Text = "Receive " + record["Type"];
                 btnReceive.Enabled = active && Convert.ToInt32(record["_max_receivable"]) > 0 && (role == "Warehouse" || role == "Admin");
                 btnCancelRemaining.Enabled = txtCancelReason.Enabled = active && UserSession.CanManageStock;
+                btnPrint.Enabled = followupId.HasValue && record != null && UserSession.CanViewDeliveries;
                 lblHint.Text = "A cancellation reason is required. Accepted goods and receipt history are kept.";
                 pnlCancellation.Visible = btnCancelRemaining.Enabled;
                 layoutRoot.RowStyles[5].Height = btnCancelRemaining.Enabled ? 96 * DeviceDpi / 96F : 0;
@@ -70,7 +76,7 @@ namespace Premier_System
                     : "No receipts yet. Receive the goods when the supplier delivers them.";
                 lblHistoryTitle.Text = "Receipt history" + (hasReceipts ? " (" + dgvReceipts.Rows.Count + ")" : "");
             }
-            catch (Exception ex) { btnReceive.Enabled = btnCancelRemaining.Enabled = false; MessageBox.Show(this, ex.Message, "Follow-up unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+            catch (Exception ex) { btnReceive.Enabled = btnCancelRemaining.Enabled = btnPrint.Enabled = false; MessageBox.Show(this, ex.Message, "Follow-up unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
         private string RecordText(string column)
         {

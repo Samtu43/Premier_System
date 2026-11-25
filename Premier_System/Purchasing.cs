@@ -222,6 +222,17 @@ namespace Premier_System
                     }
                 }
             }
+            else if (section == "Supplier Quotations")
+            {
+                int quotationId;
+                if (tag == null || !int.TryParse(tag.ToString(), out quotationId)) return;
+                try
+                {
+                    using (var details = new InventoryRecordDetailsForm(BusinessDocumentKind.Quotation, quotationId))
+                        details.ShowDialog(FindForm());
+                }
+                catch (Exception ex) { MessageBox.Show(this, ex.Message, "Quotation unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+            }
             else if (section == "Purchase Orders")
             {
                 if (tag != null && int.TryParse(tag.ToString(), out int poId))
@@ -308,10 +319,13 @@ namespace Premier_System
             try
             {
                 foreach (System.Data.DataRow quotation in supplierQuotationRepository.GetQuotations().Rows)
-                    dgvRecords.Rows.Add(quotation["quotation_number"], quotation["pr_number"], quotation["supplier_name"],
+                {
+                    int index = dgvRecords.Rows.Add(quotation["quotation_number"], quotation["pr_number"], quotation["supplier_name"],
                         Convert.ToDateTime(quotation["quotation_date"]).ToShortDateString(),
                         Convert.ToDateTime(quotation["valid_until"]).ToShortDateString(),
                         Convert.ToDecimal(quotation["total_amount"]).ToString("C2"), quotation["status"]);
+                    dgvRecords.Rows[index].Tag = Convert.ToInt32(quotation["quotation_id"]);
+                }
             }
             catch (Exception ex)
             {

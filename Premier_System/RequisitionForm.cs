@@ -4,7 +4,6 @@ using System.Drawing.Drawing2D;
 using System.Data;
 using System.Collections.Generic;
 using System.Windows.Forms;
-using System.Drawing.Printing;
 
 namespace Premier_System
 {
@@ -21,8 +20,6 @@ namespace Premier_System
         private string headerRemarks;
         private readonly Dictionary<int, string> lineRemarks = new Dictionary<int, string>();
         private bool reviewMode;
-        private List<string> printLines;
-        private int printLineIndex;
 
         public RequisitionForm()
             : this(0)
@@ -50,6 +47,7 @@ namespace Premier_System
             btnCancelRequisition.Click += (s, e) => { if (requisitionId == 0) Close(); };
             btnClose.Click += (s, e) => Close();
             btnPrint.Click += Print_Click;
+            btnPrint.Visible = requisitionId > 0;
             btnResubmit.Enabled = false;
             btnResubmit.Visible = false;
             btnResubmit.BackColor = PremierTheme.Accent;
@@ -109,7 +107,7 @@ namespace Premier_System
             txtPurpose.Text = Convert.ToString(row["purpose"]);
             headerRemarks = row["remarks"] == DBNull.Value ? null : Convert.ToString(row["remarks"]);
             var status = Convert.ToString(row["status_name"]);
-            btnPrint.Visible = status != "Cancelled";
+            btnPrint.Visible = true;
             var isRequestor = Convert.ToInt32(row["requestor_id"]) == repository.CurrentUserId;
             var editable = userRole == "Admin" || isRequestor;
             var canEditReturnedRequisition = isRequestor && status == "For Revision";
@@ -410,75 +408,12 @@ namespace Premier_System
 
         private void Print_Click(object sender, EventArgs e)
         {
-            try
+            if (requisitionId <= 0)
             {
-                printLines = new List<string>
-                {
-                    "PREMIER SYSTEM - REQUISITION FORM",
-                    "Requisition No.: " + (String.IsNullOrWhiteSpace(txtRequisitionNo.Text) ? "(not submitted)" : txtRequisitionNo.Text),
-                    "Request Date: " + txtRequestDate.Text,
-                    "Requestor: " + txtRequestor.Text,
-                    "Department: " + cboDepartment.Text,
-                    "Purpose: " + txtPurpose.Text,
-                    "",
-                    "ITEMS",
-                    "Item                                      Requested     Approved"
-                };
-
-                foreach (DataGridViewRow row in dgvItems.Rows)
-                {
-                    if (row.IsNewRow) continue;
-                    var itemName = Convert.ToString(row.Cells["Item"].Value);
-                    if (itemName.Length > 40) itemName = itemName.Substring(0, 37) + "...";
-                    var requested = Convert.ToString(row.Cells["Quantity"].Value);
-                    var approved = dgvItems.Columns.Contains("Approved") ? Convert.ToString(row.Cells["Approved"].Value) : "-";
-                    printLines.Add(String.Format("{0,-42}{1,9}{2,14}", itemName, requested, approved));
-                }
-
-                printLines.Add("");
-                printLines.Add("Approval history");
-                foreach (DataRow approval in repository.GetApprovals(requisitionId).Rows)
-                {
-                    printLines.Add(String.Format("{0}: {1} ({2})", Convert.ToString(approval["approver_name"]),
-                        Convert.ToString(approval["decision"]), Convert.ToString(approval["approval_date"])));
-                    if (String.Equals(Convert.ToString(approval["decision"]), "Revision Requested", StringComparison.OrdinalIgnoreCase) &&
-                        approval.Table.Columns.Contains("remarks") && approval["remarks"] != DBNull.Value)
-                        printLines.Add("Remarks: " + Convert.ToString(approval["remarks"]));
-                }
-
-                printLineIndex = 0;
-                using (var document = new PrintDocument())
-                using (var preview = new PrintPreviewDialog { Document = document, Width = 900, Height = 700 })
-                {
-                    document.DocumentName = "Requisition " + txtRequisitionNo.Text;
-                    document.PrintPage += PrintPage;
-                    preview.ShowDialog(this);
-                }
+                MessageBox.Show(this, "Submit the requisition before printing.", "Saved requisition required", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "Could not prepare the requisition for printing.\n\n" + ex.Message,
-                    "Print failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void PrintPage(object sender, PrintPageEventArgs e)
-        {
-            using (var font = new Font("Consolas", 10F))
-            using (var headingFont = new Font("Consolas", 12F, FontStyle.Bold))
-            using (var brush = new SolidBrush(Color.Black))
-            {
-                float y = e.MarginBounds.Top;
-                var lineHeight = font.GetHeight(e.Graphics) + 4;
-                while (printLineIndex < printLines.Count && y + lineHeight <= e.MarginBounds.Bottom)
-                {
-                    var line = printLines[printLineIndex++];
-                    var currentFont = printLineIndex == 1 ? headingFont : font;
-                    e.Graphics.DrawString(line, currentFont, brush, e.MarginBounds.Left, y);
-                    y += lineHeight;
-                }
-                e.HasMorePages = printLineIndex < printLines.Count;
-            }
+            BusinessDocumentPrinting.PreviewRequisition(this, requisitionId);
         }
 
         private void BuildResponsiveLayout()

@@ -48,6 +48,7 @@ namespace Premier_System
         private Button btnRemoveItem;
         private Button btnCancel;
         private Button btnSave;
+        private Button btnPrint;
 
         private void InitializeComponent()
         {
@@ -97,6 +98,13 @@ namespace Premier_System
             this.txtTotalAmount = new System.Windows.Forms.TextBox();
             this.footerLayout = new System.Windows.Forms.TableLayoutPanel();
             this.footerSpacer = new System.Windows.Forms.Panel();
+            this.btnPrint = new Premier_System.PremierButton();
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Text = "Print PR";
+            this.btnPrint.SetBounds(0, 0, 160, 38);
+            this.btnPrint.Visible = false;
+            this.btnPrint.Click += new System.EventHandler(this.PrintRequest);
+            this.footerSpacer.Controls.Add(this.btnPrint);
             this.footerButtons = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSave = new Premier_System.PremierButton();
             this.btnCancel = new Premier_System.PremierButton();

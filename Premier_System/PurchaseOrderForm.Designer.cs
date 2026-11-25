@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class PurchaseOrderForm
     {
@@ -37,6 +37,7 @@ namespace Premier_System
         private System.Windows.Forms.TextBox txtUnitPrice;
         private System.Windows.Forms.TextBox txtSubtotal;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnPrint;
 
         protected override void Dispose(bool disposing)
         {
@@ -80,6 +81,13 @@ namespace Premier_System
             this.txtUnitPrice = new System.Windows.Forms.TextBox();
             this.txtSubtotal = new System.Windows.Forms.TextBox();
             this.btnClose = new Premier_System.PremierButton();
+            this.btnPrint = new Premier_System.PremierButton();
+            this.btnPrint.Name = "btnPrint";
+            this.btnPrint.Text = "Print PO";
+            this.btnPrint.SetBounds(28, 690, 150, 38);
+            this.btnPrint.Visible = false;
+            this.btnPrint.Click += new System.EventHandler(this.PrintOrder);
+            this.Controls.Add(this.btnPrint);
             this.pnlHeader.SuspendLayout();
             this.pnlSummary.SuspendLayout();
             this.pnlDetails.SuspendLayout();

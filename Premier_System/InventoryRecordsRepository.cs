@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -135,8 +135,12 @@ namespace Premier_System
                     break;
                 default:
                     result.Title = type == InventoryRecordType.StockAdjustments ? "Stock Adjustment" : "Stock Movement";
-                    result.Lines = result.Header.Copy();
-                    if (type == InventoryRecordType.AllMovements && Convert.ToString(result.Header.Rows[0]["Activity"]) != "Adjusted")
+                    result.Lines = new DataTable();
+                    foreach (var column in new[] { "Item", "Activity", "Previous Balance", "Change", "Balance", "Unit" })
+                        result.Lines.Columns.Add(column, result.Header.Columns[column].DataType);
+                    var movement = result.Header.Rows[0];
+                    result.Lines.Rows.Add(movement["Item"], movement["Activity"], movement["Previous Balance"], movement["Change"], movement["Balance"], movement["Unit"]);
+                    if (type == InventoryRecordType.AllMovements && Convert.ToString(movement["Activity"]) != "Adjusted")
                         result.References = result.Header.DefaultView.ToTable(false, "Reference", "Source Reference", "PR Number", "PO Number");
                     break;
             }

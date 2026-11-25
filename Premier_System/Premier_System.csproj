@@ -105,6 +105,7 @@
     <Compile Include="PurchasingDemoData.cs" />
     <Compile Include="RequisitionRepository.cs" />
     <Compile Include="AuthenticationService.cs" />
+    <Compile Include="BusinessDocumentPrinting.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
