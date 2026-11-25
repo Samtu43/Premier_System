@@ -27,7 +27,7 @@ namespace Premier_System
             foreach (var button in new[]
             {
                 btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
-                btnPreviousPage, btnNextPage, btnReceiveItems,
+                btnPreviousPage, btnNextPage,
                 btnInventoryRecords
             })
             {
@@ -38,15 +38,7 @@ namespace Premier_System
             btnPreviousPage.Click += (sender, e) => { if (itemPage > 0) { itemPage--; ApplyItemFilters(); } };
             btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
             flpInventoryRequests.SizeChanged += Requests_SizeChanged;
-            btnReceiveItems.Click += (sender, e) =>
-            {
-                using (var form = new ReceivingForm())
-                    if (form.ShowDialog(this) == DialogResult.OK)
-                    {
-                        LoadItems(); LoadStockAlerts(); LoadInventoryRequests(); LoadRecentActivity();
-                    }
-            };
-            btnInventoryRecords.Click += btnRecentActivityViewAll_Click;
+            btnInventoryRecords.Click += btnInventoryRecords_Click;
 
             this.Load += InventoryControl_Load;
             InventoryControl_Resize(this, EventArgs.Empty);
@@ -474,8 +466,7 @@ namespace Premier_System
                 lblItemCount.SetBounds(px(20), height - px(38), Math.Max(px(180), left - px(260)), px(24));
                 btnPreviousPage.SetBounds(left - px(196), height - px(44), px(90), px(36));
                 btnNextPage.SetBounds(left - px(98), height - px(44), px(78), px(36));
-                btnReceiveItems.SetBounds(px(16), px(16), px(124), px(38));
-                btnInventoryRecords.SetBounds(px(150), px(16), px(174), px(38));
+                btnInventoryRecords.SetBounds(px(16), px(16), pnlInventoryActions.Width - px(32), px(38));
                 lblNeedsAttentionTitle.SetBounds(px(20), px(16), pnlNeedsAttention.Width - px(128), px(28));
                 btnInventoryRequestsViewAll.SetBounds(pnlNeedsAttention.Width - px(96), px(13), px(76), px(34));
                 flpInventoryRequests.SetBounds(px(16), px(58), pnlNeedsAttention.Width - px(32), pnlNeedsAttention.Height - px(74));
@@ -622,6 +613,11 @@ namespace Premier_System
             {
                 form.ShowDialog(this);
             }
+        }
+
+        private void btnInventoryRecords_Click(object sender, EventArgs e)
+        {
+            using (var form = new InventoryRecordsForm()) form.ShowDialog(this);
         }
 
         private void btnRecentActivityViewAll_Click(object sender, EventArgs e)

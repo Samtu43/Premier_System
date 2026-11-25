@@ -235,22 +235,23 @@ namespace Premier_System
             {
                 case "pending": background = Color.FromArgb(255, 245, 235); foreground = Color.FromArgb(151, 73, 29); break;
                 case "approved": case "fulfilled": case "in stock": case "active":
+                case "complete": case "completed": case "delivered": case "good": case "within budget":
                     background = Color.FromArgb(237, 248, 239); foreground = Success; break;
                 case "reserved": case "open": case "received":
                     background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
                 case "for procurement": background = Color.FromArgb(246, 240, 252); foreground = Color.FromArgb(98, 54, 138); break;
                 case "partially fulfilled": background = Color.FromArgb(237, 249, 247); foreground = Color.FromArgb(34, 101, 96); break;
-                case "for revision": case "returned": case "low stock":
+                case "for revision": case "returned": case "low stock": case "over budget":
                     background = Color.FromArgb(255, 247, 233); foreground = Warning; break;
-                case "cancelled": case "out of stock": case "damaged":
+                case "cancelled": case "out of stock": case "damaged": case "with damage":
                     background = Color.FromArgb(253, 241, 241); foreground = Danger; break;
                 case "inactive": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
-                case "issuance": case "released":
+                case "issuance": case "released": case "issued":
                     background = Color.FromArgb(255, 241, 237); foreground = Color.FromArgb(155, 72, 53); break;
                 case "adjustment": case "adjusted":
                     background = Color.FromArgb(238, 241, 244); foreground = Color.FromArgb(72, 88, 104); break;
                 case "receipt": background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
-                case "partially received": case "partially delivered":
+                case "partially received": case "partially delivered": case "partial":
                     background = Color.FromArgb(242, 245, 233); foreground = Color.FromArgb(88, 99, 41); break;
                 case "replacement pending": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
                 default: background = Surface; foreground = Ink; return false;
@@ -285,7 +286,7 @@ namespace Premier_System
                     e.Graphics.FillRectangle(brush, Rectangle.Intersect(e.CellBounds, e.ClipBounds));
             }
             string key = (column.Name + column.DataPropertyName + column.HeaderText).ToLowerInvariant();
-            bool statusColumn = key.Contains("status") || key.Contains("movement") || key.Contains("activity") || key.Contains("decision");
+            bool statusColumn = key.Contains("status") || key.Contains("movement") || key.Contains("activity") || key.Contains("decision") || key.Contains("condition");
             Color background, foreground;
             string value = Convert.ToString(e.FormattedValue);
             if (!statusColumn || !StatusColors(value, out background, out foreground))

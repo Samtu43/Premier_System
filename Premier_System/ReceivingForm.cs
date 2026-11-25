@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Data;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace Premier_System
 {
     public partial class ReceivingForm : Form
     {
+        private bool syncingDeliveryEditor;
         private readonly DeliveryRepository repository = new DeliveryRepository();
         public ReceivingForm() { InitializeComponent();
             PremierTheme.Apply(this); if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) LoadOrders(); }
@@ -49,51 +51,62 @@ namespace Premier_System
 
         }
         private void btnSave_Click(object sender,EventArgs e){
-            if (QuantityEditorHasPendingChanges())
-            {
-                MessageBox.Show(this, "Click Set Quantity or Set Quantities to apply the entered values before continuing.");
-                return;
-            }
-try{gridLines.EndEdit();var source=gridLines.DataSource as DataTable;if(source==null||source.Rows.Count==0)throw new InvalidOperationException("Select a purchase order with lines.");var data=new DataTable();data.Columns.Add("po_detail_id",typeof(int));data.Columns.Add("quantity_received",typeof(int));data.Columns.Add("quantity_damaged",typeof(int));data.Columns.Add("condition_status",typeof(string));data.Columns.Add("remarks",typeof(string));foreach(DataRow r in source.Rows){int received=Convert.ToInt32(r["quantity_received"]),damaged=Convert.ToInt32(r["quantity_damaged"]);if(received>0)data.Rows.Add(r["po_detail_id"],received,damaged,r["condition_status"],r["remarks"]);}if(data.Rows.Count==0)throw new InvalidOperationException("Enter a received quantity for at least one line.");var result=repository.Receive(Convert.ToInt32(cmbOrder.SelectedValue),txtDrNumber.Text.Trim(),UserSession.Current.UserId,txtRemarks.Text.Trim(),data);MessageBox.Show(this,"Delivery received. ID: "+result.Rows[0]["delivery_id"]+"; receiving memo: "+result.Rows[0]["rm_number"],"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Information);DialogResult=DialogResult.OK;Close();}catch(Exception ex){MessageBox.Show(this,ex.Message,"Could not receive delivery",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
+            if (!ValidateChildren()) return;
+            if (!UpdateDeliveryRow())
+            { MessageBox.Show(this, "Select an item and enter non-negative whole numbers. Damaged quantity cannot exceed received quantity."); return; }
+try{gridLines.EndEdit();var source=gridLines.DataSource as DataTable;if(source==null||source.Rows.Count==0)throw new InvalidOperationException("Select a purchase order with lines.");var data=new DataTable();data.Columns.Add("po_detail_id",typeof(int));data.Columns.Add("quantity_received",typeof(int));data.Columns.Add("quantity_damaged",typeof(int));data.Columns.Add("condition_status",typeof(string));data.Columns.Add("remarks",typeof(string));foreach(DataRow r in source.Rows){int received=Convert.ToInt32(r["quantity_received"]),damaged=Convert.ToInt32(r["quantity_damaged"]);if(received<0||damaged<0||damaged>received)throw new InvalidOperationException("Damaged quantity must be between zero and the received quantity for every item.");if(received>0)data.Rows.Add(r["po_detail_id"],received,damaged,r["condition_status"],r["remarks"]);}if(data.Rows.Count==0)throw new InvalidOperationException("Enter a received quantity for at least one line.");var result=repository.Receive(Convert.ToInt32(cmbOrder.SelectedValue),txtDrNumber.Text.Trim(),UserSession.Current.UserId,txtRemarks.Text.Trim(),data);MessageBox.Show(this,"Delivery received. ID: "+result.Rows[0]["delivery_id"]+"; receiving memo: "+result.Rows[0]["rm_number"],"Receiving",MessageBoxButtons.OK,MessageBoxIcon.Information);DialogResult=DialogResult.OK;Close();}catch(Exception ex){MessageBox.Show(this,ex.Message,"Could not receive delivery",MessageBoxButtons.OK,MessageBoxIcon.Error);}}
 
         private void QuantitySelectionChanged(object sender, EventArgs e)
         {
-            if (numItemQuantity == null) return;
-            var row = gridLines.CurrentRow;
-            bool usable = row != null && !row.IsNewRow;
-            btnSetQuantity.Enabled = usable;
-            numItemQuantity.Enabled = usable;
-            if (!usable) { lblQuantityItem.Text = "Select an item to set its quantity."; return; }
-            lblQuantityItem.Text = "Selected item: " + Convert.ToString(row.Cells["item_name"].Value);
-            numItemQuantity.Maximum = int.MaxValue;
-            numItemQuantity.Value = Math.Max(0, Math.Min(numItemQuantity.Maximum, Convert.ToDecimal(row.Cells["quantity_received"].Value ?? 0)));
-            numDamagedQuantity.Value = Math.Max(0, Convert.ToDecimal(row.Cells["quantity_damaged"].Value ?? 0));
-            cboLineCondition.SelectedItem = Convert.ToString(row.Cells["condition_status"].Value);
-            txtLineRemarks.Text = Convert.ToString(row.Cells["remarks"].Value);
+            if (numItemQuantity == null || syncingDeliveryEditor) return;
+            syncingDeliveryEditor = true;
+            try
+            {
+                var row = gridLines.CurrentRow;
+                bool usable = row != null && !row.IsNewRow;
+                numItemQuantity.Enabled = numDamagedQuantity.Enabled = cboLineCondition.Enabled = txtLineRemarks.Enabled = usable;
+                if (!usable) { lblQuantityItem.Text = "Select an item to enter its quantities."; return; }
+                lblQuantityItem.Text = "Selected item: " + Convert.ToString(row.Cells["item_name"].Value);
+                numItemQuantity.Maximum = int.MaxValue;
+                numItemQuantity.Value = Convert.ToDecimal(row.Cells["quantity_received"].Value ?? 0);
+                numDamagedQuantity.Value = Convert.ToDecimal(row.Cells["quantity_damaged"].Value ?? 0);
+                cboLineCondition.SelectedItem = Convert.ToString(row.Cells["condition_status"].Value);
+                txtLineRemarks.Text = Convert.ToString(row.Cells["remarks"].Value);
+            }
+            finally { syncingDeliveryEditor = false; }
         }
 
-        private void SetItemQuantity_Click(object sender, EventArgs e)
+        private void DeliveryEditorChanged(object sender, EventArgs e)
         {
-            var row = gridLines.CurrentRow;
-            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return;
-            if (!ValidateChildren()) return;
-            if (numDamagedQuantity.Value > numItemQuantity.Value) { MessageBox.Show(this, "Damaged quantity cannot exceed received quantity."); return; }
-            row.Cells["quantity_damaged"].Value = (int)numDamagedQuantity.Value;
-            row.Cells["condition_status"].Value = Convert.ToString(cboLineCondition.SelectedItem ?? "Good");
-            row.Cells["remarks"].Value = txtLineRemarks.Text.Trim();
-            row.Cells["quantity_received"].Value = (int)numItemQuantity.Value;
-            gridLines.EndEdit();
-            if (gridLines.DataSource != null) BindingContext[gridLines.DataSource].EndCurrentEdit();
+            if (!syncingDeliveryEditor) UpdateDeliveryRow();
         }
 
-        private bool QuantityEditorHasPendingChanges()
+        private bool UpdateDeliveryRow()
         {
             var row = gridLines.CurrentRow;
-            if (row == null || row.IsNewRow || !btnSetQuantity.Enabled) return false;
-            return numItemQuantity.Value != Convert.ToDecimal(row.Cells["quantity_received"].Value ?? 0) ||
-                numDamagedQuantity.Value != Convert.ToDecimal(row.Cells["quantity_damaged"].Value ?? 0) ||
-                txtLineRemarks.Text.Trim() != Convert.ToString(row.Cells["remarks"].Value) ||
-                Convert.ToString(cboLineCondition.SelectedItem) != Convert.ToString(row.Cells["condition_status"].Value);
+            if (syncingDeliveryEditor || row == null || row.IsNewRow) return false;
+            int received, damaged;
+            if (!int.TryParse(numItemQuantity.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out received) ||
+                !int.TryParse(numDamagedQuantity.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out damaged) ||
+                received < 0 || damaged < 0)
+            {
+                row.ErrorText = "Enter non-negative whole-number quantities.";
+                return false;
+            }
+            syncingDeliveryEditor = true;
+            try
+            {
+                row.Cells["quantity_received"].Value = received;
+                row.Cells["quantity_damaged"].Value = damaged;
+                row.Cells["condition_status"].Value = Convert.ToString(cboLineCondition.SelectedItem ?? "Good");
+                row.Cells["remarks"].Value = txtLineRemarks.Text.Trim();
+                row.ErrorText = damaged > received ? "Damaged quantity cannot exceed received quantity." : "";
+                row.Cells["quantity_damaged"].ErrorText = row.ErrorText;
+                gridLines.EndEdit();
+                if (gridLines.DataSource != null) BindingContext[gridLines.DataSource].EndCurrentEdit();
+                return damaged <= received;
+            }
+            finally { syncingDeliveryEditor = false; }
         }
     }
 }

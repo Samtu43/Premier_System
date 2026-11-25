@@ -1,0 +1,146 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace Premier_System
+{
+    internal enum InventoryRecordType { AllMovements, ReceivedItems, ReleasedItems, StockAdjustments, ReplenishmentRequests }
+    internal sealed class InventoryRecordDetails
+    {
+        internal string Title;
+        internal DataTable Header;
+        internal DataTable Lines;
+        internal DataTable References;
+    }
+    internal sealed class InventoryRecordsRepository
+    {
+        private DataTable Query(string sql, int? id = null)
+        {
+            using (var connection = new SqlConnection(Properties.Settings.Default.PremierDBConnectionString))
+            using (var command = new SqlCommand(sql, connection))
+            using (var adapter = new SqlDataAdapter(command))
+            {
+                command.CommandTimeout = 20;
+                command.Parameters.Add("@id", SqlDbType.Int).Value = id.HasValue ? (object)id.Value : DBNull.Value;
+                var table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
+        }
+        internal DataTable Load(InventoryRecordType type) { return Query(ListSql(type)); }
+        private static string ListSql(InventoryRecordType type)
+        {
+            switch (type)
+            {
+                case InventoryRecordType.AllMovements:
+                case InventoryRecordType.StockAdjustments:
+                    return @"SELECT m.movement_id AS [_id], m.movement_date AS [Date],
+                        CASE m.movement_type WHEN 'RECEIPT' THEN 'Received' WHEN 'ISSUANCE' THEN 'Released' ELSE 'Adjusted' END AS [Activity],
+                        i.item_name AS [Item], i.item_code AS [Code], m.quantity_before AS [Previous Balance],
+                        m.quantity_change AS [Change], m.quantity_after AS [Balance], i.unit_of_measure AS [Unit],
+                        COALESCE(h.issuance_number, d.rm_number, 'Movement #' + CONVERT(VARCHAR(20),m.movement_id)) AS [Reference],
+                        COALESCE(r.requisition_no, pr.replenishment_no, rf.requisition_no) AS [Source Reference],
+                        pr.pr_number AS [PR Number], po.po_number AS [PO Number], u.full_name AS [Performed By]
+                        FROM dbo.inventory_movement m
+                        JOIN dbo.items i ON i.item_id=m.item_id
+                        JOIN dbo.users u ON u.user_id=m.performed_by
+                        LEFT JOIN dbo.delivery_details dd ON dd.delivery_detail_id=m.delivery_detail_id
+                        LEFT JOIN dbo.deliveries d ON d.delivery_id=dd.delivery_id
+                        LEFT JOIN dbo.purchase_orders po ON po.purchase_order_id=d.purchase_order_id
+                        LEFT JOIN dbo.purchase_requests pr ON pr.purchase_request_id=po.purchase_request_id
+                        LEFT JOIN dbo.requisitions rf ON rf.requisition_id=pr.requisition_id
+                        LEFT JOIN dbo.inventory_issuance_details hd ON hd.issuance_detail_id=m.issuance_detail_id
+                        LEFT JOIN dbo.inventory_issuances h ON h.issuance_id=hd.issuance_id
+                        LEFT JOIN dbo.requisitions r ON r.requisition_id=h.requisition_id
+                        WHERE (@id IS NULL OR m.movement_id=@id) " +
+                        (type == InventoryRecordType.StockAdjustments ? " AND m.movement_type='ADJUSTMENT' " : "") +
+                        " ORDER BY m.movement_date DESC,m.movement_id DESC";
+                case InventoryRecordType.ReceivedItems:
+                    return @"SELECT d.delivery_id AS [_id], d.delivery_date AS [Date], d.rm_number AS [Receiving Memo],
+                        d.dr_number AS [Supplier DR], po.po_number AS [PO Number], s.supplier_name AS [Supplier],
+                        COALESCE(pr.replenishment_no,r.requisition_no) AS [Source Reference], pr.pr_number AS [PR Number],
+                        totals.line_count AS [Item Lines], totals.damaged_lines AS [Damaged Lines],
+                        d.delivery_status AS [Status], u.full_name AS [Received By], d.remarks AS [Remarks]
+                        FROM dbo.deliveries d
+                        JOIN dbo.purchase_orders po ON po.purchase_order_id=d.purchase_order_id
+                        JOIN dbo.suppliers s ON s.supplier_id=po.supplier_id
+                        JOIN dbo.purchase_requests pr ON pr.purchase_request_id=po.purchase_request_id
+                        LEFT JOIN dbo.requisitions r ON r.requisition_id=pr.requisition_id
+                        JOIN dbo.users u ON u.user_id=d.received_by
+                        OUTER APPLY (SELECT COUNT(*) AS line_count,SUM(CASE WHEN dd.quantity_damaged>0 THEN 1 ELSE 0 END) AS damaged_lines FROM dbo.delivery_details dd WHERE dd.delivery_id=d.delivery_id) totals
+                        WHERE (@id IS NULL OR d.delivery_id=@id) ORDER BY d.delivery_date DESC,d.delivery_id DESC";
+                case InventoryRecordType.ReleasedItems:
+                    return @"SELECT h.issuance_id AS [_id], h.issuance_date AS [Date], h.issuance_number AS [Issuance Number],
+                        r.requisition_no AS [RF Number], requestor.full_name AS [Requestor], dep.department_name AS [Department],
+                        u.full_name AS [Issued By], totals.line_count AS [Item Lines], h.status AS [Status], h.remarks AS [Remarks]
+                        FROM dbo.inventory_issuances h JOIN dbo.requisitions r ON r.requisition_id=h.requisition_id
+                        JOIN dbo.users requestor ON requestor.user_id=r.requestor_id
+                        JOIN dbo.departments dep ON dep.department_id=r.department_id
+                        JOIN dbo.users u ON u.user_id=h.issued_by
+                        OUTER APPLY (SELECT COUNT(*) AS line_count FROM dbo.inventory_issuance_details hd WHERE hd.issuance_id=h.issuance_id) totals
+                        WHERE (@id IS NULL OR h.issuance_id=@id) ORDER BY h.issuance_date DESC,h.issuance_id DESC";
+                case InventoryRecordType.ReplenishmentRequests:
+                    return @"SELECT pr.purchase_request_id AS [_id], pr.request_date AS [Date], pr.replenishment_no AS [RQ Number],
+                        pr.pr_number AS [PR Number], u.full_name AS [Requested By], pr.approval_status AS [Status],
+                        pr.budget_status AS [Budget Status], pr.total_amount AS [Total Amount],
+                        latest.po_number AS [Latest PO], latest.status AS [Latest PO Status],
+                        pr.source_remarks AS [Request Remarks], pr.review_remarks AS [Review Remarks]
+                        FROM dbo.purchase_requests pr JOIN dbo.users u ON u.user_id=pr.requested_by
+                        OUTER APPLY (SELECT TOP(1) po.po_number,po.status FROM dbo.purchase_orders po
+                          WHERE po.purchase_request_id=pr.purchase_request_id
+                          ORDER BY CASE WHEN po.status='Cancelled' THEN 1 ELSE 0 END,po.purchase_order_id DESC) latest
+                        WHERE pr.source_type='Replenishment' AND (@id IS NULL OR pr.purchase_request_id=@id)
+                        ORDER BY pr.request_date DESC,pr.purchase_request_id DESC";
+                default: throw new ArgumentOutOfRangeException("type");
+            }
+        }
+        internal InventoryRecordDetails Details(InventoryRecordType type, int id)
+        {
+            var result = new InventoryRecordDetails { Header = Query(ListSql(type), id), References = new DataTable() };
+            if (result.Header.Rows.Count == 0) throw new InvalidOperationException("This record no longer exists. Refresh the list.");
+            switch (type)
+            {
+                case InventoryRecordType.ReceivedItems:
+                    result.Title = "Received Items";
+                    result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],i.unit_of_measure AS [Unit],
+                        pd.quantity_ordered AS [Ordered],dd.quantity_received AS [Received],dd.quantity_damaged AS [Damaged],
+                        dd.quantity_accepted AS [Accepted],dd.quantity_short AS [Short],dd.condition_status AS [Condition],dd.remarks AS [Remarks]
+                        FROM dbo.delivery_details dd JOIN dbo.purchase_order_details pd ON pd.po_detail_id=dd.po_detail_id
+                        JOIN dbo.items i ON i.item_id=pd.item_id WHERE dd.delivery_id=@id ORDER BY dd.delivery_detail_id",id);
+                    break;
+                case InventoryRecordType.ReleasedItems:
+                    result.Title = "Issuance Slip";
+                    result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],hd.quantity_issued AS [Quantity Issued],i.unit_of_measure AS [Unit]
+                        FROM dbo.inventory_issuance_details hd JOIN dbo.items i ON i.item_id=hd.item_id
+                        WHERE hd.issuance_id=@id ORDER BY hd.issuance_detail_id",id);
+                    result.References = Query(@"SELECT pr.pr_number AS [PR Number],po.po_number AS [PO Number],po.status AS [PO Status],
+                        d.rm_number AS [Receiving Memo],d.dr_number AS [Supplier DR],d.delivery_date AS [Received On]
+                        FROM dbo.inventory_issuances h JOIN dbo.purchase_requests pr ON pr.requisition_id=h.requisition_id
+                        LEFT JOIN dbo.purchase_orders po ON po.purchase_request_id=pr.purchase_request_id
+                        LEFT JOIN dbo.deliveries d ON d.purchase_order_id=po.purchase_order_id WHERE h.issuance_id=@id
+                        ORDER BY pr.purchase_request_id,po.purchase_order_id,d.delivery_id",id);
+                    break;
+                case InventoryRecordType.ReplenishmentRequests:
+                    result.Title = "Replenishment Request";
+                    result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
+                        i.unit_of_measure AS [Unit],pd.estimated_unit_price AS [Estimated Unit Price],
+                        pd.quantity*pd.estimated_unit_price AS [Subtotal]
+                        FROM dbo.purchase_request_details pd JOIN dbo.items i ON i.item_id=pd.item_id
+                        WHERE pd.purchase_request_id=@id ORDER BY pd.pr_detail_id",id);
+                    result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],
+                        d.rm_number AS [Receiving Memo],d.dr_number AS [Supplier DR],d.delivery_date AS [Received On],d.delivery_status AS [Delivery Status]
+                        FROM dbo.purchase_orders po JOIN dbo.suppliers s ON s.supplier_id=po.supplier_id
+                        LEFT JOIN dbo.deliveries d ON d.purchase_order_id=po.purchase_order_id
+                        WHERE po.purchase_request_id=@id ORDER BY po.purchase_order_id,d.delivery_id",id);
+                    break;
+                default:
+                    result.Title = type == InventoryRecordType.StockAdjustments ? "Stock Adjustment" : "Stock Movement";
+                    result.Lines = result.Header.Copy();
+                    if (type == InventoryRecordType.AllMovements && Convert.ToString(result.Header.Rows[0]["Activity"]) != "Adjusted")
+                        result.References = result.Header.DefaultView.ToTable(false, "Reference", "Source Reference", "PR Number", "PO Number");
+                    break;
+            }
+            return result;
+        }
+    }
+}
