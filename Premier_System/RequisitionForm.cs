@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Data;
@@ -125,7 +125,7 @@ namespace Premier_System
                 btnResubmit.Visible = true;
                 btnResubmit.Text = "Return for Revision";
             }
-            btnCancelRequisition.Visible = editable && new[] { "Pending", "For Revision", "Approved", "Reserved", "For Procurement" }.Contains(status)
+            btnCancelRequisition.Visible = editable && Array.IndexOf(new[] { "Pending", "For Revision", "Approved", "Reserved", "For Procurement" }, status) >= 0
                 && repository.GetIssuances(requisitionId).Rows.Count == 0;
             cboDepartment.Enabled = false;
             txtPurpose.ReadOnly = reviewMode || !canEditReturnedRequisition;
