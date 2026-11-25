@@ -54,6 +54,8 @@
   <ItemGroup>
     <Compile Include="PremierTheme.cs" />
     <Compile Include="InventoryRecordsRepository.cs" />
+    <Compile Include="InventoryRecordsForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="InventoryRecordsForm.Designer.cs"><DependentUpon>InventoryRecordsForm.cs</DependentUpon></Compile>
     <Compile Include="InventoryRecordDetailsForm.cs"><SubType>Form</SubType></Compile>
     <Compile Include="InventoryRecordDetailsForm.Designer.cs"><DependentUpon>InventoryRecordDetailsForm.cs</DependentUpon></Compile>
     <Compile Include="AdjustStockForm.cs"><SubType>Form</SubType></Compile>

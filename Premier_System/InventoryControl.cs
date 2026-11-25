@@ -38,7 +38,7 @@ namespace Premier_System
             btnPreviousPage.Click += (sender, e) => { if (itemPage > 0) { itemPage--; ApplyItemFilters(); } };
             btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
             flpInventoryRequests.SizeChanged += Requests_SizeChanged;
-            btnInventoryRecords.Click += btnRecentActivityViewAll_Click;
+            btnInventoryRecords.Click += btnInventoryRecords_Click;
 
             this.Load += InventoryControl_Load;
             InventoryControl_Resize(this, EventArgs.Empty);
@@ -613,6 +613,11 @@ namespace Premier_System
             {
                 form.ShowDialog(this);
             }
+        }
+
+        private void btnInventoryRecords_Click(object sender, EventArgs e)
+        {
+            using (var form = new InventoryRecordsForm()) form.ShowDialog(this);
         }
 
         private void btnRecentActivityViewAll_Click(object sender, EventArgs e)

@@ -66,7 +66,20 @@
             this.CancelButton = this.btnClose;
             ((System.ComponentModel.ISupportInitialize)this.dgvLines).EndInit();
             ((System.ComponentModel.ISupportInitialize)this.dgvReferences).EndInit();
-            this.ResumeLayout(false);
+            this.lblTitle.Name = "lblTitle";
+this.lblHint.Name = "lblHint";
+this.txtHeader.Name = "txtHeader";
+this.tabsDetails.Name = "tabsDetails";
+this.tabLines.Name = "tabLines";
+this.tabReferences.Name = "tabReferences";
+this.dgvLines.Name = "dgvLines";
+this.dgvReferences.Name = "dgvReferences";
+this.btnPrint.Name = "btnPrint";
+this.btnClose.Name = "btnClose";
+this.lblTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+this.lblTitle.AutoEllipsis = true;
+this.Name = "InventoryRecordDetailsForm";
+this.ResumeLayout(false);
             this.PerformLayout();
         }
     }
