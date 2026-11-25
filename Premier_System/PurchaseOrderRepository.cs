@@ -117,6 +117,7 @@ namespace Premier_System
 
         public DataTable CreatePurchaseOrder(int purchaseRequestId, PurchaseOrderSource source, DateTime? expectedDeliveryDate)
         {
+            UserSession.Require(UserSession.CanPurchase);
             if (source == null) throw new InvalidOperationException("Choose a supplier or a valid supplier quotation.");
             using (var connection = Open())
             using (var command = new SqlCommand("usp_purchase_order_create", connection) { CommandType = CommandType.StoredProcedure })
@@ -174,6 +175,7 @@ namespace Premier_System
 
         public void UpdateExpectedDeliveryDate(int purchaseOrderId, DateTime? date)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var command = new SqlCommand("UPDATE purchase_orders SET expected_delivery_date = @date WHERE purchase_order_id = @id AND status = 'Open'", connection))
             {
@@ -185,6 +187,7 @@ namespace Premier_System
 
         public void CancelPurchaseOrder(int purchaseOrderId)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var command = new SqlCommand("usp_purchase_order_cancel", connection) { CommandType = CommandType.StoredProcedure })
             {
@@ -196,6 +199,7 @@ namespace Premier_System
 
         public void DeletePurchaseOrder(int purchaseOrderId)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var transaction = connection.BeginTransaction())
             {

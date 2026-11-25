@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -105,6 +105,7 @@ namespace Premier_System
         public void CreateForSuppliers(int purchaseRequestId, IEnumerable<int> supplierIds, string quotationNumber,
             DateTime quotationDate, DateTime validUntil, IEnumerable<QuotationLineInput> lines)
         {
+            UserSession.Require(UserSession.CanPurchase);
             var suppliers = (supplierIds ?? Enumerable.Empty<int>()).Distinct().ToList();
             var quoteLines = (lines ?? Enumerable.Empty<QuotationLineInput>()).ToList();
             if (suppliers.Count == 0) throw new InvalidOperationException("Select at least one active supplier.");

@@ -243,9 +243,9 @@ namespace Premier_System
                 case "partially fulfilled": background = Color.FromArgb(237, 249, 247); foreground = Color.FromArgb(34, 101, 96); break;
                 case "for revision": case "returned": case "low stock": case "over budget":
                     background = Color.FromArgb(255, 247, 233); foreground = Warning; break;
-                case "cancelled": case "out of stock": case "damaged": case "with damage":
+                case "cancelled": case "out of stock": case "damaged": case "with damage": case "all damaged":
                     background = Color.FromArgb(253, 241, 241); foreground = Danger; break;
-                case "inactive": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
+                case "inactive": case "not received": background = Color.FromArgb(241, 243, 245); foreground = Muted; break;
                 case "issuance": case "released": case "issued":
                     background = Color.FromArgb(255, 241, 237); foreground = Color.FromArgb(155, 72, 53); break;
                 case "adjustment": case "adjusted":
@@ -253,7 +253,7 @@ namespace Premier_System
                 case "receipt": background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
                 case "partially received": case "partially delivered": case "partial":
                     background = Color.FromArgb(242, 245, 233); foreground = Color.FromArgb(88, 99, 41); break;
-                case "replacement pending": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
+                case "replacement pending": case "requested": background = Color.FromArgb(245, 240, 235); foreground = Color.FromArgb(114, 85, 65); break;
                 default: background = Surface; foreground = Ink; return false;
             }
             return true;

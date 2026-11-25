@@ -34,6 +34,7 @@ namespace Premier_System
             mode = "Receiving";
             section.Text = "Receive Delivery";
             add.Text = "+ Receive Delivery";
+            add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryRecords";
             UpdateTabStyle();
             try { grid.DataSource = repo.Deliveries(); RenameColumns(); }
@@ -43,22 +44,28 @@ namespace Premier_System
         private void LoadReplacements()
         {
             mode = "Replacement";
-            section.Text = "Replacement Requests";
-            add.Text = "+ Replacement Request";
+            section.Text = "Delivery Follow-ups";
+            add.Text = "+ Request Replacement";
+            add.Visible = UserSession.CanManageStock;
             grid.Name = "deliveryReplacementRecords";
             UpdateTabStyle();
-            try { grid.DataSource = repo.Replacements(); RenameColumns(); }
+            try { grid.DataSource = repo.Followups(); RenameColumns(); }
             catch (Exception ex) { Error(ex); }
         }
 
         private void RenameColumns()
         {
             foreach (DataGridViewColumn column in grid.Columns)
+            {
                 column.HeaderText = column.Name.Replace("_", " ").ToUpperInvariant();
+                column.Visible = !column.Name.StartsWith("_");
+                if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
+            }
         }
 
         private void Add(object sender, EventArgs e)
         {
+            if (!UserSession.CanManageStock) return;
             try
             {
                 using (var form = mode == "Replacement" ? (Form)new ReplacementForm() : new ReceivingForm())
@@ -73,7 +80,17 @@ namespace Premier_System
 
         private void Details(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || mode != "Receiving") return;
+            if (e.RowIndex < 0) return;
+            if (mode == "Replacement")
+            {
+                try
+                {
+                    using (var form = new DeliveryFollowupForm(Convert.ToInt32(grid.Rows[e.RowIndex].Cells["_id"].Value))) form.ShowDialog(FindForm());
+                    LoadReplacements();
+                }
+                catch (Exception ex) { Error(ex); }
+                return;
+            }
             var value = grid.Rows[e.RowIndex].Cells["delivery_id"].Value;
             if (value == null || value == DBNull.Value) return;
             try

@@ -81,6 +81,7 @@ namespace Premier_System
                 cboDepartment.DisplayMember = "department_name";
                 cboDepartment.ValueMember = "department_id";
                 cboDepartment.SelectedValue = userDepartmentId;
+                cboDepartment.Enabled = UserSession.HasRole("Admin");
                 items = repository.GetItems();
                 cboItem.DataSource = items;
                 cboItem.DisplayMember = "item_name";
@@ -124,7 +125,8 @@ namespace Premier_System
                 btnResubmit.Visible = true;
                 btnResubmit.Text = "Return for Revision";
             }
-            btnCancelRequisition.Visible = editable && status != "Cancelled" && status != "Fulfilled";
+            btnCancelRequisition.Visible = editable && Array.IndexOf(new[] { "Pending", "For Revision", "Approved", "Reserved", "For Procurement" }, status) >= 0
+                && repository.GetIssuances(requisitionId).Rows.Count == 0;
             cboDepartment.Enabled = false;
             txtPurpose.ReadOnly = reviewMode || !canEditReturnedRequisition;
             dgvItems.ReadOnly = !reviewMode && !canEditReturnedRequisition;

@@ -52,6 +52,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DeliveryFollowupForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="DeliveryFollowupForm.Designer.cs"><DependentUpon>DeliveryFollowupForm.cs</DependentUpon></Compile>
     <Compile Include="PremierTheme.cs" />
     <Compile Include="InventoryRecordsRepository.cs" />
     <Compile Include="InventoryRecordsForm.cs"><SubType>Form</SubType></Compile>

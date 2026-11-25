@@ -108,6 +108,7 @@ namespace Premier_System
         public DataTable CreateFromRequisition(int requisitionId, System.Collections.Generic.IDictionary<int, decimal> prices,
             string budgetStatus, string approvalStatus, string reviewRemarks)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var transaction = connection.BeginTransaction())
             {
@@ -212,6 +213,7 @@ namespace Premier_System
         public void UpdatePricesAndReview(int purchaseRequestId, System.Collections.Generic.IDictionary<int, decimal> detailPrices,
             string budgetStatus, string approvalStatus, string reviewRemarks)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var transaction = connection.BeginTransaction())
             {
@@ -280,6 +282,7 @@ namespace Premier_System
 
         public void DeletePurchaseRequest(int purchaseRequestId)
         {
+            UserSession.Require(UserSession.CanPurchase);
             using (var connection = Open())
             using (var transaction = connection.BeginTransaction())
             {
