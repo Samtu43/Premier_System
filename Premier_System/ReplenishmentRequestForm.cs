@@ -179,7 +179,7 @@ namespace Premier_System
 
                         MessageBox.Show(
                             this,
-                            "Submitted to Purchasing as " + prNumber,
+                            "Replenishment " + Convert.ToString(reader["replenishment_no"]) + " submitted to Purchasing as " + prNumber,
                             "Replenishment submitted",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);

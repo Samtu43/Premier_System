@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -53,7 +53,7 @@ namespace Premier_System
             foreach (DataRow request in activeRequests.Rows)
             {
                 var status = Convert.ToString(request["approval_status"]);
-                if (status == "Pending" || status == "Approved")
+                if ((status == "Pending" || status == "Approved") && !request.IsNull("requisition_id"))
                     linkedRequisitionIds.Add(Convert.ToInt32(request["requisition_id"]));
             }
 
@@ -179,6 +179,15 @@ namespace Premier_System
             }
         }
 
+        internal static string GetSourceReference(DataRow row)
+        {
+            if (row == null) return String.Empty;
+            foreach (string column in new[] { "source_reference", "replenishment_no", "requisition_no" })
+                if (row.Table.Columns.Contains(column) && !row.IsNull(column) && !String.IsNullOrWhiteSpace(Convert.ToString(row[column])))
+                    return Convert.ToString(row[column]);
+            return String.Empty;
+        }
+
         public DataTable GetPurchaseRequests()
         {
             return Query("usp_purchase_requests_get", P("@purchase_request_id", SqlDbType.Int, DBNull.Value),
@@ -241,7 +250,7 @@ namespace Premier_System
                         using (var command = new SqlCommand("usp_purchase_request_review", connection, transaction) { CommandType = CommandType.StoredProcedure })
                         {
                             command.Parameters.Add(P("@purchase_request_id", SqlDbType.Int, purchaseRequestId));
-                            command.Parameters.Add(P("@reviewer_id", SqlDbType.Int, UserSession.Current == null ? 7 : UserSession.Current.UserId));
+                            command.Parameters.Add(P("@reviewer_id", SqlDbType.Int, UserSession.Current == null ? 0 : UserSession.Current.UserId));
                             command.Parameters.Add(P("@decision", SqlDbType.VarChar, approvalStatus, 20));
                             command.Parameters.Add(P("@budget_status", SqlDbType.VarChar, budgetStatus, 30));
                             command.Parameters.Add(P("@remarks", SqlDbType.VarChar, reviewRemarks, 500));

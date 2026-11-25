@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -297,7 +297,7 @@ namespace Premier_System
             this.lblRequisitionRef.Name = "lblRequisitionRef";
             this.lblRequisitionRef.Size = new System.Drawing.Size(166, 49);
             this.lblRequisitionRef.TabIndex = 4;
-            this.lblRequisitionRef.Text = "Requisition Ref";
+            this.lblRequisitionRef.Text = "Source Reference";
             // 
             // txtRequisitionRef
             // 
