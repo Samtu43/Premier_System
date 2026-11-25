@@ -51,7 +51,14 @@ namespace Premier_System
             cboStatusFilter.SelectedIndex = 0;
             LoadRequisitions();
             LoadInventorySummary();
-            LoadPurchaseOrderSummary();
+            if (UserSession.IsRequestor)
+            {
+                lblDashboardTitle.Text = "My requisitions";
+                purchaseOrdersCard.Visible = false;
+                tlpSummaryCards.ColumnStyles[0].Width = 100F;
+                tlpSummaryCards.ColumnStyles[1].Width = 0F;
+            }
+            else LoadPurchaseOrderSummary();
             RefreshRequisitionView();
         }
 

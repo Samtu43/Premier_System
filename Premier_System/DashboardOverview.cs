@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
@@ -48,6 +48,7 @@ namespace Premier_System
 
             try
             {
+                if (UserSession.IsRequestor) { LoadRequestorDashboard(); return; }
                 using (var db = new premier_dbDataContext(Properties.Settings.Default.PremierDBConnectionString))
                 {
                     var inventory = db.Inventory.Where(x => x.Items.Is_active).ToList();
@@ -110,6 +111,33 @@ namespace Premier_System
                 movementsGrid.DataSource = null;
                 SetFlowUnavailable();
             }
+        }
+
+        private void LoadRequestorDashboard()
+        {
+            var repository = new RequisitionRepository();
+            var requests = repository.GetRequisitions();
+            headingLabel.Text = "My dashboard";
+            subtitleLabel.Text = "Track your requests and check available materials.";
+            lblActiveItemsTitle.Text = "MY REQUESTS";
+            lblUnitsOnHandTitle.Text = "PENDING";
+            lblLowStockTitle.Text = "FOR REVISION";
+            lblMovementsTodayTitle.Text = "FULFILLED";
+            totalItemsValue.Text = requests.Rows.Count.ToString("N0");
+            stockUnitsValue.Text = requests.Select("status_name='Pending'").Length.ToString("N0");
+            lowStockValue.Text = requests.Select("status_name='For Revision'").Length.ToString("N0");
+            todayMovementValue.Text = requests.Select("status_name='Fulfilled'").Length.ToString("N0");
+            flowPanel.Visible = false;
+            dashboardLayout.RowStyles[2].Height = 0;
+            lblRecentTitle.Text = "Available materials";
+            var materials = repository.GetItems().DefaultView.ToTable(false, "item_name", "unit_of_measure", "available_qty");
+            materials.Columns[0].ColumnName = "Item";
+            materials.Columns[1].ColumnName = "Unit";
+            materials.Columns[2].ColumnName = "Available";
+            movementsGrid.Columns.Clear();
+            movementsGrid.AutoGenerateColumns = true;
+            movementsGrid.DataSource = materials;
+            statusLabel.Text = materials.Rows.Count + " active items";
         }
 
         private void SetFlowUnavailable()
