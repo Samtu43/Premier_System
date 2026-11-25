@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -195,7 +195,7 @@ namespace Premier_System
             lblItemsEmpty.Text = loadedItems.Count == 0 ? "No active items to display." : "No items match your filters.";
             lblItemsEmpty.Visible = matches.Count == 0;
             lblItemCount.Text = matches.Count == 0 ? "0 items" :
-                string.Format("Showing {0}\u00e2\u20ac\u201c{1} of {2}", itemPage * ItemsPerPage + 1,
+                string.Format("Showing {0}-{1} of {2}", itemPage * ItemsPerPage + 1,
                     Math.Min((itemPage + 1) * ItemsPerPage, matches.Count), matches.Count);
             btnPreviousPage.Enabled = itemPage > 0;
             btnNextPage.Enabled = (itemPage + 1) * ItemsPerPage < matches.Count;
