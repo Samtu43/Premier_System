@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -60,7 +60,7 @@ namespace Premier_System
 
         private void ConfigureViewEditMode()
         {
-            grpRequest.Text = "Requisition and Request Information";
+            grpRequest.Text = "Request Information";
             grpReview.Text = "Request Review";
             grpItems.Text = "Purchase Request Items";
             cboApprovedRf.Visible = false;
@@ -81,7 +81,7 @@ namespace Premier_System
                 }
 
                 txtPrNo.Text = Convert.ToString(row["pr_number"]);
-                txtRequisitionRef.Text = Convert.ToString(row["requisition_no"]);
+                txtRequisitionRef.Text = PurchaseRequestRepository.GetSourceReference(row);
                 txtRequestedBy.Text = Convert.ToString(row["requested_by_name"]);
                 txtRequestDate.Text = Convert.ToDateTime(row["request_date"]).ToShortDateString();
                 txtRemarks.Text = row["review_remarks"] == DBNull.Value ? String.Empty : Convert.ToString(row["review_remarks"]);
