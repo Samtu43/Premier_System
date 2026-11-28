@@ -12,6 +12,9 @@ namespace Premier_System
         private bool hovered;
         private bool pressed;
 
+        [DefaultValue(false)]
+        public bool IsActive { get; set; }
+
         [DefaultValue(9)]
         public int CornerRadius { get; set; } = 9;
 
@@ -43,6 +46,7 @@ namespace Premier_System
             var bounds = new Rectangle(1, 1, Width - 3, Height - 3);
             Color fill = !Enabled ? Color.FromArgb(239, 242, 246) :
                 pressed ? FlatAppearance.MouseDownBackColor :
+                IsActive ? BackColor :
                 hovered ? FlatAppearance.MouseOverBackColor : BackColor;
             if (fill.IsEmpty) fill = BackColor;
             using (var path = PremierTheme.RoundedPath(bounds, CornerRadius))

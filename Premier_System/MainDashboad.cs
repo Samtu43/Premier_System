@@ -69,7 +69,7 @@ namespace Premier_System
                 button.ImageAlign = ContentAlignment.MiddleLeft;
                 button.TextImageRelation = TextImageRelation.ImageBeforeText;
                 button.FlatAppearance.BorderSize = 0;
-                button.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
+                button.FlatAppearance.MouseOverBackColor = PremierTheme.HoverAccent;
                 button.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
                 button.BackColor = Color.White;
                 button.ForeColor = PremierTheme.Ink;
@@ -91,18 +91,24 @@ namespace Premier_System
             page.AutoScrollPosition = Point.Empty;
             if (activeNavigationButton != null)
             {
+                var previousCustomButton = activeNavigationButton as PremierButton;
+                if (previousCustomButton != null) previousCustomButton.IsActive = false;
                 activeNavigationButton.BackColor = Color.White;
-                activeNavigationButton.ForeColor = PremierTheme.Accent;
+                activeNavigationButton.ForeColor = PremierTheme.Ink;
                 activeNavigationButton.FlatAppearance.BorderSize = 0;
-                activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
+                activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.HoverAccent;
                 activeNavigationButton.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
+                activeNavigationButton.Invalidate();
             }
             activeNavigationButton = navigationButton;
+            var activeCustomButton = activeNavigationButton as PremierButton;
+            if (activeCustomButton != null) activeCustomButton.IsActive = true;
             activeNavigationButton.BackColor = PremierTheme.ActiveAccent;
             activeNavigationButton.ForeColor = PremierTheme.Accent;
-            activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.ActiveAccent;
+            activeNavigationButton.FlatAppearance.MouseOverBackColor = PremierTheme.HoverAccent;
             activeNavigationButton.FlatAppearance.MouseDownBackColor = PremierTheme.ActiveAccent;
             activeNavigationButton.FlatAppearance.BorderSize = 0;
+            activeNavigationButton.Invalidate();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
