@@ -115,7 +115,7 @@
             this.lblItemCodeCaption.Name = "lblItemCodeCaption";
             this.lblItemCodeCaption.Size = new System.Drawing.Size(160, 22);
             this.lblItemCodeCaption.TabIndex = 1;
-            this.lblItemCodeCaption.Text = "Item code";
+            this.lblItemCodeCaption.Text = "Serial number / inventory code";
             this.lblItemCodeCaption.UseMnemonic = false;
             // 
             // lblItemCodeValue

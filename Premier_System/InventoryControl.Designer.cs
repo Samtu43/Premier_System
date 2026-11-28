@@ -651,7 +651,7 @@
             // colItemCode
             // 
             this.colItemCode.FillWeight = 120F;
-            this.colItemCode.HeaderText = "Code";
+            this.colItemCode.HeaderText = "Inventory code";
             this.colItemCode.MinimumWidth = 120;
             this.colItemCode.Name = "colItemCode";
             this.colItemCode.ReadOnly = true;

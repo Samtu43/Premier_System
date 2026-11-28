@@ -76,7 +76,7 @@ namespace Premier_System
                     dgvItems.AutoGenerateColumns = false;
 
                     // Map database result properties to the Designer columns.
-                    colItemId.DataPropertyName = "Item_id";
+                    colItemId.Visible = false;
                     colItemCode.DataPropertyName = "Item_code";
                     colItem.DataPropertyName = "Item_name";
                     colCategory.DataPropertyName = "Category_name";
@@ -188,7 +188,7 @@ namespace Premier_System
             string query = txtSearchItems.Text.Trim();
             var matches = loadedItems.Where(item =>
                 (selectedStockStatus == "All items" || StockStatus(item) == selectedStockStatus) &&
-                (query.Length == 0 || new[] { item.Item_name, item.Item_code, item.Category_name, item.Item_id.ToString() }
+                (query.Length == 0 || new[] { item.Item_name, item.Item_code, item.Category_name }
                     .Any(value => value != null && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0))).ToList();
             itemPage = Math.Max(0, Math.Min(itemPage, Math.Max(0, (matches.Count - 1) / ItemsPerPage)));
             dgvItems.DataSource = matches.Skip(itemPage * ItemsPerPage).Take(ItemsPerPage).ToList();

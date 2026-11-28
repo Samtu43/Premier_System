@@ -15,6 +15,8 @@ namespace Premier_System
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblItemName = new System.Windows.Forms.Label();
             this.txtItemName = new System.Windows.Forms.TextBox();
+            this.lblItemCode = new System.Windows.Forms.Label();
+            this.txtItemCode = new System.Windows.Forms.TextBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cboCategory = new System.Windows.Forms.ComboBox();
             this.lblUnitOfMeasure = new System.Windows.Forms.Label();
@@ -68,46 +70,64 @@ namespace Premier_System
             this.txtItemName.Size = new System.Drawing.Size(480, 25);
             this.txtItemName.TabIndex = 1;
             // 
+            // lblItemCode
+            // 
+            this.lblItemCode.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblItemCode.Location = new System.Drawing.Point(30, 190);
+            this.lblItemCode.Name = "lblItemCode";
+            this.lblItemCode.Size = new System.Drawing.Size(480, 24);
+            this.lblItemCode.TabIndex = 2;
+            this.lblItemCode.Text = "Serial number / inventory code *";
+            this.lblItemCode.UseMnemonic = false;
+            // 
+            // txtItemCode
+            // 
+            this.txtItemCode.Location = new System.Drawing.Point(30, 220);
+            this.txtItemCode.MaxLength = 30;
+            this.txtItemCode.Name = "txtItemCode";
+            this.txtItemCode.Size = new System.Drawing.Size(480, 25);
+            this.txtItemCode.TabIndex = 2;
+            // 
             // lblCategory
             // 
             this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblCategory.Location = new System.Drawing.Point(30, 212);
+            this.lblCategory.Location = new System.Drawing.Point(30, 270);
             this.lblCategory.Name = "lblCategory";
             this.lblCategory.Size = new System.Drawing.Size(232, 24);
-            this.lblCategory.TabIndex = 5;
+            this.lblCategory.TabIndex = 3;
             this.lblCategory.Text = "Category *";
             this.lblCategory.UseMnemonic = false;
             // 
             // cboCategory
             // 
             this.cboCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboCategory.Location = new System.Drawing.Point(30, 242);
+            this.cboCategory.Location = new System.Drawing.Point(30, 300);
             this.cboCategory.Name = "cboCategory";
             this.cboCategory.Size = new System.Drawing.Size(232, 25);
-            this.cboCategory.TabIndex = 2;
+            this.cboCategory.TabIndex = 4;
             // 
             // lblUnitOfMeasure
             // 
             this.lblUnitOfMeasure.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblUnitOfMeasure.Location = new System.Drawing.Point(278, 212);
+            this.lblUnitOfMeasure.Location = new System.Drawing.Point(278, 270);
             this.lblUnitOfMeasure.Name = "lblUnitOfMeasure";
             this.lblUnitOfMeasure.Size = new System.Drawing.Size(232, 24);
-            this.lblUnitOfMeasure.TabIndex = 6;
+            this.lblUnitOfMeasure.TabIndex = 5;
             this.lblUnitOfMeasure.Text = "Unit of measure *";
             this.lblUnitOfMeasure.UseMnemonic = false;
             // 
             // cboUnitOfMeasure
             // 
-            this.cboUnitOfMeasure.Location = new System.Drawing.Point(278, 242);
+            this.cboUnitOfMeasure.Location = new System.Drawing.Point(278, 300);
             this.cboUnitOfMeasure.MaxLength = 20;
             this.cboUnitOfMeasure.Name = "cboUnitOfMeasure";
             this.cboUnitOfMeasure.Size = new System.Drawing.Size(232, 25);
-            this.cboUnitOfMeasure.TabIndex = 3;
+            this.cboUnitOfMeasure.TabIndex = 6;
             // 
             // lblReorderPoint
             // 
             this.lblReorderPoint.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblReorderPoint.Location = new System.Drawing.Point(30, 301);
+            this.lblReorderPoint.Location = new System.Drawing.Point(30, 359);
             this.lblReorderPoint.Name = "lblReorderPoint";
             this.lblReorderPoint.Size = new System.Drawing.Size(480, 24);
             this.lblReorderPoint.TabIndex = 7;
@@ -116,7 +136,7 @@ namespace Premier_System
             // 
             // numReorderPoint
             // 
-            this.numReorderPoint.Location = new System.Drawing.Point(30, 331);
+            this.numReorderPoint.Location = new System.Drawing.Point(30, 389);
             this.numReorderPoint.Maximum = new decimal(new int[] {
             2147483647,
             0,
@@ -124,13 +144,13 @@ namespace Premier_System
             0});
             this.numReorderPoint.Name = "numReorderPoint";
             this.numReorderPoint.Size = new System.Drawing.Size(232, 25);
-            this.numReorderPoint.TabIndex = 4;
+            this.numReorderPoint.TabIndex = 8;
             // 
             // lblReorderHint
             // 
             this.lblReorderHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblReorderHint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.lblReorderHint.Location = new System.Drawing.Point(30, 369);
+            this.lblReorderHint.Location = new System.Drawing.Point(30, 427);
             this.lblReorderHint.Name = "lblReorderHint";
             this.lblReorderHint.Size = new System.Drawing.Size(480, 24);
             this.lblReorderHint.TabIndex = 8;
@@ -140,7 +160,7 @@ namespace Premier_System
             // lblStockNotice
             // 
             this.lblStockNotice.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblStockNotice.Location = new System.Drawing.Point(30, 422);
+            this.lblStockNotice.Location = new System.Drawing.Point(30, 480);
             this.lblStockNotice.Name = "lblStockNotice";
             this.lblStockNotice.Size = new System.Drawing.Size(480, 48);
             this.lblStockNotice.TabIndex = 9;
@@ -152,7 +172,7 @@ namespace Premier_System
             // 
             this.lblRequiredFields.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblRequiredFields.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.lblRequiredFields.Location = new System.Drawing.Point(30, 495);
+            this.lblRequiredFields.Location = new System.Drawing.Point(30, 553);
             this.lblRequiredFields.Name = "lblRequiredFields";
             this.lblRequiredFields.Size = new System.Drawing.Size(200, 24);
             this.lblRequiredFields.TabIndex = 10;
@@ -165,10 +185,10 @@ namespace Premier_System
             this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Location = new System.Drawing.Point(254, 541);
+            this.btnCancel.Location = new System.Drawing.Point(254, 591);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(120, 42);
-            this.btnCancel.TabIndex = 5;
+            this.btnCancel.TabIndex = 10;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
             // 
@@ -180,10 +200,10 @@ namespace Premier_System
             this.btnSaveItem.FlatAppearance.BorderSize = 0;
             this.btnSaveItem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveItem.ForeColor = System.Drawing.Color.White;
-            this.btnSaveItem.Location = new System.Drawing.Point(390, 541);
+            this.btnSaveItem.Location = new System.Drawing.Point(390, 591);
             this.btnSaveItem.Name = "btnSaveItem";
             this.btnSaveItem.Size = new System.Drawing.Size(120, 42);
-            this.btnSaveItem.TabIndex = 6;
+            this.btnSaveItem.TabIndex = 11;
             this.btnSaveItem.Text = "Save Item";
             this.btnSaveItem.UseVisualStyleBackColor = false;
             this.btnSaveItem.Click += new System.EventHandler(this.btnSaveItem_Click);
@@ -194,11 +214,13 @@ namespace Premier_System
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(540, 610);
+            this.ClientSize = new System.Drawing.Size(540, 660);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSubtitle);
             this.Controls.Add(this.lblItemName);
             this.Controls.Add(this.txtItemName);
+            this.Controls.Add(this.lblItemCode);
+            this.Controls.Add(this.txtItemCode);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.cboCategory);
             this.Controls.Add(this.lblUnitOfMeasure);
@@ -239,6 +261,8 @@ this.btnSaveItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromAr
 this.btnSaveItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
 this.txtItemName.BackColor = System.Drawing.Color.White;
 this.txtItemName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+this.txtItemCode.BackColor = System.Drawing.Color.White;
+this.txtItemCode.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.cboCategory.BackColor = System.Drawing.Color.White;
 this.cboCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.cboUnitOfMeasure.BackColor = System.Drawing.Color.White;
@@ -252,6 +276,7 @@ this.numReorderPoint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(88, 101, 121);
             this.lblItemName.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
             this.txtItemName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtItemCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
             this.lblUnitOfMeasure.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
             this.lblReorderPoint.ForeColor = System.Drawing.Color.FromArgb(24, 35, 56);
@@ -273,6 +298,8 @@ this.numReorderPoint.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
         private System.Windows.Forms.Label lblSubtitle;
         private System.Windows.Forms.Label lblItemName;
         private System.Windows.Forms.TextBox txtItemName;
+        private System.Windows.Forms.Label lblItemCode;
+        private System.Windows.Forms.TextBox txtItemCode;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cboCategory;
         private System.Windows.Forms.Label lblUnitOfMeasure;

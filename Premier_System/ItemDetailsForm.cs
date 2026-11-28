@@ -20,6 +20,9 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
             Load += ItemDetailsForm_Load;
+            lblItemIdCaption.Visible = false;
+            lblItemIdValue.Visible = false;
+            pnlItemInformation.Height = 140;
             btnEditItem.Enabled = btnAdjustStock.Enabled = btnDeactivate.Enabled = false;
             lnkStockHistory.Enabled = false;
 
@@ -62,7 +65,6 @@ namespace Premier_System
                     btnAdjustStock.Enabled = btnDeactivate.Enabled = CanManage && item.Is_active == true;
                     btnRequestReplenishment.Enabled = CanManage && item.Is_active == true;
                     lnkStockHistory.Enabled = true;
-                    lblItemIdValue.Text = item.Item_id.ToString();
                     lblItemName.Text = item.Item_name;
                     lblItemCodeValue.Text = item.Item_code;
                     lblCategoryValue.Text = item.Category_name;

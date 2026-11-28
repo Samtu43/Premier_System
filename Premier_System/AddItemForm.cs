@@ -26,7 +26,7 @@ namespace Premier_System
             lblTitle.Text = "Edit item";
             lblSubtitle.Text = "Update item details. Stock quantities are managed separately.";
             btnSaveItem.Text = "Save Changes";
-            lblStockNotice.Text = "Item code and stock quantities are preserved. Use Adjust Stock for corrections.";
+            lblStockNotice.Text = "Stock quantities are managed separately. Use Adjust Stock for corrections.";
         }
 
         //__________________________________________________
@@ -40,12 +40,20 @@ namespace Premier_System
             { MessageBox.Show(this, "Only Warehouse or Admin users can save items."); return; }
 
             string name = txtItemName.Text.Trim();
+            string code = txtItemCode.Text.Trim();
             string unit = cboUnitOfMeasure.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(name))
             {
                 MessageBox.Show("Enter an item name.");
                 txtItemName.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(code) || code.Length > 30)
+            {
+                MessageBox.Show(this, "Enter a serial number or inventory code, up to 30 characters.");
+                txtItemCode.Focus();
                 return;
             }
 
@@ -65,12 +73,6 @@ namespace Premier_System
                 return;
             }
 
-            // The SQL procedure requires an item code; generate it without a UI field.
-            string prefix = new string(name.Where(char.IsLetterOrDigit)
-                .Take(3).ToArray()).ToUpperInvariant();
-            if (prefix.Length == 0) prefix = "ITM";
-            string code = prefix + "-" + Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
-
             btnSaveItem.Enabled = false;
 
             try
@@ -80,10 +82,14 @@ namespace Premier_System
                 {
                     if (editingItemId.HasValue)
                     {
-                        var current = db.Usp_items_get(editingItemId, null, false, false).SingleOrDefault();
+                        var current = db.Items.SingleOrDefault(item => item.Item_id == editingItemId.Value);
                         if (current == null) { MessageBox.Show(this, "Item no longer exists."); return; }
-                        db.Usp_items_update(editingItemId, name, Convert.ToInt32(cboCategory.SelectedValue), unit,
-                            Decimal.ToInt32(numReorderPoint.Value), current.Is_active);
+                        current.Item_code = code;
+                        current.Item_name = name;
+                        current.Category_id = Convert.ToInt32(cboCategory.SelectedValue);
+                        current.Unit_of_measure = unit;
+                        current.Reorder_point = Decimal.ToInt32(numReorderPoint.Value);
+                        db.SubmitChanges();
                     }
                     else
                     {
@@ -111,7 +117,7 @@ namespace Premier_System
             {
                 string message =
                     ex.Number == 2601 || ex.Number == 2627
-                    ? "The generated item code already exists. Please try saving again."
+                    ? "That serial number or inventory code is already in use. Enter a different one."
                     : "Unable to save the item.\n\n" + ex.Message;
 
                 MessageBox.Show(
@@ -144,6 +150,9 @@ namespace Premier_System
                 "pc", "roll", "box", "meter", "set", "unit"
             });
 
+            if (!editingItemId.HasValue)
+                txtItemCode.Text = "ITM-" + Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
+
             if (editingItemId.HasValue)
             {
                 try
@@ -158,6 +167,7 @@ namespace Premier_System
             if (editingItem != null)
             {
                 txtItemName.Text = editingItem.Item_name;
+                txtItemCode.Text = editingItem.Item_code;
                 cboCategory.SelectedValue = editingItem.Category_id;
                 if (!cboUnitOfMeasure.Items.Contains(editingItem.Unit_of_measure)) cboUnitOfMeasure.Items.Add(editingItem.Unit_of_measure);
                 cboUnitOfMeasure.SelectedItem = editingItem.Unit_of_measure;
