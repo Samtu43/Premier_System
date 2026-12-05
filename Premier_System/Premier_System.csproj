@@ -321,6 +321,8 @@
     <None Include="Assets\Home.svg" />
     <None Include="Assets\Options.png" />
     <None Include="Assets\Options.svg" />
+    <None Include="Assets\PersonAdd.png" />
+    <None Include="Assets\PersonAdd.svg" />
     <None Include="Assets\PremierLogo.png" />
     <None Include="Assets\PremierLogo.svg" />
     <None Include="Assets\VehicleTruck.png" />

@@ -99,6 +99,7 @@ namespace Premier_System
             btnInventory.Image = PremierTheme.Asset("Box");
             btnPurchasing.Image = PremierTheme.Asset("Cart");
             btnDelivery.Image = PremierTheme.Asset("VehicleTruck");
+            btnAddUser.Image = PremierTheme.Asset("PersonAdd");
         }
 
         private void ShowPage(UserControl page, Button navigationButton)

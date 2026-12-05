@@ -121,6 +121,7 @@
 <data name="Document" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Document.png;System.Drawing.Bitmap, System.Drawing</value></data>
 <data name="Home" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Home.png;System.Drawing.Bitmap, System.Drawing</value></data>
 <data name="Options" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\Options.png;System.Drawing.Bitmap, System.Drawing</value></data>
+<data name="PersonAdd" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\PersonAdd.png;System.Drawing.Bitmap, System.Drawing</value></data>
 <data name="PremierLogo" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\PremierLogo.png;System.Drawing.Bitmap, System.Drawing</value></data>
 <data name="VehicleTruck" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Assets\VehicleTruck.png;System.Drawing.Bitmap, System.Drawing</value></data>
 </root>
