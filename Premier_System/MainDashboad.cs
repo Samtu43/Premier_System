@@ -53,13 +53,13 @@ namespace Premier_System
         {
             btnAddUser = new PremierButton
             {
-                Name = "btnAddUser", Text = "Add User", Location = new Point(12, 382),
+                Name = "btnAddUser", Text = "User", Location = new Point(12, 382),
                 Size = new Size(176, 42), TextAlign = ContentAlignment.MiddleLeft
             };
             btnAddUser.Click += (s, e) =>
             {
                 if (!UserSession.HasRole("Admin")) return;
-                using (var form = new AddUserForm()) form.ShowDialog(this);
+                using (var form = new UserManagementForm()) form.ShowDialog(this);
             };
             panelSidebar.Controls.Add(btnAddUser);
             btnAddUser.BringToFront();
