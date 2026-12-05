@@ -12,6 +12,7 @@ namespace Premier_System
         private readonly DataGridView usersGrid = new DataGridView();
         private readonly Label statusLabel = new Label();
         private readonly ComboBox departmentFilter = new ComboBox();
+        private readonly Button editButton = new PremierButton();
         private List<Usp_users_getResult> allUsers = new List<Usp_users_getResult>();
 
         private sealed class DepartmentOption
@@ -54,6 +55,17 @@ namespace Premier_System
             addButton.FlatAppearance.BorderSize = 0;
             addButton.Click += AddUser_Click;
 
+            editButton.Text = "Edit User";
+            editButton.BackColor = PremierTheme.Surface;
+            editButton.ForeColor = PremierTheme.Ink;
+            editButton.FlatStyle = FlatStyle.Flat;
+            editButton.FlatAppearance.BorderColor = PremierTheme.Border;
+            editButton.Location = new Point(680, 20);
+            editButton.Size = new Size(124, 38);
+            editButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            editButton.Enabled = false;
+            editButton.Click += EditUser_Click;
+
             var departmentLabel = new Label
             {
                 Text = "Department:",
@@ -83,6 +95,11 @@ namespace Premier_System
             usersGrid.BorderStyle = BorderStyle.None;
             usersGrid.RowHeadersVisible = false;
             usersGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            usersGrid.SelectionChanged += (s, e) => editButton.Enabled = usersGrid.SelectedRows.Count == 1;
+            usersGrid.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) EditUser_Click(s, EventArgs.Empty); };
+            var userIdColumn = Column("", "User_id", 0.1F);
+            userIdColumn.Visible = false;
+            usersGrid.Columns.Add(userIdColumn);
             usersGrid.Columns.Add(Column("Full name", "Full_name", 1.5F));
             usersGrid.Columns.Add(Column("Username", "Username", 1F));
             usersGrid.Columns.Add(Column("Employee number", "Employee_no", 1F));
@@ -92,6 +109,7 @@ namespace Premier_System
             usersGrid.Columns.Add(Column("Status", "User_status", 0.8F));
 
             Controls.Add(title);
+            Controls.Add(editButton);
             Controls.Add(addButton);
             Controls.Add(departmentLabel);
             Controls.Add(departmentFilter);
@@ -167,6 +185,7 @@ namespace Premier_System
                 : allUsers.Where(user => user.Department_id == selected.Id).ToList();
             usersGrid.DataSource = filtered.Select(user => new
             {
+                user.User_id,
                 user.Full_name,
                 user.Username,
                 user.Employee_no,
@@ -182,6 +201,14 @@ namespace Premier_System
         {
             if (!UserSession.HasRole("Admin")) return;
             using (var form = new AddUserForm())
+                if (form.ShowDialog(this) == DialogResult.OK) LoadUsers();
+        }
+
+        private void EditUser_Click(object sender, EventArgs e)
+        {
+            if (!UserSession.HasRole("Admin") || usersGrid.SelectedRows.Count != 1) return;
+            var userId = Convert.ToInt32(usersGrid.SelectedRows[0].Cells["User_id"].Value);
+            using (var form = new EditUserForm(userId))
                 if (form.ShowDialog(this) == DialogResult.OK) LoadUsers();
         }
     }
