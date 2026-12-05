@@ -9,6 +9,7 @@ namespace Premier_System
     {
         public event EventHandler LogoutRequested;
         private Button activeNavigationButton;
+        private PremierButton btnAddUser;
 
         public MainDashboard()
         {
@@ -19,6 +20,7 @@ namespace Premier_System
             dashboardOverview.ApplyMetricCardStyle();
             WindowState = FormWindowState.Maximized;
             ConfigureBrandPanel();
+            AddUserNavigationButton();
             AddSessionControls();
             ApplyRoleAccess();
             ConfigureNavigationButtons();
@@ -44,6 +46,23 @@ namespace Premier_System
             btnInventory.Visible = UserSession.CanManageStock;
             btnPurchasing.Visible = UserSession.CanPurchase;
             btnDelivery.Visible = UserSession.CanViewDeliveries;
+            btnAddUser.Visible = UserSession.HasRole("Admin");
+        }
+
+        private void AddUserNavigationButton()
+        {
+            btnAddUser = new PremierButton
+            {
+                Name = "btnAddUser", Text = "Add User", Location = new Point(12, 382),
+                Size = new Size(176, 42), TextAlign = ContentAlignment.MiddleLeft
+            };
+            btnAddUser.Click += (s, e) =>
+            {
+                if (!UserSession.HasRole("Admin")) return;
+                using (var form = new AddUserForm()) form.ShowDialog(this);
+            };
+            panelSidebar.Controls.Add(btnAddUser);
+            btnAddUser.BringToFront();
         }
 
         private void AddSessionControls()
@@ -62,7 +81,7 @@ namespace Premier_System
 
         private void ConfigureNavigationButtons()
         {
-            foreach (var button in new[] { btnDashboard, btnRequisition, btnInventory, btnPurchasing, btnDelivery })
+            foreach (var button in new Button[] { btnDashboard, btnRequisition, btnInventory, btnPurchasing, btnDelivery, btnAddUser })
             {
                 button.Padding = new Padding(10, 0, 8, 0);
                 button.Font = new Font("Segoe UI", 9F);
