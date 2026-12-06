@@ -12,7 +12,7 @@ GO
 CREATE TABLE deliveries (
     delivery_id       INT IDENTITY(1,1) CONSTRAINT pk_deliveries PRIMARY KEY,
     purchase_order_id INT          NOT NULL CONSTRAINT fk_del_po REFERENCES purchase_orders(purchase_order_id),
-    dr_number         VARCHAR(50)  NOT NULL CONSTRAINT uq_del_dr UNIQUE,                -- supplier's Delivery Receipt ("DR")
+    dr_number         VARCHAR(50)  NULL,                                               -- optional supplier Delivery Receipt ("DR"); may repeat
     rm_number         VARCHAR(30)  NOT NULL CONSTRAINT uq_del_rm UNIQUE,                -- Receiving Memo ("RM"): RM-YYYY-00001
     delivery_date     DATETIME     NOT NULL CONSTRAINT df_del_date DEFAULT GETDATE(),
     received_by       INT          NOT NULL CONSTRAINT fk_del_received_by REFERENCES users(user_id),
