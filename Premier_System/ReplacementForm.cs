@@ -24,8 +24,7 @@ namespace Premier_System
             lblEligibilityStatus.SizeChanged += (sender, e) => PremierTheme.Round(lblEligibilityStatus, 7);
             PremierTheme.StyleButton(btnSave);
             PremierTheme.StyleButton(btnCancel);
-            cmbDelivery.SelectedIndexChanged += DeliveryChanged;
-            cmbDetail.SelectedIndexChanged += DetailChanged;
+            cmbDelivery.SelectedIndexChanged += CandidateChanged;
             numQuantity.ValueChanged += QuantityChanged;
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) LoadDetails();
         }
@@ -34,53 +33,58 @@ namespace Premier_System
             try
             {
                 candidates = repository.ReplacementCandidates();
-                var deliveries = candidates.DefaultView.ToTable(true, "delivery_id", "rm_number", "supplier_name");
-                deliveries.Columns.Add("display", typeof(string));
-                foreach (DataRow row in deliveries.Rows) row["display"] = row["rm_number"] + " - " + row["supplier_name"];
+                candidates.Columns.Add("display", typeof(string));
+                foreach (DataRow row in candidates.Rows)
+                    row["display"] = "Delivery #" + row["delivery_id"] + " (" + row["rm_number"] + ")  |  " +
+                        row["item_name"] + "  |  " + Convert.ToString(row["request_type"]);
                 cmbDelivery.DisplayMember = "display";
-                cmbDelivery.ValueMember = "delivery_id";
-                cmbDelivery.DataSource = deliveries;
-                DeliveryChanged(this, EventArgs.Empty);
+                cmbDelivery.ValueMember = "delivery_detail_id";
+                cmbDelivery.DataSource = candidates;
+                CandidateChanged(this, EventArgs.Empty);
             }
             catch (Exception ex) { btnSave.Enabled = false; MessageBox.Show(this, ex.Message, "Replacement", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
-        private void DeliveryChanged(object sender, EventArgs e)
+        private void CandidateChanged(object sender, EventArgs e)
         {
-            if (candidates == null || !(cmbDelivery.SelectedValue is int)) { btnSave.Enabled = false; return; }
-            var view = new DataView(candidates) { RowFilter = "delivery_id=" + Convert.ToInt32(cmbDelivery.SelectedValue) };
-            cmbDetail.DisplayMember = "item_name";
-            cmbDetail.ValueMember = "delivery_detail_id";
-            cmbDetail.DataSource = view;
-            DetailChanged(this, EventArgs.Empty);
-        }
-        private void DetailChanged(object sender, EventArgs e)
-        {
-            var item = cmbDetail.SelectedItem as DataRowView;
+            var item = cmbDelivery.SelectedItem as DataRowView;
             int available = item == null ? 0 : Convert.ToInt32(item["requestable"]);
+            string poStatus = item == null ? "" : Convert.ToString(item["purchase_order_status"]);
+            bool orderOpen = String.Equals(poStatus, "Open", StringComparison.OrdinalIgnoreCase) ||
+                String.Equals(poStatus, "Partially Delivered", StringComparison.OrdinalIgnoreCase);
             numQuantity.Maximum = Math.Max(0, available);
             numQuantity.Value = available > 0 ? Math.Min(available, Math.Max(1, numQuantity.Value)) : 0;
             numQuantity.Enabled = CanRequest && available > 0;
             btnSave.Enabled = CanRequest && available > 0 && numQuantity.Value > 0;
             if (item == null)
             {
-                lblSummary.Text = "Select a delivery item to review the damaged quantity and the amount still eligible for replacement.";
-                lblEligibilityStatus.Text = "Select an item";
+                lblSummary.Text = candidates != null && candidates.Rows.Count == 0
+                    ? "No unrequested damage or shortage quantities are currently available."
+                    : "Select a delivery number to review its damage or shortage quantity.";
+                lblEligibilityStatus.Text = "Select a delivery";
                 lblEligibilityStatus.BackColor = PremierTheme.HoverAccent;
                 lblEligibilityStatus.ForeColor = PremierTheme.Muted;
             }
             else
             {
                 string unit = Convert.ToString(item["unit_of_measure"]);
-                lblSummary.Text = "Purchase order: " + item["po_number"] + "   |   Supplier: " + item["supplier_name"] + Environment.NewLine +
-                    "Damaged: " + item["quantity_damaged"] + " " + unit + "   |   Already requested: " + item["already_requested"] + " " + unit + Environment.NewLine +
-                    "Still eligible: " + available + " " + unit +
-                    (available == 0 ? Environment.NewLine + "Existing requests cover the damaged quantity, or the purchase order has no outstanding quantity." : "");
-                lblEligibilityStatus.Text = available > 0 ? "Request available" : "No quantity available";
+                string requestType = Convert.ToString(item["request_type"]);
+                lblSummary.Text = "Purchase order: " + item["po_number"] + "   |   Supplier: " + item["supplier_name"] +
+                    "   |   PO status: " + poStatus + Environment.NewLine +
+                    "Item: " + item["item_name"] + "   |   Request type: " + requestType + Environment.NewLine +
+                    "Damaged: " + item["quantity_damaged"] + " " + unit + "   |   Short: " + item["quantity_short"] + " " + unit + Environment.NewLine +
+                    "Requested: " + item["already_requested"] + " " + unit + "   |   Delivered: " + item["already_delivered"] +
+                    " " + unit + "   |   Available: " + available + " " + unit;
+                lblEligibilityStatus.Text = available > 0 ? requestType + " available" : orderOpen ? "No quantity available" : "PO is not open";
                 Color back, fore;
                 if (available > 0)
                 {
                     lblEligibilityStatus.BackColor = Color.FromArgb(237, 248, 239);
                     lblEligibilityStatus.ForeColor = PremierTheme.Success;
+                }
+                else if (!orderOpen)
+                {
+                    lblEligibilityStatus.BackColor = PremierTheme.HoverAccent;
+                    lblEligibilityStatus.ForeColor = PremierTheme.Muted;
                 }
                 else if (PremierTheme.StatusColors("Out of stock", out back, out fore))
                 {
@@ -90,7 +94,9 @@ namespace Premier_System
             }
             lblQuantityHint.Text = available > 0
                 ? "Maximum requestable: " + available.ToString("N0") + " " + (item == null ? "" : Convert.ToString(item["unit_of_measure"]))
-                : "No quantity is currently eligible to request.";
+                : item != null && !orderOpen
+                    ? "This purchase order is " + Convert.ToString(item["purchase_order_status"]) + "; new follow-up requests are unavailable."
+                    : "No quantity is currently eligible to request.";
             UpdateQuantityHint();
         }
 
@@ -102,17 +108,19 @@ namespace Premier_System
 
         private void UpdateQuantityHint()
         {
-            var item = cmbDetail.SelectedItem as DataRowView;
+            var item = cmbDelivery.SelectedItem as DataRowView;
             if (item == null || numQuantity.Maximum <= 0) return;
             lblQuantityHint.Text = "Requesting " + numQuantity.Value.ToString("N0") + " of " + numQuantity.Maximum.ToString("N0") + " eligible " + Convert.ToString(item["unit_of_measure"]) + ".";
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!CanRequest || !btnSave.Enabled || !(cmbDetail.SelectedValue is int) || numQuantity.Value < 1) return;
+            var candidate = cmbDelivery.SelectedItem as DataRowView;
+            if (!CanRequest || !btnSave.Enabled || candidate == null || numQuantity.Value < 1) return;
             try
             {
-                repository.Request(Convert.ToInt32(cmbDetail.SelectedValue), Decimal.ToInt32(numQuantity.Value), txtRemarks.Text.Trim());
+                repository.Request(Convert.ToInt32(candidate["delivery_detail_id"]),
+                    Convert.ToString(candidate["request_type"]), Decimal.ToInt32(numQuantity.Value), txtRemarks.Text.Trim());
                 DialogResult = DialogResult.OK;
                 Close();
             }

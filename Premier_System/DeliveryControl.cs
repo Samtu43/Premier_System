@@ -11,6 +11,11 @@ namespace Premier_System
     {
         private readonly DeliveryRepository repo = new DeliveryRepository();
         private string mode = "Receiving";
+        private DataTable followupRows;
+        private readonly TextBox txtFollowupSearch = new TextBox();
+        private readonly ComboBox cboFollowupStatus = new ComboBox();
+        private const string FollowupSearchPlaceholder = "Search delivery #, RM #, PO #, supplier...";
+        private bool showingSearchPlaceholder = true;
 
         public DeliveryControl()
         {
@@ -29,6 +34,7 @@ namespace Premier_System
             grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             grid.ColumnHeadersHeight = 46;
             PremierTheme.ApplyPalette(this);
+            ConfigureFollowupFilters();
             receiving.Click += (sender, e) => LoadDeliveries();
             replacements.Click += (sender, e) => LoadReplacements();
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) LoadDeliveries();
@@ -42,9 +48,108 @@ namespace Premier_System
             replacements.ForeColor = mode == "Replacement" ? PremierTheme.Accent : PremierTheme.Ink;
         }
 
+        private void ConfigureFollowupFilters()
+        {
+            txtFollowupSearch.Name = "txtFollowupSearch";
+            txtFollowupSearch.SetBounds(500, 156, 300, 34);
+            txtFollowupSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtFollowupSearch.Font = new Font("Segoe UI", 9F);
+            txtFollowupSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtFollowupSearch.ForeColor = PremierTheme.Muted;
+            txtFollowupSearch.Text = FollowupSearchPlaceholder;
+            txtFollowupSearch.Enter += (sender, e) =>
+            {
+                if (!showingSearchPlaceholder) return;
+                showingSearchPlaceholder = false;
+                txtFollowupSearch.Text = "";
+                txtFollowupSearch.ForeColor = PremierTheme.Ink;
+            };
+            txtFollowupSearch.Leave += (sender, e) =>
+            {
+                if (!String.IsNullOrWhiteSpace(txtFollowupSearch.Text)) return;
+                showingSearchPlaceholder = true;
+                txtFollowupSearch.Text = FollowupSearchPlaceholder;
+                txtFollowupSearch.ForeColor = PremierTheme.Muted;
+            };
+            txtFollowupSearch.TextChanged += (sender, e) =>
+            {
+                if (!showingSearchPlaceholder && mode == "Replacement") ApplyFollowupFilters();
+            };
+
+            cboFollowupStatus.Name = "cboFollowupStatus";
+            cboFollowupStatus.SetBounds(810, 156, 202, 34);
+            cboFollowupStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cboFollowupStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboFollowupStatus.Font = new Font("Segoe UI", 9F);
+            cboFollowupStatus.SelectedIndexChanged += FollowupStatusChanged;
+
+            Controls.Add(txtFollowupSearch);
+            Controls.Add(cboFollowupStatus);
+            txtFollowupSearch.Visible = false;
+            cboFollowupStatus.Visible = false;
+        }
+
+        private void LoadFollowupStatuses()
+        {
+            cboFollowupStatus.SelectedIndexChanged -= FollowupStatusChanged;
+            cboFollowupStatus.Items.Clear();
+            cboFollowupStatus.Items.Add("Status: All");
+            if (followupRows != null && followupRows.Columns.Contains("Status"))
+            {
+                foreach (var status in followupRows.AsEnumerable()
+                    .Where(row => !row.IsNull("Status"))
+                    .Select(row => Convert.ToString(row["Status"]))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(value => value))
+                    cboFollowupStatus.Items.Add("Status: " + status);
+            }
+            cboFollowupStatus.SelectedIndex = 0;
+            cboFollowupStatus.SelectedIndexChanged += FollowupStatusChanged;
+        }
+
+        private void FollowupStatusChanged(object sender, EventArgs e)
+        {
+            if (mode == "Replacement") ApplyFollowupFilters();
+        }
+
+        private void ApplyFollowupFilters()
+        {
+            if (followupRows == null) return;
+
+            string search = showingSearchPlaceholder ? "" : txtFollowupSearch.Text.Trim();
+            string selectedStatus = Convert.ToString(cboFollowupStatus.SelectedItem);
+            string status = selectedStatus != null && selectedStatus.StartsWith("Status: ", StringComparison.Ordinal)
+                ? selectedStatus.Substring("Status: ".Length)
+                : "All";
+            var searchableColumns = new[] { "_delivery_id", "Receiving Memo", "PO Number", "Supplier", "Item", "Type" };
+            var filtered = followupRows.Clone();
+
+            foreach (DataRow row in followupRows.Rows)
+            {
+                if (!String.Equals(status, "All", StringComparison.OrdinalIgnoreCase) &&
+                    !String.Equals(Convert.ToString(row["Status"]), status, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                if (search.Length > 0 && !searchableColumns
+                    .Where(column => followupRows.Columns.Contains(column))
+                    .Any(column => !row.IsNull(column) && Convert.ToString(row[column])
+                        .IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0))
+                    continue;
+
+                filtered.ImportRow(row);
+            }
+
+            grid.DataSource = filtered;
+            RenameColumns();
+            NormalizeDeliveryRows();
+        }
+
         private void LoadDeliveries()
         {
             mode = "Receiving";
+            followupRows = null;
+            txtFollowupSearch.Visible = false;
+            cboFollowupStatus.Visible = false;
             section.Text = "Receive Delivery";
             add.Text = "+ Receive Delivery";
             add.Visible = UserSession.CanManageStock;
@@ -57,12 +162,18 @@ namespace Premier_System
         private void LoadReplacements()
         {
             mode = "Replacement";
+            txtFollowupSearch.Visible = true;
+            cboFollowupStatus.Visible = true;
             section.Text = "Delivery Follow-ups";
-            add.Text = "+ Request Replacement";
-            add.Visible = UserSession.CanManageStock;
+            add.Visible = false;
             grid.Name = "deliveryReplacementRecords";
             UpdateTabStyle();
-            try { grid.DataSource = repo.Followups(); RenameColumns(); NormalizeDeliveryRows(); }
+            try
+            {
+                followupRows = repo.Followups();
+                LoadFollowupStatuses();
+                ApplyFollowupFilters();
+            }
             catch (Exception ex) { Error(ex); }
         }
 
@@ -111,14 +222,13 @@ namespace Premier_System
 
         private void Add(object sender, EventArgs e)
         {
-            if (!UserSession.CanManageStock) return;
+            if (!UserSession.CanManageStock || mode == "Replacement") return;
             try
             {
-                using (var form = mode == "Replacement" ? (Form)new ReplacementForm() : new ReceivingForm())
+                using (var form = new ReceivingForm())
                 {
                     if (form.ShowDialog(FindForm()) != DialogResult.OK) return;
-                    if (mode == "Replacement") LoadReplacements();
-                    else LoadDeliveries();
+                    LoadDeliveries();
                 }
             }
             catch (Exception ex) { Error(ex); }

@@ -219,41 +219,6 @@ namespace Premier_System
                 Controls.Add(btnCancelOrder);
                 btnCancelOrder.BringToFront();
             }
-
-            if (isOpen || string.Equals(status, "Cancelled", StringComparison.OrdinalIgnoreCase))
-            {
-                var btnDelete = new PremierButton
-                {
-                    BackColor = PremierTheme.HoverAccent,
-                    FlatStyle = FlatStyle.Flat,
-                    Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                    ForeColor = Color.White,
-                    Location = new Point(isOpen ? 410 : 690, 690),
-                    Size = new Size(130, 38),
-                    Text = "Delete PO",
-                    UseVisualStyleBackColor = false
-                };
-                btnDelete.FlatAppearance.BorderSize = 0;
-                btnDelete.Click += (s, e) =>
-                {
-                    if (MessageBox.Show(this, "Are you sure you want to permanently delete this purchase order?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                    {
-                        try
-                        {
-                            repository.DeletePurchaseOrder(purchaseOrderId);
-                            MessageBox.Show(this, "Purchase order deleted.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            DialogResult = DialogResult.OK;
-                            Close();
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(this, "Could not delete the purchase order.\n\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                };
-                Controls.Add(btnDelete);
-                btnDelete.BringToFront();
-            }
         }
 
         private void ConfigureDatabaseControls()

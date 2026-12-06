@@ -1,4 +1,5 @@
 using System;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace Premier_System
@@ -98,6 +99,12 @@ namespace Premier_System
 
                 DialogResult = DialogResult.OK;
                 Close();
+            }
+            catch (SqlException ex) when (ex.Number == 50009)
+            {
+                MessageBox.Show(this,
+                    "This supplier can’t be deactivated while it has open purchase orders.",
+                    "Supplier", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
