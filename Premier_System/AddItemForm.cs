@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
@@ -8,6 +8,7 @@ namespace Premier_System
 {
     public partial class AddItemForm : Form
     {
+        private string generatedCodeSuffix = Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
         private int? editingItemId;
         private Usp_items_getResult editingItem;
 
@@ -39,6 +40,7 @@ namespace Premier_System
             if (UserSession.Current == null || (UserSession.Current.Role != "Warehouse" && UserSession.Current.Role != "Admin"))
             { MessageBox.Show(this, "Only Warehouse or Admin users can save items."); return; }
 
+            UpdateGeneratedItemCode();
             string name = txtItemName.Text.Trim();
             string code = txtItemCode.Text.Trim();
             string unit = cboUnitOfMeasure.Text.Trim();
@@ -52,8 +54,8 @@ namespace Premier_System
 
             if (string.IsNullOrWhiteSpace(code) || code.Length > 30)
             {
-                MessageBox.Show(this, "Enter a serial number or inventory code, up to 30 characters.");
-                txtItemCode.Focus();
+                MessageBox.Show(this, "An inventory code could not be generated. Reopen this item and try again.");
+                txtItemName.Focus();
                 return;
             }
 
@@ -80,11 +82,30 @@ namespace Premier_System
                 using (var db = new premier_dbDataContext(
                     Properties.Settings.Default.PremierDBConnectionString))
                 {
+                    string normalizedName = name.ToUpperInvariant();
+                    int excludedId = editingItemId ?? 0;
+                    var duplicate = db.Items.FirstOrDefault(item =>
+                        item.Item_id != excludedId && item.Item_name.Trim().ToUpper() == normalizedName);
+                    if (duplicate != null)
+                    {
+                        string state = duplicate.Is_active ? "" : " (inactive)";
+                        var choice = MessageBox.Show(this,
+                            "An item named \"" + duplicate.Item_name + "\" already exists" + state +
+                            ".\nItem code: " + duplicate.Item_code +
+                            "\n\nDo you want to save this item with the same name?",
+                            "Item name already exists", MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                        if (choice != DialogResult.Yes)
+                        {
+                            txtItemName.Focus();
+                            txtItemName.SelectAll();
+                            return;
+                        }
+                    }
                     if (editingItemId.HasValue)
                     {
                         var current = db.Items.SingleOrDefault(item => item.Item_id == editingItemId.Value);
                         if (current == null) { MessageBox.Show(this, "Item no longer exists."); return; }
-                        current.Item_code = code;
                         current.Item_name = name;
                         current.Category_id = Convert.ToInt32(cboCategory.SelectedValue);
                         current.Unit_of_measure = unit;
@@ -115,9 +136,14 @@ namespace Premier_System
             }
             catch (SqlException ex)
             {
-                string message =
-                    ex.Number == 2601 || ex.Number == 2627
-                    ? "That serial number or inventory code is already in use. Enter a different one."
+                bool duplicateCode = ex.Number == 2601 || ex.Number == 2627;
+                if (duplicateCode && !editingItemId.HasValue)
+                {
+                    generatedCodeSuffix = Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
+                    UpdateGeneratedItemCode();
+                }
+                string message = duplicateCode && !editingItemId.HasValue
+                    ? "A new inventory code was generated after a code conflict. Click Save Item again."
                     : "Unable to save the item.\n\n" + ex.Message;
 
                 MessageBox.Show(
@@ -150,8 +176,7 @@ namespace Premier_System
                 "pc", "roll", "box", "meter", "set", "unit"
             });
 
-            if (!editingItemId.HasValue)
-                txtItemCode.Text = "ITM-" + Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
+            UpdateGeneratedItemCode();
 
             if (editingItemId.HasValue)
             {
@@ -173,6 +198,29 @@ namespace Premier_System
                 cboUnitOfMeasure.SelectedItem = editingItem.Unit_of_measure;
                 numReorderPoint.Value = Math.Max(numReorderPoint.Minimum, Math.Min(numReorderPoint.Maximum, editingItem.Reorder_point ?? 0));
             }
+        }
+
+        private void txtItemName_TextChanged(object sender, EventArgs e)
+        {
+            UpdateGeneratedItemCode();
+        }
+
+        private void UpdateGeneratedItemCode()
+        {
+            // Existing codes identify saved records and remain unchanged on rename.
+            if (editingItemId.HasValue) return;
+            string name = txtItemName.Text.Trim();
+            if (String.IsNullOrWhiteSpace(name))
+            {
+                txtItemCode.Clear();
+                return;
+            }
+            string prefix = new string(name.ToUpperInvariant()
+                .Where(character => (character >= 'A' && character <= 'Z') ||
+                                    (character >= '0' && character <= '9'))
+                .Take(3).ToArray());
+            if (prefix.Length == 0) prefix = "ITM";
+            txtItemCode.Text = prefix + "-" + generatedCodeSuffix;
         }
 
         private void LoadCategories()

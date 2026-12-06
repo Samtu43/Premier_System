@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class AddItemForm
     {
@@ -69,6 +69,7 @@ namespace Premier_System
             this.txtItemName.Name = "txtItemName";
             this.txtItemName.Size = new System.Drawing.Size(480, 25);
             this.txtItemName.TabIndex = 1;
+            this.txtItemName.TextChanged += new System.EventHandler(this.txtItemName_TextChanged);
             // 
             // lblItemCode
             // 
@@ -77,13 +78,16 @@ namespace Premier_System
             this.lblItemCode.Name = "lblItemCode";
             this.lblItemCode.Size = new System.Drawing.Size(480, 24);
             this.lblItemCode.TabIndex = 2;
-            this.lblItemCode.Text = "Serial number / inventory code *";
+            this.lblItemCode.Text = "Item code";
             this.lblItemCode.UseMnemonic = false;
             // 
             // txtItemCode
             // 
             this.txtItemCode.Location = new System.Drawing.Point(30, 220);
             this.txtItemCode.MaxLength = 30;
+            this.txtItemCode.ReadOnly = true;
+            this.txtItemCode.Enabled = false;
+            this.txtItemCode.TabStop = false;
             this.txtItemCode.Name = "txtItemCode";
             this.txtItemCode.Size = new System.Drawing.Size(480, 25);
             this.txtItemCode.TabIndex = 2;
@@ -261,7 +265,7 @@ this.btnSaveItem.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromAr
 this.btnSaveItem.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(0, 120, 212);
 this.txtItemName.BackColor = System.Drawing.Color.White;
 this.txtItemName.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-this.txtItemCode.BackColor = System.Drawing.Color.White;
+this.txtItemCode.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
 this.txtItemCode.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.cboCategory.BackColor = System.Drawing.Color.White;
 this.cboCategory.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);

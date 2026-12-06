@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
@@ -53,7 +53,7 @@ namespace Premier_System
         private void UpdatePreview()
         {
             btnSave.Enabled = itemId.HasValue && CanAdjust && numChange.Value != 0;
-            lblPreview.Text = "AFTER ADJUSTMENT\nOn hand: " + (onHand + numChange.Value).ToString("N0") +
+            lblPreview.Text = "NEW BALANCE\nOn hand: " + (onHand + numChange.Value).ToString("N0") +
                 "\nAvailable: " + (available + numChange.Value).ToString("N0");
             lblPreview.ForeColor = PremierTheme.Ink;
         }
