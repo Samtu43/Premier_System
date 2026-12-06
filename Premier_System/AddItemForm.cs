@@ -9,6 +9,7 @@ namespace Premier_System
     public partial class AddItemForm : Form
     {
         private string generatedCodeSuffix = Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
+        private const int LargeReorderPoint = 1000;
         private int? editingItemId;
         private Usp_items_getResult editingItem;
 
@@ -17,6 +18,7 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
             AutoScroll = true;
+            UpdateReorderHint();
            
         }
 
@@ -84,6 +86,24 @@ namespace Premier_System
                 return;
             }
 
+            int reorderPoint;
+            if (!int.TryParse(numReorderPoint.Text, out reorderPoint) || reorderPoint < 0)
+            {
+                MessageBox.Show(this, "Reorder point must be a whole number from 0 to 2,147,483,647.",
+                    "Invalid reorder point", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                numReorderPoint.Focus();
+                return;
+            }
+            if (reorderPoint >= LargeReorderPoint && MessageBox.Show(this,
+                "The reorder point is " + reorderPoint.ToString("N0") + ".\n" +
+                "Stock alerts will appear when available stock reaches this quantity or less.\n\n" +
+                "Is this quantity correct?", "Check reorder point", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                numReorderPoint.Focus();
+                return;
+            }
+
             btnSaveItem.Enabled = false;
 
             try
@@ -118,7 +138,7 @@ namespace Premier_System
                         current.Item_name = name;
                         current.Category_id = Convert.ToInt32(cboCategory.SelectedValue);
                         current.Unit_of_measure = unit;
-                        current.Reorder_point = Decimal.ToInt32(numReorderPoint.Value);
+                        current.Reorder_point = reorderPoint;
                         db.SubmitChanges();
                     }
                     else
@@ -128,7 +148,7 @@ namespace Premier_System
                         name,
                         Convert.ToInt32(cboCategory.SelectedValue),
                         unit,
-                        Decimal.ToInt32(numReorderPoint.Value)
+                        reorderPoint
                     ).ToList();
                     }
 
@@ -219,17 +239,32 @@ namespace Premier_System
             // Existing codes identify saved records and remain unchanged on rename.
             if (editingItemId.HasValue) return;
             string name = txtItemName.Text.Trim();
-            if (String.IsNullOrWhiteSpace(name))
+            if (String.IsNullOrWhiteSpace(name) || !name.Any(Char.IsLetter))
             {
                 txtItemCode.Clear();
                 return;
             }
             string prefix = new string(name.ToUpperInvariant()
-                .Where(character => (character >= 'A' && character <= 'Z') ||
-                                    (character >= '0' && character <= '9'))
+                .Where(character => character >= 'A' && character <= 'Z')
                 .Take(3).ToArray());
-            if (prefix.Length == 0) prefix = "ITM";
+            prefix = prefix.Length == 0 ? "ITM" : prefix.PadRight(3, 'X');
             txtItemCode.Text = prefix + "-" + generatedCodeSuffix;
+        }
+
+        private void numReorderPoint_Changed(object sender, EventArgs e)
+        {
+            UpdateReorderHint();
+        }
+
+        private void UpdateReorderHint()
+        {
+            int quantity;
+            bool valid = int.TryParse(numReorderPoint.Text, out quantity) && quantity >= 0;
+            lblReorderHint.Text = !valid ? "Enter a whole number of 0 or more."
+                : quantity >= LargeReorderPoint ? "Unusually high reorder point. Please check the quantity."
+                : "Alert when available stock reaches " + quantity.ToString("N0") + " or fewer.";
+            lblReorderHint.ForeColor = !valid || quantity >= LargeReorderPoint
+                ? PremierTheme.Warning : PremierTheme.Muted;
         }
 
         private void LoadCategories()

@@ -30,7 +30,7 @@
             this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReplenishmentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReplenishmentStatus = new System.Windows.Forms.DataGridViewLinkColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).BeginInit();
             this.SuspendLayout();
             // 
@@ -51,7 +51,8 @@
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(850, 28);
             this.lblSubtitle.TabIndex = 1;
-            this.lblSubtitle.Text = "Review low-stock items and select those you want to replenish.";
+            this.lblSubtitle.Visible = false;
+            this.lblSubtitle.Text = "";
             this.lblSubtitle.UseMnemonic = false;
             // 
             // lblSearch
@@ -145,7 +146,8 @@
             this.lblSelectionHint.Name = "lblSelectionHint";
             this.lblSelectionHint.Size = new System.Drawing.Size(860, 28);
             this.lblSelectionHint.TabIndex = 8;
-            this.lblSelectionHint.Text = "Check replenishment progress before requesting again. Hover over a status for its RQ/PR reference.";
+            this.lblSelectionHint.Visible = false;
+            this.lblSelectionHint.Text = "";
             this.lblSelectionHint.UseMnemonic = false;
             // 
             // btnClose
@@ -237,8 +239,9 @@
             this.CancelButton = this.btnClose;
             this.colReplenishmentStatus.Name = "colReplenishmentStatus";
             this.colReplenishmentStatus.HeaderText = "REPLENISHMENT";
+            this.colReplenishmentStatus.TrackVisitedState = false;
             this.colReplenishmentStatus.ReadOnly = true;
-            this.colReplenishmentStatus.MinimumWidth = 150;
+            this.colReplenishmentStatus.MinimumWidth = 175;
             this.colReplenishmentStatus.FillWeight = 170F;
             this.colReplenishmentStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.colAlertItem.MinimumWidth = 180;
@@ -339,6 +342,6 @@ this.dgvStockAlerts.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colReplenishmentStatus;
+        private System.Windows.Forms.DataGridViewLinkColumn colReplenishmentStatus;
     }
 }

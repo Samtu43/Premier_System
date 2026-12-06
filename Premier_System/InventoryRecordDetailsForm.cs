@@ -10,6 +10,7 @@ namespace Premier_System
     public partial class InventoryRecordDetailsForm : Form
     {
         private InventoryRecordDetails record;
+        private bool compactSummary;
         private BusinessDocumentKind? printKind;
         private int printId;
         private Panel summaryPanel;
@@ -54,18 +55,29 @@ namespace Premier_System
             btnPrint.Enabled = true;
             if (details.Title == "Replenishment Request")
             {
+                foreach (var name in new[] { "Available at Submission", "Reorder Point at Submission", "Stock at Submission" })
+                    if (dgvLines.Columns.Contains(name)) dgvLines.Columns[name].Visible = false;
+                dgvLines.Columns["Code"].HeaderText = "ITEM CODE";
+                dgvLines.Columns["Requested Quantity"].HeaderText = "QUANTITY";
+                tabsDetails.TabPages.Remove(tabReferences);
                 bool canRevise = UserSession.CanManageStock &&
-                    Convert.ToString(details.Header.Rows[0]["Status"]) == "Returned";
+                    (Convert.ToString(details.Header.Rows[0]["Status"]) == "Returned" ||
+                     Convert.ToBoolean(details.Header.Rows[0]["_can_edit_pending"]));
                 btnRevise.Visible = canRevise;
+                bool pendingEdit = Convert.ToBoolean(details.Header.Rows[0]["_can_edit_pending"]);
+                if(pendingEdit) btnRevise.Text = "Edit Request";
                 LoadRevisionHistory(Convert.ToInt32(details.Header.Rows[0]["_id"]));
                 tabLines.Text = "Requested items";
-                tabReferences.Text = "Purchasing progress";
                 btnPrint.Text = "Print Replenishment Request";
-                lblHint.Text = canRevise
-                    ? "Returned by Purchasing. Read the return reason above, then choose Revise & Resubmit."
-                    : "Saved replenishment request. Orders and deliveries appear in Purchasing progress.";
+                lblHint.Text = canRevise && !pendingEdit
+                    ? "Returned by Purchasing. Read the Purchasing remarks above, then choose Revise & Resubmit."
+                    : "";
             }
-            else lblHint.Text = "Read-only saved record. " + (details.References.Rows.Count == 0 ? "No linked purchasing documents for this record." : "Linked documents include their saved statuses.");
+            else
+            {
+                tabsDetails.TabPages.Remove(tabReferences);
+                lblHint.Text = "";
+            }
             Load += (sender, e) =>
             {
                 var area = Screen.FromControl(this).WorkingArea;
@@ -158,7 +170,7 @@ namespace Premier_System
                 metricCaptions[i].SetBounds(px(9),px(5),cardWidth-px(18),px(14));
                 metricValues[i].SetBounds(px(9),px(20),cardWidth-px(18),px(22));
             }
-            summaryNotes.SetBounds(px(16),px(117),width-px(32),px(42));
+            summaryNotes.SetBounds(px(16),px(compactSummary ? 62 : 117),width-px(32),px(42));
         }
 
         private void ConfigureSummary(string title, DataTable header)
@@ -180,6 +192,8 @@ namespace Premier_System
                 Pick("Date", "Request Date", "Received On", "Issued On")
             }.Where(value => value != "—"));
             bool replenishment = header.Columns.Contains("RQ Number");
+            compactSummary = replenishment;
+            foreach (var card in metricCards) card.Visible = !compactSummary;
             summaryStatus.Text = Pick("Status", "Activity");
             if (PremierTheme.StatusColors(summaryStatus.Text, out var statusBack, out var statusFore))
             {
@@ -207,10 +221,10 @@ namespace Premier_System
             string requestRemarks = Pick("Request Remarks", "Remarks");
             string reviewRemarks = Pick("Review Remarks");
             if (requestRemarks != "—" && !String.IsNullOrWhiteSpace(requestRemarks))
-                notes.Add("Reason / remarks: " + requestRemarks);
+                notes.Add("Remarks: " + requestRemarks);
             if (reviewRemarks != "—" && !String.IsNullOrWhiteSpace(reviewRemarks))
-                notes.Add((summaryStatus.Text == "Returned" ? "Return reason: " : "Review remarks: ") + reviewRemarks);
-            summaryNotes.Text = notes.Count == 0 ? "No remarks recorded." : String.Join(Environment.NewLine, notes);
+                notes.Add("Purchasing remarks: " + reviewRemarks);
+            summaryNotes.Text = notes.Count == 0 ? "" : String.Join(Environment.NewLine, notes);
             summaryNotes.ForeColor = summaryStatus.Text == "Returned" ? Color.FromArgb(145, 70, 20) : PremierTheme.Muted;
             LayoutDetails();
         }
@@ -220,7 +234,7 @@ namespace Premier_System
             if (summaryPanel == null) return;
             double scale = DeviceDpi / 96.0;
             Func<int,int> px = n => (int)Math.Round(n * scale);
-            summaryPanel.SetBounds(px(24), px(74), ClientSize.Width-px(48), px(174));
+            summaryPanel.SetBounds(px(24), px(74), ClientSize.Width-px(48), px(compactSummary ? 120 : 174));
             tabsDetails.SetBounds(px(24),summaryPanel.Bottom+px(12),ClientSize.Width-px(48),
                 Math.Max(px(100),lblHint.Top-summaryPanel.Bottom-px(24)));
             LayoutSummary();
@@ -229,14 +243,52 @@ namespace Premier_System
         {
             var history = new InventoryRecordsRepository().RevisionHistory(id);
             if (history.Columns.Count == 0) return;
+            var compact = new DataTable();
+            compact.Columns.Add("Date / Time (PH)", typeof(DateTime));
+            compact.Columns.Add("Revised By");
+            compact.Columns.Add("Changes");
+            compact.Columns.Add("_index", typeof(int));
+            for (int i = 0; i < history.Rows.Count; i++)
+            {
+                var revision = history.Rows[i];
+                var changes = ReplenishmentRevisionDetailsForm.QuantityChanges(revision, record.Lines);
+                bool quantitiesUnavailable = changes.Rows.Count == 1 &&
+                    Convert.ToString(changes.Rows[0]["Item"]) == "Quantity history unavailable";
+                bool quantityChanged = !quantitiesUnavailable && changes.Rows.Count > 0;
+                bool remarksChanged = Convert.ToString(revision["Previous Reason / Remarks"]) !=
+                    Convert.ToString(revision["Revised Reason / Remarks"]);
+                string summary = quantitiesUnavailable ? "View details" : quantityChanged
+                    ? remarksChanged ? "Quantity & remarks updated" : "Quantity updated"
+                    : remarksChanged ? "Remarks updated" : "Resubmitted";
+                compact.Rows.Add(DateTime.SpecifyKind(Convert.ToDateTime(revision["Resubmitted On (UTC)"]), DateTimeKind.Utc).AddHours(8),
+                    revision["Resubmitted By"], summary, i);
+            }
             var page = new TabPage("Revision history") { BackColor = Color.White };
             var grid = new DataGridView { Name="dgvRevisionHistory", Dock=DockStyle.Fill, ReadOnly=true,
-                AllowUserToAddRows=false,AllowUserToDeleteRows=false,RowHeadersVisible=false,DataSource=history };
+                AllowUserToAddRows=false,AllowUserToDeleteRows=false,RowHeadersVisible=false,DataSource=compact };
             page.Controls.Add(grid);
             tabsDetails.TabPages.Add(page);
             PremierTheme.StyleGrid(grid);
             FormatGrid(grid);
+            grid.Columns["Changes"].FillWeight = 300;
+            grid.Columns.Add(GridActionIcon.CreateViewColumn());
+            grid.Columns["ViewAction"].HeaderText = "VIEW";
+            grid.Columns["ViewAction"].Width = 60;
+            GridActionIcon.EnableViewAction(grid, "ViewAction", false);
+            Action<int> view = rowIndex =>
+            {
+                if (rowIndex < 0 || rowIndex >= grid.Rows.Count) return;
+                var bound = (DataRowView)grid.Rows[rowIndex].DataBoundItem;
+                using (var dialog = new ReplenishmentRevisionDetailsForm(history.Rows[(int)bound["_index"]], record.Lines))
+                    dialog.ShowDialog(this);
+            };
+            grid.CellContentClick += (sender, e) => { if (e.ColumnIndex >= 0 && grid.Columns[e.ColumnIndex].Name == "ViewAction") view(e.RowIndex); };
+            grid.CellDoubleClick += (sender, e) => view(e.RowIndex);
+            grid.KeyDown += (sender, e) => { if (e.KeyCode == Keys.Enter && grid.CurrentRow != null) { e.Handled = e.SuppressKeyPress = true; view(grid.CurrentRow.Index); } };
+            grid.CellToolTipTextNeeded += (sender, e) => { if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && grid.Columns[e.ColumnIndex].Name == "ViewAction") e.ToolTipText = "View revision details"; };
+            if (history.Rows.Count == 0) { var empty = CreateEmptyState(page); empty.Text = "No revisions"; empty.Visible = true; }
         }
+
         private void ReviseRequest(object sender, EventArgs e)
         {
             if (record == null || record.Title != "Replenishment Request") return;
@@ -314,6 +366,8 @@ namespace Premier_System
                 column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
                 if (column.ValueType == typeof(decimal)) column.DefaultCellStyle.Format = "N2";
+                if (column.Name == "Available at Submission" || column.Name == "Reorder Point at Submission")
+                    column.DefaultCellStyle.NullValue = "Unavailable";
                 if (column.Name == "Change") column.DefaultCellStyle.Format = "+#,##0;-#,##0;0";
                 column.DefaultCellStyle.Alignment = numeric ? DataGridViewContentAlignment.MiddleRight : DataGridViewContentAlignment.MiddleLeft;
                 column.HeaderText = column.HeaderText.ToUpperInvariant();
