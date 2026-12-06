@@ -41,7 +41,7 @@
             this.lblSubtitle.Anchor=this.lblTitle.Anchor;
             this.cboStatus.Name="cboStatus";
             this.cboStatus.DropDownStyle=System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboStatus.Items.AddRange(new object[]{"All statuses","Pending","Approved","On order","Partially received","Received","Returned","Cancelled"});
+            this.cboStatus.Items.AddRange(new object[]{"Active requests","All statuses","Pending","Approved","On order","Partially received","Received","Returned","Cancelled"});
             this.cboStatus.SetBounds(24,103,245,28);
             this.btnRefresh.Text="Refresh";
             this.btnRefresh.SetBounds(804,99,120,36);

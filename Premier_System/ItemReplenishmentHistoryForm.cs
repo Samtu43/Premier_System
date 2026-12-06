@@ -66,7 +66,9 @@ namespace Premier_System
             string status=Convert.ToString(cboStatus.SelectedItem);
             var filtered=requests.Clone();
             foreach(DataRow row in requests.Rows)
-                if(cboStatus.SelectedIndex==0 || Convert.ToString(row["Status"])==status) filtered.ImportRow(row);
+                if(cboStatus.SelectedIndex==1 || (cboStatus.SelectedIndex==0
+                    ? Convert.ToString(row["Status"])!="Received" && Convert.ToString(row["Status"])!="Cancelled"
+                    : Convert.ToString(row["Status"])==status)) filtered.ImportRow(row);
             dgvRequests.DataSource=filtered;
             foreach(DataGridViewRow row in dgvRequests.Rows) row.Cells["colView"].ToolTipText="View replenishment request";
             lblCount.Text=filtered.Rows.Count+" of "+requests.Rows.Count+" requests";

@@ -57,7 +57,7 @@ namespace Premier_System
             {
                 var alerts = db.Usp_items_get(null, null, true, true).ToList();
 
-                var requestCounts = new InventoryRecordsRepository().ItemReplenishmentRequests().Rows
+                var requestCounts = new InventoryRecordsRepository().ActiveReplenishmentRequests().Rows
                     .Cast<DataRow>().GroupBy(request => Convert.ToInt32(request["_item_id"]))
                     .ToDictionary(group => group.Key, group => group.Count());
                 dgvStockAlerts.Rows.Clear();
@@ -79,14 +79,14 @@ namespace Premier_System
                     if (item.Item_id.HasValue && requestCounts.TryGetValue(item.Item_id.Value,out count))
                     {
                         cell.Value = "View requests (" + count + ")";
-                        cell.ToolTipText = "Open low-stock replenishment requests for this item.";
+                        cell.ToolTipText = "View the existing active replenishment request.";
                     }
                     else
                     {
                         row.Cells[colReplenishmentStatus.Index] = new DataGridViewTextBoxCell
                         {
-                            Value = "Not requested",
-                            ToolTipText = "No recorded low-stock replenishment requests for this item."
+                            Value = "No active request",
+                            ToolTipText = "No active replenishment requests for this item."
                         };
                         row.Cells[colReplenishmentStatus.Index].Style.ForeColor = PremierTheme.Muted;
                     }
@@ -167,7 +167,7 @@ namespace Premier_System
         {
             if (e.RowIndex < 0 || e.ColumnIndex != colReplenishmentStatus.Index) return;
             var row = dgvStockAlerts.Rows[e.RowIndex];
-            if (Convert.ToString(row.Cells[e.ColumnIndex].Value) == "Not requested") return;
+            if (Convert.ToString(row.Cells[e.ColumnIndex].Value) == "No active request") return;
             try
             {
                 using (var history = new ItemReplenishmentHistoryForm(
