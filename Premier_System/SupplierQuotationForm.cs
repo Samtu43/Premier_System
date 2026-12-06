@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -125,6 +126,15 @@ namespace Premier_System
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();
+            }
+            catch (SqlException ex) when ((ex.Number == 2601 || ex.Number == 2627) &&
+                ex.Message.IndexOf("uq_quo_supplier_number", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                MessageBox.Show(this,
+                    "This quotation number is already recorded for the selected supplier. Check the existing quotations or enter a different number.",
+                    "Duplicate quotation number", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                quotationNumberTextBox.Focus();
+                quotationNumberTextBox.SelectAll();
             }
             catch (Exception ex)
             {

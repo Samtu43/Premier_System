@@ -34,12 +34,12 @@ namespace Premier_System
             PremierTheme.Apply(this);
             AutoScroll = true;
             lblTitle.Text = "New Purchase Request";
-            lblSubtitle.Text = "Choose an approved requisition and enter estimated prices for its remaining items.";
+            lblSubtitle.Text = "Choose an approved requisition and enter estimated prices. Leave review fields blank to create it as Pending.";
             grpRequest.Text = "Approved Requisition and Request Information";
             grpReview.Text = "Request Review";
             grpItems.Text = "Items from Approved Requisition";
-            cboBudget.SelectedIndex = 0;
-            cboApproval.SelectedIndex = 0;
+            cboBudget.SelectedIndex = -1;
+            cboApproval.SelectedIndex = -1;
             var canReview = UserSession.Current != null &&
                 (UserSession.Current.Role == "Purchasing" || UserSession.Current.Role == "Admin");
             cboBudget.Enabled = canReview;
@@ -69,6 +69,10 @@ namespace Premier_System
             grpItems.Text = "Purchase Request Items";
             cboApprovedRf.Visible = false;
             lblApprovedRf.Visible = false;
+            requestLayout.SetCellPosition(lblPrNo, new TableLayoutPanelCellPosition(0, 0));
+            requestLayout.SetCellPosition(txtPrNo, new TableLayoutPanelCellPosition(0, 1));
+            requestLayout.SetColumnSpan(lblPrNo, 2);
+            requestLayout.SetColumnSpan(txtPrNo, 2);
             btnAddItem.Visible = false;
             btnRemoveItem.Visible = false;
             itemToolbar.Visible = false;
@@ -112,7 +116,7 @@ namespace Premier_System
                 if (isPending)
                 {
                     lblTitle.Text = "Edit Purchase Request";
-                    lblSubtitle.Text = "Update estimated unit prices, budget status, or approve/return the purchase request.";
+                    lblSubtitle.Text = "This request is Pending. Leave review fields blank to keep it Pending, or select a budget status and decision.";
                     Text = "Edit Purchase Request - " + txtPrNo.Text;
                     btnSave.Text = "Save Changes";
                     btnSave.Enabled = true;
@@ -147,6 +151,11 @@ namespace Premier_System
 
         private static void SetComboValue(ComboBox combo, string value)
         {
+            if (String.Equals(value, "Pending", StringComparison.OrdinalIgnoreCase))
+            {
+                combo.SelectedIndex = -1;
+                return;
+            }
             var idx = combo.Items.IndexOf(value);
             combo.SelectedIndex = idx >= 0 ? idx : 0;
         }
@@ -234,6 +243,8 @@ namespace Premier_System
 
             var budgetStatus = Convert.ToString(cboBudget.SelectedItem);
             var approvalStatus = Convert.ToString(cboApproval.SelectedItem);
+            if (String.IsNullOrWhiteSpace(budgetStatus)) budgetStatus = "Pending";
+            if (String.IsNullOrWhiteSpace(approvalStatus)) approvalStatus = "Pending";
             if (approvalStatus == "Pending" && budgetStatus != "Pending")
             {
                 MessageBox.Show(this, "Keep both statuses Pending, or select an approval decision with a budget status.",

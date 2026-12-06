@@ -101,6 +101,13 @@ namespace Premier_System
                 case "Purchase Orders":
                     try
                     {
+                        if (supplierRepository.GetSuppliers(activeOnly: true).Rows.Count == 0)
+                        {
+                            MessageBox.Show(this, "No active suppliers are available. Add or activate a supplier before creating a purchase order.",
+                                "No suppliers", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            break;
+                        }
+
                         using (var purchaseForm = new PurchaseOrderForm())
                             if (purchaseForm.ShowDialog(this.FindForm()) == DialogResult.OK) ShowPurchaseOrders();
                     }
