@@ -237,7 +237,7 @@ namespace Premier_System
                 case "approved": case "fulfilled": case "in stock": case "active":
                 case "complete": case "completed": case "delivered": case "good": case "within budget":
                     background = Color.FromArgb(237, 248, 239); foreground = Success; break;
-                case "reserved": case "open": case "received":
+                case "reserved": case "open": case "received": case "on order":
                     background = Color.FromArgb(238, 245, 255); foreground = Color.FromArgb(33, 87, 151); break;
                 case "for procurement": background = Color.FromArgb(246, 240, 252); foreground = Color.FromArgb(98, 54, 138); break;
                 case "partially fulfilled": background = Color.FromArgb(237, 249, 247); foreground = Color.FromArgb(34, 101, 96); break;

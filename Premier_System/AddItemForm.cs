@@ -52,6 +52,15 @@ namespace Premier_System
                 return;
             }
 
+            if (!name.Any(Char.IsLetter))
+            {
+                MessageBox.Show(this, "Item name must contain at least one letter.",
+                    "Invalid item name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtItemName.Focus();
+                txtItemName.SelectAll();
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(code) || code.Length > 30)
             {
                 MessageBox.Show(this, "An inventory code could not be generated. Reopen this item and try again.");

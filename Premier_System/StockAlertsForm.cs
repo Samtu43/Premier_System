@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.ComponentModel;
 using System.Windows.Forms;
@@ -52,6 +53,8 @@ namespace Premier_System
             {
                 var alerts = db.Usp_items_get(null, null, true, true).ToList();
 
+                var progress = new InventoryRecordsRepository().ReplenishmentProgress().Rows
+                    .Cast<DataRow>().ToDictionary(request => Convert.ToInt32(request["item_id"]));
                 dgvStockAlerts.Rows.Clear();
 
                 foreach (var item in alerts)
@@ -66,6 +69,23 @@ namespace Premier_System
                     row.Cells["colAlertUnit"].Value = item.Unit_of_measure;
                     row.Cells["colAlertReorderPoint"].Value = item.Reorder_point;
                     row.Cells["colAlertStatus"].Value = item.Available_qty <= 0 ? "Out of stock" : "Low stock";
+                    var cell = row.Cells["colReplenishmentStatus"];
+                    DataRow request;
+                    if (item.Item_id.HasValue && progress.TryGetValue(item.Item_id.Value, out request))
+                    {
+                        cell.Value = Convert.ToString(request["progress"]);
+                        cell.ToolTipText = "RQ: " + Convert.ToString(request["replenishment_no"]) +
+                            "\nPR: " + Convert.ToString(request["pr_number"]) +
+                            "\nRequested: " + Convert.ToString(request["requested_quantity"]) + " " + item.Unit_of_measure +
+                            "\nAccepted for this request: " + Convert.ToString(request["accepted_quantity"]) +
+                            "\nOpen replenishment requests for this item: " + Convert.ToString(request["active_requests"]);
+                    }
+                    else
+                    {
+                        cell.Value = "Not requested";
+                        cell.ToolTipText = "No inventory replenishment request has been submitted for this item.";
+                        cell.Style.ForeColor = PremierTheme.Muted;
+                    }
                 }
 
                 lblAlertsEmpty.Visible = alerts.Count == 0;

@@ -1,4 +1,4 @@
-namespace Premier_System
+﻿namespace Premier_System
 {
     partial class StockAlertsForm
     {
@@ -30,6 +30,7 @@ namespace Premier_System
             this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReplenishmentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).BeginInit();
             this.SuspendLayout();
             // 
@@ -103,7 +104,8 @@ namespace Premier_System
             this.colAlertAvailable,
             this.colAlertUnit,
             this.colAlertReorderPoint,
-            this.colAlertStatus});
+            this.colAlertStatus,
+            this.colReplenishmentStatus});
             this.dgvStockAlerts.EnableHeadersVisualStyles = false;
             this.dgvStockAlerts.Location = new System.Drawing.Point(28, 202);
             this.dgvStockAlerts.Name = "dgvStockAlerts";
@@ -143,7 +145,7 @@ namespace Premier_System
             this.lblSelectionHint.Name = "lblSelectionHint";
             this.lblSelectionHint.Size = new System.Drawing.Size(860, 28);
             this.lblSelectionHint.TabIndex = 8;
-            this.lblSelectionHint.Text = "Select one or more items to request replenishment.";
+            this.lblSelectionHint.Text = "Check replenishment progress before requesting again. Hover over a status for its RQ/PR reference.";
             this.lblSelectionHint.UseMnemonic = false;
             // 
             // btnClose
@@ -233,6 +235,18 @@ namespace Premier_System
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.CancelButton = this.btnClose;
+            this.colReplenishmentStatus.Name = "colReplenishmentStatus";
+            this.colReplenishmentStatus.HeaderText = "REPLENISHMENT";
+            this.colReplenishmentStatus.ReadOnly = true;
+            this.colReplenishmentStatus.MinimumWidth = 150;
+            this.colReplenishmentStatus.FillWeight = 170F;
+            this.colReplenishmentStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colAlertItem.MinimumWidth = 180;
+            this.colAlertStatus.MinimumWidth = 130;
+            this.colAlertAvailable.MinimumWidth = 80;
+            this.colAlertUnit.MinimumWidth = 60;
+            this.colAlertReorderPoint.MinimumWidth = 115;
+            this.dgvStockAlerts.ShowCellToolTips = true;
             this.ClientSize = new System.Drawing.Size(920, 630);
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblSubtitle);
@@ -325,5 +339,6 @@ this.dgvStockAlerts.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colReplenishmentStatus;
     }
 }

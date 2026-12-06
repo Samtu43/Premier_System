@@ -95,6 +95,39 @@ namespace Premier_System
                 default: throw new ArgumentOutOfRangeException("type");
             }
         }
+        internal DataTable ReplenishmentProgress()
+        {
+            // Prefer an outstanding request over a newer completed/cancelled request.
+            return Query(@"WITH requests AS (
+                SELECT pd.item_id,pr.purchase_request_id,pr.pr_number,pr.replenishment_no,
+                    pr.request_date,pd.quantity AS requested_quantity,
+                    COALESCE(orders.ordered,0) AS ordered_quantity,COALESCE(orders.accepted,0) AS accepted_quantity,
+                    CASE WHEN pr.approval_status IN ('Pending','Returned') OR
+                        (pr.approval_status='Approved' AND
+                         (COALESCE(orders.ordered,0)=0 OR orders.accepted<orders.ordered)) THEN 1 ELSE 0 END AS active_request,
+                    CASE WHEN pr.approval_status<>'Approved' THEN pr.approval_status
+                         WHEN COALESCE(orders.ordered,0)=0 THEN 'Approved'
+                         WHEN orders.accepted>=orders.ordered THEN 'Received'
+                         WHEN orders.accepted>0 THEN 'Partially received'
+                         ELSE 'On order' END AS progress
+                FROM dbo.purchase_requests pr JOIN dbo.purchase_request_details pd
+                    ON pd.purchase_request_id=pr.purchase_request_id
+                OUTER APPLY (SELECT SUM(CONVERT(BIGINT,pod.quantity_ordered)) AS ordered,
+                    SUM(COALESCE(receipts.accepted,0)) AS accepted
+                    FROM dbo.purchase_orders po JOIN dbo.purchase_order_details pod
+                        ON pod.purchase_order_id=po.purchase_order_id
+                    OUTER APPLY (SELECT SUM(CONVERT(BIGINT,dd.quantity_accepted)) AS accepted
+                        FROM dbo.delivery_details dd WHERE dd.po_detail_id=pod.po_detail_id) receipts
+                    WHERE po.purchase_request_id=pr.purchase_request_id AND pod.pr_detail_id=pd.pr_detail_id
+                        AND po.status<>'Cancelled') orders
+                WHERE pr.source_type='Replenishment'
+            ), ranked AS (
+                SELECT *,ROW_NUMBER() OVER(PARTITION BY item_id ORDER BY active_request DESC,
+                    request_date DESC,purchase_request_id DESC) AS priority,
+                    SUM(active_request) OVER(PARTITION BY item_id) AS active_requests
+                FROM requests
+            ) SELECT * FROM ranked WHERE priority=1");
+        }
         internal DataTable RevisionItems(int id)
         {
             return Query(@"SELECT pd.item_id AS [_item_id],i.item_name AS [Item],i.unit_of_measure AS [Unit],

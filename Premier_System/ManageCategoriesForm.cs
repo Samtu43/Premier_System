@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -70,6 +70,14 @@ namespace Premier_System
             string name = txtCategoryName.Text.Trim();
             var selected = SelectedCategory;
             if (name.Length == 0 || name.Length > 100) { MessageBox.Show(this, "Enter a category name of 1 to 100 characters."); return; }
+            if (!name.Any(Char.IsLetter))
+            {
+                MessageBox.Show(this, "Category name must contain at least one letter.",
+                    "Invalid category name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCategoryName.Focus();
+                txtCategoryName.SelectAll();
+                return;
+            }
             if (!add && selected == null) return;
             if (categories.Any(c => (add || c.Category_id != selected.Category_id) && string.Equals(c.Category_name?.Trim(), name, StringComparison.OrdinalIgnoreCase)))
             { MessageBox.Show(this, "A category with that name already exists, including inactive categories."); return; }
