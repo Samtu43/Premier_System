@@ -402,7 +402,7 @@ namespace Premier_System
             bool isPurchaseRequestSection = title == "Purchase Requests";
             bool isPurchaseOrderSection = title == "Purchase Orders";
             bool showListFilters = isPurchaseRequestSection || isPurchaseOrderSection;
-            btnAddRecord.Visible = !isPurchaseRequestSection;
+            btnAddRecord.Visible = true;
             pnlSearchBox.Visible = showListFilters;
             pnlStatusFilter.Visible = showListFilters;
             txtSearchRecords.Visible = showListFilters;
