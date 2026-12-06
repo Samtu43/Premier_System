@@ -180,6 +180,140 @@ namespace Premier_System
             }
         }
 
+        internal DataTable AdminResubmitAndCreatePending(int requisitionId)
+        {
+            UserSession.Require(UserSession.HasRole("Admin"));
+            UserSession.Require(UserSession.Current != null);
+            int adminId = UserSession.Current.UserId;
+
+            using (var connection = Open())
+            using (var transaction = connection.BeginTransaction())
+            {
+                try
+                {
+                    int forRevisionStatusId;
+                    int pendingStatusId;
+                    using (var command = new SqlCommand(
+                        "SELECT dbo.fn_req_status_id('For Revision'), dbo.fn_req_status_id('Pending')", connection, transaction))
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (!reader.Read()) throw new InvalidOperationException("Requisition statuses are not configured.");
+                        forRevisionStatusId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0);
+                        pendingStatusId = reader.IsDBNull(1) ? 0 : reader.GetInt32(1);
+                    }
+
+                    using (var command = new SqlCommand(
+                        "SELECT requestor_id, status_id FROM dbo.requisitions WITH (UPDLOCK, HOLDLOCK) WHERE requisition_id=@id",
+                        connection, transaction))
+                    {
+                        command.Parameters.Add(P("@id", SqlDbType.Int, requisitionId));
+                        using (var reader = command.ExecuteReader())
+                        {
+                            if (!reader.Read() || reader.GetInt32(0) != adminId || reader.GetInt32(1) != forRevisionStatusId)
+                                throw new InvalidOperationException("Only the Admin who requested a requisition in For Revision can use Admin auto-approval.");
+                        }
+                    }
+
+                    using (var command = new SqlCommand("usp_requisition_resubmit", connection, transaction)
+                    { CommandType = CommandType.StoredProcedure })
+                    {
+                        command.Parameters.Add(P("@requisition_id", SqlDbType.Int, requisitionId));
+                        command.Parameters.Add(P("@user_id", SqlDbType.Int, adminId));
+                        command.ExecuteNonQuery();
+                    }
+
+                    int approvedApprovalStatusId;
+                    using (var command = new SqlCommand(
+                        "SELECT approval_status_id FROM dbo.approval_statuses WHERE status_name='Approved'", connection, transaction))
+                    {
+                        var value = command.ExecuteScalar();
+                        if (value == null || value == DBNull.Value)
+                            throw new InvalidOperationException("The Approved approval status is not configured.");
+                        approvedApprovalStatusId = Convert.ToInt32(value);
+                    }
+
+                    using (var command = new SqlCommand(@"
+UPDATE dbo.requisition_details
+SET approved_qty = requested_qty
+WHERE requisition_id = @id;
+IF @@ROWCOUNT = 0 THROW 50820, 'A requisition needs at least one item before approval.', 1;
+
+UPDATE dbo.requisitions
+SET status_id = dbo.fn_req_status_id('For Procurement'), updated_at = GETDATE(), updated_by = @admin_id
+WHERE requisition_id = @id AND requestor_id = @admin_id AND status_id = @pending_status_id;
+IF @@ROWCOUNT <> 1 THROW 50821, 'The resubmitted requisition was not Pending and could not be auto-approved.', 1;
+
+DECLARE @next_step INT;
+SELECT @next_step = ISNULL(MAX(step_no), 0) + 1
+FROM dbo.requisition_approvals WITH (UPDLOCK, HOLDLOCK)
+WHERE requisition_id = @id;
+
+INSERT INTO dbo.requisition_approvals
+    (requisition_id, step_no, approver_id, approval_status_id, approval_date, remarks)
+VALUES
+    (@id, @next_step, @admin_id, @approved_status_id, GETDATE(),
+     'Automatically approved when resubmitted by Admin.');", connection, transaction))
+                    {
+                        command.Parameters.Add(P("@id", SqlDbType.Int, requisitionId));
+                        command.Parameters.Add(P("@admin_id", SqlDbType.Int, adminId));
+                        command.Parameters.Add(P("@pending_status_id", SqlDbType.Int, pendingStatusId));
+                        command.Parameters.Add(P("@approved_status_id", SqlDbType.Int, approvedApprovalStatusId));
+                        command.ExecuteNonQuery();
+                    }
+
+                    int purchaseRequestId;
+                    string purchaseRequestNumber;
+                    using (var command = new SqlCommand("usp_purchase_request_prepare", connection, transaction)
+                    { CommandType = CommandType.StoredProcedure })
+                    using (var adapter = new SqlDataAdapter(command))
+                    {
+                        command.Parameters.Add(P("@requisition_id", SqlDbType.Int, requisitionId));
+                        command.Parameters.Add(P("@requested_by", SqlDbType.Int, adminId));
+                        var result = new DataTable();
+                        adapter.Fill(result);
+                        if (result.Rows.Count == 0)
+                            throw new InvalidOperationException("The database did not return the new pending purchase request.");
+                        purchaseRequestId = Convert.ToInt32(result.Rows[0]["purchase_request_id"]);
+                        purchaseRequestNumber = Convert.ToString(result.Rows[0]["pr_number"]);
+                    }
+
+                    var details = new DataTable();
+                    using (var command = new SqlCommand("usp_purchase_request_details_get", connection, transaction)
+                    { CommandType = CommandType.StoredProcedure })
+                    using (var adapter = new SqlDataAdapter(command))
+                    {
+                        command.Parameters.Add(P("@purchase_request_id", SqlDbType.Int, purchaseRequestId));
+                        adapter.Fill(details);
+                    }
+                    foreach (DataRow detail in details.Rows)
+                    {
+                        using (var command = new SqlCommand("usp_purchase_request_details_update", connection, transaction)
+                        { CommandType = CommandType.StoredProcedure })
+                        {
+                            command.Parameters.Add(P("@pr_detail_id", SqlDbType.Int, Convert.ToInt32(detail["pr_detail_id"])));
+                            command.Parameters.Add(P("@quantity", SqlDbType.Int, Convert.ToInt32(detail["quantity"])));
+                            command.Parameters.Add(P("@estimated_unit_price", SqlDbType.Decimal, 0m));
+                            command.Parameters["@estimated_unit_price"].Precision = 12;
+                            command.Parameters["@estimated_unit_price"].Scale = 2;
+                            command.ExecuteNonQuery();
+                        }
+                    }
+
+                    transaction.Commit();
+                    var created = new DataTable();
+                    created.Columns.Add("purchase_request_id", typeof(int));
+                    created.Columns.Add("pr_number", typeof(string));
+                    created.Rows.Add(purchaseRequestId, purchaseRequestNumber);
+                    return created;
+                }
+                catch
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
         internal static string GetSourceReference(DataRow row)
         {
             if (row == null) return String.Empty;

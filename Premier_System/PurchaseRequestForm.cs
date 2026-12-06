@@ -13,7 +13,6 @@ namespace Premier_System
         private ApprovedRequisition selectedRequisition;
         private bool updatingTotals;
         private TextBox priceEditingTextBox;
-        private Button btnDelete;
 
         public string ApprovedRf { get { return selectedRequisition == null ? String.Empty : selectedRequisition.Number; } }
         public string RequestedBy { get { return UserSession.Current == null ? String.Empty : UserSession.Current.FullName; } }
@@ -124,19 +123,6 @@ namespace Premier_System
                     cboApproval.Enabled = true;
                     txtRemarks.ReadOnly = false;
 
-                    btnDelete = new PremierButton
-                    {
-                        Text = "Delete Request",
-                        Size = new System.Drawing.Size(130, 38),
-                        BackColor = PremierTheme.HoverAccent,
-                        ForeColor = System.Drawing.Color.White,
-                        FlatStyle = FlatStyle.Flat,
-                        Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
-                        UseVisualStyleBackColor = false
-                    };
-                    btnDelete.FlatAppearance.BorderSize = 0;
-                    btnDelete.Click += (s, e) => DeleteRequest_Click();
-                    footerButtons.Controls.Add(btnDelete);
                 }
                 else
                 {
@@ -163,26 +149,6 @@ namespace Premier_System
         {
             var idx = combo.Items.IndexOf(value);
             combo.SelectedIndex = idx >= 0 ? idx : 0;
-        }
-
-        private void DeleteRequest_Click()
-        {
-            if (MessageBox.Show(this, "Are you sure you want to permanently delete this purchase request?",
-                "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
-                return;
-
-            try
-            {
-                repository.DeletePurchaseRequest(purchaseRequestId);
-                MessageBox.Show(this, "Purchase request deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                DialogResult = DialogResult.OK;
-                Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "Could not delete the purchase request.\n\n" + ex.Message,
-                    "Delete Purchase Request", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private void cboApprovedRf_SelectedIndexChanged(object sender, EventArgs e)

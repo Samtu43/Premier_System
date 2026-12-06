@@ -301,7 +301,20 @@ namespace Premier_System
             try
             {
                 SaveRequisitionEdits();
-                repository.Resubmit(requisitionId);
+                if (UserSession.HasRole("Admin"))
+                {
+                    var created = new PurchaseRequestRepository().AdminResubmitAndCreatePending(requisitionId);
+                    string purchaseRequestNumber = Convert.ToString(created.Rows[0]["pr_number"]);
+                    MessageBox.Show(this,
+                        "The requisition was automatically approved. Pending purchase request " + purchaseRequestNumber + " was created.",
+                        "Admin resubmission complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    repository.Resubmit(requisitionId);
+                    MessageBox.Show(this, "The requisition was resubmitted and is Pending review.",
+                        "Resubmission complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
                 DialogResult = DialogResult.OK;
                 Close();
             }

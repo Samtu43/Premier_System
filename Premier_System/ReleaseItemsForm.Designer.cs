@@ -26,9 +26,9 @@
             this.colRequestStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblRequestsEmpty = new System.Windows.Forms.Label();
             this.lblRequestsHint = new System.Windows.Forms.Label();
-            this.btnCloseList = new Premier_System.PremierButton();
+            this.btnCloseList = new System.Windows.Forms.Button();
             this.pnlReleaseDetails = new System.Windows.Forms.Panel();
-            this.btnBackToRequests = new Premier_System.PremierButton();
+            this.btnBackToRequests = new System.Windows.Forms.Button();
             this.lblDetailsTitle = new System.Windows.Forms.Label();
             this.lblSelectedRequest = new System.Windows.Forms.Label();
             this.pnlRequestSummary = new System.Windows.Forms.Panel();
@@ -49,9 +49,9 @@
             this.txtReleaseRemarks = new System.Windows.Forms.TextBox();
             this.lblIssuedBy = new System.Windows.Forms.Label();
             this.lblReleaseResult = new System.Windows.Forms.Label();
-            this.btnPrintIssuanceSlip = new Premier_System.PremierButton();
-            this.btnCancel = new Premier_System.PremierButton();
-            this.btnConfirmRelease = new Premier_System.PremierButton();
+            this.btnPrintIssuanceSlip = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnConfirmRelease = new System.Windows.Forms.Button();
             this.pnlRequestList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRequests)).BeginInit();
             this.pnlReleaseDetails.SuspendLayout();
@@ -61,7 +61,7 @@
 this.lblQuantityItem = new System.Windows.Forms.Label();
 this.lblQuantityCaption = new System.Windows.Forms.Label();
 this.numItemQuantity = new System.Windows.Forms.NumericUpDown();
-this.btnSetQuantity = new Premier_System.PremierButton();
+            this.btnSetQuantity = new System.Windows.Forms.Button();
 this.SuspendLayout();
             // 
             // pnlRequestList
