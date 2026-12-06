@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace Premier_System
 {
@@ -152,6 +153,21 @@ namespace Premier_System
                         }
                     }
 
+                    if (prices != null && prices.Values.Any(price => price > 0m))
+                    {
+                        using (var command = new SqlCommand(@"
+UPDATE r
+SET status_id=dbo.fn_req_status_id('For Procurement'), updated_at=GETDATE(), updated_by=@user_id
+FROM dbo.requisitions r
+JOIN dbo.purchase_requests pr ON pr.requisition_id=r.requisition_id
+WHERE pr.purchase_request_id=@id AND r.status_id=dbo.fn_req_status_id('Approved');", connection, transaction))
+                        {
+                            command.Parameters.Add(P("@id", SqlDbType.Int, purchaseRequestId));
+                            command.Parameters.Add(P("@user_id", SqlDbType.Int, UserSession.Current == null ? 0 : UserSession.Current.UserId));
+                            command.ExecuteNonQuery();
+                        }
+                    }
+
                     if (!String.Equals(approvalStatus, "Pending", StringComparison.OrdinalIgnoreCase))
                     {
                         using (var command = new SqlCommand("usp_purchase_request_review", connection, transaction) { CommandType = CommandType.StoredProcedure })
@@ -239,7 +255,7 @@ WHERE requisition_id = @id;
 IF @@ROWCOUNT = 0 THROW 50820, 'A requisition needs at least one item before approval.', 1;
 
 UPDATE dbo.requisitions
-SET status_id = dbo.fn_req_status_id('For Procurement'), updated_at = GETDATE(), updated_by = @admin_id
+SET status_id = dbo.fn_req_status_id('Approved'), updated_at = GETDATE(), updated_by = @admin_id
 WHERE requisition_id = @id AND requestor_id = @admin_id AND status_id = @pending_status_id;
 IF @@ROWCOUNT <> 1 THROW 50821, 'The resubmitted requisition was not Pending and could not be auto-approved.', 1;
 
@@ -298,6 +314,9 @@ VALUES
                             command.ExecuteNonQuery();
                         }
                     }
+
+                    // Admin resubmission creates the purchase request with blank prices.
+                    // Keep the requisition Approved until purchasing enters a budget/price.
 
                     transaction.Commit();
                     var created = new DataTable();
@@ -378,6 +397,26 @@ VALUES
                                     command.ExecuteNonQuery();
                                 }
                             }
+                        }
+                    }
+
+                    // A requisition enters procurement only after purchasing data is saved.
+                    // Editing an estimated unit price is the first purchasing action that
+                    // should move it from Approved to For Procurement.
+                    bool purchasingDataEntered = detailPrices != null && detailPrices.Values.Any(price => price > 0m);
+                    if (purchasingDataEntered)
+                    {
+                        using (var command = new SqlCommand(@"
+UPDATE r
+SET r.status_id = dbo.fn_req_status_id('For Procurement'), r.updated_at = GETDATE(), r.updated_by = @user_id
+FROM dbo.requisitions r
+JOIN dbo.purchase_requests pr ON pr.requisition_id = r.requisition_id
+WHERE pr.purchase_request_id = @id
+  AND r.status_id = dbo.fn_req_status_id('Approved');", connection, transaction))
+                        {
+                            command.Parameters.Add(P("@id", SqlDbType.Int, purchaseRequestId));
+                            command.Parameters.Add(P("@user_id", SqlDbType.Int, UserSession.Current == null ? 0 : UserSession.Current.UserId));
+                            command.ExecuteNonQuery();
                         }
                     }
 
