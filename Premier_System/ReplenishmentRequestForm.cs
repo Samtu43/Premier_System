@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Windows.Forms;
 using System.Xml.Linq;
 
@@ -10,6 +11,8 @@ namespace Premier_System
     public partial class ReplenishmentRequestForm : Form
     {
         private readonly int revisionId;
+        private readonly bool pendingEdit;
+        private string expectedLinesXml, expectedRemarks;
         private DateTime? expectedReviewedAt;
         private bool syncingQuantityEditor;
         private List<ReplenishmentItem> selectedItems =
@@ -20,6 +23,7 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
             btnSubmitToPurchasing.Click += btnSubmitToPurchasing_Click;
+            Shown += (sender,e) => { if(revisionId==0 && CheckExistingRequests()) Close(); };
         }
 
         public ReplenishmentRequestForm(List<ReplenishmentItem> items)
@@ -41,11 +45,15 @@ namespace Premier_System
             UserSession.Require(UserSession.CanManageStock);
             var repository = new InventoryRecordsRepository();
             var header = repository.Details(InventoryRecordType.ReplenishmentRequests, purchaseRequestId).Header.Rows[0];
-            if (Convert.ToString(header["Status"]) != "Returned")
-                throw new InvalidOperationException("Only Returned replenishment requests can be revised.");
+            pendingEdit = Convert.ToBoolean(header["_can_edit_pending"]);
+            if (Convert.ToString(header["Status"]) != "Returned" && !pendingEdit)
+                throw new InvalidOperationException("Only Returned or unprocessed Pending replenishment requests can be edited.");
             revisionId = purchaseRequestId;
             expectedReviewedAt = header.IsNull("_reviewed_on") ? (DateTime?)null : Convert.ToDateTime(header["_reviewed_on"]);
             var items = repository.RevisionItems(purchaseRequestId);
+            expectedLinesXml = new XElement("Lines",items.AsEnumerable().Select(row=>new XElement("Line",
+                new XElement("ItemId",row["_item_id"]),new XElement("Quantity",row["Quantity"])))).ToString(SaveOptions.DisableFormatting);
+            expectedRemarks = header.IsNull("Request Remarks") ? null : Convert.ToString(header["Request Remarks"]);
             foreach (DataRow item in items.Rows)
                 selectedItems.Add(new ReplenishmentItem { ItemId = Convert.ToInt32(item["_item_id"]),
                     ItemName = Convert.ToString(item["Item"]), Unit = Convert.ToString(item["Unit"]),
@@ -57,13 +65,12 @@ namespace Premier_System
             syncingQuantityEditor = false;
             QuantitySelectionChanged(this, EventArgs.Empty);
             Text = "Revise replenishment - " + Convert.ToString(header["RQ Number"]);
-            lblTitle.Text = "Revise replenishment";
+            lblTitle.Text = pendingEdit ? "Edit replenishment" : "Revise replenishment";
             lblSubtitle.Text = Convert.ToString(header["RQ Number"]) + " / " + Convert.ToString(header["PR Number"]);
             txtReturnReason.Text = "Purchasing remarks: " + Convert.ToString(header["Review Remarks"]);
             int returnSpace = (int)Math.Round(52 * DeviceDpi / 96.0);
-            dgvReplenishmentItems.Top += returnSpace;
-            dgvReplenishmentItems.Height -= returnSpace;
-            pnlReturnReason.Visible = true;
+            if(!pendingEdit) { dgvReplenishmentItems.Top += returnSpace; dgvReplenishmentItems.Height -= returnSpace; }
+            pnlReturnReason.Visible = !pendingEdit;
             string remarks = Convert.ToString(header["Request Remarks"]);
             bool matched = false;
             foreach (object reason in cboReplenishmentReason.Items)
@@ -80,7 +87,30 @@ namespace Premier_System
             if (!matched) { cboReplenishmentReason.SelectedItem = "Other"; txtReplenishmentRemarks.Text = remarks; }
             lblRequestedBy.Text = "Originally requested by: " + Convert.ToString(header["Requested By"]);
             lblRequestNotice.Text = "Select an item and revise its quantity below the table. Resubmission keeps the same RQ/PR; Purchasing reviews prices again.";
-            btnSubmitToPurchasing.Text = "Resubmit to Purchasing";
+            btnSubmitToPurchasing.Text = pendingEdit ? "Save Changes" : "Resubmit to Purchasing";
+            if(pendingEdit) lblRequestNotice.Text = "";
+        }
+
+        private bool CheckExistingRequests()
+        {
+            if(selectedItems.Count==0) return false;
+            try
+            {
+                var active=new InventoryRecordsRepository().ActiveReplenishmentRequests();
+                var matching=active.Clone();
+                foreach(DataRow row in active.Rows)
+                    if(Convert.ToInt32(row["_id"])!=revisionId && selectedItems.Any(item=>item.ItemId==Convert.ToInt32(row["_item_id"])))
+                        matching.ImportRow(row);
+                if(matching.Rows.Count==0) return false;
+                using(var existing=new ExistingReplenishmentRequestsForm(matching)) existing.ShowDialog(this);
+                return true;
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(this,"Could not check existing requests. Refresh before submitting.\n\n"+ex.Message,
+                    "Replenishment unavailable",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                return true;
+            }
         }
 
         //________
@@ -200,9 +230,12 @@ namespace Premier_System
             try
             {
                 UserSession.Require(UserSession.CanManageStock);
+                if(CheckExistingRequests()) return;
+                btnSubmitToPurchasing.Enabled=false;
                 using (var connection = new SqlConnection(
                     Properties.Settings.Default.PremierDBConnectionString))
                 using (var command = new SqlCommand(
+                    pendingEdit ? "dbo.usp_inventory_replenishment_edit_pending" :
                     revisionId > 0 ? "dbo.usp_inventory_replenishment_resubmit" : "dbo.usp_inventory_replenishment_submit",
                     connection))
                 {
@@ -210,7 +243,12 @@ namespace Premier_System
                     if (revisionId > 0)
                     {
                         command.Parameters.Add("@purchase_request_id", SqlDbType.Int).Value = revisionId;
-                        command.Parameters.Add("@expected_reviewed_at", SqlDbType.DateTime).Value =
+                        if(pendingEdit)
+                        {
+                            command.Parameters.Add("@expected_lines_xml",SqlDbType.Xml).Value=expectedLinesXml;
+                            command.Parameters.Add("@expected_remarks",SqlDbType.VarChar,500).Value=(object)expectedRemarks ?? DBNull.Value;
+                        }
+                        else command.Parameters.Add("@expected_reviewed_at", SqlDbType.DateTime).Value =
                             expectedReviewedAt.HasValue ? (object)expectedReviewedAt.Value : DBNull.Value;
                     }
 
@@ -243,7 +281,7 @@ namespace Premier_System
                         MessageBox.Show(
                             this,
                             "Replenishment " + Convert.ToString(reader["replenishment_no"]) +
-                            (revisionId > 0 ? " resubmitted to Purchasing as " : " submitted to Purchasing as ") + prNumber,
+                            (pendingEdit ? " updated as " : revisionId > 0 ? " resubmitted to Purchasing as " : " submitted to Purchasing as ") + prNumber,
                             "Replenishment submitted",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
@@ -253,6 +291,10 @@ namespace Premier_System
                     }
                 }
             }
+            catch(SqlException ex) when(ex.Number==50922)
+            {
+                if(!CheckExistingRequests()) MessageBox.Show(this,ex.Message,"Existing replenishment request",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            }
             catch (Exception ex)
             {
                 MessageBox.Show(
@@ -261,6 +303,10 @@ namespace Premier_System
                     "Replenishment submission",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if(!IsDisposed) btnSubmitToPurchasing.Enabled=selectedItems.Count>0;
             }
         }
 

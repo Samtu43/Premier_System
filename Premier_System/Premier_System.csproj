@@ -70,6 +70,7 @@
     <Compile Include="PremierTheme.cs" />
     <Compile Include="GridActionIcon.cs" />
     <None Include="Database\Migrations\20261207_replenishment_stock_snapshot.sql" />
+    <None Include="Database\Migrations\20261210_replenishment_duplicate_guard.sql" />
     <Compile Include="ItemReplenishmentHistoryForm.cs"><SubType>Form</SubType></Compile>
     <Compile Include="ItemReplenishmentHistoryForm.Designer.cs"><DependentUpon>ItemReplenishmentHistoryForm.cs</DependentUpon></Compile>
     <Compile Include="InventoryRecordsRepository.cs" />
@@ -78,6 +79,12 @@
     </Compile>
     <Compile Include="InventoryRecordsForm.Designer.cs">
       <DependentUpon>InventoryRecordsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ExistingReplenishmentRequestsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ExistingReplenishmentRequestsForm.Designer.cs">
+      <DependentUpon>ExistingReplenishmentRequestsForm.cs</DependentUpon>
     </Compile>
     <Compile Include="ReplenishmentRevisionDetailsForm.cs">
       <SubType>Form</SubType>

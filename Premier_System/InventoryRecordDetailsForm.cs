@@ -61,12 +61,15 @@ namespace Premier_System
                 dgvLines.Columns["Requested Quantity"].HeaderText = "QUANTITY";
                 tabsDetails.TabPages.Remove(tabReferences);
                 bool canRevise = UserSession.CanManageStock &&
-                    Convert.ToString(details.Header.Rows[0]["Status"]) == "Returned";
+                    (Convert.ToString(details.Header.Rows[0]["Status"]) == "Returned" ||
+                     Convert.ToBoolean(details.Header.Rows[0]["_can_edit_pending"]));
                 btnRevise.Visible = canRevise;
+                bool pendingEdit = Convert.ToBoolean(details.Header.Rows[0]["_can_edit_pending"]);
+                if(pendingEdit) btnRevise.Text = "Edit Request";
                 LoadRevisionHistory(Convert.ToInt32(details.Header.Rows[0]["_id"]));
                 tabLines.Text = "Requested items";
                 btnPrint.Text = "Print Replenishment Request";
-                lblHint.Text = canRevise
+                lblHint.Text = canRevise && !pendingEdit
                     ? "Returned by Purchasing. Read the Purchasing remarks above, then choose Revise & Resubmit."
                     : "";
             }

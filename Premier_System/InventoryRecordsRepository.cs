@@ -83,6 +83,11 @@ namespace Premier_System
                     return @"SELECT pr.purchase_request_id AS [_id], pr.request_date AS [Date], pr.replenishment_no AS [RQ Number],
                         pr.pr_number AS [PR Number], u.full_name AS [Requested By], pr.approval_status AS [Status],
                         pr.requested_by AS [_requested_by], pr.approval_date AS [_reviewed_on],
+                        CAST(CASE WHEN pr.approval_status='Pending' AND pr.approval_date IS NULL
+                            AND NOT EXISTS(SELECT 1 FROM dbo.purchase_orders p WHERE p.purchase_request_id=pr.purchase_request_id AND p.status<>'Cancelled')
+                            AND NOT EXISTS(SELECT 1 FROM dbo.supplier_quotations q WHERE q.purchase_request_id=pr.purchase_request_id)
+                            AND NOT EXISTS(SELECT 1 FROM dbo.purchase_request_details d WHERE d.purchase_request_id=pr.purchase_request_id AND d.estimated_unit_price<>0)
+                            THEN 1 ELSE 0 END AS BIT) AS [_can_edit_pending],
                         pr.budget_status AS [Budget Status], pr.total_amount AS [Total Amount],
                         latest.po_number AS [Latest PO], latest.status AS [Latest PO Status],
                         pr.source_remarks AS [Request Remarks], pr.review_remarks AS [Review Remarks]
@@ -122,12 +127,16 @@ namespace Premier_System
                     WHERE po.purchase_request_id=pr.purchase_request_id AND pod.pr_detail_id=pd.pr_detail_id
                         AND po.status<>'Cancelled') orders
                 WHERE pr.source_type='Replenishment' AND (@id IS NULL OR pd.item_id=@id)
-                  AND ((pd.available_at_submission IS NOT NULL AND pd.reorder_point_at_submission IS NOT NULL
-                        AND pd.available_at_submission<=pd.reorder_point_at_submission)
-                       OR ((pd.available_at_submission IS NULL OR pd.reorder_point_at_submission IS NULL)
-                           AND (pr.source_remarks='Low stock replenishment' OR pr.source_remarks LIKE 'Low stock replenishment - %')))
                 ORDER BY pr.request_date DESC,pr.purchase_request_id DESC",itemId);
         }
+        internal DataTable ActiveReplenishmentRequests()
+        {
+            return Query(@"SELECT purchase_request_id AS [_id],item_id AS [_item_id],item_name AS [Item],
+                replenishment_no AS [RQ Number],request_status AS [Status],outstanding_quantity AS [Outstanding],
+                unit_of_measure AS [Unit] FROM dbo.fn_active_replenishment_requests()
+                ORDER BY item_name,purchase_request_id DESC");
+        }
+
         internal DataTable RevisionItems(int id)
         {
             return Query(@"SELECT pd.item_id AS [_item_id],i.item_name AS [Item],i.unit_of_measure AS [Unit],

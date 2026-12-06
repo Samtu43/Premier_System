@@ -1,4 +1,4 @@
--- Run on PremierDB before deploying the updated Inventory client.
+﻿-- Run on PremierDB before deploying the updated Inventory client.
 -- Existing lines remain NULL: historical stock values cannot be reconstructed.
 -- Resubmission updates quantities without overwriting the original stock snapshot.
 USE PremierDB;
@@ -71,6 +71,9 @@ BEGIN
 
     BEGIN TRY
         BEGIN TRANSACTION;
+
+        IF OBJECT_ID('dbo.usp_replenishment_guard','P') IS NOT NULL
+            EXEC dbo.usp_replenishment_guard @lines_xml, NULL;
 
         DECLARE @n INT = NEXT VALUE FOR dbo.seq_purchase_request_no;
         DECLARE @pr_number VARCHAR(30) =
