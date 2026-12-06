@@ -96,7 +96,15 @@ namespace Premier_System
             usersGrid.RowHeadersVisible = false;
             usersGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             usersGrid.SelectionChanged += (s, e) => editButton.Enabled = usersGrid.SelectedRows.Count == 1;
-            usersGrid.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) EditUser_Click(s, EventArgs.Empty); };
+            usersGrid.CellContentClick += (s, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && usersGrid.Columns[e.ColumnIndex].Name == "EditAction")
+                {
+                    usersGrid.ClearSelection();
+                    usersGrid.Rows[e.RowIndex].Selected = true;
+                    EditUser_Click(s, EventArgs.Empty);
+                }
+            };
             var userIdColumn = Column("", "User_id", 0.1F);
             userIdColumn.Visible = false;
             usersGrid.Columns.Add(userIdColumn);
@@ -107,6 +115,8 @@ namespace Premier_System
             usersGrid.Columns.Add(Column("Role", "Role", 1F));
             usersGrid.Columns.Add(Column("Email", "Email", 1.4F));
             usersGrid.Columns.Add(Column("Status", "User_status", 0.8F));
+            usersGrid.Columns.Add(GridActionIcon.CreateEditColumn());
+            usersGrid.Columns["EditAction"].DisplayIndex = 0;
 
             Controls.Add(title);
             Controls.Add(editButton);

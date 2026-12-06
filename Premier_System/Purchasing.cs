@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -48,7 +48,7 @@ namespace Premier_System
             dgvRecords.Resize += dgvRecords_Resize;
             dgvRecords.RowsAdded += dgvRecords_RowsAdded;
             dgvRecords.RowsRemoved += dgvRecords_RowsRemoved;
-            dgvRecords.CellDoubleClick += dgvRecords_CellDoubleClick;
+            dgvRecords.CellContentClick += dgvRecords_CellActionClick;
             ShowPurchaseRequests();
         }
 
@@ -148,7 +148,7 @@ namespace Premier_System
 
         private void ShowPurchaseOrders()
         {
-            ShowSection("Purchase Orders", "Purchase orders linked to approved purchase requests. Double-click a row to view and edit details.",
+            ShowSection("Purchase Orders", "Purchase orders linked to approved purchase requests. Use the edit button to view and edit details.",
                 "+ Purchase Order", "PO #", "PR #", "Supplier", "Order Date", "Total Amount", "Status");
             try
             {
@@ -188,7 +188,7 @@ namespace Premier_System
 
         private void ShowSuppliers()
         {
-            ShowSection("Suppliers", "Supplier records from the purchasing database. Double-click a row to view and edit details.", "+ Supplier",
+            ShowSection("Suppliers", "Supplier records from the purchasing database. Use the edit button to view and edit details.", "+ Supplier",
                 "Supplier ID", "Code", "Supplier Name", "Contact", "Phone", "Email", "Status");
             try
             {
@@ -269,9 +269,15 @@ namespace Premier_System
             }
         }
 
+        private void dgvRecords_CellActionClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || dgvRecords.Columns[e.ColumnIndex].Name != "EditAction") return;
+            dgvRecords_CellDoubleClick(sender, e);
+        }
+
         private void ShowPurchaseRequests()
         {
-            ShowSection("Purchase Requests", "Requisition shortages and inventory replenishment requests appear here. Double-click a pending request to enter prices and review it.",
+            ShowSection("Purchase Requests", "Requisition shortages and inventory replenishment requests appear here. Use the edit button to enter prices and review a request.",
                 "+ Purchase Request", "PR #", "Source Reference", "Requested By", "Request Date", "Total Amount", "Status");
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             try
@@ -426,6 +432,14 @@ namespace Premier_System
                 int columnIndex = dgvRecords.Columns.Add(column, column);
                 if (showListFilters) dgvRecords.Columns[columnIndex].HeaderText = column.ToUpperInvariant();
             }
+            if (title == "Purchase Requests" || title == "Purchase Orders" || title == "Suppliers")
+            {
+                var editColumn = GridActionIcon.CreateEditColumn();
+                editColumn.HeaderText = "";
+                editColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                dgvRecords.Columns.Add(editColumn);
+                dgvRecords.Columns["EditAction"].DisplayIndex = 0;
+            }
             if (showListFilters)
             {
                 cboStatusFilter.Items.Clear();
@@ -526,3 +540,5 @@ namespace Premier_System
     }
 
 }
+
+

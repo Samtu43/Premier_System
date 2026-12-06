@@ -22,6 +22,8 @@ namespace Premier_System
         public InventoryControl()
         {
             InitializeComponent();
+            dgvItems.Columns.Add(GridActionIcon.CreateEditColumn());
+            dgvItems.Columns["EditAction"].DisplayIndex = 0;
             PremierTheme.EnableRowHover(dgvItems);
             PremierTheme.Apply(this);
             foreach (var button in new[]
@@ -524,7 +526,8 @@ namespace Premier_System
         private void dgvItems_CellClick(
     object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow)
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || dgvItems.Rows[e.RowIndex].IsNewRow ||
+                dgvItems.Columns[e.ColumnIndex].Name != "EditAction")
                 return;
 
             var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;

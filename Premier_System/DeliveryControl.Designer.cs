@@ -60,7 +60,6 @@
             this.grid.RowTemplate.Height = 38;
             this.grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.grid.MultiSelect = false;
-            this.grid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Details);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);

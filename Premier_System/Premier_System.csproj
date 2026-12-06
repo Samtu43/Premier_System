@@ -68,6 +68,7 @@
       <DependentUpon>DeliveryFollowupForm.cs</DependentUpon>
     </Compile>
     <Compile Include="PremierTheme.cs" />
+    <Compile Include="GridActionIcon.cs" />
     <Compile Include="InventoryRecordsRepository.cs" />
     <Compile Include="InventoryRecordsForm.cs">
       <SubType>Form</SubType>

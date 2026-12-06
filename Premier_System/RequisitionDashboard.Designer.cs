@@ -508,7 +508,6 @@ namespace Premier_System
             this.dgvRequisitions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRequisitions.Size = new System.Drawing.Size(838, 136);
             this.dgvRequisitions.TabIndex = 0;
-            this.dgvRequisitions.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRequisitions_CellDoubleClick);
             //
             // cboStatusFilter
             //
