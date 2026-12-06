@@ -228,6 +228,8 @@ namespace Premier_System
             this.requestLayout.Controls.Add(this.txtRequestedBy, 1, 3);
             this.requestLayout.Controls.Add(this.lblRequestDate, 0, 4);
             this.requestLayout.Controls.Add(this.txtRequestDate, 0, 5);
+            this.requestLayout.SetColumnSpan(this.lblRequestDate, 2);
+            this.requestLayout.SetColumnSpan(this.txtRequestDate, 2);
             this.requestLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.requestLayout.Location = new System.Drawing.Point(12, 30);
             this.requestLayout.Name = "requestLayout";
@@ -413,7 +415,6 @@ namespace Premier_System
             this.cboBudget.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.cboBudget.Items.AddRange(new object[] {
-            "Pending",
             "Within Budget",
             "Over Budget"});
             this.cboBudget.Location = new System.Drawing.Point(17, 35);
@@ -439,7 +440,6 @@ namespace Premier_System
             this.cboApproval.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboApproval.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.cboApproval.Items.AddRange(new object[] {
-            "Pending",
             "Approved",
             "Returned"});
             this.cboApproval.Location = new System.Drawing.Point(189, 35);

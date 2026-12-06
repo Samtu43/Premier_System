@@ -38,7 +38,11 @@ namespace Premier_System
             btnRefresh.Click += (sender, e) => LoadSelectedTab(true);
             btnDetails.Click += (sender, e) => OpenRecord();
             btnClose.Click += (sender, e) => Close();
-            dgvRecords.CellDoubleClick += (sender, e) => { if (e.RowIndex >= 0) OpenRecord(); };
+            dgvRecords.CellContentClick += (sender, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvRecords.Columns[e.ColumnIndex].Name == "EditAction")
+                { dgvRecords.CurrentCell = dgvRecords.Rows[e.RowIndex].Cells[0]; OpenRecord(); }
+            };
             dgvRecords.SelectionChanged += (sender, e) => btnDetails.Enabled = dgvRecords.CurrentRow != null;
         }
         private void LoadSelectedTab(bool refresh)
@@ -67,9 +71,20 @@ namespace Premier_System
             var filtered = FilterRows(source, txtSearch.Text, chkDates.Checked ? (DateTime?)dtpFrom.Value.Date : null,
                 chkDates.Checked ? (DateTime?)dtpTo.Value.Date : null);
             dgvRecords.DataSource = filtered;
+            if (!dgvRecords.Columns.Contains("EditAction"))
+                dgvRecords.Columns.Add(GridActionIcon.CreateEditColumn());
+            dgvRecords.Columns["EditAction"].DisplayIndex = 0;
             foreach (DataGridViewColumn column in dgvRecords.Columns)
             {
                 column.Visible = !column.Name.StartsWith("_", StringComparison.Ordinal);
+                if (column.Name == "EditAction")
+                {
+                    column.Width = 38;
+                    column.MinimumWidth = 38;
+                    column.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                    column.HeaderText = "";
+                    continue;
+                }
                 column.Width = column.ValueType == typeof(DateTime) ? 160 : Math.Max(115, Math.Min(240, column.HeaderText.Length * 8 + 28));
                 if (column.Name == "Item" || column.Name.Contains("Remarks")) column.Width = 230;
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
@@ -79,7 +94,7 @@ namespace Premier_System
             lblCount.Text = filtered.Rows.Count + " record(s)";
             lblHint.Text = chkDates.Checked && dtpFrom.Value.Date > dtpTo.Value.Date
                 ? "The From date must be on or before the To date."
-                : filtered.Rows.Count == 0 ? "No saved records match these filters." : "Double-click a row to view its saved details and document references.";
+                : filtered.Rows.Count == 0 ? "No saved records match these filters." : "Use the edit button to view saved details and document references.";
             btnDetails.Enabled = dgvRecords.CurrentRow != null;
         }
         internal static DataTable FilterRows(DataTable source, string search, DateTime? from, DateTime? to)

@@ -1,4 +1,4 @@
-﻿namespace Premier_System
+namespace Premier_System
 {
     partial class InventoryRecordsForm
     {
@@ -79,7 +79,7 @@
             this.lblCount.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblHint.SetBounds(24, 710, 1060, 22);
             this.lblHint.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            this.lblHint.Text = "Double-click a row to view its details.";
+            this.lblHint.Text = "Use the edit button to view record details.";
             this.btnDetails.SetBounds(790, 678, 160, 36);
             this.btnDetails.Text = "View Details";
             this.btnDetails.Enabled = false;
@@ -130,3 +130,5 @@ this.ResumeLayout(false);
         }
     }
 }
+
+

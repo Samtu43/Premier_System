@@ -17,6 +17,10 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.EnableRowHover(grid);
             grid.DataBindingComplete += (sender, e) => NormalizeDeliveryRows();
+            grid.CellContentClick += (sender, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && grid.Columns[e.ColumnIndex].Name == "EditAction") Details(sender, e);
+            };
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
             grid.RowTemplate.Height = 38;
@@ -64,8 +68,19 @@ namespace Premier_System
 
         private void RenameColumns()
         {
+            if (!grid.Columns.Contains("EditAction"))
+                grid.Columns.Add(GridActionIcon.CreateEditColumn());
+            grid.Columns["EditAction"].DisplayIndex = 0;
             foreach (DataGridViewColumn column in grid.Columns)
             {
+                if (column.Name == "EditAction")
+                {
+                    column.HeaderText = "";
+                    column.Width = 38;
+                    column.MinimumWidth = 38;
+                    column.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+                    continue;
+                }
                 column.HeaderText = column.Name.Replace("_", " ").ToUpperInvariant();
                 column.Visible = !column.Name.StartsWith("_");
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";

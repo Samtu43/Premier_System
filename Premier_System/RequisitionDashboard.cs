@@ -48,6 +48,9 @@ namespace Premier_System
             requisitions.Columns.Add("Status");
             dgvRequisitions.DataSource = requisitions;
             dgvRequisitions.Columns["RequisitionId"].Visible = false;
+            dgvRequisitions.Columns.Add(GridActionIcon.CreateEditColumn());
+            dgvRequisitions.Columns["EditAction"].DisplayIndex = 0;
+            dgvRequisitions.CellContentClick += dgvRequisitions_EditClick;
             cboStatusFilter.SelectedIndex = 0;
             LoadRequisitions();
             LoadInventorySummary();
@@ -232,6 +235,12 @@ namespace Premier_System
             var id = Convert.ToInt32(dgvRequisitions.Rows[e.RowIndex].Cells["RequisitionId"].Value);
             using (var form = new RequisitionForm(id))
                 if (form.ShowDialog(FindForm()) == DialogResult.OK) LoadRequisitions();
+        }
+
+        private void dgvRequisitions_EditClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || dgvRequisitions.Columns[e.ColumnIndex].Name != "EditAction") return;
+            dgvRequisitions_CellDoubleClick(sender, e);
         }
     }
 }
