@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -40,6 +40,7 @@ namespace Premier_System
             btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
             flpInventoryRequests.SizeChanged += Requests_SizeChanged;
 
+            lblStockExplanation.Visible = false;
             this.Load += InventoryControl_Load;
             InventoryControl_Resize(this, EventArgs.Empty);
 
@@ -71,7 +72,7 @@ namespace Premier_System
                     Properties.Settings.Default.PremierDBConnectionString))
                 {
 
-                    var items = db.Usp_items_get(null, null, true, false).ToList();
+                    var items = db.Usp_items_get(null, null, false, false).ToList();
 
                     dgvItems.AutoGenerateColumns = false;
 
@@ -91,7 +92,7 @@ namespace Premier_System
                     ApplyItemFilters();
 
 
-                    lblActiveItemCount.Text = $"Active items: {items.Count}";
+                    lblActiveItemCount.Text = $"Active items: {items.Count(item => item.Is_active == true)}";
                 }
             }
             catch (SqlException ex)
@@ -178,6 +179,7 @@ namespace Premier_System
 
         private static string StockStatus(Usp_items_getResult item)
         {
+            if (item.Is_active != true) return "Inactive";
             if (!item.Available_qty.HasValue || !item.Reorder_point.HasValue) return "Unknown";
             return item.Available_qty <= 0 ? "Out of stock" :
                 item.Available_qty <= item.Reorder_point ? "Low stock" : "In stock";
@@ -187,22 +189,23 @@ namespace Premier_System
         {
             string query = txtSearchItems.Text.Trim();
             var matches = loadedItems.Where(item =>
-                (selectedStockStatus == "All items" || StockStatus(item) == selectedStockStatus) &&
+                (selectedStockStatus == "Inactive" ? item.Is_active != true :
+                    item.Is_active == true && (selectedStockStatus == "All items" || StockStatus(item) == selectedStockStatus)) &&
                 (query.Length == 0 || new[] { item.Item_name, item.Item_code, item.Category_name }
                     .Any(value => value != null && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0))).ToList();
             itemPage = Math.Max(0, Math.Min(itemPage, Math.Max(0, (matches.Count - 1) / ItemsPerPage)));
             dgvItems.DataSource = matches.Skip(itemPage * ItemsPerPage).Take(ItemsPerPage).ToList();
-            lblItemsEmpty.Text = loadedItems.Count == 0 ? "No active items to display." : "No items match your filters.";
+            lblItemsEmpty.Text = loadedItems.Count == 0 ? "No items to display." : "No items match your filters.";
             lblItemsEmpty.Visible = matches.Count == 0;
             lblItemCount.Text = matches.Count == 0 ? "0 items" :
-                string.Format("Showing {0}-{1} of {2}", itemPage * ItemsPerPage + 1,
+                string.Format("{0}–{1} of {2} items", itemPage * ItemsPerPage + 1,
                     Math.Min((itemPage + 1) * ItemsPerPage, matches.Count), matches.Count);
             btnPreviousPage.Enabled = itemPage > 0;
             btnNextPage.Enabled = (itemPage + 1) * ItemsPerPage < matches.Count;
-            foreach (var button in new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut })
+            foreach (var button in new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut, btnStockInactive })
             {
                 string status = Convert.ToString(button.Tag);
-                int count = status == "All items" ? loadedItems.Count : loadedItems.Count(item => StockStatus(item) == status);
+                int count = status == "All items" ? loadedItems.Count(item => item.Is_active == true) : loadedItems.Count(item => StockStatus(item) == status);
                 button.Text = status + Environment.NewLine + count.ToString("N0");
                 button.BackColor = status == selectedStockStatus ? PremierTheme.SkyTint : Color.White;
                 button.FlatAppearance.BorderColor = status == selectedStockStatus ? PremierTheme.Accent : PremierTheme.Border;
@@ -245,6 +248,12 @@ namespace Premier_System
             var item = dgvItems.Rows[e.RowIndex].DataBoundItem as Usp_items_getResult;
             if (item == null) return;
 
+            if (item.Is_active != true && column == colStockStatus)
+            {
+                e.Value = "Inactive";
+                e.FormattingApplied = true;
+                return;
+            }
             if (!item.Available_qty.HasValue || !item.Reorder_point.HasValue)
             {
                 if (column == colStockStatus) { e.Value = "Unknown"; e.FormattingApplied = true; }
@@ -379,9 +388,7 @@ namespace Premier_System
                     .ThenBy(item => item.Item_name).ToList();
                 lblStockAlertsEmpty.Visible = alerts.Count == 0;
                 lblStockAlertsEmpty.Text = "No stock alerts to display";
-                lblStockAlertsHint.Text = alerts.Count == 0
-                    ? "All active items are above their reorder points."
-                    : $"Showing {Math.Min(3, alerts.Count)} of {alerts.Count} items needing attention";
+                lblStockAlertsHint.Text = "";
                 for (int i = 0; i < Math.Min(3, alerts.Count); i++)
                 {
                     var item = alerts[i];
@@ -450,16 +457,17 @@ namespace Premier_System
                 lblInventorySubtitle.SetBounds(0, px(43), width - px(10), px(24));
                 lblActiveItemCount.SetBounds(width - px(130), px(12), px(130), px(24));
                 lblItemsStockTitle.SetBounds(px(20), px(18), px(150), px(30));
-                bool inline = left >= px(1080);
-                var filters = new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut };
+                bool inline = left >= px(1168);
+                var filters = new[] { btnStockAll, btnStockIn, btnStockLow, btnStockOut, btnStockInactive };
+                int filterWidth = inline ? 82 : Math.Min(82, Math.Max(60, (int)(left / scale - 64) / 5));
                 for (int i = 0; i < filters.Length; i++)
-                    filters[i].SetBounds(px((inline ? 180 : 20) + i * 88), px(inline ? 12 : 65), px(82), px(48));
+                    filters[i].SetBounds(px((inline ? 180 : 20) + i * (filterWidth + 6)), px(inline ? 12 : 65), px(filterWidth), px(48));
                 btnAddItem.SetBounds(left - px(136), px(16), px(116), px(38));
                 btnManageCategories.SetBounds(left - px(312), px(16), px(164), px(38));
                 int search = inline ? 78 : 128;
                 lblSearchItems.SetBounds(px(20), px(search), px(250), px(20));
                 txtSearchItems.SetBounds(px(20), px(search + 23), left - px(40), px(27));
-                dgvItems.SetBounds(px(20), px(search + 65), left - px(40), height - px(search + 155));
+                dgvItems.SetBounds(px(20), px(search + 65), left - px(40), height - px(search + 123));
                 lblItemsEmpty.SetBounds(px(30), px(search + 118), left - px(60), px(48));
                 lblStockExplanation.SetBounds(px(20), height - px(72), left - px(40), px(22));
                 lblItemCount.SetBounds(px(20), height - px(38), Math.Max(px(180), left - px(260)), px(24));
