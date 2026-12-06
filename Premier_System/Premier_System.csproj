@@ -79,6 +79,12 @@
     <Compile Include="InventoryRecordsForm.Designer.cs">
       <DependentUpon>InventoryRecordsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReplenishmentRevisionDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReplenishmentRevisionDetailsForm.Designer.cs">
+      <DependentUpon>ReplenishmentRevisionDetailsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="InventoryRecordDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>

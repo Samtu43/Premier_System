@@ -174,7 +174,7 @@ namespace Premier_System
                     break;
                 case InventoryRecordType.ReplenishmentRequests:
                     result.Title = "Replenishment Request";
-                    result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
+                    result.Lines = Query(@"SELECT i.item_id AS [_item_id],i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
                         COALESCE(pd.unit_at_submission,i.unit_of_measure) AS [Unit],
                         pd.available_at_submission AS [Available at Submission],
                         pd.reorder_point_at_submission AS [Reorder Point at Submission],
@@ -184,7 +184,7 @@ namespace Premier_System
                              ELSE 'In stock' END AS [Stock at Submission]
                         FROM dbo.purchase_request_details pd JOIN dbo.items i ON i.item_id=pd.item_id
                         WHERE pd.purchase_request_id=@id ORDER BY pd.pr_detail_id",id);
-                    result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],
+                    result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],po.po_date AS [Order Date],
                         d.rm_number AS [Receiving Memo],d.dr_number AS [Supplier DR],d.delivery_date AS [Received On],d.delivery_status AS [Delivery Status]
                         FROM dbo.purchase_orders po JOIN dbo.suppliers s ON s.supplier_id=po.supplier_id
                         LEFT JOIN dbo.deliveries d ON d.purchase_order_id=po.purchase_order_id
