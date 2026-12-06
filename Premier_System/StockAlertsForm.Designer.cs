@@ -51,7 +51,8 @@
             this.lblSubtitle.Name = "lblSubtitle";
             this.lblSubtitle.Size = new System.Drawing.Size(850, 28);
             this.lblSubtitle.TabIndex = 1;
-            this.lblSubtitle.Text = "Review low-stock items and select those you want to replenish.";
+            this.lblSubtitle.Visible = false;
+            this.lblSubtitle.Text = "";
             this.lblSubtitle.UseMnemonic = false;
             // 
             // lblSearch
@@ -145,7 +146,8 @@
             this.lblSelectionHint.Name = "lblSelectionHint";
             this.lblSelectionHint.Size = new System.Drawing.Size(860, 28);
             this.lblSelectionHint.TabIndex = 8;
-            this.lblSelectionHint.Text = "View existing requests before submitting another replenishment request.";
+            this.lblSelectionHint.Visible = false;
+            this.lblSelectionHint.Text = "";
             this.lblSelectionHint.UseMnemonic = false;
             // 
             // btnClose
@@ -239,7 +241,7 @@
             this.colReplenishmentStatus.HeaderText = "REPLENISHMENT";
             this.colReplenishmentStatus.TrackVisitedState = false;
             this.colReplenishmentStatus.ReadOnly = true;
-            this.colReplenishmentStatus.MinimumWidth = 150;
+            this.colReplenishmentStatus.MinimumWidth = 175;
             this.colReplenishmentStatus.FillWeight = 170F;
             this.colReplenishmentStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.colAlertItem.MinimumWidth = 180;

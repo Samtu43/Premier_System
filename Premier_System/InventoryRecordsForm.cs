@@ -18,6 +18,7 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
             PremierTheme.EnableRowHover(dgvRecords);
+            GridActionIcon.EnableViewAction(dgvRecords,"ViewAction",false);
             Load += (sender, e) =>
             {
                 if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
@@ -40,8 +41,8 @@ namespace Premier_System
             btnClose.Click += (sender, e) => Close();
             dgvRecords.CellContentClick += (sender, e) =>
             {
-                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvRecords.Columns[e.ColumnIndex].Name == "EditAction")
-                { dgvRecords.CurrentCell = dgvRecords.Rows[e.RowIndex].Cells[0]; OpenRecord(); }
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && dgvRecords.Columns[e.ColumnIndex].Name == "ViewAction")
+                { if (GridActionIcon.SelectVisibleRow(dgvRecords,e.RowIndex)) OpenRecord(e.RowIndex); }
             };
             dgvRecords.SelectionChanged += (sender, e) => btnDetails.Enabled = dgvRecords.CurrentRow != null;
         }
@@ -70,14 +71,15 @@ namespace Premier_System
             var source = loaded[tabs.SelectedIndex];
             var filtered = FilterRows(source, txtSearch.Text, chkDates.Checked ? (DateTime?)dtpFrom.Value.Date : null,
                 chkDates.Checked ? (DateTime?)dtpTo.Value.Date : null);
+            dgvRecords.CurrentCell = null;
             dgvRecords.DataSource = filtered;
-            if (!dgvRecords.Columns.Contains("EditAction"))
-                dgvRecords.Columns.Add(GridActionIcon.CreateEditColumn());
-            dgvRecords.Columns["EditAction"].DisplayIndex = 0;
+            if (!dgvRecords.Columns.Contains("ViewAction"))
+                dgvRecords.Columns.Add(GridActionIcon.CreateViewColumn());
+            dgvRecords.Columns["ViewAction"].DisplayIndex = 0;
             foreach (DataGridViewColumn column in dgvRecords.Columns)
             {
                 column.Visible = !column.Name.StartsWith("_", StringComparison.Ordinal);
-                if (column.Name == "EditAction")
+                if (column.Name == "ViewAction")
                 {
                     column.Width = 38;
                     column.MinimumWidth = 38;
@@ -94,7 +96,9 @@ namespace Premier_System
             lblCount.Text = filtered.Rows.Count + " record(s)";
             lblHint.Text = chkDates.Checked && dtpFrom.Value.Date > dtpTo.Value.Date
                 ? "The From date must be on or before the To date."
-                : filtered.Rows.Count == 0 ? "No saved records match these filters." : "Use the edit button to view saved details and document references.";
+                : filtered.Rows.Count == 0 ? "No saved records match these filters." : "";
+            foreach (DataGridViewRow row in dgvRecords.Rows)
+                row.Cells["ViewAction"].ToolTipText = "View saved record details";
             btnDetails.Enabled = dgvRecords.CurrentRow != null;
         }
         internal static DataTable FilterRows(DataTable source, string search, DateTime? from, DateTime? to)
@@ -116,9 +120,10 @@ namespace Premier_System
             }
             return result;
         }
-        private void OpenRecord()
+        private void OpenRecord(int? rowIndex = null)
         {
-            var row = dgvRecords.CurrentRow?.DataBoundItem as DataRowView;
+            var selected = rowIndex.HasValue ? dgvRecords.Rows[rowIndex.Value] : dgvRecords.CurrentRow;
+            var row = selected?.DataBoundItem as DataRowView;
             if (row == null) return;
             try
             {

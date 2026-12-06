@@ -7,7 +7,7 @@
         private System.Windows.Forms.ComboBox cboStatus;
         private System.Windows.Forms.DataGridView dgvRequests;
         private System.Windows.Forms.DataGridViewTextBoxColumn colRq,colDate,colQuantity,colUnit,colStatus;
-        private System.Windows.Forms.DataGridViewLinkColumn colView;
+        private System.Windows.Forms.DataGridViewImageColumn colView;
         private System.Windows.Forms.Button btnRefresh,btnClose;
         protected override void Dispose(bool disposing) { if(disposing && components!=null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
@@ -24,7 +24,7 @@
             this.colQuantity=new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colUnit=new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStatus=new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colView=new System.Windows.Forms.DataGridViewLinkColumn();
+            this.colView=new System.Windows.Forms.DataGridViewImageColumn();
             this.btnRefresh=new Premier_System.PremierButton();
             this.btnClose=new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)this.dgvRequests).BeginInit();
@@ -35,7 +35,8 @@
             this.lblTitle.SetBounds(24,20,900,38);
             this.lblTitle.AutoEllipsis=true;
             this.lblTitle.Anchor=System.Windows.Forms.AnchorStyles.Top|System.Windows.Forms.AnchorStyles.Left|System.Windows.Forms.AnchorStyles.Right;
-            this.lblSubtitle.Text="Low-stock replenishment submissions for this item. Requisition shortages are listed separately.";
+            this.lblSubtitle.Text="";
+            this.lblSubtitle.Visible = false;
             this.lblSubtitle.SetBounds(24,64,900,24);
             this.lblSubtitle.Anchor=this.lblTitle.Anchor;
             this.cboStatus.Name="cboStatus";
@@ -63,7 +64,7 @@
             this.colQuantity.DefaultCellStyle.Format="N0";
             this.colUnit.Name="colUnit";this.colUnit.HeaderText="UNIT";this.colUnit.DataPropertyName="Unit";this.colUnit.MinimumWidth=60;this.colUnit.FillWeight=65;
             this.colStatus.Name="colStatus";this.colStatus.HeaderText="STATUS";this.colStatus.DataPropertyName="Status";this.colStatus.MinimumWidth=140;this.colStatus.FillWeight=150;
-            this.colView.Name="colView";this.colView.HeaderText="ACTION";this.colView.Text="View";this.colView.UseColumnTextForLinkValue=true;this.colView.TrackVisitedState=false;this.colView.MinimumWidth=65;this.colView.FillWeight=70;
+            this.colView.Name="colView";this.colView.HeaderText="VIEW";this.colView.Image=GridActionIcon.ViewImage;this.colView.ImageLayout=System.Windows.Forms.DataGridViewImageCellLayout.Normal;this.colView.Description="View replenishment request";this.colView.DefaultCellStyle.NullValue=null;this.colView.DefaultCellStyle.Alignment=System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;this.colView.MinimumWidth=65;this.colView.FillWeight=70;
             this.dgvRequests.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[]{this.colRq,this.colDate,this.colQuantity,this.colUnit,this.colStatus,this.colView});
             this.lblEmpty.Name="lblEmpty";
             this.lblEmpty.SetBounds(48,222,850,100);
@@ -73,6 +74,7 @@
             this.lblEmpty.BackColor=System.Drawing.Color.White;
             this.lblCount.SetBounds(24,507,900,24);
             this.lblCount.Anchor=System.Windows.Forms.AnchorStyles.Bottom|System.Windows.Forms.AnchorStyles.Left|System.Windows.Forms.AnchorStyles.Right;
+            this.lblHint.Visible = false;
             this.lblHint.SetBounds(24,540,900,38);
             this.lblHint.Anchor=this.lblCount.Anchor;
             this.btnClose.Text="Close";

@@ -17,6 +17,7 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            GridActionIcon.EnableViewAction(dgvStockAlerts,"colReplenishmentStatus",true);
 
 
             txtSearchItems.TextChanged += FilterAlerts;

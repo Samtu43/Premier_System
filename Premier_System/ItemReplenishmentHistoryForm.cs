@@ -18,6 +18,7 @@ namespace Premier_System
             InitializeComponent();
             PremierTheme.Apply(this);
             PremierTheme.EnableRowHover(dgvRequests);
+            GridActionIcon.EnableViewAction(dgvRequests,"colView",false);
             cboStatus.SelectedIndex=0;
             cboStatus.SelectedIndexChanged += (sender,e) => ApplyFilter();
             btnRefresh.Click += (sender,e) => ReloadRequests();
@@ -67,16 +68,12 @@ namespace Premier_System
             foreach(DataRow row in requests.Rows)
                 if(cboStatus.SelectedIndex==0 || Convert.ToString(row["Status"])==status) filtered.ImportRow(row);
             dgvRequests.DataSource=filtered;
-            int awaiting=requests.Rows.Cast<DataRow>().Count(row=>Convert.ToString(row["Status"])=="Pending");
-            int onOrder=requests.Rows.Cast<DataRow>().Count(row=>new[]{"On order","Partially received"}.Contains(Convert.ToString(row["Status"])));
-            int returned=requests.Rows.Cast<DataRow>().Count(row=>Convert.ToString(row["Status"])=="Returned");
-            lblCount.Text=filtered.Rows.Count+" shown / "+requests.Rows.Count+" total · "+awaiting+" awaiting review · "+onOrder+" on order · "+returned+" returned";
+            foreach(DataGridViewRow row in dgvRequests.Rows) row.Cells["colView"].ToolTipText="View replenishment request";
+            lblCount.Text=filtered.Rows.Count+" of "+requests.Rows.Count+" requests";
             lblEmpty.Text=requests.Rows.Count==0 ? "No low-stock replenishment requests recorded for this item." : "No requests match this status.";
             lblEmpty.Visible=filtered.Rows.Count==0;
             lblEmpty.BringToFront();
-            bool legacy=requests.Rows.Cast<DataRow>().Any(row=>row.IsNull("Available at Submission") || row.IsNull("Reorder Point at Submission"));
-            lblHint.Text=legacy ? "Older requests: stock level at submission unavailable. View a request for its items, Purchasing remarks and progress."
-                : "View a request for its stock at submission, Purchasing remarks and progress.";
+
         }
         private void OpenRequest(int rowIndex)
         {
