@@ -196,35 +196,5 @@ namespace Premier_System
                 command.ExecuteNonQuery();
             }
         }
-
-        public void DeletePurchaseOrder(int purchaseOrderId)
-        {
-            UserSession.Require(UserSession.CanPurchase);
-            using (var connection = Open())
-            using (var transaction = connection.BeginTransaction())
-            {
-                try
-                {
-                    using (var check = new SqlCommand("SELECT COUNT(*) FROM deliveries WHERE purchase_order_id = @id", connection, transaction))
-                    {
-                        check.Parameters.Add(P("@id", SqlDbType.Int, purchaseOrderId));
-                        if (Convert.ToInt32(check.ExecuteScalar()) > 0)
-                            throw new InvalidOperationException("Cannot delete this purchase order because deliveries have already been received against it.");
-                    }
-
-                    using (var cmd = new SqlCommand("DELETE FROM purchase_order_details WHERE purchase_order_id = @id; DELETE FROM purchase_orders WHERE purchase_order_id = @id;", connection, transaction))
-                    {
-                        cmd.Parameters.Add(P("@id", SqlDbType.Int, purchaseOrderId));
-                        cmd.ExecuteNonQuery();
-                    }
-                    transaction.Commit();
-                }
-                catch
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
-        }
     }
 }
