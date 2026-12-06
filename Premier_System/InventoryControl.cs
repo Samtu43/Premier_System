@@ -27,8 +27,7 @@ namespace Premier_System
             foreach (var button in new[]
             {
                 btnStockAlertsViewAll, btnRecentActivityViewAll, btnAddItem, btnManageCategories,
-                btnPreviousPage, btnNextPage,
-                btnInventoryRecords
+                btnPreviousPage, btnNextPage
             })
             {
                 ActionButton_Resize(button, EventArgs.Empty);
@@ -38,7 +37,6 @@ namespace Premier_System
             btnPreviousPage.Click += (sender, e) => { if (itemPage > 0) { itemPage--; ApplyItemFilters(); } };
             btnNextPage.Click += (sender, e) => { itemPage++; ApplyItemFilters(); };
             flpInventoryRequests.SizeChanged += Requests_SizeChanged;
-            btnInventoryRecords.Click += btnInventoryRecords_Click;
 
             this.Load += InventoryControl_Load;
             InventoryControl_Resize(this, EventArgs.Empty);
@@ -127,7 +125,7 @@ namespace Premier_System
                     context.CommandTimeout = 15;
                     var activities = context.Usp_inventory_movement_get(null, null, null, null).Take(3).ToList();
                     lblRecentActivityEmpty.Visible = activities.Count == 0;
-                    lblRecentActivityEmpty.Text = "No recent activity";
+                    lblRecentActivityEmpty.Text = "No inventory records";
                     lblRecentActivityHint.Visible = activities.Count == 0;
                     for (int i = 0; i < activities.Count; i++)
                     {
@@ -170,7 +168,7 @@ namespace Premier_System
             catch (SqlException)
             {
                 lblRecentActivityEmpty.Visible = true;
-                lblRecentActivityEmpty.Text = "Unable to load recent activity";
+                lblRecentActivityEmpty.Text = "Unable to load inventory records";
                 lblRecentActivityHint.Visible = true;
                 lblRecentActivityHint.Text = "Check your database connection and reopen Inventory.";
             }
@@ -437,12 +435,11 @@ namespace Premier_System
                 pnlRecentActivity.SetBounds(stackedCards ? 0 : half + gap,
                     stackedCards ? workTop : top, stackedCards ? width : half, cardHeight);
                 if (stackedCards) workTop += cardHeight + gap;
-                pnlInventoryActions.SetBounds(side ? left + gap : 0, workTop, side ? px(340) : width, px(70));
-                int itemsTop = side ? workTop : workTop + px(86);
+                int itemsTop = workTop;
                 int height = Math.Max(px(470), ClientSize.Height - itemsTop - px(40));
                 pnlItemsStock.SetBounds(0, itemsTop, left, height);
-                pnlNeedsAttention.SetBounds(side ? left + gap : 0, side ? workTop + px(86) : itemsTop + height + gap,
-                    side ? px(340) : width, side ? height - px(86) : px(330));
+                pnlNeedsAttention.SetBounds(side ? left + gap : 0, side ? workTop : itemsTop + height + gap,
+                    side ? px(340) : width, side ? height : px(330));
                 int canvasHeight = side ? itemsTop + height : pnlNeedsAttention.Bottom;
                 var scroll = AutoScrollPosition;
                 pnlInventoryCanvas.SetBounds(px(20) + scroll.X, px(20) + scroll.Y, width, canvasHeight);
@@ -466,7 +463,6 @@ namespace Premier_System
                 lblItemCount.SetBounds(px(20), height - px(38), Math.Max(px(180), left - px(260)), px(24));
                 btnPreviousPage.SetBounds(left - px(196), height - px(44), px(90), px(36));
                 btnNextPage.SetBounds(left - px(98), height - px(44), px(78), px(36));
-                btnInventoryRecords.SetBounds(px(16), px(16), pnlInventoryActions.Width - px(32), px(38));
                 lblNeedsAttentionTitle.SetBounds(px(20), px(16), pnlNeedsAttention.Width - px(128), px(28));
                 btnInventoryRequestsViewAll.SetBounds(pnlNeedsAttention.Width - px(96), px(13), px(76), px(34));
                 flpInventoryRequests.SetBounds(px(16), px(58), pnlNeedsAttention.Width - px(32), pnlNeedsAttention.Height - px(74));
@@ -615,14 +611,9 @@ namespace Premier_System
             }
         }
 
-        private void btnInventoryRecords_Click(object sender, EventArgs e)
-        {
-            using (var form = new InventoryRecordsForm()) form.ShowDialog(this);
-        }
-
         private void btnRecentActivityViewAll_Click(object sender, EventArgs e)
         {
-            using (var form = new RecentActivityForm())
+            using (var form = new InventoryRecordsForm())
             {
                 form.ShowDialog(this);
             }

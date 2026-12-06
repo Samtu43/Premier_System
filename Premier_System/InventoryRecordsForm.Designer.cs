@@ -39,7 +39,7 @@
             this.SuspendLayout();
             this.lblTitle.SetBounds(24, 18, 700, 38);
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.Text = "Inventory records";
+            this.lblTitle.Text = "Inventory Record";
             this.lblSubtitle.SetBounds(24, 57, 1000, 22);
             this.lblSubtitle.Text = "Review saved stock transactions, replenishment progress, and linked documents.";
             this.lblSearch.SetBounds(24, 85, 420, 20);
@@ -95,7 +95,7 @@
             this.ClientSize = new System.Drawing.Size(1120, 744);
             this.MinimumSize = new System.Drawing.Size(900, 550);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Inventory Records";
+            this.Text = "Inventory Record";
             this.CancelButton = this.btnClose;
             ((System.ComponentModel.ISupportInitialize)this.dgvRecords).EndInit();
             this.lblTitle.Name = "lblTitle";

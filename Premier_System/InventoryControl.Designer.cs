@@ -83,8 +83,6 @@
             this.lblItemCount = new System.Windows.Forms.Label();
             this.btnPreviousPage = new Premier_System.PremierButton();
             this.btnNextPage = new Premier_System.PremierButton();
-            this.pnlInventoryActions = new System.Windows.Forms.Panel();
-            this.btnInventoryRecords = new Premier_System.PremierButton();
             this.pnlNeedsAttention = new System.Windows.Forms.Panel();
             this.lblNeedsAttentionTitle = new System.Windows.Forms.Label();
             this.lblNeedsAttentionEmpty = new System.Windows.Forms.Label();
@@ -99,7 +97,6 @@
             this.pnlRecentActivity.SuspendLayout();
             this.pnlItemsStock.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
-            this.pnlInventoryActions.SuspendLayout();
             this.pnlNeedsAttention.SuspendLayout();
             this.lblActivity1Summary = new System.Windows.Forms.Label();
             this.lblActivity2Summary = new System.Windows.Forms.Label();
@@ -115,7 +112,6 @@
             this.pnlInventoryCanvas.Controls.Add(this.pnlStockAlerts);
             this.pnlInventoryCanvas.Controls.Add(this.pnlRecentActivity);
             this.pnlInventoryCanvas.Controls.Add(this.pnlItemsStock);
-            this.pnlInventoryCanvas.Controls.Add(this.pnlInventoryActions);
             this.pnlInventoryCanvas.Controls.Add(this.pnlNeedsAttention);
             this.pnlInventoryCanvas.Location = new System.Drawing.Point(24, 22);
             this.pnlInventoryCanvas.Name = "pnlInventoryCanvas";
@@ -448,7 +444,7 @@
             this.lblRecentActivityTitle.Name = "lblRecentActivityTitle";
             this.lblRecentActivityTitle.Size = new System.Drawing.Size(230, 30);
             this.lblRecentActivityTitle.TabIndex = 0;
-            this.lblRecentActivityTitle.Text = "Recent activity";
+            this.lblRecentActivityTitle.Text = "Inventory Record";
             this.lblRecentActivityTitle.UseMnemonic = false;
             this.lblRecentActivityTitle.Click += new System.EventHandler(this.lblRecentActivityTitle_Click);
             // 
@@ -462,7 +458,7 @@
             this.lblRecentActivityEmpty.Name = "lblRecentActivityEmpty";
             this.lblRecentActivityEmpty.Size = new System.Drawing.Size(628, 28);
             this.lblRecentActivityEmpty.TabIndex = 1;
-            this.lblRecentActivityEmpty.Text = "No recent activity";
+            this.lblRecentActivityEmpty.Text = "No inventory records";
             this.lblRecentActivityEmpty.UseMnemonic = false;
             this.lblRecentActivityEmpty.Click += new System.EventHandler(this.lblRecentActivityEmpty_Click);
             // 
@@ -798,33 +794,6 @@
             this.btnNextPage.UseVisualStyleBackColor = false;
             this.btnNextPage.Resize += new System.EventHandler(this.ActionButton_Resize);
             // 
-            // pnlInventoryActions
-            // 
-            this.pnlInventoryActions.BackColor = System.Drawing.Color.White;
-            this.pnlInventoryActions.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlInventoryActions.Controls.Add(this.btnInventoryRecords);
-            this.pnlInventoryActions.Location = new System.Drawing.Point(936, 302);
-            this.pnlInventoryActions.Name = "pnlInventoryActions";
-            this.pnlInventoryActions.Size = new System.Drawing.Size(416, 82);
-            this.pnlInventoryActions.TabIndex = 6;
-            // 
-            // 
-            // 
-            // btnInventoryRecords
-            // 
-            this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
-            this.btnInventoryRecords.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnInventoryRecords.FlatAppearance.BorderSize = 0;
-            this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInventoryRecords.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.btnInventoryRecords.Location = new System.Drawing.Point(188, 18);
-            this.btnInventoryRecords.Name = "btnInventoryRecords";
-            this.btnInventoryRecords.Size = new System.Drawing.Size(154, 38);
-            this.btnInventoryRecords.TabIndex = 2;
-            this.btnInventoryRecords.Text = "Inventory Records";
-            this.btnInventoryRecords.UseVisualStyleBackColor = false;
-            this.btnInventoryRecords.Resize += new System.EventHandler(this.ActionButton_Resize);
-            // 
             // pnlNeedsAttention
             // 
             this.pnlNeedsAttention.BackColor = System.Drawing.Color.White;
@@ -834,9 +803,9 @@
             this.pnlNeedsAttention.Controls.Add(this.lblNeedsAttentionHint);
             this.pnlNeedsAttention.Controls.Add(this.flpInventoryRequests);
             this.pnlNeedsAttention.Controls.Add(this.btnInventoryRequestsViewAll);
-            this.pnlNeedsAttention.Location = new System.Drawing.Point(936, 400);
+            this.pnlNeedsAttention.Location = new System.Drawing.Point(936, 302);
             this.pnlNeedsAttention.Name = "pnlNeedsAttention";
-            this.pnlNeedsAttention.Size = new System.Drawing.Size(416, 418);
+            this.pnlNeedsAttention.Size = new System.Drawing.Size(416, 516);
             this.pnlNeedsAttention.TabIndex = 7;
             // 
             // lblNeedsAttentionTitle
@@ -928,7 +897,6 @@
             this.pnlItemsStock.ResumeLayout(false);
             this.pnlItemsStock.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).EndInit();
-            this.pnlInventoryActions.ResumeLayout(false);
             this.pnlNeedsAttention.ResumeLayout(false);
             this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
@@ -974,13 +942,6 @@ this.btnNextPage.UseVisualStyleBackColor = false;
 this.btnNextPage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnNextPage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnNextPage.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.btnInventoryRecords.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
-this.btnInventoryRecords.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-this.btnInventoryRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-this.btnInventoryRecords.UseVisualStyleBackColor = false;
-this.btnInventoryRecords.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.btnInventoryRecords.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
-this.btnInventoryRecords.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(199, 224, 244);
 this.btnInventoryRequestsViewAll.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);
 this.btnInventoryRequestsViewAll.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.btnInventoryRequestsViewAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -1109,7 +1070,6 @@ this.dgvItems.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
             this.lblItemsStockTitle.Size = new System.Drawing.Size(190, 30);
             this.btnManageCategories.Text = "Manage Categories";
             this.btnManageCategories.Width = 165;
-            this.btnInventoryRecords.SetBounds(16, 17, 384, 38);
             this.pnlStockAlert1.Location = new System.Drawing.Point(20, 58);
             this.pnlStockAlert1.Height = 46;
             this.lblStockAlert1Accent.Text = "!";
@@ -1283,8 +1243,6 @@ this.ResumeLayout(false);
         private System.Windows.Forms.Label lblItemCount;
         private System.Windows.Forms.Button btnPreviousPage;
         private System.Windows.Forms.Button btnNextPage;
-        private System.Windows.Forms.Panel pnlInventoryActions;
-        private System.Windows.Forms.Button btnInventoryRecords;
         private System.Windows.Forms.Button btnInventoryRequestsViewAll;
         private System.Windows.Forms.Panel pnlNeedsAttention;
         private System.Windows.Forms.FlowLayoutPanel flpInventoryRequests;
