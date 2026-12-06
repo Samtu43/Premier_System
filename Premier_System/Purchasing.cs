@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -13,6 +14,9 @@ namespace Premier_System
 {
     public partial class PurchasingControl : UserControl
     {
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
+
         private readonly PurchaseRequestRepository purchaseRequestRepository = new PurchaseRequestRepository();
         private readonly PurchaseOrderRepository purchaseOrderRepository = new PurchaseOrderRepository();
         private readonly SupplierRepository supplierRepository = new SupplierRepository();
@@ -21,8 +25,17 @@ namespace Premier_System
         public PurchasingControl()
         {
             InitializeComponent();
+            LayoutPurchaseListFilters();
             PremierTheme.EnableRowHover(dgvRecords);
             PremierTheme.Apply(this);
+            pnlSearchBox.BackColor = Color.White;
+            txtSearchRecords.BackColor = Color.White;
+            pnlStatusFilter.BackColor = Color.FromArgb(243, 245, 249);
+            cboStatusFilter.BackColor = Color.FromArgb(243, 245, 249);
+            txtSearchRecords.TextChanged += PurchaseListFilter_Changed;
+            cboStatusFilter.SelectedIndexChanged += PurchaseListFilter_Changed;
+            txtSearchRecords.HandleCreated += (sender, e) =>
+                SetSearchCue("Search PR #, Ref #, Requester...");
             foreach (var button in new[]
             {
                 btnPurchaseRequest, btnPurchaseOrders, btnSupplierQuotations,
@@ -146,6 +159,7 @@ namespace Premier_System
                     "Purchase order", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             ResizePurchasingRows();
+            ApplyPurchaseListFilters();
         }
 
         private void btnSupplierQuotations_Click(object sender, EventArgs e)
@@ -269,7 +283,114 @@ namespace Premier_System
                     "Purchase request", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             ResizePurchasingRows();
+            ApplyPurchaseListFilters();
             SetActiveButton(btnPurchaseRequest);
+        }
+
+        private void PurchaseListFilter_Changed(object sender, EventArgs e)
+        {
+            ApplyPurchaseListFilters();
+        }
+
+        private void ApplyPurchaseListFilters()
+        {
+            var section = Convert.ToString(btnAddRecord.Tag);
+            bool isPurchaseRequests = section == "Purchase Requests";
+            bool isPurchaseOrders = section == "Purchase Orders";
+            if ((!isPurchaseRequests && !isPurchaseOrders) || !dgvRecords.Columns.Contains("Status")) return;
+
+            var query = txtSearchRecords.Text.Trim();
+            var selectedStatus = Convert.ToString(cboStatusFilter.SelectedItem);
+            string[] searchColumns = isPurchaseRequests
+                ? new[] { "PR #", "Source Reference", "Requested By" }
+                : new[] { "PO #", "PR #", "Supplier" };
+            if (dgvRecords.CurrentCell != null) dgvRecords.CurrentCell = null;
+            foreach (DataGridViewRow row in dgvRecords.Rows)
+            {
+                bool matchesSearch = String.IsNullOrEmpty(query) || searchColumns.Any(column =>
+                    dgvRecords.Columns.Contains(column) &&
+                    Convert.ToString(row.Cells[column].Value).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
+                bool matchesStatus = String.IsNullOrEmpty(selectedStatus) || selectedStatus == "Status: All" ||
+                    String.Equals(Convert.ToString(row.Cells["Status"].Value), selectedStatus, StringComparison.OrdinalIgnoreCase);
+                row.Visible = matchesSearch && matchesStatus;
+            }
+        }
+
+        private void SetSearchCue(string cue)
+        {
+            if (txtSearchRecords.IsHandleCreated)
+                SendMessage(txtSearchRecords.Handle, 0x1501, IntPtr.Zero, cue);
+        }
+
+        private void pnlWorkspace_SizeChanged(object sender, EventArgs e)
+        {
+            LayoutPurchaseListFilters();
+        }
+
+        private void LayoutPurchaseListFilters()
+        {
+            if (pnlWorkspace == null || pnlSearchBox == null || pnlStatusFilter == null ||
+                txtSearchRecords == null || cboStatusFilter == null) return;
+
+            int width = pnlWorkspace.ClientSize.Width;
+            const int margin = 16;
+            const int gap = 8;
+            int statusWidth = Math.Min(112, Math.Max(96, width / 12));
+            int searchWidth = Math.Max(190, Math.Min(290, width / 4));
+            bool compact = width < 760;
+            int top = compact ? 96 : 40;
+            int right = width - margin;
+
+            pnlSearchBox.SetBounds(right - statusWidth - gap - searchWidth, top, searchWidth, 32);
+            pnlStatusFilter.SetBounds(right - statusWidth, top, statusWidth, 32);
+            txtSearchRecords.SetBounds(27, 5, searchWidth - 34, 22);
+            cboStatusFilter.SetBounds(3, 2, statusWidth - 6, 28);
+            pnlWorkspace.Padding = new Padding(16, compact ? 132 : 112, 16, 16);
+        }
+
+        private void pnlSearchBox_Paint(object sender, PaintEventArgs e)
+        {
+            var panel = sender as Panel;
+            if (panel == null || panel.Width < 2 || panel.Height < 2) return;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            var bounds = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
+            using (var path = CreateRoundedPath(bounds, 10))
+            using (var fill = new SolidBrush(Color.White))
+            using (var border = new Pen(Color.FromArgb(218, 224, 233)))
+            using (var icon = new Pen(Color.FromArgb(135, 145, 160), 1.5F))
+            {
+                e.Graphics.FillPath(fill, path);
+                e.Graphics.DrawPath(border, path);
+                e.Graphics.DrawEllipse(icon, 10, 9, 9, 9);
+                e.Graphics.DrawLine(icon, 17, 17, 21, 21);
+            }
+        }
+
+        private void pnlStatusFilter_Paint(object sender, PaintEventArgs e)
+        {
+            var panel = sender as Panel;
+            if (panel == null || panel.Width < 2 || panel.Height < 2) return;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            var bounds = new Rectangle(0, 0, panel.Width - 1, panel.Height - 1);
+            using (var path = CreateRoundedPath(bounds, 10))
+            using (var fill = new SolidBrush(Color.FromArgb(243, 245, 249)))
+            using (var border = new Pen(Color.FromArgb(218, 224, 233)))
+            {
+                e.Graphics.FillPath(fill, path);
+                e.Graphics.DrawPath(border, path);
+            }
+        }
+
+        private static GraphicsPath CreateRoundedPath(Rectangle bounds, int radius)
+        {
+            int diameter = radius * 2;
+            var path = new GraphicsPath();
+            path.AddArc(bounds.X, bounds.Y, diameter, diameter, 180, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Y, diameter, diameter, 270, 90);
+            path.AddArc(bounds.Right - diameter, bounds.Bottom - diameter, diameter, diameter, 0, 90);
+            path.AddArc(bounds.X, bounds.Bottom - diameter, diameter, diameter, 90, 90);
+            path.CloseFigure();
+            return path;
         }
 
         private void ShowSection(string title, string description, string addButtonText, params string[] columns)
@@ -278,14 +399,34 @@ namespace Premier_System
             lblSectionDescription.Text = description;
             btnAddRecord.Text = addButtonText;
             btnAddRecord.Tag = title;
-            btnAddRecord.Visible = true;
+            bool isPurchaseRequestSection = title == "Purchase Requests";
+            bool isPurchaseOrderSection = title == "Purchase Orders";
+            bool showListFilters = isPurchaseRequestSection || isPurchaseOrderSection;
+            btnAddRecord.Visible = !isPurchaseRequestSection;
+            pnlSearchBox.Visible = showListFilters;
+            pnlStatusFilter.Visible = showListFilters;
+            txtSearchRecords.Visible = showListFilters;
+            cboStatusFilter.Visible = showListFilters;
+            SetSearchCue(isPurchaseRequestSection
+                ? "Search PR #, Ref #, Requester..."
+                : "Search PO #, PR #, Supplier...");
             dgvRecords.Visible = true;
             dgvRecords.Rows.Clear();
             dgvRecords.Columns.Clear();
 
             foreach (string column in columns)
             {
-                dgvRecords.Columns.Add(column, column);
+                int columnIndex = dgvRecords.Columns.Add(column, column);
+                if (showListFilters) dgvRecords.Columns[columnIndex].HeaderText = column.ToUpperInvariant();
+            }
+            if (showListFilters)
+            {
+                cboStatusFilter.Items.Clear();
+                cboStatusFilter.Items.Add("Status: All");
+                cboStatusFilter.Items.AddRange(isPurchaseRequestSection
+                    ? new object[] { "Pending", "Approved", "Returned" }
+                    : new object[] { "Open", "Partially Delivered", "Completed", "Cancelled" });
+                cboStatusFilter.SelectedIndex = 0;
             }
             ResizePurchasingRows();
         }

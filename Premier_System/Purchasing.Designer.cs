@@ -38,6 +38,10 @@ namespace Premier_System
             this.lblSectionTitle = new System.Windows.Forms.Label();
             this.lblSectionDescription = new System.Windows.Forms.Label();
             this.btnAddRecord = new Premier_System.PremierButton();
+            this.pnlSearchBox = new System.Windows.Forms.Panel();
+            this.txtSearchRecords = new System.Windows.Forms.TextBox();
+            this.pnlStatusFilter = new System.Windows.Forms.Panel();
+            this.cboStatusFilter = new System.Windows.Forms.ComboBox();
             this.dgvRecords = new System.Windows.Forms.DataGridView();
             this.pnlWorkspace.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecords)).BeginInit();
@@ -134,6 +138,9 @@ namespace Premier_System
             this.pnlWorkspace.Controls.Add(this.dgvRecords);
             this.pnlWorkspace.Controls.Add(this.lblSectionDescription);
             this.pnlWorkspace.Controls.Add(this.lblSectionTitle);
+            this.pnlWorkspace.Controls.Add(this.pnlSearchBox);
+            this.pnlWorkspace.Controls.Add(this.pnlStatusFilter);
+            this.pnlWorkspace.SizeChanged += new System.EventHandler(this.pnlWorkspace_SizeChanged);
             this.pnlWorkspace.Location = new System.Drawing.Point(28, 158);
             this.pnlWorkspace.Name = "pnlWorkspace";
             this.pnlWorkspace.Size = new System.Drawing.Size(534, 260);
@@ -144,7 +151,7 @@ namespace Premier_System
             this.lblSectionTitle.AutoSize = true;
             this.lblSectionTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Bold);
             this.lblSectionTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.lblSectionTitle.Location = new System.Drawing.Point(16, 14);
+            this.lblSectionTitle.Location = new System.Drawing.Point(16, 40);
             this.lblSectionTitle.Name = "lblSectionTitle";
             this.lblSectionTitle.Size = new System.Drawing.Size(141, 22);
             this.lblSectionTitle.TabIndex = 0;
@@ -168,12 +175,58 @@ namespace Premier_System
             this.btnAddRecord.UseVisualStyleBackColor = false;
             this.btnAddRecord.Click += new System.EventHandler(this.btnAddRecord_Click);
             //
+            // txtSearchRecords
+            //
+            this.txtSearchRecords.AccessibleName = "Search by purchase or requisition number, requester, or supplier";
+            this.txtSearchRecords.BackColor = System.Drawing.Color.White;
+            this.txtSearchRecords.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtSearchRecords.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
+            this.txtSearchRecords.Location = new System.Drawing.Point(26, 5);
+            this.txtSearchRecords.Name = "txtSearchRecords";
+            this.txtSearchRecords.Size = new System.Drawing.Size(224, 17);
+            this.txtSearchRecords.TabIndex = 4;
+            this.txtSearchRecords.Visible = false;
+            //
+            // pnlSearchBox
+            //
+            this.pnlSearchBox.BackColor = System.Drawing.Color.White;
+            this.pnlSearchBox.Controls.Add(this.txtSearchRecords);
+            this.pnlSearchBox.Location = new System.Drawing.Point(110, 34);
+            this.pnlSearchBox.Name = "pnlSearchBox";
+            this.pnlSearchBox.Size = new System.Drawing.Size(260, 32);
+            this.pnlSearchBox.TabIndex = 4;
+            this.pnlSearchBox.Visible = false;
+            this.pnlSearchBox.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlSearchBox_Paint);
+            //
+            // cboStatusFilter
+            //
+            this.cboStatusFilter.AccessibleName = "Filter records by status";
+            this.cboStatusFilter.BackColor = System.Drawing.Color.FromArgb(243, 245, 249);
+            this.cboStatusFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboStatusFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cboStatusFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
+            this.cboStatusFilter.Location = new System.Drawing.Point(3, 2);
+            this.cboStatusFilter.Name = "cboStatusFilter";
+            this.cboStatusFilter.Size = new System.Drawing.Size(106, 21);
+            this.cboStatusFilter.TabIndex = 5;
+            this.cboStatusFilter.Visible = false;
+            //
+            // pnlStatusFilter
+            //
+            this.pnlStatusFilter.BackColor = System.Drawing.Color.FromArgb(243, 245, 249);
+            this.pnlStatusFilter.Controls.Add(this.cboStatusFilter);
+            this.pnlStatusFilter.Location = new System.Drawing.Point(398, 34);
+            this.pnlStatusFilter.Name = "pnlStatusFilter";
+            this.pnlStatusFilter.Size = new System.Drawing.Size(112, 32);
+            this.pnlStatusFilter.TabIndex = 5;
+            this.pnlStatusFilter.Visible = false;
+            this.pnlStatusFilter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlStatusFilter_Paint);
             // lblSectionDescription
             //
             this.lblSectionDescription.AutoSize = true;
             this.lblSectionDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
             this.lblSectionDescription.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
-            this.lblSectionDescription.Location = new System.Drawing.Point(17, 42);
+            this.lblSectionDescription.Location = new System.Drawing.Point(17, 68);
             this.lblSectionDescription.Name = "lblSectionDescription";
             this.lblSectionDescription.Size = new System.Drawing.Size(254, 15);
             this.lblSectionDescription.TabIndex = 1;
@@ -293,6 +346,10 @@ this.dgvRecords.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.Label lblSectionTitle;
         private System.Windows.Forms.Label lblSectionDescription;
         private System.Windows.Forms.Button btnAddRecord;
+        private System.Windows.Forms.Panel pnlSearchBox;
+        private System.Windows.Forms.TextBox txtSearchRecords;
+        private System.Windows.Forms.Panel pnlStatusFilter;
+        private System.Windows.Forms.ComboBox cboStatusFilter;
         private System.Windows.Forms.DataGridView dgvRecords;
     }
 }
