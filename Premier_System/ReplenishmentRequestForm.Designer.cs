@@ -9,6 +9,8 @@
             base.Dispose(disposing);
         }
         #region Windows Form Designer generated code
+        private System.Windows.Forms.Panel pnlReturnReason;
+        private System.Windows.Forms.TextBox txtReturnReason;
         private void InitializeComponent()
         {
             this.pnlQuantityEditor = new System.Windows.Forms.Panel();
@@ -176,6 +178,21 @@ this.SuspendLayout();
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Name = "ReplenishmentRequestForm";
             this.Text = this.lblTitle.Text;
+            this.pnlReturnReason = new System.Windows.Forms.Panel();
+            this.txtReturnReason = new System.Windows.Forms.TextBox();
+            this.pnlReturnReason.Name = "pnlReturnReason";
+            this.pnlReturnReason.SetBounds(24, 108, 850, 46);
+            this.pnlReturnReason.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlReturnReason.Visible = false;
+            this.txtReturnReason.Name = "txtReturnReason";
+            this.txtReturnReason.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtReturnReason.ReadOnly = true;
+            this.txtReturnReason.Multiline = true;
+            this.txtReturnReason.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtReturnReason.BackColor = System.Drawing.Color.FromArgb(255, 247, 237);
+            this.pnlReturnReason.Controls.Add(this.txtReturnReason);
+            this.Controls.Add(this.pnlReturnReason);
+            this.pnlReturnReason.BringToFront();
             this.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
 this.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
 this.btnBack.BackColor = System.Drawing.Color.FromArgb(222, 236, 249);

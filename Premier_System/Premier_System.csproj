@@ -68,6 +68,7 @@
       <DependentUpon>DeliveryFollowupForm.cs</DependentUpon>
     </Compile>
     <Compile Include="PremierTheme.cs" />
+    <None Include="Database\Migrations\20261206_replenishment_resubmit.sql" />
     <Compile Include="InventoryRecordsRepository.cs" />
     <Compile Include="InventoryRecordsForm.cs">
       <SubType>Form</SubType>

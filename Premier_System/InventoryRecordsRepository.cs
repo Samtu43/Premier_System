@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -82,6 +82,7 @@ namespace Premier_System
                 case InventoryRecordType.ReplenishmentRequests:
                     return @"SELECT pr.purchase_request_id AS [_id], pr.request_date AS [Date], pr.replenishment_no AS [RQ Number],
                         pr.pr_number AS [PR Number], u.full_name AS [Requested By], pr.approval_status AS [Status],
+                        pr.requested_by AS [_requested_by], pr.approval_date AS [_reviewed_on],
                         pr.budget_status AS [Budget Status], pr.total_amount AS [Total Amount],
                         latest.po_number AS [Latest PO], latest.status AS [Latest PO Status],
                         pr.source_remarks AS [Request Remarks], pr.review_remarks AS [Review Remarks]
@@ -93,6 +94,24 @@ namespace Premier_System
                         ORDER BY pr.request_date DESC,pr.purchase_request_id DESC";
                 default: throw new ArgumentOutOfRangeException("type");
             }
+        }
+        internal DataTable RevisionItems(int id)
+        {
+            return Query(@"SELECT pd.item_id AS [_item_id],i.item_name AS [Item],i.unit_of_measure AS [Unit],
+                pd.quantity AS [Quantity],COALESCE(s.available_qty,0) AS [Available]
+                FROM dbo.purchase_request_details pd JOIN dbo.items i ON i.item_id=pd.item_id
+                LEFT JOIN dbo.v_item_stock s ON s.item_id=i.item_id
+                WHERE pd.purchase_request_id=@id ORDER BY pd.pr_detail_id", id);
+        }
+        internal DataTable RevisionHistory(int id)
+        {
+            return Query(@"IF OBJECT_ID('dbo.replenishment_revision_history','U') IS NOT NULL
+                SELECT h.revised_at AS [Resubmitted On (UTC)],u.full_name AS [Resubmitted By],
+                    h.return_remarks AS [Return Reason],h.previous_request_remarks AS [Previous Reason / Remarks],
+                    h.revised_request_remarks AS [Revised Reason / Remarks],
+                    h.previous_lines AS [Previous Quantities],h.revised_lines AS [Revised Quantities]
+                FROM dbo.replenishment_revision_history h JOIN dbo.users u ON u.user_id=h.revised_by
+                WHERE h.purchase_request_id=@id ORDER BY h.revision_id DESC",id);
         }
         internal InventoryRecordDetails Details(InventoryRecordType type, int id)
         {
@@ -123,8 +142,7 @@ namespace Premier_System
                 case InventoryRecordType.ReplenishmentRequests:
                     result.Title = "Replenishment Request";
                     result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
-                        i.unit_of_measure AS [Unit],pd.estimated_unit_price AS [Estimated Unit Price],
-                        pd.quantity*pd.estimated_unit_price AS [Subtotal]
+                        i.unit_of_measure AS [Unit]
                         FROM dbo.purchase_request_details pd JOIN dbo.items i ON i.item_id=pd.item_id
                         WHERE pd.purchase_request_id=@id ORDER BY pd.pr_detail_id",id);
                     result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],

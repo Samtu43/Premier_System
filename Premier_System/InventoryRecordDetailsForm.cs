@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -13,7 +13,8 @@ namespace Premier_System
         private BusinessDocumentKind? printKind;
         private int printId;
         private Panel summaryPanel;
-        private Label summaryNumber, summaryMeta, summaryNotes, summaryStatus, referencesEmpty, linesEmpty;
+        private Label summaryNumber, summaryMeta, summaryStatus, referencesEmpty, linesEmpty;
+        private TextBox summaryNotes;
         private readonly Label[] metricCaptions = new Label[4];
         private readonly Label[] metricValues = new Label[4];
         private readonly Panel[] metricCards = new Panel[4];
@@ -27,6 +28,9 @@ namespace Premier_System
             StyleDetailsSurface();
             btnClose.Click += (sender, e) => Close();
             btnPrint.Click += PrintRecord;
+            btnRevise.Click += ReviseRequest;
+            SizeChanged += (sender, e) => LayoutDetails();
+            Shown += (sender, e) => LayoutDetails();
         }
         internal InventoryRecordDetailsForm(InventoryRecordDetails details) : this()
         {
@@ -50,10 +54,16 @@ namespace Premier_System
             btnPrint.Enabled = true;
             if (details.Title == "Replenishment Request")
             {
+                bool canRevise = UserSession.CanManageStock &&
+                    Convert.ToString(details.Header.Rows[0]["Status"]) == "Returned";
+                btnRevise.Visible = canRevise;
+                LoadRevisionHistory(Convert.ToInt32(details.Header.Rows[0]["_id"]));
                 tabLines.Text = "Requested items";
                 tabReferences.Text = "Purchasing progress";
                 btnPrint.Text = "Print Replenishment Request";
-                lblHint.Text = "Saved replenishment request. Purchasing orders and delivery progress appear in Purchasing progress.";
+                lblHint.Text = canRevise
+                    ? "Returned by Purchasing. Read the return reason above, then choose Revise & Resubmit."
+                    : "Saved replenishment request. Orders and deliveries appear in Purchasing progress.";
             }
             else lblHint.Text = "Read-only saved record. " + (details.References.Rows.Count == 0 ? "No linked purchasing documents for this record." : "Linked documents include their saved statuses.");
             Load += (sender, e) =>
@@ -94,11 +104,11 @@ namespace Premier_System
             summaryNumber = new Label { Font = new Font("Segoe UI", 14F, FontStyle.Bold), ForeColor = PremierTheme.Ink, AutoEllipsis = true };
             summaryMeta = new Label { Font = new Font("Segoe UI", 9F), ForeColor = PremierTheme.Muted, AutoEllipsis = true };
             summaryStatus = new Label { Font = new Font("Segoe UI", 8.5F, FontStyle.Bold), TextAlign = ContentAlignment.MiddleCenter, AutoEllipsis = true };
-            summaryNotes = new Label { Font = new Font("Segoe UI", 9F), ForeColor = PremierTheme.Ink, AutoEllipsis = true };
+            summaryNotes = new TextBox { Font = new Font("Segoe UI", 9F), ForeColor = PremierTheme.Ink, BackColor = Color.White, ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical, BorderStyle = BorderStyle.None, TabStop = false };
             summaryPanel.Controls.AddRange(new Control[] { summaryNumber, summaryMeta, summaryStatus, summaryNotes });
             for (int i = 0; i < metricCards.Length; i++)
             {
-                metricCards[i] = new Panel { BackColor = PremierTheme.SteelAccent, BorderStyle = BorderStyle.FixedSingle };
+                metricCards[i] = new Panel { BackColor = PremierTheme.SteelAccent, BorderStyle = BorderStyle.None };
                 metricCaptions[i] = new Label { Font = new Font("Segoe UI", 7.5F, FontStyle.Bold), ForeColor = PremierTheme.Muted, AutoEllipsis = true };
                 metricValues[i] = new Label { Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = PremierTheme.Ink, AutoEllipsis = true };
                 metricCards[i].Controls.AddRange(new Control[] { metricCaptions[i], metricValues[i] });
@@ -135,20 +145,20 @@ namespace Premier_System
         private void LayoutSummary()
         {
             if (summaryPanel == null || summaryPanel.IsDisposed) return;
+            double scale = DeviceDpi / 96.0;
+            Func<int,int> px = n => (int)Math.Round(n * scale);
             int width = summaryPanel.ClientSize.Width;
-            summaryNumber.SetBounds(16, 10, Math.Max(180, width - 210), 26);
-            summaryStatus.SetBounds(width - 174, 10, 156, 26);
-            summaryMeta.SetBounds(16, 37, Math.Max(180, width - 32), 20);
-            int gap = 8;
-            int cardWidth = Math.Max(110, (width - 32 - gap * 3) / 4);
-            for (int i = 0; i < metricCards.Length; i++)
+            summaryNumber.SetBounds(px(16),px(10),width-px(210),px(26));
+            summaryStatus.SetBounds(width-px(174),px(10),px(156),px(26));
+            summaryMeta.SetBounds(px(16),px(37),width-px(32),px(20));
+            int gap=px(8), cardWidth=(width-px(32)-gap*3)/4;
+            for (int i=0;i<metricCards.Length;i++)
             {
-                int x = 16 + i * (cardWidth + gap);
-                metricCards[i].SetBounds(x, 62, cardWidth, 48);
-                metricCaptions[i].SetBounds(9, 5, cardWidth - 20, 14);
-                metricValues[i].SetBounds(9, 20, cardWidth - 20, 22);
+                metricCards[i].SetBounds(px(16)+i*(cardWidth+gap),px(62),cardWidth,px(48));
+                metricCaptions[i].SetBounds(px(9),px(5),cardWidth-px(18),px(14));
+                metricValues[i].SetBounds(px(9),px(20),cardWidth-px(18),px(22));
             }
-            summaryNotes.SetBounds(16, 117, Math.Max(160, width - 32), 42);
+            summaryNotes.SetBounds(px(16),px(117),width-px(32),px(42));
         }
 
         private void ConfigureSummary(string title, DataTable header)
@@ -177,34 +187,72 @@ namespace Premier_System
                 summaryStatus.ForeColor = statusFore;
                 PremierTheme.Round(summaryStatus, 7);
             }
-            metricCaptionText = replenishment
-                ? new[] { "BUDGET STATUS", "TOTAL AMOUNT", "LATEST PURCHASE ORDER", "PURCHASE ORDER STATUS" }
-                : new[]
-                {
-                    header.Columns.Contains("Activity") ? "ACTIVITY" : "RECORD DATE",
-                    header.Columns.Contains("Total Amount") ? "TOTAL AMOUNT" : (header.Columns.Contains("Item Lines") ? "ITEM LINES" : "REQUESTOR"),
-                    header.Columns.Contains("Reference") ? "REFERENCE" : (header.Columns.Contains("PR Number") ? "PURCHASE REQUEST" : "SUPPLIER"),
-                    header.Columns.Contains("Department") ? "DEPARTMENT" : "RECORD TYPE"
-                };
-            metricValueText = replenishment
-                ? new[] { Pick("Budget Status"), "PHP " + Pick("Total Amount"), Pick("Latest PO"), Pick("Latest PO Status") }
-                : new[]
-                {
-                    header.Columns.Contains("Activity") ? Pick("Activity") : Pick("Date", "Request Date", "Received On", "Issued On"),
-                    header.Columns.Contains("Total Amount") ? "PHP " + Pick("Total Amount") : (header.Columns.Contains("Item Lines") ? Pick("Item Lines") : Pick("Requested By", "Requestor")),
-                    header.Columns.Contains("Reference") ? Pick("Reference") : (header.Columns.Contains("PR Number") ? Pick("PR Number") : Pick("Supplier")),
-                    header.Columns.Contains("Department") ? Pick("Department") : title
-                };
+            bool movement = header.Columns.Contains("Previous Balance");
+            metricCaptionText = movement
+                ? new[] { "PREVIOUS BALANCE", "QUANTITY CHANGE", "NEW BALANCE", "UNIT" }
+                : replenishment
+                    ? new[] { "ITEM LINES", "REQUESTED BY", "LATEST PURCHASE ORDER", "ORDER STATUS" }
+                    : new[] { "RECORD DATE", "ITEM LINES", "SUPPLIER / REQUESTOR", "SOURCE REFERENCE" };
+            metricValueText = movement
+                ? new[] { Pick("Previous Balance"), Convert.ToInt64(row["Change"]).ToString("+#,##0;-#,##0;0"), Pick("Balance"), Pick("Unit") }
+                : replenishment
+                    ? new[] { record == null ? "—" : record.Lines.Rows.Count.ToString(), Pick("Requested By"), Pick("Latest PO"), Pick("Latest PO Status") }
+                    : new[] { Pick("Date", "Request Date"), Pick("Item Lines"), Pick("Supplier", "Requestor", "Requested By"), Pick("Source Reference", "RF Number", "PR Number") };
             for (int i = 0; i < metricCards.Length; i++)
             {
                 metricCaptions[i].Text = metricCaptionText[i];
                 metricValues[i].Text = metricValueText[i];
             }
-            var notes = new[] { Pick("Request Remarks", "Remarks"), Pick("Review Remarks") }
-                .Where(value => value != "—" && !String.IsNullOrWhiteSpace(value)).ToArray();
-            summaryNotes.Text = notes.Length == 0 ? "Saved record details" : String.Join("   |   ", notes);
-            tabsDetails.Top = summaryPanel.Bottom + 10;
-            tabsDetails.Height = Math.Max(220, lblHint.Top - tabsDetails.Top - 12);
+            var notes = new List<string>();
+            string requestRemarks = Pick("Request Remarks", "Remarks");
+            string reviewRemarks = Pick("Review Remarks");
+            if (requestRemarks != "—" && !String.IsNullOrWhiteSpace(requestRemarks))
+                notes.Add("Reason / remarks: " + requestRemarks);
+            if (reviewRemarks != "—" && !String.IsNullOrWhiteSpace(reviewRemarks))
+                notes.Add((summaryStatus.Text == "Returned" ? "Return reason: " : "Review remarks: ") + reviewRemarks);
+            summaryNotes.Text = notes.Count == 0 ? "No remarks recorded." : String.Join(Environment.NewLine, notes);
+            summaryNotes.ForeColor = summaryStatus.Text == "Returned" ? Color.FromArgb(145, 70, 20) : PremierTheme.Muted;
+            LayoutDetails();
+        }
+
+        private void LayoutDetails()
+        {
+            if (summaryPanel == null) return;
+            double scale = DeviceDpi / 96.0;
+            Func<int,int> px = n => (int)Math.Round(n * scale);
+            summaryPanel.SetBounds(px(24), px(74), ClientSize.Width-px(48), px(174));
+            tabsDetails.SetBounds(px(24),summaryPanel.Bottom+px(12),ClientSize.Width-px(48),
+                Math.Max(px(100),lblHint.Top-summaryPanel.Bottom-px(24)));
+            LayoutSummary();
+        }
+        private void LoadRevisionHistory(int id)
+        {
+            var history = new InventoryRecordsRepository().RevisionHistory(id);
+            if (history.Columns.Count == 0) return;
+            var page = new TabPage("Revision history") { BackColor = Color.White };
+            var grid = new DataGridView { Name="dgvRevisionHistory", Dock=DockStyle.Fill, ReadOnly=true,
+                AllowUserToAddRows=false,AllowUserToDeleteRows=false,RowHeadersVisible=false,DataSource=history };
+            page.Controls.Add(grid);
+            tabsDetails.TabPages.Add(page);
+            PremierTheme.StyleGrid(grid);
+            FormatGrid(grid);
+        }
+        private void ReviseRequest(object sender, EventArgs e)
+        {
+            if (record == null || record.Title != "Replenishment Request") return;
+            try
+            {
+                UserSession.Require(UserSession.CanManageStock);
+                using (var editor = new ReplenishmentRequestForm(Convert.ToInt32(record.Header.Rows[0]["_id"])))
+                {
+                    if (editor.ShowDialog(this) == DialogResult.OK)
+                    {
+                        DialogResult = DialogResult.OK;
+                        Close();
+                    }
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message,"Unable to revise replenishment",MessageBoxButtons.OK,MessageBoxIcon.Warning); }
         }
 
         private static void SetEmptyState(DataGridView grid, Label empty, string text)
@@ -250,13 +298,24 @@ namespace Premier_System
         }
         private static void FormatGrid(DataGridView grid)
         {
+            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            grid.AllowUserToResizeRows = false;
+            grid.ColumnHeadersHeight = 42;
+            grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            grid.ShowCellToolTips = true;
             foreach (DataGridViewColumn column in grid.Columns)
             {
                 column.Visible = !column.Name.StartsWith("_");
-                column.Width = Math.Max(120, Math.Min(240, column.Name.Length * 8 + 35));
-                if (column.Name == "Item") column.Width = 220;
+                if (!column.Visible) continue;
+                bool numeric = column.ValueType == typeof(int) || column.ValueType == typeof(long) || column.ValueType == typeof(decimal);
+                column.MinimumWidth = column.Name == "Item" ? 210 : numeric ? 105 : 125;
+                column.FillWeight = column.Name == "Item" ? 220 : numeric ? 105 : 150;
+                column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
                 if (column.ValueType == typeof(decimal)) column.DefaultCellStyle.Format = "N2";
+                if (column.Name == "Change") column.DefaultCellStyle.Format = "+#,##0;-#,##0;0";
+                column.DefaultCellStyle.Alignment = numeric ? DataGridViewContentAlignment.MiddleRight : DataGridViewContentAlignment.MiddleLeft;
                 column.HeaderText = column.HeaderText.ToUpperInvariant();
             }
             grid.ClearSelection();

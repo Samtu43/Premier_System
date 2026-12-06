@@ -108,7 +108,8 @@ namespace Premier_System
             try
             {
                 var details = repository.Details((InventoryRecordType)tabs.SelectedIndex, Convert.ToInt32(row["_id"]));
-                using (var form = new InventoryRecordDetailsForm(details)) form.ShowDialog(this);
+                using (var form = new InventoryRecordDetailsForm(details))
+                    if (form.ShowDialog(this) == DialogResult.OK) LoadSelectedTab(true);
             }
             catch (Exception ex) { MessageBox.Show(this, ex.Message, "Unable to open record", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }

@@ -8,7 +8,7 @@
         private System.Windows.Forms.TabControl tabsDetails;
         private System.Windows.Forms.TabPage tabLines, tabReferences;
         private System.Windows.Forms.DataGridView dgvLines, dgvReferences;
-        private System.Windows.Forms.Button btnPrint, btnClose;
+        private System.Windows.Forms.Button btnPrint, btnClose, btnRevise;
         protected override void Dispose(bool disposing) { if (disposing && components != null) components.Dispose(); base.Dispose(disposing); }
         private void InitializeComponent()
         {
@@ -20,6 +20,14 @@
             this.tabReferences = new System.Windows.Forms.TabPage("Linked Documents");
             this.dgvLines = new System.Windows.Forms.DataGridView();
             this.dgvReferences = new System.Windows.Forms.DataGridView();
+            this.btnRevise = new Premier_System.PremierButton();
+            this.btnRevise.Name = "btnRevise";
+            this.btnRevise.Text = "Revise & Resubmit";
+            this.btnRevise.UseMnemonic = false;
+            this.btnRevise.SetBounds(24, 680, 190, 38);
+            this.btnRevise.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.btnRevise.Visible = false;
+            this.Controls.Add(this.btnRevise);
             this.btnPrint = new Premier_System.PremierButton();
             this.btnClose = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)this.dgvLines).BeginInit();
