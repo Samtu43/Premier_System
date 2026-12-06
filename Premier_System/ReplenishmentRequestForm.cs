@@ -59,7 +59,7 @@ namespace Premier_System
             Text = "Revise replenishment - " + Convert.ToString(header["RQ Number"]);
             lblTitle.Text = "Revise replenishment";
             lblSubtitle.Text = Convert.ToString(header["RQ Number"]) + " / " + Convert.ToString(header["PR Number"]);
-            txtReturnReason.Text = "Purchasing return reason: " + Convert.ToString(header["Review Remarks"]);
+            txtReturnReason.Text = "Purchasing remarks: " + Convert.ToString(header["Review Remarks"]);
             int returnSpace = (int)Math.Round(52 * DeviceDpi / 96.0);
             dgvReplenishmentItems.Top += returnSpace;
             dgvReplenishmentItems.Height -= returnSpace;

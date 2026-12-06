@@ -30,7 +30,7 @@
             this.colAlertUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertReorderPoint = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAlertStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colReplenishmentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReplenishmentStatus = new System.Windows.Forms.DataGridViewLinkColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStockAlerts)).BeginInit();
             this.SuspendLayout();
             // 
@@ -145,7 +145,7 @@
             this.lblSelectionHint.Name = "lblSelectionHint";
             this.lblSelectionHint.Size = new System.Drawing.Size(860, 28);
             this.lblSelectionHint.TabIndex = 8;
-            this.lblSelectionHint.Text = "Check replenishment progress before requesting again. Hover over a status for its RQ/PR reference.";
+            this.lblSelectionHint.Text = "View existing requests before submitting another replenishment request.";
             this.lblSelectionHint.UseMnemonic = false;
             // 
             // btnClose
@@ -237,6 +237,7 @@
             this.CancelButton = this.btnClose;
             this.colReplenishmentStatus.Name = "colReplenishmentStatus";
             this.colReplenishmentStatus.HeaderText = "REPLENISHMENT";
+            this.colReplenishmentStatus.TrackVisitedState = false;
             this.colReplenishmentStatus.ReadOnly = true;
             this.colReplenishmentStatus.MinimumWidth = 150;
             this.colReplenishmentStatus.FillWeight = 170F;
@@ -339,6 +340,6 @@ this.dgvStockAlerts.GridColor = System.Drawing.Color.FromArgb(199, 224, 244);
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertUnit;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertReorderPoint;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAlertStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colReplenishmentStatus;
+        private System.Windows.Forms.DataGridViewLinkColumn colReplenishmentStatus;
     }
 }

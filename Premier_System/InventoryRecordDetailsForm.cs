@@ -62,7 +62,7 @@ namespace Premier_System
                 tabReferences.Text = "Purchasing progress";
                 btnPrint.Text = "Print Replenishment Request";
                 lblHint.Text = canRevise
-                    ? "Returned by Purchasing. Read the return reason above, then choose Revise & Resubmit."
+                    ? "Returned by Purchasing. Read the Purchasing remarks above, then choose Revise & Resubmit."
                     : "Saved replenishment request. Orders and deliveries appear in Purchasing progress.";
             }
             else lblHint.Text = "Read-only saved record. " + (details.References.Rows.Count == 0 ? "No linked purchasing documents for this record." : "Linked documents include their saved statuses.");
@@ -209,7 +209,7 @@ namespace Premier_System
             if (requestRemarks != "—" && !String.IsNullOrWhiteSpace(requestRemarks))
                 notes.Add("Reason / remarks: " + requestRemarks);
             if (reviewRemarks != "—" && !String.IsNullOrWhiteSpace(reviewRemarks))
-                notes.Add((summaryStatus.Text == "Returned" ? "Return reason: " : "Review remarks: ") + reviewRemarks);
+                notes.Add("Purchasing remarks: " + reviewRemarks);
             summaryNotes.Text = notes.Count == 0 ? "No remarks recorded." : String.Join(Environment.NewLine, notes);
             summaryNotes.ForeColor = summaryStatus.Text == "Returned" ? Color.FromArgb(145, 70, 20) : PremierTheme.Muted;
             LayoutDetails();
@@ -314,6 +314,8 @@ namespace Premier_System
                 column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
                 if (column.ValueType == typeof(DateTime)) column.DefaultCellStyle.Format = "dd MMM yyyy, HH:mm";
                 if (column.ValueType == typeof(decimal)) column.DefaultCellStyle.Format = "N2";
+                if (column.Name == "Available at Submission" || column.Name == "Reorder Point at Submission")
+                    column.DefaultCellStyle.NullValue = "Unavailable";
                 if (column.Name == "Change") column.DefaultCellStyle.Format = "+#,##0;-#,##0;0";
                 column.DefaultCellStyle.Alignment = numeric ? DataGridViewContentAlignment.MiddleRight : DataGridViewContentAlignment.MiddleLeft;
                 column.HeaderText = column.HeaderText.ToUpperInvariant();

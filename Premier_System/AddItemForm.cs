@@ -9,7 +9,7 @@ namespace Premier_System
     public partial class AddItemForm : Form
     {
         private string generatedCodeSuffix = Guid.NewGuid().ToString("N").Substring(0, 24).ToUpperInvariant();
-        private const int LargeReorderPoint = 1000000;
+        private const int LargeReorderPoint = 1000;
         private int? editingItemId;
         private Usp_items_getResult editingItem;
 

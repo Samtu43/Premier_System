@@ -69,6 +69,9 @@
     </Compile>
     <Compile Include="PremierTheme.cs" />
     <Compile Include="GridActionIcon.cs" />
+    <None Include="Database\Migrations\20261207_replenishment_stock_snapshot.sql" />
+    <Compile Include="ItemReplenishmentHistoryForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="ItemReplenishmentHistoryForm.Designer.cs"><DependentUpon>ItemReplenishmentHistoryForm.cs</DependentUpon></Compile>
     <Compile Include="InventoryRecordsRepository.cs" />
     <Compile Include="InventoryRecordsForm.cs">
       <SubType>Form</SubType>
