@@ -17,6 +17,8 @@ namespace Premier_System
         {
             InitializeComponent();
             PremierTheme.Apply(this);
+            GridActionIcon.EnableViewAction(dgvStockAlerts,"colReplenishmentStatus",true);
+
 
             txtSearchItems.TextChanged += FilterAlerts;
             cboAlertStatus.SelectedIndexChanged += FilterAlerts;
@@ -44,6 +46,8 @@ namespace Premier_System
                     (query.Length == 0 || (item.Item_name ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
                      (item.Item_code ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0);
             }
+            lblAlertsEmpty.Visible = !dgvStockAlerts.Rows.Cast<DataGridViewRow>().Any(row => row.Visible);
+            lblAlertsEmpty.Text = "No stock alerts match these filters.";
             UpdateSelectionDisplay();
         }
 
@@ -53,8 +57,9 @@ namespace Premier_System
             {
                 var alerts = db.Usp_items_get(null, null, true, true).ToList();
 
-                var progress = new InventoryRecordsRepository().ReplenishmentProgress().Rows
-                    .Cast<DataRow>().ToDictionary(request => Convert.ToInt32(request["item_id"]));
+                var requestCounts = new InventoryRecordsRepository().ActiveReplenishmentRequests().Rows
+                    .Cast<DataRow>().GroupBy(request => Convert.ToInt32(request["_item_id"]))
+                    .ToDictionary(group => group.Key, group => group.Count());
                 dgvStockAlerts.Rows.Clear();
 
                 foreach (var item in alerts)
@@ -70,21 +75,20 @@ namespace Premier_System
                     row.Cells["colAlertReorderPoint"].Value = item.Reorder_point;
                     row.Cells["colAlertStatus"].Value = item.Available_qty <= 0 ? "Out of stock" : "Low stock";
                     var cell = row.Cells["colReplenishmentStatus"];
-                    DataRow request;
-                    if (item.Item_id.HasValue && progress.TryGetValue(item.Item_id.Value, out request))
+                    int count;
+                    if (item.Item_id.HasValue && requestCounts.TryGetValue(item.Item_id.Value,out count))
                     {
-                        cell.Value = Convert.ToString(request["progress"]);
-                        cell.ToolTipText = "RQ: " + Convert.ToString(request["replenishment_no"]) +
-                            "\nPR: " + Convert.ToString(request["pr_number"]) +
-                            "\nRequested: " + Convert.ToString(request["requested_quantity"]) + " " + item.Unit_of_measure +
-                            "\nAccepted for this request: " + Convert.ToString(request["accepted_quantity"]) +
-                            "\nOpen replenishment requests for this item: " + Convert.ToString(request["active_requests"]);
+                        cell.Value = "View requests (" + count + ")";
+                        cell.ToolTipText = "View the existing active replenishment request.";
                     }
                     else
                     {
-                        cell.Value = "Not requested";
-                        cell.ToolTipText = "No inventory replenishment request has been submitted for this item.";
-                        cell.Style.ForeColor = PremierTheme.Muted;
+                        row.Cells[colReplenishmentStatus.Index] = new DataGridViewTextBoxCell
+                        {
+                            Value = "No active request",
+                            ToolTipText = "No active replenishment requests for this item."
+                        };
+                        row.Cells[colReplenishmentStatus.Index].Style.ForeColor = PremierTheme.Muted;
                     }
                 }
 
@@ -161,7 +165,17 @@ namespace Premier_System
 
         private void dgvStockAlerts_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
+            if (e.RowIndex < 0 || e.ColumnIndex != colReplenishmentStatus.Index) return;
+            var row = dgvStockAlerts.Rows[e.RowIndex];
+            if (Convert.ToString(row.Cells[e.ColumnIndex].Value) == "No active request") return;
+            try
+            {
+                using (var history = new ItemReplenishmentHistoryForm(
+                    Convert.ToInt32(row.Cells["colAlertItemId"].Value),
+                    Convert.ToString(row.Cells["colAlertItem"].Value))) history.ShowDialog(this);
+                LoadStockAlerts();
+            }
+            catch (Exception ex) { MessageBox.Show(this,ex.Message,"Unable to open requests",MessageBoxButtons.OK,MessageBoxIcon.Warning); }
         }
     }
 }

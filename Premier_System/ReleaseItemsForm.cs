@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -175,7 +175,7 @@ namespace Premier_System
                             : "Awaiting stock reservation."
                         : !canIssue
                             ? "Only a logged-in Warehouse or Admin user can release items."
-                            : "Enter quantities to release. Use 0 to skip an item.";
+                            : "";
                 }
             }
             catch (SqlException ex)

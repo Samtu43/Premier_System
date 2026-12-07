@@ -166,6 +166,8 @@
             this.numReorderPoint.Name = "numReorderPoint";
             this.numReorderPoint.Size = new System.Drawing.Size(232, 25);
             this.numReorderPoint.TabIndex = 8;
+            this.numReorderPoint.ValueChanged += new System.EventHandler(this.numReorderPoint_Changed);
+            this.numReorderPoint.TextChanged += new System.EventHandler(this.numReorderPoint_Changed);
             // 
             // lblReorderHint
             // 

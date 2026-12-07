@@ -98,7 +98,8 @@ this.SuspendLayout();
             this.lblListSubtitle.Name = "lblListSubtitle";
             this.lblListSubtitle.Size = new System.Drawing.Size(870, 28);
             this.lblListSubtitle.TabIndex = 1;
-            this.lblListSubtitle.Text = "Select a request to view its progress or release reserved items.";
+            this.lblListSubtitle.Visible = false;
+            this.lblListSubtitle.Text = "";
             this.lblListSubtitle.UseMnemonic = false;
             // 
             // lblSearchCaption
@@ -210,7 +211,8 @@ this.SuspendLayout();
             this.lblRequestsHint.Name = "lblRequestsHint";
             this.lblRequestsHint.Size = new System.Drawing.Size(870, 32);
             this.lblRequestsHint.TabIndex = 7;
-            this.lblRequestsHint.Text = "Ready requests allow release. Waiting requests show progress only.";
+            this.lblRequestsHint.Visible = false;
+            this.lblRequestsHint.Text = "";
             this.lblRequestsHint.UseMnemonic = false;
             // 
             // btnCloseList

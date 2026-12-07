@@ -83,6 +83,11 @@ namespace Premier_System
                     return @"SELECT pr.purchase_request_id AS [_id], pr.request_date AS [Date], pr.replenishment_no AS [RQ Number],
                         pr.pr_number AS [PR Number], u.full_name AS [Requested By], pr.approval_status AS [Status],
                         pr.requested_by AS [_requested_by], pr.approval_date AS [_reviewed_on],
+                        CAST(CASE WHEN pr.approval_status='Pending' AND pr.approval_date IS NULL
+                            AND NOT EXISTS(SELECT 1 FROM dbo.purchase_orders p WHERE p.purchase_request_id=pr.purchase_request_id AND p.status<>'Cancelled')
+                            AND NOT EXISTS(SELECT 1 FROM dbo.supplier_quotations q WHERE q.purchase_request_id=pr.purchase_request_id)
+                            AND NOT EXISTS(SELECT 1 FROM dbo.purchase_request_details d WHERE d.purchase_request_id=pr.purchase_request_id AND d.estimated_unit_price<>0)
+                            THEN 1 ELSE 0 END AS BIT) AS [_can_edit_pending],
                         pr.budget_status AS [Budget Status], pr.total_amount AS [Total Amount],
                         latest.po_number AS [Latest PO], latest.status AS [Latest PO Status],
                         pr.source_remarks AS [Request Remarks], pr.review_remarks AS [Review Remarks]
@@ -95,39 +100,43 @@ namespace Premier_System
                 default: throw new ArgumentOutOfRangeException("type");
             }
         }
-        internal DataTable ReplenishmentProgress()
+        internal DataTable ItemReplenishmentRequests(int? itemId = null)
         {
-            // Prefer an outstanding request over a newer completed/cancelled request.
-            return Query(@"WITH requests AS (
-                SELECT pd.item_id,pr.purchase_request_id,pr.pr_number,pr.replenishment_no,
-                    pr.request_date,pd.quantity AS requested_quantity,
-                    COALESCE(orders.ordered,0) AS ordered_quantity,COALESCE(orders.accepted,0) AS accepted_quantity,
-                    CASE WHEN pr.approval_status IN ('Pending','Returned') OR
-                        (pr.approval_status='Approved' AND
-                         (COALESCE(orders.ordered,0)=0 OR orders.accepted<orders.ordered)) THEN 1 ELSE 0 END AS active_request,
-                    CASE WHEN pr.approval_status<>'Approved' THEN pr.approval_status
-                         WHEN COALESCE(orders.ordered,0)=0 THEN 'Approved'
-                         WHEN orders.accepted>=orders.ordered THEN 'Received'
-                         WHEN orders.accepted>0 THEN 'Partially received'
-                         ELSE 'On order' END AS progress
+            return Query(@"SELECT pr.purchase_request_id AS [_id],pd.item_id AS [_item_id],
+                pr.replenishment_no AS [RQ Number],pr.pr_number AS [PR Number],pr.request_date AS [Submitted],
+                pd.quantity AS [Requested Quantity],COALESCE(pd.unit_at_submission,i.unit_of_measure) AS [Unit],
+                CASE WHEN pr.approval_status<>'Approved' THEN pr.approval_status
+                     WHEN COALESCE(orders.ordered,0)=0 THEN 'Approved'
+                     WHEN orders.accepted>=orders.ordered THEN 'Received'
+                     WHEN orders.accepted>0 THEN 'Partially received' ELSE 'On order' END AS [Status],
+                pd.available_at_submission AS [Available at Submission],
+                pd.reorder_point_at_submission AS [Reorder Point at Submission],
+                CASE WHEN pd.available_at_submission IS NULL OR pd.reorder_point_at_submission IS NULL
+                     THEN 'Stock level at submission unavailable'
+                     WHEN pd.available_at_submission<=0 THEN 'Out of stock'
+                     ELSE 'Low stock' END AS [Stock at Submission],
+                u.full_name AS [Requested By]
                 FROM dbo.purchase_requests pr JOIN dbo.purchase_request_details pd
                     ON pd.purchase_request_id=pr.purchase_request_id
+                JOIN dbo.items i ON i.item_id=pd.item_id JOIN dbo.users u ON u.user_id=pr.requested_by
                 OUTER APPLY (SELECT SUM(CONVERT(BIGINT,pod.quantity_ordered)) AS ordered,
                     SUM(COALESCE(receipts.accepted,0)) AS accepted
-                    FROM dbo.purchase_orders po JOIN dbo.purchase_order_details pod
-                        ON pod.purchase_order_id=po.purchase_order_id
+                    FROM dbo.purchase_orders po JOIN dbo.purchase_order_details pod ON pod.purchase_order_id=po.purchase_order_id
                     OUTER APPLY (SELECT SUM(CONVERT(BIGINT,dd.quantity_accepted)) AS accepted
                         FROM dbo.delivery_details dd WHERE dd.po_detail_id=pod.po_detail_id) receipts
                     WHERE po.purchase_request_id=pr.purchase_request_id AND pod.pr_detail_id=pd.pr_detail_id
                         AND po.status<>'Cancelled') orders
-                WHERE pr.source_type='Replenishment'
-            ), ranked AS (
-                SELECT *,ROW_NUMBER() OVER(PARTITION BY item_id ORDER BY active_request DESC,
-                    request_date DESC,purchase_request_id DESC) AS priority,
-                    SUM(active_request) OVER(PARTITION BY item_id) AS active_requests
-                FROM requests
-            ) SELECT * FROM ranked WHERE priority=1");
+                WHERE pr.source_type='Replenishment' AND (@id IS NULL OR pd.item_id=@id)
+                ORDER BY pr.request_date DESC,pr.purchase_request_id DESC",itemId);
         }
+        internal DataTable ActiveReplenishmentRequests()
+        {
+            return Query(@"SELECT purchase_request_id AS [_id],item_id AS [_item_id],item_name AS [Item],
+                replenishment_no AS [RQ Number],request_status AS [Status],outstanding_quantity AS [Outstanding],
+                unit_of_measure AS [Unit] FROM dbo.fn_active_replenishment_requests()
+                ORDER BY item_name,purchase_request_id DESC");
+        }
+
         internal DataTable RevisionItems(int id)
         {
             return Query(@"SELECT pd.item_id AS [_item_id],i.item_name AS [Item],i.unit_of_measure AS [Unit],
@@ -140,7 +149,7 @@ namespace Premier_System
         {
             return Query(@"IF OBJECT_ID('dbo.replenishment_revision_history','U') IS NOT NULL
                 SELECT h.revised_at AS [Resubmitted On (UTC)],u.full_name AS [Resubmitted By],
-                    h.return_remarks AS [Return Reason],h.previous_request_remarks AS [Previous Reason / Remarks],
+                    h.return_remarks AS [Purchasing Remarks],h.previous_request_remarks AS [Previous Reason / Remarks],
                     h.revised_request_remarks AS [Revised Reason / Remarks],
                     h.previous_lines AS [Previous Quantities],h.revised_lines AS [Revised Quantities]
                 FROM dbo.replenishment_revision_history h JOIN dbo.users u ON u.user_id=h.revised_by
@@ -174,11 +183,17 @@ namespace Premier_System
                     break;
                 case InventoryRecordType.ReplenishmentRequests:
                     result.Title = "Replenishment Request";
-                    result.Lines = Query(@"SELECT i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
-                        i.unit_of_measure AS [Unit]
+                    result.Lines = Query(@"SELECT i.item_id AS [_item_id],i.item_name AS [Item],i.item_code AS [Code],pd.quantity AS [Requested Quantity],
+                        COALESCE(pd.unit_at_submission,i.unit_of_measure) AS [Unit],
+                        pd.available_at_submission AS [Available at Submission],
+                        pd.reorder_point_at_submission AS [Reorder Point at Submission],
+                        CASE WHEN pd.available_at_submission IS NULL OR pd.reorder_point_at_submission IS NULL
+                             THEN 'Unavailable' WHEN pd.available_at_submission<=0 THEN 'Out of stock'
+                             WHEN pd.available_at_submission<=pd.reorder_point_at_submission THEN 'Low stock'
+                             ELSE 'In stock' END AS [Stock at Submission]
                         FROM dbo.purchase_request_details pd JOIN dbo.items i ON i.item_id=pd.item_id
                         WHERE pd.purchase_request_id=@id ORDER BY pd.pr_detail_id",id);
-                    result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],
+                    result.References = Query(@"SELECT po.po_number AS [PO Number],po.status AS [PO Status],s.supplier_name AS [Supplier],po.po_date AS [Order Date],
                         d.rm_number AS [Receiving Memo],d.dr_number AS [Supplier DR],d.delivery_date AS [Received On],d.delivery_status AS [Delivery Status]
                         FROM dbo.purchase_orders po JOIN dbo.suppliers s ON s.supplier_id=po.supplier_id
                         LEFT JOIN dbo.deliveries d ON d.purchase_order_id=po.purchase_order_id
