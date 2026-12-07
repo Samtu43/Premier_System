@@ -40,6 +40,7 @@ namespace Premier_System
 
         private void InitializeBackend()
         {
+
             btnAddItem.Click += AddItem_Click;
             btnRemoveItem.Click += RemoveItem_Click;
             btnSubmit.Click += Submit_Click;
@@ -85,7 +86,15 @@ namespace Premier_System
                 cboItem.DisplayMember = "item_name";
                 cboItem.ValueMember = "item_id";
                 dataGridView1.DataSource = new DataTable();
-                if (requisitionId > 0) LoadRequisition();
+                if (requisitionId > 0)
+                {
+                    LoadRequisition();
+                }
+                else
+                {
+                    txtRequisitionNo.Text = repository.ReserveRequisitionNumber();
+                    txtRequisitionNo.ReadOnly = true;
+                }
             }
             catch (Exception ex)
             {
@@ -232,7 +241,13 @@ namespace Premier_System
                     lines.Add(new KeyValuePair<int, int>(Convert.ToInt32(row.Cells["ItemId"].Value), Convert.ToInt32(row.Cells["Quantity"].Value)));
                 if (requisitionId == 0)
                 {
-                    var created = repository.CreateWithLines(Convert.ToInt32(cboDepartment.SelectedValue), txtPurpose.Text.Trim(), null, lines);
+                    var created = repository.CreateWithLines(
+                        departmentId: Convert.ToInt32(cboDepartment.SelectedValue),
+                        purpose: txtPurpose.Text.Trim(),
+                        remarks: headerRemarks.Trim(),
+                        lines: lines,
+                        requisitionNo: txtRequisitionNo.Text.Trim()
+                    );
                     txtRequisitionNo.Text = Convert.ToString(created.Rows[0]["requisition_no"]);
                 }
                 else

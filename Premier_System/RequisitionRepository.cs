@@ -105,6 +105,14 @@ namespace Premier_System
         public DataTable GetApprovals(int id) { GetRequisition(id); return Query("usp_requisition_approvals_get", P("@requisition_id", SqlDbType.Int, id)); }
         public DataTable GetIssuances(int id) { GetRequisition(id); return Query("usp_inventory_issuances_get", P("@requisition_id", SqlDbType.Int, id)); }
         public DataTable GetApprovalStatuses() { return Query("usp_approval_statuses_get"); }
+        public string ReserveRequisitionNumber()
+        {
+            var value = Scalar("dbo.usp_requisition_number_reserve");
+            if (value == null || value == DBNull.Value)
+                throw new InvalidOperationException("The database did not return a requisition number.");
+
+            return Convert.ToString(value);
+        }
 
         public DataTable Create(int departmentId, string purpose, string remarks)
         {
@@ -115,7 +123,7 @@ namespace Premier_System
                 P("@remarks", SqlDbType.VarChar, remarks, 500), P("@created_by", SqlDbType.Int, CurrentUserId));
         }
 
-        public DataTable CreateWithLines(int departmentId, string purpose, string remarks, IList<KeyValuePair<int, int>> lines)
+        public DataTable CreateWithLines(int departmentId, string purpose, string remarks, IList<KeyValuePair<int, int>> lines, string requisitionNo)
         {
             UserSession.Require(UserSession.Current != null);
             UserSession.Require(UserSession.HasRole("Admin") || departmentId == UserSession.Current.DepartmentId);
