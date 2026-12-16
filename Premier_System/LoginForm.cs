@@ -73,6 +73,11 @@ namespace Premier_System
             SignIn();
         }
 
+        private void forgotPasswordLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (var form = new ForgotPasswordForm()) form.ShowDialog(this);
+        }
+
         private void SignIn()
         {
             if (String.IsNullOrWhiteSpace(usernameBox.Text) || String.IsNullOrEmpty(passwordBox.Text))

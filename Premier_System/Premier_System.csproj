@@ -71,8 +71,12 @@
     <Compile Include="GridActionIcon.cs" />
     <None Include="Database\Migrations\20261207_replenishment_stock_snapshot.sql" />
     <None Include="Database\Migrations\20261210_replenishment_duplicate_guard.sql" />
-    <Compile Include="ItemReplenishmentHistoryForm.cs"><SubType>Form</SubType></Compile>
-    <Compile Include="ItemReplenishmentHistoryForm.Designer.cs"><DependentUpon>ItemReplenishmentHistoryForm.cs</DependentUpon></Compile>
+    <Compile Include="ItemReplenishmentHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ItemReplenishmentHistoryForm.Designer.cs">
+      <DependentUpon>ItemReplenishmentHistoryForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="InventoryRecordsRepository.cs" />
     <Compile Include="InventoryRecordsForm.cs">
       <SubType>Form</SubType>
@@ -149,6 +153,11 @@
     <Compile Include="PurchasingDemoData.cs" />
     <Compile Include="RequisitionRepository.cs" />
     <Compile Include="AuthenticationService.cs" />
+    <Compile Include="EmailService.cs" />
+    <Compile Include="ForgotPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PasswordResetService.cs" />
     <Compile Include="BusinessDocumentPrinting.cs" />
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>

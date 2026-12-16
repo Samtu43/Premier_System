@@ -244,7 +244,7 @@ namespace Premier_System
                     var created = repository.CreateWithLines(
                         departmentId: Convert.ToInt32(cboDepartment.SelectedValue),
                         purpose: txtPurpose.Text.Trim(),
-                        remarks: headerRemarks.Trim(),
+                        remarks: (headerRemarks ?? String.Empty).Trim(),
                         lines: lines,
                         requisitionNo: txtRequisitionNo.Text.Trim()
                     );

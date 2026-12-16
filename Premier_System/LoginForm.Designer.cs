@@ -12,6 +12,7 @@ namespace Premier_System
         private System.Windows.Forms.TextBox passwordBox;
         private System.Windows.Forms.CheckBox showPasswordCheckBox;
         private System.Windows.Forms.Label messageLabel;
+        private System.Windows.Forms.LinkLabel forgotPasswordLink;
 
         protected override void Dispose(bool disposing)
         {
@@ -30,6 +31,7 @@ namespace Premier_System
             this.passwordBox = new System.Windows.Forms.TextBox();
             this.showPasswordCheckBox = new System.Windows.Forms.CheckBox();
             this.messageLabel = new System.Windows.Forms.Label();
+            this.forgotPasswordLink = new System.Windows.Forms.LinkLabel();
             this.loginButton = new Premier_System.PremierButton();
             ((System.ComponentModel.ISupportInitialize)(this.logoPicture)).BeginInit();
             this.cardPanel.SuspendLayout();
@@ -57,6 +59,7 @@ namespace Premier_System
             this.cardPanel.Controls.Add(this.passwordBox);
             this.cardPanel.Controls.Add(this.showPasswordCheckBox);
             this.cardPanel.Controls.Add(this.messageLabel);
+            this.cardPanel.Controls.Add(this.forgotPasswordLink);
             this.cardPanel.Controls.Add(this.loginButton);
             this.cardPanel.Location = new System.Drawing.Point(60, 24);
             this.cardPanel.Name = "cardPanel";
@@ -137,6 +140,13 @@ namespace Premier_System
             this.messageLabel.Size = new System.Drawing.Size(298, 35);
             this.messageLabel.TabIndex = 7;
             this.messageLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.forgotPasswordLink.AutoSize = true;
+            this.forgotPasswordLink.Location = new System.Drawing.Point(31, 378);
+            this.forgotPasswordLink.Name = "forgotPasswordLink";
+            this.forgotPasswordLink.Size = new System.Drawing.Size(98, 15);
+            this.forgotPasswordLink.TabIndex = 8;
+            this.forgotPasswordLink.Text = "Forgot password?";
+            this.forgotPasswordLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.forgotPasswordLink_LinkClicked);
             // 
             // loginButton
             // 
@@ -152,7 +162,7 @@ namespace Premier_System
             this.loginButton.Location = new System.Drawing.Point(31, 401);
             this.loginButton.Name = "loginButton";
             this.loginButton.Size = new System.Drawing.Size(298, 38);
-            this.loginButton.TabIndex = 8;
+            this.loginButton.TabIndex = 9;
             this.loginButton.Text = "Sign in";
             this.loginButton.UseVisualStyleBackColor = false;
             this.loginButton.Click += new System.EventHandler(this.loginButton_Click);
